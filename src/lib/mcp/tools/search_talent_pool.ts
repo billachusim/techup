@@ -17,6 +17,9 @@ type TalentRow = {
   is_vetted: boolean | null;
 };
 
+// Hard server-side cap per call, so the tool cannot be used to pull the whole pool at once.
+const MAX_RESULTS = 10;
+
 export default defineTool({
   name: "search_talent_pool",
   title: "Search the talent pool",
@@ -25,7 +28,7 @@ export default defineTool({
   inputSchema: {
     query: z.string().max(100).optional().describe("Skills, tools, role or city to match, e.g. 'react developer' or 'video editing Lagos'."),
     vettedOnly: z.boolean().optional().describe("Only talent with a Vetted badge (passed a Tech Faculty assessment or work trial, or a Tech Faculty student/graduate)."),
-    limit: z.number().int().min(1).max(30).optional().describe("Max profiles to return (default 10)."),
+    limit: z.number().int().min(1).max(MAX_RESULTS).optional().describe(`Max profiles to return (default and maximum ${MAX_RESULTS}).`),
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: async ({ query, vettedOnly, limit }) => {
@@ -36,7 +39,7 @@ export default defineTool({
     const found = ((data ?? []) as TalentRow[]).filter(
       (t) => (!vettedOnly || t.is_vetted) && matches(query, t.headline, t.city, t.country, t.skills ?? [], t.tools ?? []),
     );
-    const talent = found.slice(0, limit ?? 10).map((t) => ({
+    const talent = found.slice(0, Math.min(limit ?? MAX_RESULTS, MAX_RESULTS)).map((t) => ({
       firstName: (t.full_name ?? "").trim().split(/\s+/)[0] ?? "",
       headline: t.headline ?? "",
       location: [t.city, t.country].filter(Boolean).join(", "),
@@ -50,7 +53,6 @@ export default defineTool({
       profileUrl: `${SITE}/talent/pool/${t.id}`,
     }));
     const result = {
-      matched: found.length,
       returned: talent.length,
       howToHire: `Open a profile to request an introduction, or send a brief at ${SITE}/hire.`,
       talent,

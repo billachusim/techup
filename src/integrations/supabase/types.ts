@@ -281,6 +281,7 @@ export type Database = {
           followup_count: number
           id: string
           last_followup_at: string | null
+          notify_token: string | null
           paid_at: string | null
           pay_link_url: string | null
           pay_tx_ref: string | null
@@ -309,6 +310,7 @@ export type Database = {
           followup_count?: number
           id?: string
           last_followup_at?: string | null
+          notify_token?: string | null
           paid_at?: string | null
           pay_link_url?: string | null
           pay_tx_ref?: string | null
@@ -337,6 +339,7 @@ export type Database = {
           followup_count?: number
           id?: string
           last_followup_at?: string | null
+          notify_token?: string | null
           paid_at?: string | null
           pay_link_url?: string | null
           pay_tx_ref?: string | null
@@ -2219,6 +2222,7 @@ export type Database = {
           created_at: string
           id: string
           message: string | null
+          notify_token: string | null
           requester_contact: string
           requester_name: string
           requester_org: string | null
@@ -2231,6 +2235,7 @@ export type Database = {
           created_at?: string
           id?: string
           message?: string | null
+          notify_token?: string | null
           requester_contact: string
           requester_name: string
           requester_org?: string | null
@@ -2243,6 +2248,7 @@ export type Database = {
           created_at?: string
           id?: string
           message?: string | null
+          notify_token?: string | null
           requester_contact?: string
           requester_name?: string
           requester_org?: string | null
@@ -3236,7 +3242,7 @@ export type Database = {
           _requester_org?: string
           _source?: string
         }
-        Returns: undefined
+        Returns: string
       }
       resolve_whatsapp_lead_followup: {
         Args: {

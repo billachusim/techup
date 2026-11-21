@@ -414,6 +414,13 @@
       "when": 1795261385594,
       "tag": "0058_referral_check_server_only",
       "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1795296690459,
+      "tag": "0059_lock_match_scores_applications_and_request_tokens",
+      "breakpoints": true
     }
   ]
 }

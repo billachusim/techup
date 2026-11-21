@@ -209,11 +209,11 @@ async function sendDue(db: Db, send: SendEmail, now: number) {
         result.stopped++;
       }
     } catch (e) {
-      console.error(
-        "lead follow-up email failed",
-        row.email,
-        (e as Error).message,
-      );
+      console.error("lead follow-up email failed", {
+        leadId: row.lead_id,
+        step,
+        error: (e as Error).message,
+      });
       // Put the step back and try again in an hour.
       await db
         .from("lead_email_followups")

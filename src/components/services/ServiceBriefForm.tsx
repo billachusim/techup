@@ -89,6 +89,7 @@ const ServiceBriefForm = ({ slug, serviceName, priceFrom, unit }: Props) => {
     setSubmitting(true);
     try {
       const briefId = crypto.randomUUID();
+      const notifyToken = crypto.randomUUID();
       const supabase = await getSupabase();
       const title = payNow
         ? `Service order: ${serviceName}`
@@ -104,6 +105,7 @@ const ServiceBriefForm = ({ slug, serviceName, priceFrom, unit }: Props) => {
           ];
       const { error } = await supabase.from("business_briefs").insert({
         id: briefId,
+        notify_token: notifyToken,
         company: form.company.trim().slice(0, 160),
         contact_name: form.contact_name.trim().slice(0, 120),
         email: form.email.trim() || null,
@@ -131,13 +133,13 @@ const ServiceBriefForm = ({ slug, serviceName, priceFrom, unit }: Props) => {
       if (payNow) {
         const { data } = await supabase.functions.invoke(
           "create-service-checkout",
-          { body: { briefId, slug, quantity: qty } },
+          { body: { briefId, token: notifyToken, slug, quantity: qty } },
         );
         payUrl = data?.ok && data.payUrl ? String(data.payUrl) : null;
       }
       // The order email carries the pay link when there is one.
       try {
-        await notifyHiringRequest({ data: { briefId } });
+        await notifyHiringRequest({ data: { briefId, token: notifyToken } });
       } catch {
         /* confirmation email is best-effort */
       }

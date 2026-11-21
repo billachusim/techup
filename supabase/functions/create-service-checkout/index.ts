@@ -1,6 +1,7 @@
 // Public: prices a standard /services order and creates its Flutterwave pay link.
 // The order (business_briefs row "Service order: <name>") is created by the visitor's
-// form just before this call. The amount always comes from the shared price list
+// form just before this call, together with a private code (notify_token) that only
+// the visitor's browser knows; the order is only priced when that code matches. The amount always comes from the shared price list
 // (_shared/service-prices.ts), never from the request. The link is saved on the
 // brief as its quote, so the order email carries it, the day-2/day-5 follow-ups
 // remind about it, and flutterwave-webhook marks the brief paid ("brief-" refs).
@@ -22,10 +23,17 @@ serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
   if (req.method !== "POST") return reply({ error: "Method not allowed" }, 405);
   try {
-    const { briefId, slug, quantity } = (await req.json().catch(() => ({}))) as { briefId?: string; slug?: string; quantity?: number };
+    const { briefId, token, slug, quantity } = (await req.json().catch(() => ({}))) as {
+      briefId?: string;
+      token?: string;
+      slug?: string;
+      quantity?: number;
+    };
+    const isUuid = (v: unknown): v is string =>
+      typeof v === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
     const service = slug ? SERVICE_PRICES[slug] : undefined;
     const qty = Math.floor(Number(quantity));
-    if (!briefId || !service || !Number.isFinite(qty) || qty < 1 || qty > MAX_ORDER_QUANTITY) {
+    if (!isUuid(briefId) || !isUuid(token) || !service || !Number.isFinite(qty) || qty < 1 || qty > MAX_ORDER_QUANTITY) {
       return reply({ error: "Unknown service or quantity" }, 400);
     }
 
@@ -36,6 +44,7 @@ serve(async (req) => {
       .from("business_briefs")
       .select("id, created_at, project_title, contact_name, email, phone, pay_link_url, quote_amount, paid_at")
       .eq("id", briefId)
+      .eq("notify_token", token)
       .maybeSingle();
     if (!brief || Date.now() - Date.parse(brief.created_at) > RECENT_MS) return reply({ error: "Order not found" }, 404);
     if (brief.project_title !== `Service order: ${service.name}`) return reply({ error: "Order does not match this service" }, 400);
@@ -81,6 +90,7 @@ serve(async (req) => {
         status: "reviewing",
       })
       .eq("id", brief.id)
+      .eq("notify_token", token)
       .is("pay_link_url", null);
     if (error) throw error;
     return reply({ ok: true, payUrl: link, amount });

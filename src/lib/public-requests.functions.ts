@@ -2,8 +2,9 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
 // Public confirmation emails for the two sign-in-free client forms.
-// Recipients are read from the stored record, never from the caller, and the
-// record must have been created in the last few minutes.
+// Recipients are read from the stored record, never from the caller, the
+// record must have been created in the last few minutes, and the caller must
+// present the private code that only the submitting browser holds.
 
 const RECENT_MS = 10 * 60 * 1000;
 const isEmail = (v?: string | null) =>
@@ -37,8 +38,7 @@ export const notifyIntroRequest = createServerFn({ method: "POST" })
   .inputValidator((d) =>
     z
       .object({
-        talentId: z.string().uuid(),
-        contact: z.string().min(5).max(160),
+        token: z.string().uuid(),
       })
       .parse(d),
   )
@@ -50,10 +50,7 @@ export const notifyIntroRequest = createServerFn({ method: "POST" })
       .select(
         "id, created_at, requester_name, requester_org, requester_contact, message, talent_profiles(full_name)",
       )
-      .eq("talent_profile_id", data.talentId)
-      .eq("requester_contact", data.contact.trim())
-      .order("created_at", { ascending: false })
-      .limit(1)
+      .eq("notify_token", data.token)
       .maybeSingle();
     if (!req || Date.now() - new Date(req.created_at).getTime() > RECENT_MS)
       return { ok: false };
@@ -84,7 +81,9 @@ export const notifyIntroRequest = createServerFn({ method: "POST" })
 
 /** Confirms a business hiring request and alerts staff. */
 export const notifyHiringRequest = createServerFn({ method: "POST" })
-  .inputValidator((d) => z.object({ briefId: z.string().uuid() }).parse(d))
+  .inputValidator((d) =>
+    z.object({ briefId: z.string().uuid(), token: z.string().uuid() }).parse(d),
+  )
   .handler(async ({ data }) => {
     const { supabaseAdmin } =
       await import("@/integrations/supabase/client.server");
@@ -94,6 +93,7 @@ export const notifyHiringRequest = createServerFn({ method: "POST" })
         "id, created_at, company, contact_name, email, phone, project_title, quote_amount, pay_link_url",
       )
       .eq("id", data.briefId)
+      .eq("notify_token", data.token)
       .maybeSingle();
     if (!brief || Date.now() - new Date(brief.created_at).getTime() > RECENT_MS)
       return { ok: false };

@@ -8379,6 +8379,7 @@ var list_job_platforms_default = defineTool12({
 // src/lib/mcp/tools/search_talent_pool.ts
 import { defineTool as defineTool13 } from "npm:@lovable.dev/mcp-js@0.22.2";
 import { z as z8 } from "npm:zod@^3.25.76";
+var MAX_RESULTS = 10;
 var search_talent_pool_default = defineTool13({
   name: "search_talent_pool",
   title: "Search the talent pool",
@@ -8386,7 +8387,7 @@ var search_talent_pool_default = defineTool13({
   inputSchema: {
     query: z8.string().max(100).optional().describe("Skills, tools, role or city to match, e.g. 'react developer' or 'video editing Lagos'."),
     vettedOnly: z8.boolean().optional().describe("Only talent with a Vetted badge (passed a Tech Faculty assessment or work trial, or a Tech Faculty student/graduate)."),
-    limit: z8.number().int().min(1).max(30).optional().describe("Max profiles to return (default 10).")
+    limit: z8.number().int().min(1).max(MAX_RESULTS).optional().describe(`Max profiles to return (default and maximum ${MAX_RESULTS}).`)
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: async ({ query, vettedOnly, limit }) => {
@@ -8397,7 +8398,7 @@ var search_talent_pool_default = defineTool13({
     const found = (data ?? []).filter(
       (t) => (!vettedOnly || t.is_vetted) && matches(query, t.headline, t.city, t.country, t.skills ?? [], t.tools ?? [])
     );
-    const talent = found.slice(0, limit ?? 10).map((t) => ({
+    const talent = found.slice(0, Math.min(limit ?? MAX_RESULTS, MAX_RESULTS)).map((t) => ({
       firstName: (t.full_name ?? "").trim().split(/\s+/)[0] ?? "",
       headline: t.headline ?? "",
       location: [t.city, t.country].filter(Boolean).join(", "),
@@ -8411,7 +8412,6 @@ var search_talent_pool_default = defineTool13({
       profileUrl: `${SITE}/talent/pool/${t.id}`
     }));
     const result = {
-      matched: found.length,
       returned: talent.length,
       howToHire: `Open a profile to request an introduction, or send a brief at ${SITE}/hire.`,
       talent

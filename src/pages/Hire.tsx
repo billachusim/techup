@@ -41,11 +41,13 @@ const Hire = () => {
     setSubmitting(true);
     try {
       const briefId = crypto.randomUUID();
+      const notifyToken = crypto.randomUUID();
       const supabase = await getSupabase();
       const { error } = await supabase
         .from("business_briefs")
         .insert({
           id: briefId,
+          notify_token: notifyToken,
           company: form.company.trim().slice(0, 160),
           contact_name: form.contact_name.trim().slice(0, 120),
           email: form.email.trim() || null,
@@ -66,7 +68,7 @@ const Hire = () => {
       const data = { id: briefId };
       if (data.id) {
         try {
-          await notifyHiringRequest({ data: { briefId: data.id } });
+          await notifyHiringRequest({ data: { briefId: data.id, token: notifyToken } });
         } catch {
           /* confirmation email is best-effort */
         }

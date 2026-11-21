@@ -84,6 +84,14 @@ type BalancePlan = { id: string; faculty_id: string; plan_name: string; status: 
  * Where Flutterwave sends the student after paying. Only our own sites are
  * allowed, and always to /payment-success; anything else falls back to the main site.
  */
+const ALLOWED_RETURN_HOSTS = new Set([
+  'techfaculty.ng',
+  'www.techfaculty.ng',
+  'techup.lovable.app',
+  'id-preview--76c47128-9b89-46f8-96af-2246d242871f.lovable.app',
+  '76c47128-9b89-46f8-96af-2246d242871f.lovableproject.com',
+]);
+
 function safeSuccessUrl(raw: unknown): string {
   const fallback = `${(Deno.env.get('SITE_URL') ?? 'https://techfaculty.ng').replace(/\/+$/, '')}/payment-success`;
   if (typeof raw !== 'string' || raw.length > 500) return fallback;
@@ -94,12 +102,7 @@ function safeSuccessUrl(raw: unknown): string {
     return fallback;
   }
   const host = url.hostname.toLowerCase();
-  const ours =
-    url.protocol === 'https:' &&
-    (host === 'techfaculty.ng' ||
-      host === 'www.techfaculty.ng' ||
-      host.endsWith('.lovable.app') ||
-      host.endsWith('.lovableproject.com'));
+  const ours = url.protocol === 'https:' && ALLOWED_RETURN_HOSTS.has(host);
   return ours ? `${url.origin}/payment-success` : fallback;
 }
 

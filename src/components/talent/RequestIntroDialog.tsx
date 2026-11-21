@@ -40,7 +40,7 @@ const RequestIntroDialog = ({ talentId, talentName, skills, source = "talent_poo
     }
     setSending(true);
     const supabase = await getSupabase();
-    const { error } = await supabase.rpc("request_talent_intro", {
+    const { data: notifyToken, error } = await supabase.rpc("request_talent_intro", {
       _profile_id: talentId,
       _requester_name: form.name.trim().slice(0, 120),
       _requester_contact: form.contact.trim().slice(0, 160),
@@ -58,7 +58,7 @@ const RequestIntroDialog = ({ talentId, talentName, skills, source = "talent_poo
       description: `We will introduce you to ${firstName} on WhatsApp shortly.`,
     });
     try {
-      await notifyIntroRequest({ data: { talentId, contact: form.contact.trim().slice(0, 160) } });
+      if (notifyToken) await notifyIntroRequest({ data: { token: notifyToken } });
     } catch {
       /* confirmation email is best-effort */
     }

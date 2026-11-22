@@ -288,7 +288,7 @@ const TalentDashboard = () => {
                         </div>
                         <div className="text-right">
                           <p className="font-semibold">
-                            {item.weekly_amount != null ? `${formatMoney(Number(item.weekly_amount), item.currency)} / week` : "Pay being agreed"}
+                            {item.weekly_amount != null ? `${formatMoney(Number(item.weekly_amount), item.currency)} per task` : "Pay per task"}
                           </p>
                           <Badge variant="outline" className="mt-1">{ENGAGEMENT_STATUS_LABEL[item.status] ?? item.status}</Badge>
                         </div>
@@ -296,7 +296,7 @@ const TalentDashboard = () => {
                     ))}
                   </div>
                   <p className="mt-3 text-xs text-muted-foreground">
-                    Payments are sent outside the platform. If a payment is late, message us on WhatsApp.
+                    Pay is per task, paid out weekly: tasks verified by Wednesday are paid that Friday. Payments are sent outside the platform. If a payment is late, message us on WhatsApp.
                   </p>
                 </section>
               )}

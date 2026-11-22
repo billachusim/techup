@@ -44,7 +44,9 @@ export async function syncMatchSlack(matchId: string): Promise<{ ok: boolean; no
   }
 
   const wantsGeneral = ["approved", "accepted", "trial", "assessment", "interview", "hired", "onboarded", "offer_sent", "shortlisted", "interviewed"].includes(match.status);
-  const wantsProject = ["accepted", "hired", "onboarded"].includes(match.status);
+  // Bill, 22 Nov 2026: matched talent join the project's private channel too; tasks then go out in DMs
+  // and announcements in the private channel.
+  const wantsProject = ["approved", "trial", "accepted", "hired", "onboarded"].includes(match.status);
 
   if (wantsGeneral) {
     try {
@@ -72,7 +74,9 @@ export async function syncMatchSlack(matchId: string): Promise<{ ok: boolean; no
         if (outcome === "invited") {
           await postChannelMessage(
             role.slack_channel_id,
-            `<@${slackUserId}> has been selected for *${role?.title ?? "this project"}*${role?.company ? ` (${role.company})` : ""}. Welcome aboard.`,
+            match.status === "approved" || match.status === "trial"
+              ? `Welcome <@${slackUserId}> to *${role?.title ?? "this project"}*. Your free entry task and any paid tasks will come to you by DM.`
+              : `<@${slackUserId}> has been selected for *${role?.title ?? "this project"}*${role?.company ? ` (${role.company})` : ""}. Welcome aboard.`,
           );
         }
         await supabaseAdmin.from("role_matches").update({ slack_invited_at: new Date().toISOString() }).eq("id", match.id);

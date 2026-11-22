@@ -204,16 +204,16 @@ export const hiringStepsText = (role: {
   const works = role.work_trial_works ?? 0;
   if (works <= 0) return base;
   const trial = `Matched talent who are interested first do a short work trial: submit ${workTrialText(works, role.work_trial_days ?? 14)} from your dashboard. We confirm selection based on that work.`;
-  return role.selection_process && role.selection_process !== "direct" ? `${trial} ${base}` : `${trial} Selected talent are then added to the project Slack.`;
+  return role.selection_process && role.selection_process !== "direct" ? `${trial} ${base}` : `${trial} Selected talent then join the project's private Slack channel, where tasks are given in DMs.`;
 };
 
 const selectionStepsText = (role: { selection_process?: string | null; interview_channel?: string | null }) => {
   const p = role.selection_process ?? "direct";
   const via = INTERVIEW_CHANNEL_LABEL[role.interview_channel ?? "whatsapp"] ?? "WhatsApp call";
-  if (p === "assessment") return "Shortlisted talent will be emailed a short assessment link. Selected talent are then added to the project Slack.";
-  if (p === "interview") return `Shortlisted talent will be emailed a link to book an interview (${via}). Selected talent are then added to the project Slack.`;
-  if (p === "assessment_interview") return `Shortlisted talent will be emailed an assessment link, then a link to book an interview (${via}). Selected talent are then added to the project Slack.`;
-  return "No assessment or interview. Selected talent are added straight to the project Slack.";
+  if (p === "assessment") return "Shortlisted talent will be emailed a short assessment link. Selected talent then join the project's private Slack channel, where tasks are given in DMs.";
+  if (p === "interview") return `Shortlisted talent will be emailed a link to book an interview (${via}). Selected talent then join the project's private Slack channel, where tasks are given in DMs.`;
+  if (p === "assessment_interview") return `Shortlisted talent will be emailed an assessment link, then a link to book an interview (${via}). Selected talent then join the project's private Slack channel, where tasks are given in DMs.`;
+  return "Everyone who applies joins the Tech Faculty Slack. Matched talent do a short free entry task, then join the project's private Slack channel, where paid tasks are given in DMs.";
 };
 
 export const MATCH_STATUS_LABEL: Record<string, string> = {

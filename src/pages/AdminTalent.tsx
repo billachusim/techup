@@ -430,7 +430,7 @@ const AdminTalent = () => {
       created_by: auth.user?.id ?? null,
     });
     if (error) { toast({ title: "Could not save the engagement", description: error.message, variant: "destructive" }); return; }
-    toast({ title: "Engagement recorded", description: "The talent now sees their weekly pay on their dashboard." });
+    toast({ title: "Engagement recorded", description: "The talent now sees their pay per task on their dashboard (paid out weekly)." });
     setNewEngagement({ talent: "", role: "", amount: "", currency: "NGN", note: "" });
     load();
   };
@@ -1240,7 +1240,7 @@ const AdminTalent = () => {
                       </SelectContent>
                     </Select>
                     <div>
-                      <Label>Weekly pay</Label>
+                      <Label>Pay per task</Label>
                       <Input
                         type="number"
                         value={newEngagement.amount}
@@ -1277,7 +1277,7 @@ const AdminTalent = () => {
                         <p className="font-medium">{e.talent_profiles?.full_name} · {e.talent_roles?.title ?? "Project"}</p>
                         <p className="text-xs text-muted-foreground">
                           Started {new Date(e.started_on).toLocaleDateString("en-GB")} ·{" "}
-                          {e.weekly_amount != null ? `${formatMoney(Number(e.weekly_amount), e.currency)} / week` : "pay being agreed"}
+                          {e.weekly_amount != null ? `${formatMoney(Number(e.weekly_amount), e.currency)} per task` : "pay per task"}
                           {e.note ? ` · ${e.note}` : ""}
                         </p>
                       </div>

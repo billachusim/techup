@@ -162,10 +162,11 @@ export const apps: AppProduct[] = [
     name: "Pet Care Card",
     tagline: "Pet Sitter Notes in One Card",
     description:
-      "Going away? Put your pet's feeding, walks, medication, vet and emergency contacts into one care card and share it with your pet sitter by link, QR code or printable PDF. Use it on the web at petcarecards.app or on Android.",
+      "Going away? Put your pet's feeding, walks, medication, vet and emergency contacts into one care card and share it with your pet sitter by link, QR code or printable PDF. Fill it in by voice: just describe your pet out loud. Use it on the web at petcarecards.app, on iPhone or on Android.",
     summary:
-      "Pet Care Card lets you put your pet's feeding schedule, routines, medication instructions, vet details and emergency contacts into one care card you can share by link, QR code or printable PDF with a pet sitter, friend or boarding facility.",
+      "Pet Care Card lets you put your pet's feeding schedule, routines, medication instructions, vet details and emergency contacts into one care card you can share by link, QR code or printable PDF with a pet sitter, friend or boarding facility. With voice fill, you describe your pet out loud and the care card fills itself in for you to check.",
     features: [
+      "Voice fill: describe your pet out loud and the card fills itself in",
       "Feeding, walks and daily routines",
       "Medication instructions and reminders",
       "Vet and emergency contacts",
@@ -174,14 +175,17 @@ export const apps: AppProduct[] = [
     ],
     faq: [
       { q: "What is a pet care card?", a: "A single page with everything a pet sitter needs: feeding, routines, medication, vet and emergency contacts." },
+      { q: "Can I make a pet care card by voice?", a: "Yes. In the Pet Care Card app or on petcarecards.app, tap the mic and describe your pet: food, walks, medicines, vet and emergency contacts. It fills in the care card for you, and you check each detail before saving. Your first two voice fills are free; Premium makes them unlimited." },
+      { q: "Is Pet Care Card on iPhone?", a: "Yes. Pet Care Card is on the App Store for iPhone and on Google Play for Android, and also works on the web at petcarecards.app." },
       { q: "Can I print it?", a: "Yes. Premium creates a printable PDF care card." },
       { q: "Does Pet Care Card give veterinary advice?", a: "No. It organizes instructions you already have and does not diagnose or recommend medication." },
       { q: "Is there a subscription?", a: "No. It is free for one pet, with a one-time lifetime premium upgrade." },
     ],
-    platforms: ["web", "playstore"],
+    platforms: ["web", "playstore", "appstore"],
     links: {
       web: "https://petcarecards.app",
       playstore: "https://play.google.com/store/apps/details?id=com.techfaculty.pet_care_card",
+      appstore: "https://apps.apple.com/app/id6807899161",
     },
     category: "LifestyleApplication",
     accent: "from-amber-500 to-orange-600",

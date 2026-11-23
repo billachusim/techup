@@ -425,6 +425,47 @@ export type Database = {
           },
         ]
       }
+      certified_attempts: {
+        Row: {
+          candidate_name: string | null
+          certificate_number: string | null
+          created_at: string
+          id: string
+          order_id: string
+          passed: boolean
+          score: number
+          track: string
+        }
+        Insert: {
+          candidate_name?: string | null
+          certificate_number?: string | null
+          created_at?: string
+          id?: string
+          order_id: string
+          passed: boolean
+          score: number
+          track: string
+        }
+        Update: {
+          candidate_name?: string | null
+          certificate_number?: string | null
+          created_at?: string
+          id?: string
+          order_id?: string
+          passed?: boolean
+          score?: number
+          track?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "certified_attempts_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "product_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       class_reminder_sends: {
         Row: {
           email: string | null

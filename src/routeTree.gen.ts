@@ -107,6 +107,7 @@ import { Route as ApiPublicWhatsappWebhookRouteImport } from './routes/api/publi
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
+import { Route as ApiPublicMcpDotwellKnownGlamaDotjsonRouteImport } from './routes/api/public/mcp/[.]well-known/glama[.]json'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -604,6 +605,12 @@ const LovableEmailTransactionalPreviewRoute =
     path: '/email/transactional/preview',
     getParentRoute: () => LovableRoute,
   } as any)
+const ApiPublicMcpDotwellKnownGlamaDotjsonRoute =
+  ApiPublicMcpDotwellKnownGlamaDotjsonRouteImport.update({
+    id: '/.well-known/glama.json',
+    path: '/.well-known/glama.json',
+    getParentRoute: () => ApiPublicMcpRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -685,7 +692,7 @@ export interface FileRoutesByFullPath {
   '/talent/': typeof TalentIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/class-videos/ingest': typeof ApiClassVideosIngestRoute
-  '/api/public/mcp': typeof ApiPublicMcpRoute
+  '/api/public/mcp': typeof ApiPublicMcpRouteWithChildren
   '/api/public/og': typeof ApiPublicOgRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
   '/careers/jobs/$slug': typeof CareersJobsSlugRoute
@@ -704,6 +711,7 @@ export interface FileRoutesByFullPath {
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
+  '/api/public/mcp/.well-known/glama.json': typeof ApiPublicMcpDotwellKnownGlamaDotjsonRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -785,7 +793,7 @@ export interface FileRoutesByTo {
   '/talent': typeof TalentIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/class-videos/ingest': typeof ApiClassVideosIngestRoute
-  '/api/public/mcp': typeof ApiPublicMcpRoute
+  '/api/public/mcp': typeof ApiPublicMcpRouteWithChildren
   '/api/public/og': typeof ApiPublicOgRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
   '/careers/jobs/$slug': typeof CareersJobsSlugRoute
@@ -804,6 +812,7 @@ export interface FileRoutesByTo {
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
+  '/api/public/mcp/.well-known/glama.json': typeof ApiPublicMcpDotwellKnownGlamaDotjsonRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -886,7 +895,7 @@ export interface FileRoutesById {
   '/talent/': typeof TalentIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/class-videos/ingest': typeof ApiClassVideosIngestRoute
-  '/api/public/mcp': typeof ApiPublicMcpRoute
+  '/api/public/mcp': typeof ApiPublicMcpRouteWithChildren
   '/api/public/og': typeof ApiPublicOgRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
   '/careers/jobs/$slug': typeof CareersJobsSlugRoute
@@ -905,6 +914,7 @@ export interface FileRoutesById {
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
+  '/api/public/mcp/.well-known/glama.json': typeof ApiPublicMcpDotwellKnownGlamaDotjsonRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -1007,6 +1017,7 @@ export interface FileRouteTypes {
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
+    | '/api/public/mcp/.well-known/glama.json'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -1107,6 +1118,7 @@ export interface FileRouteTypes {
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
+    | '/api/public/mcp/.well-known/glama.json'
   id:
     | '__root__'
     | '/'
@@ -1207,6 +1219,7 @@ export interface FileRouteTypes {
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
+    | '/api/public/mcp/.well-known/glama.json'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -1288,7 +1301,7 @@ export interface RootRouteChildren {
   TalentIndexRoute: typeof TalentIndexRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   ApiClassVideosIngestRoute: typeof ApiClassVideosIngestRoute
-  ApiPublicMcpRoute: typeof ApiPublicMcpRoute
+  ApiPublicMcpRoute: typeof ApiPublicMcpRouteWithChildren
   ApiPublicOgRoute: typeof ApiPublicOgRoute
   BlogCategorySlugRoute: typeof BlogCategorySlugRoute
   CareersJobsSlugRoute: typeof CareersJobsSlugRoute
@@ -1994,6 +2007,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
       parentRoute: typeof LovableRoute
     }
+    '/api/public/mcp/.well-known/glama.json': {
+      id: '/api/public/mcp/.well-known/glama.json'
+      path: '/.well-known/glama.json'
+      fullPath: '/api/public/mcp/.well-known/glama.json'
+      preLoaderRoute: typeof ApiPublicMcpDotwellKnownGlamaDotjsonRouteImport
+      parentRoute: typeof ApiPublicMcpRoute
+    }
   }
 }
 
@@ -2023,6 +2043,19 @@ const LovableRouteChildren: LovableRouteChildren = {
 
 const LovableRouteWithChildren =
   LovableRoute._addFileChildren(LovableRouteChildren)
+
+interface ApiPublicMcpRouteChildren {
+  ApiPublicMcpDotwellKnownGlamaDotjsonRoute: typeof ApiPublicMcpDotwellKnownGlamaDotjsonRoute
+}
+
+const ApiPublicMcpRouteChildren: ApiPublicMcpRouteChildren = {
+  ApiPublicMcpDotwellKnownGlamaDotjsonRoute:
+    ApiPublicMcpDotwellKnownGlamaDotjsonRoute,
+}
+
+const ApiPublicMcpRouteWithChildren = ApiPublicMcpRoute._addFileChildren(
+  ApiPublicMcpRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -2104,7 +2137,7 @@ const rootRouteChildren: RootRouteChildren = {
   TalentIndexRoute: TalentIndexRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   ApiClassVideosIngestRoute: ApiClassVideosIngestRoute,
-  ApiPublicMcpRoute: ApiPublicMcpRoute,
+  ApiPublicMcpRoute: ApiPublicMcpRouteWithChildren,
   ApiPublicOgRoute: ApiPublicOgRoute,
   BlogCategorySlugRoute: BlogCategorySlugRoute,
   CareersJobsSlugRoute: CareersJobsSlugRoute,

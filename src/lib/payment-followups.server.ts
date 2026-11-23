@@ -15,7 +15,7 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { sendTemplateEmail } from "@/lib/email-templates/send-email";
 import { runPayLinkFollowups } from "@/lib/pay-link-followups.server";
 import { accessEnrollment } from "../../supabase/functions/_shared/enrollment-access.ts";
-import { PRODUCTS, successKitDownloadPath, type ProductId } from "../../supabase/functions/_shared/products.ts";
+import { PRODUCTS, certifiedTestPath, successKitDownloadPath, type ProductId } from "../../supabase/functions/_shared/products.ts";
 import { STAGE_COLUMN, dueReminder, inSendingHours, payBalancePath } from "@/lib/balance-reminders";
 import { formatDay, lagosToday } from "@/lib/dates";
 import type { Database, Json } from "@/integrations/supabase/types";
@@ -201,7 +201,10 @@ async function sendOrderEmails() {
             name: order.name,
             amount,
             reference: order.payment_reference,
-            steps: products.map((p) => ({ item: p.name, next: p.nextStep })),
+            steps: products.map((p) => ({
+              item: p.name,
+              next: p.id === "certified_exam" ? `${p.nextStep} Take your test here: ${SITE}${certifiedTestPath(order.tx_ref)}` : p.nextStep,
+            })),
             downloadUrl: products.some((p) => p.id === "success_kit") ? `${SITE}${successKitDownloadPath(order.tx_ref)}` : undefined,
           },
           idempotencyKey: `order-confirmed-${order.id}`,

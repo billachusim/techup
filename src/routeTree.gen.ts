@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as BuildInPublicRouteImport } from './routes/build-in-public'
 import { Route as BusinessPartnershipsRouteImport } from './routes/business-partnerships'
+import { Route as CertifiedRouteImport } from './routes/certified'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as FeedDotxmlRouteImport } from './routes/feed[.]xml'
 import { Route as HireRouteImport } from './routes/hire'
@@ -49,6 +50,7 @@ import { Route as ApiAdminWeeklyReportRouteImport } from './routes/api.admin-wee
 import { Route as ApiAiWorkReviewRouteImport } from './routes/api.ai-work-review'
 import { Route as ApiBriefFollowupsRouteImport } from './routes/api.brief-followups'
 import { Route as ApiCertificateAutoIssueRouteImport } from './routes/api.certificate-auto-issue'
+import { Route as ApiCertifiedRouteImport } from './routes/api.certified'
 import { Route as ApiClassRemindersRouteImport } from './routes/api.class-reminders'
 import { Route as ApiLeadFollowupsRouteImport } from './routes/api.lead-followups'
 import { Route as ApiLeadUnsubscribeRouteImport } from './routes/api.lead-unsubscribe'
@@ -60,6 +62,7 @@ import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as CareersIndexRouteImport } from './routes/careers.index'
 import { Route as CategorySplatRouteImport } from './routes/category.$'
+import { Route as CertifiedTakeRouteImport } from './routes/certified.take'
 import { Route as DepartmentsIndexRouteImport } from './routes/departments.index'
 import { Route as DepartmentsSlugRouteImport } from './routes/departments.$slug'
 import { Route as EventsIndexRouteImport } from './routes/events.index'
@@ -122,6 +125,11 @@ const BuildInPublicRoute = BuildInPublicRouteImport.update({
 const BusinessPartnershipsRoute = BusinessPartnershipsRouteImport.update({
   id: '/business-partnerships',
   path: '/business-partnerships',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CertifiedRoute = CertifiedRouteImport.update({
+  id: '/certified',
+  path: '/certified',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoute = DashboardRouteImport.update({
@@ -305,6 +313,11 @@ const ApiCertificateAutoIssueRoute = ApiCertificateAutoIssueRouteImport.update({
   path: '/api/certificate-auto-issue',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCertifiedRoute = ApiCertifiedRouteImport.update({
+  id: '/api/certified',
+  path: '/api/certified',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiClassRemindersRoute = ApiClassRemindersRouteImport.update({
   id: '/api/class-reminders',
   path: '/api/class-reminders',
@@ -359,6 +372,11 @@ const CategorySplatRoute = CategorySplatRouteImport.update({
   id: '/category/$',
   path: '/category/$',
   getParentRoute: () => rootRouteImport,
+} as any)
+const CertifiedTakeRoute = CertifiedTakeRouteImport.update({
+  id: '/take',
+  path: '/take',
+  getParentRoute: () => CertifiedRoute,
 } as any)
 const DepartmentsIndexRoute = DepartmentsIndexRouteImport.update({
   id: '/departments/',
@@ -586,6 +604,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/build-in-public': typeof BuildInPublicRoute
   '/business-partnerships': typeof BusinessPartnershipsRoute
+  '/certified': typeof CertifiedRouteWithChildren
   '/dashboard': typeof DashboardRoute
   '/feed.xml': typeof FeedDotxmlRoute
   '/hire': typeof HireRoute
@@ -621,6 +640,7 @@ export interface FileRoutesByFullPath {
   '/api/ai-work-review': typeof ApiAiWorkReviewRoute
   '/api/brief-followups': typeof ApiBriefFollowupsRoute
   '/api/certificate-auto-issue': typeof ApiCertificateAutoIssueRoute
+  '/api/certified': typeof ApiCertifiedRoute
   '/api/class-reminders': typeof ApiClassRemindersRoute
   '/api/lead-followups': typeof ApiLeadFollowupsRoute
   '/api/lead-unsubscribe': typeof ApiLeadUnsubscribeRoute
@@ -630,6 +650,7 @@ export interface FileRoutesByFullPath {
   '/api/talent-slack-sync': typeof ApiTalentSlackSyncRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/category/$': typeof CategorySplatRoute
+  '/certified/take': typeof CertifiedTakeRoute
   '/departments/$slug': typeof DepartmentsSlugRoute
   '/events/$slug': typeof EventsSlugRoute
   '/hubs/$slug': typeof HubsSlugRoute
@@ -682,6 +703,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/build-in-public': typeof BuildInPublicRoute
   '/business-partnerships': typeof BusinessPartnershipsRoute
+  '/certified': typeof CertifiedRouteWithChildren
   '/dashboard': typeof DashboardRoute
   '/feed.xml': typeof FeedDotxmlRoute
   '/hire': typeof HireRoute
@@ -717,6 +739,7 @@ export interface FileRoutesByTo {
   '/api/ai-work-review': typeof ApiAiWorkReviewRoute
   '/api/brief-followups': typeof ApiBriefFollowupsRoute
   '/api/certificate-auto-issue': typeof ApiCertificateAutoIssueRoute
+  '/api/certified': typeof ApiCertifiedRoute
   '/api/class-reminders': typeof ApiClassRemindersRoute
   '/api/lead-followups': typeof ApiLeadFollowupsRoute
   '/api/lead-unsubscribe': typeof ApiLeadUnsubscribeRoute
@@ -726,6 +749,7 @@ export interface FileRoutesByTo {
   '/api/talent-slack-sync': typeof ApiTalentSlackSyncRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/category/$': typeof CategorySplatRoute
+  '/certified/take': typeof CertifiedTakeRoute
   '/departments/$slug': typeof DepartmentsSlugRoute
   '/events/$slug': typeof EventsSlugRoute
   '/hubs/$slug': typeof HubsSlugRoute
@@ -779,6 +803,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/build-in-public': typeof BuildInPublicRoute
   '/business-partnerships': typeof BusinessPartnershipsRoute
+  '/certified': typeof CertifiedRouteWithChildren
   '/dashboard': typeof DashboardRoute
   '/feed.xml': typeof FeedDotxmlRoute
   '/hire': typeof HireRoute
@@ -814,6 +839,7 @@ export interface FileRoutesById {
   '/api/ai-work-review': typeof ApiAiWorkReviewRoute
   '/api/brief-followups': typeof ApiBriefFollowupsRoute
   '/api/certificate-auto-issue': typeof ApiCertificateAutoIssueRoute
+  '/api/certified': typeof ApiCertifiedRoute
   '/api/class-reminders': typeof ApiClassRemindersRoute
   '/api/lead-followups': typeof ApiLeadFollowupsRoute
   '/api/lead-unsubscribe': typeof ApiLeadUnsubscribeRoute
@@ -823,6 +849,7 @@ export interface FileRoutesById {
   '/api/talent-slack-sync': typeof ApiTalentSlackSyncRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/category/$': typeof CategorySplatRoute
+  '/certified/take': typeof CertifiedTakeRoute
   '/departments/$slug': typeof DepartmentsSlugRoute
   '/events/$slug': typeof EventsSlugRoute
   '/hubs/$slug': typeof HubsSlugRoute
@@ -877,6 +904,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/build-in-public'
     | '/business-partnerships'
+    | '/certified'
     | '/dashboard'
     | '/feed.xml'
     | '/hire'
@@ -912,6 +940,7 @@ export interface FileRouteTypes {
     | '/api/ai-work-review'
     | '/api/brief-followups'
     | '/api/certificate-auto-issue'
+    | '/api/certified'
     | '/api/class-reminders'
     | '/api/lead-followups'
     | '/api/lead-unsubscribe'
@@ -921,6 +950,7 @@ export interface FileRouteTypes {
     | '/api/talent-slack-sync'
     | '/blog/$slug'
     | '/category/$'
+    | '/certified/take'
     | '/departments/$slug'
     | '/events/$slug'
     | '/hubs/$slug'
@@ -973,6 +1003,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/build-in-public'
     | '/business-partnerships'
+    | '/certified'
     | '/dashboard'
     | '/feed.xml'
     | '/hire'
@@ -1008,6 +1039,7 @@ export interface FileRouteTypes {
     | '/api/ai-work-review'
     | '/api/brief-followups'
     | '/api/certificate-auto-issue'
+    | '/api/certified'
     | '/api/class-reminders'
     | '/api/lead-followups'
     | '/api/lead-unsubscribe'
@@ -1017,6 +1049,7 @@ export interface FileRouteTypes {
     | '/api/talent-slack-sync'
     | '/blog/$slug'
     | '/category/$'
+    | '/certified/take'
     | '/departments/$slug'
     | '/events/$slug'
     | '/hubs/$slug'
@@ -1069,6 +1102,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/build-in-public'
     | '/business-partnerships'
+    | '/certified'
     | '/dashboard'
     | '/feed.xml'
     | '/hire'
@@ -1104,6 +1138,7 @@ export interface FileRouteTypes {
     | '/api/ai-work-review'
     | '/api/brief-followups'
     | '/api/certificate-auto-issue'
+    | '/api/certified'
     | '/api/class-reminders'
     | '/api/lead-followups'
     | '/api/lead-unsubscribe'
@@ -1113,6 +1148,7 @@ export interface FileRouteTypes {
     | '/api/talent-slack-sync'
     | '/blog/$slug'
     | '/category/$'
+    | '/certified/take'
     | '/departments/$slug'
     | '/events/$slug'
     | '/hubs/$slug'
@@ -1166,6 +1202,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   BuildInPublicRoute: typeof BuildInPublicRoute
   BusinessPartnershipsRoute: typeof BusinessPartnershipsRoute
+  CertifiedRoute: typeof CertifiedRouteWithChildren
   DashboardRoute: typeof DashboardRoute
   FeedDotxmlRoute: typeof FeedDotxmlRoute
   HireRoute: typeof HireRoute
@@ -1201,6 +1238,7 @@ export interface RootRouteChildren {
   ApiAiWorkReviewRoute: typeof ApiAiWorkReviewRoute
   ApiBriefFollowupsRoute: typeof ApiBriefFollowupsRoute
   ApiCertificateAutoIssueRoute: typeof ApiCertificateAutoIssueRoute
+  ApiCertifiedRoute: typeof ApiCertifiedRoute
   ApiClassRemindersRoute: typeof ApiClassRemindersRoute
   ApiLeadFollowupsRoute: typeof ApiLeadFollowupsRoute
   ApiLeadUnsubscribeRoute: typeof ApiLeadUnsubscribeRoute
@@ -1283,6 +1321,13 @@ declare module '@tanstack/react-router' {
       path: '/business-partnerships'
       fullPath: '/business-partnerships'
       preLoaderRoute: typeof BusinessPartnershipsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/certified': {
+      id: '/certified'
+      path: '/certified'
+      fullPath: '/certified'
+      preLoaderRoute: typeof CertifiedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard': {
@@ -1537,6 +1582,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCertificateAutoIssueRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/certified': {
+      id: '/api/certified'
+      path: '/api/certified'
+      fullPath: '/api/certified'
+      preLoaderRoute: typeof ApiCertifiedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/class-reminders': {
       id: '/api/class-reminders'
       path: '/api/class-reminders'
@@ -1613,6 +1665,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/category/$'
       preLoaderRoute: typeof CategorySplatRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/certified/take': {
+      id: '/certified/take'
+      path: '/take'
+      fullPath: '/certified/take'
+      preLoaderRoute: typeof CertifiedTakeRouteImport
+      parentRoute: typeof CertifiedRoute
     }
     '/departments/': {
       id: '/departments/'
@@ -1918,6 +1977,18 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface CertifiedRouteChildren {
+  CertifiedTakeRoute: typeof CertifiedTakeRoute
+}
+
+const CertifiedRouteChildren: CertifiedRouteChildren = {
+  CertifiedTakeRoute: CertifiedTakeRoute,
+}
+
+const CertifiedRouteWithChildren = CertifiedRoute._addFileChildren(
+  CertifiedRouteChildren,
+)
+
 interface LovableRouteChildren {
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
@@ -1938,6 +2009,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   BuildInPublicRoute: BuildInPublicRoute,
   BusinessPartnershipsRoute: BusinessPartnershipsRoute,
+  CertifiedRoute: CertifiedRouteWithChildren,
   DashboardRoute: DashboardRoute,
   FeedDotxmlRoute: FeedDotxmlRoute,
   HireRoute: HireRoute,
@@ -1974,6 +2046,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAiWorkReviewRoute: ApiAiWorkReviewRoute,
   ApiBriefFollowupsRoute: ApiBriefFollowupsRoute,
   ApiCertificateAutoIssueRoute: ApiCertificateAutoIssueRoute,
+  ApiCertifiedRoute: ApiCertifiedRoute,
   ApiClassRemindersRoute: ApiClassRemindersRoute,
   ApiLeadFollowupsRoute: ApiLeadFollowupsRoute,
   ApiLeadUnsubscribeRoute: ApiLeadUnsubscribeRoute,

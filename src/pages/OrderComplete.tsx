@@ -8,7 +8,7 @@ import Footer from "@/components/Footer";
 import { getSupabase } from "@/integrations/supabase/lazy";
 import { trackPurchase } from "@/lib/analytics";
 import { VIRTUAL_SIWES } from "@/data/virtualSiwes";
-import { PRODUCTS, successKitDownloadPath, type ProductId } from "../../supabase/functions/_shared/products.ts";
+import { PRODUCTS, certifiedTestPath, successKitDownloadPath, type ProductId } from "../../supabase/functions/_shared/products.ts";
 
 type OrderState = "checking" | "paid" | "pending" | "failed";
 
@@ -109,6 +109,12 @@ const OrderComplete = () => {
                   <a href={successKitDownloadPath(txRef)} download>
                     <FileDown size={18} className="mr-2" /> Download the SIWES Success Kit
                   </a>
+                </Button>
+              )}
+
+              {state === "paid" && items.includes("certified_exam") && (
+                <Button asChild className="w-full">
+                  <Link to={certifiedTestPath(txRef)}>Start your certification test</Link>
                 </Button>
               )}
 

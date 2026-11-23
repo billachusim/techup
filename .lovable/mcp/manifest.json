@@ -346,7 +346,7 @@
       {
         "name": "search_talent_pool",
         "title": "Search the talent pool",
-        "description": "Search Tech Faculty's public talent pool of Nigerian and African tech talent by skill, tool or city, for businesses looking to hire. Returns first names, skills and profile links only; introductions go through Tech Faculty.",
+        "description": "Find a few matching people in Tech Faculty's public talent pool for a skill or role, for businesses looking to hire. Returns first names, headlines, top skills and profile links only (at most 5); introductions and full details go through Tech Faculty.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
@@ -357,20 +357,18 @@
           "properties": {
             "query": {
               "type": "string",
+              "minLength": 2,
               "maxLength": 100,
-              "description": "Skills, tools, role or city to match, e.g. 'react developer' or 'video editing Lagos'."
+              "description": "Skill, tool or role to match, e.g. 'react developer' or 'video editing'."
             },
             "vettedOnly": {
               "type": "boolean",
               "description": "Only talent with a Vetted badge (passed a Tech Faculty assessment or work trial, or a Tech Faculty student/graduate)."
-            },
-            "limit": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 10,
-              "description": "Max profiles to return (default and maximum 10)."
             }
           },
+          "required": [
+            "query"
+          ],
           "additionalProperties": false,
           "$schema": "http://json-schema.org/draft-07/schema#"
         },

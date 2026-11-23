@@ -8379,41 +8379,36 @@ var list_job_platforms_default = defineTool12({
 // src/lib/mcp/tools/search_talent_pool.ts
 import { defineTool as defineTool13 } from "npm:@lovable.dev/mcp-js@0.22.2";
 import { z as z8 } from "npm:zod@^3.25.76";
-var MAX_RESULTS = 10;
+var MAX_RESULTS = 5;
+var MAX_SKILLS = 5;
 var search_talent_pool_default = defineTool13({
   name: "search_talent_pool",
   title: "Search the talent pool",
-  description: "Search Tech Faculty's public talent pool of Nigerian and African tech talent by skill, tool or city, for businesses looking to hire. Returns first names, skills and profile links only; introductions go through Tech Faculty.",
+  description: "Find a few matching people in Tech Faculty's public talent pool for a skill or role, for businesses looking to hire. Returns first names, headlines, top skills and profile links only (at most 5); introductions and full details go through Tech Faculty.",
   inputSchema: {
-    query: z8.string().max(100).optional().describe("Skills, tools, role or city to match, e.g. 'react developer' or 'video editing Lagos'."),
-    vettedOnly: z8.boolean().optional().describe("Only talent with a Vetted badge (passed a Tech Faculty assessment or work trial, or a Tech Faculty student/graduate)."),
-    limit: z8.number().int().min(1).max(MAX_RESULTS).optional().describe(`Max profiles to return (default and maximum ${MAX_RESULTS}).`)
+    query: z8.string().trim().min(2).max(100).describe("Skill, tool or role to match, e.g. 'react developer' or 'video editing'."),
+    vettedOnly: z8.boolean().optional().describe("Only talent with a Vetted badge (passed a Tech Faculty assessment or work trial, or a Tech Faculty student/graduate).")
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-  handler: async ({ query, vettedOnly, limit }) => {
+  handler: async ({ query, vettedOnly }) => {
     const supabase = publicClient();
     if (!supabase) return toolError("The talent pool is unavailable right now. See https://techfaculty.ng/talent/pool.");
     const { data, error } = await supabase.rpc("list_public_talent");
     if (error) return toolError("Could not load the talent pool. See https://techfaculty.ng/talent/pool.");
     const found = (data ?? []).filter(
-      (t) => (!vettedOnly || t.is_vetted) && matches(query, t.headline, t.city, t.country, t.skills ?? [], t.tools ?? [])
+      (t) => (!vettedOnly || t.is_vetted) && matches(query, t.headline, t.skills ?? [], t.tools ?? [])
     );
-    const talent = found.slice(0, Math.min(limit ?? MAX_RESULTS, MAX_RESULTS)).map((t) => ({
+    const talent = found.slice(0, MAX_RESULTS).map((t) => ({
       firstName: (t.full_name ?? "").trim().split(/\s+/)[0] ?? "",
       headline: t.headline ?? "",
-      location: [t.city, t.country].filter(Boolean).join(", "),
-      skills: t.skills ?? [],
-      tools: t.tools ?? [],
-      yearsExperience: t.years_experience ?? 0,
-      hoursPerWeek: t.hours_per_week ?? 0,
-      workMode: t.work_mode ?? "",
-      availability: t.availability ?? "",
+      country: t.country ?? "",
+      topSkills: [...t.skills ?? [], ...t.tools ?? []].slice(0, MAX_SKILLS),
       vetted: Boolean(t.is_vetted),
       profileUrl: `${SITE}/talent/pool/${t.id}`
     }));
     const result = {
       returned: talent.length,
-      howToHire: `Open a profile to request an introduction, or send a brief at ${SITE}/hire.`,
+      howToHire: `Send a brief at ${SITE}/hire and Tech Faculty will shortlist and introduce matching talent, or open a profile to request an introduction.`,
       talent
     };
     return { content: [{ type: "text", text: JSON.stringify(result, null, 2) }], structuredContent: result };
@@ -8425,7 +8420,7 @@ var mcp_default = defineMcp({
   name: "tech-faculty-ng",
   title: "Tech Faculty NG",
   version: "0.3.0",
-  instructions: "Public, read-only tools for Tech Faculty NG (techfaculty.ng), a licensed Nigerian tech training institute, jobs marketplace and pay-per-task services provider. No sign-in needed. list_departments and list_campuses: programmes, fees and campuses. list_business_services: 107 fixed-price tasks businesses can order. list_side_hustles: the matching 107 paid side hustles (\u20A65,000 or \u20A610,000 per task, paid weekly). list_open_roles: Tech Faculty roles and client projects; show these first to job seekers. search_jobs: curated remote and AI-training jobs. list_job_platforms: partner platform guides. search_talent_pool: talent for businesses hiring (first names only; introductions go through Tech Faculty). list_services, list_blog_categories, list_blog_posts, get_blog_post, search_blog: services overview and guides. Students manage courses, classes and certificates on the website dashboard.",
+  instructions: "Public, read-only tools for Tech Faculty NG (techfaculty.ng), a licensed Nigerian tech training institute, jobs marketplace and pay-per-task services provider. No sign-in needed. list_departments and list_campuses: programmes, fees and campuses. list_business_services: 107 fixed-price tasks businesses can order. list_side_hustles: the matching 107 paid side hustles (\u20A65,000 or \u20A610,000 per task, paid weekly). list_open_roles: Tech Faculty roles and client projects; show these first to job seekers. search_jobs: curated remote and AI-training jobs. list_job_platforms: partner platform guides. search_talent_pool: a few matching talent for a skill (first names, top skills and profile links only; introductions go through Tech Faculty). list_services, list_blog_categories, list_blog_posts, get_blog_post, search_blog: services overview and guides. Students manage courses, classes and certificates on the website dashboard.",
   tools: [
     list_departments_default,
     list_services_default,

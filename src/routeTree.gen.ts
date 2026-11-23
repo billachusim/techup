@@ -16,6 +16,7 @@ import { Route as BusinessPartnershipsRouteImport } from './routes/business-part
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as FeedDotxmlRouteImport } from './routes/feed[.]xml'
 import { Route as HireRouteImport } from './routes/hire'
+import { Route as KitRouteImport } from './routes/kit'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as LovableRouteImport } from './routes/lovable'
 import { Route as OrderCompleteRouteImport } from './routes/order-complete'
@@ -136,6 +137,11 @@ const FeedDotxmlRoute = FeedDotxmlRouteImport.update({
 const HireRoute = HireRouteImport.update({
   id: '/hire',
   path: '/hire',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KitRoute = KitRouteImport.update({
+  id: '/kit',
+  path: '/kit',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -583,6 +589,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof DashboardRoute
   '/feed.xml': typeof FeedDotxmlRoute
   '/hire': typeof HireRoute
+  '/kit': typeof KitRoute
   '/login': typeof LoginRoute
   '/lovable': typeof LovableRouteWithChildren
   '/order-complete': typeof OrderCompleteRoute
@@ -678,6 +685,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof DashboardRoute
   '/feed.xml': typeof FeedDotxmlRoute
   '/hire': typeof HireRoute
+  '/kit': typeof KitRoute
   '/login': typeof LoginRoute
   '/lovable': typeof LovableRouteWithChildren
   '/order-complete': typeof OrderCompleteRoute
@@ -774,6 +782,7 @@ export interface FileRoutesById {
   '/dashboard': typeof DashboardRoute
   '/feed.xml': typeof FeedDotxmlRoute
   '/hire': typeof HireRoute
+  '/kit': typeof KitRoute
   '/login': typeof LoginRoute
   '/lovable': typeof LovableRouteWithChildren
   '/order-complete': typeof OrderCompleteRoute
@@ -871,6 +880,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/feed.xml'
     | '/hire'
+    | '/kit'
     | '/login'
     | '/lovable'
     | '/order-complete'
@@ -966,6 +976,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/feed.xml'
     | '/hire'
+    | '/kit'
     | '/login'
     | '/lovable'
     | '/order-complete'
@@ -1061,6 +1072,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/feed.xml'
     | '/hire'
+    | '/kit'
     | '/login'
     | '/lovable'
     | '/order-complete'
@@ -1157,6 +1169,7 @@ export interface RootRouteChildren {
   DashboardRoute: typeof DashboardRoute
   FeedDotxmlRoute: typeof FeedDotxmlRoute
   HireRoute: typeof HireRoute
+  KitRoute: typeof KitRoute
   LoginRoute: typeof LoginRoute
   LovableRoute: typeof LovableRouteWithChildren
   OrderCompleteRoute: typeof OrderCompleteRoute
@@ -1291,6 +1304,13 @@ declare module '@tanstack/react-router' {
       path: '/hire'
       fullPath: '/hire'
       preLoaderRoute: typeof HireRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kit': {
+      id: '/kit'
+      path: '/kit'
+      fullPath: '/kit'
+      preLoaderRoute: typeof KitRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -1921,6 +1941,7 @@ const rootRouteChildren: RootRouteChildren = {
   DashboardRoute: DashboardRoute,
   FeedDotxmlRoute: FeedDotxmlRoute,
   HireRoute: HireRoute,
+  KitRoute: KitRoute,
   LoginRoute: LoginRoute,
   LovableRoute: LovableRouteWithChildren,
   OrderCompleteRoute: OrderCompleteRoute,

@@ -181,7 +181,7 @@ const SuccessKit = () => (
             </div>
 
             {/* Offer card */}
-            <Card className="border-2 border-primary/40 lg:sticky lg:top-24">
+            <Card id="pay" className="scroll-mt-24 border-2 border-primary/40 lg:sticky lg:top-24">
               <CardContent className="p-6 space-y-5">
                 <div>
                   <p className="text-sm text-muted-foreground">One-time payment, yours to keep</p>

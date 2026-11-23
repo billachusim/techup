@@ -88,6 +88,7 @@ import { Route as TeamBillAchusimRouteImport } from './routes/team.bill-achusim'
 import { Route as VerifySplatRouteImport } from './routes/verify.$'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as ApiClassVideosIngestRouteImport } from './routes/api.class-videos.ingest'
+import { Route as ApiPublicMcpRouteImport } from './routes/api/public/mcp'
 import { Route as ApiPublicOgRouteImport } from './routes/api/public/og'
 import { Route as BlogCategorySlugRouteImport } from './routes/blog.category.$slug'
 import { Route as CareersJobsSlugRouteImport } from './routes/careers.jobs.$slug'
@@ -504,6 +505,11 @@ const ApiClassVideosIngestRoute = ApiClassVideosIngestRouteImport.update({
   path: '/api/class-videos/ingest',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicMcpRoute = ApiPublicMcpRouteImport.update({
+  id: '/api/public/mcp',
+  path: '/api/public/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicOgRoute = ApiPublicOgRouteImport.update({
   id: '/api/public/og',
   path: '/api/public/og',
@@ -679,6 +685,7 @@ export interface FileRoutesByFullPath {
   '/talent/': typeof TalentIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/class-videos/ingest': typeof ApiClassVideosIngestRoute
+  '/api/public/mcp': typeof ApiPublicMcpRoute
   '/api/public/og': typeof ApiPublicOgRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
   '/careers/jobs/$slug': typeof CareersJobsSlugRoute
@@ -778,6 +785,7 @@ export interface FileRoutesByTo {
   '/talent': typeof TalentIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/class-videos/ingest': typeof ApiClassVideosIngestRoute
+  '/api/public/mcp': typeof ApiPublicMcpRoute
   '/api/public/og': typeof ApiPublicOgRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
   '/careers/jobs/$slug': typeof CareersJobsSlugRoute
@@ -878,6 +886,7 @@ export interface FileRoutesById {
   '/talent/': typeof TalentIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/class-videos/ingest': typeof ApiClassVideosIngestRoute
+  '/api/public/mcp': typeof ApiPublicMcpRoute
   '/api/public/og': typeof ApiPublicOgRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
   '/careers/jobs/$slug': typeof CareersJobsSlugRoute
@@ -979,6 +988,7 @@ export interface FileRouteTypes {
     | '/talent/'
     | '/.lovable/oauth/consent'
     | '/api/class-videos/ingest'
+    | '/api/public/mcp'
     | '/api/public/og'
     | '/blog/category/$slug'
     | '/careers/jobs/$slug'
@@ -1078,6 +1088,7 @@ export interface FileRouteTypes {
     | '/talent'
     | '/.lovable/oauth/consent'
     | '/api/class-videos/ingest'
+    | '/api/public/mcp'
     | '/api/public/og'
     | '/blog/category/$slug'
     | '/careers/jobs/$slug'
@@ -1177,6 +1188,7 @@ export interface FileRouteTypes {
     | '/talent/'
     | '/.lovable/oauth/consent'
     | '/api/class-videos/ingest'
+    | '/api/public/mcp'
     | '/api/public/og'
     | '/blog/category/$slug'
     | '/careers/jobs/$slug'
@@ -1276,6 +1288,7 @@ export interface RootRouteChildren {
   TalentIndexRoute: typeof TalentIndexRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   ApiClassVideosIngestRoute: typeof ApiClassVideosIngestRoute
+  ApiPublicMcpRoute: typeof ApiPublicMcpRoute
   ApiPublicOgRoute: typeof ApiPublicOgRoute
   BlogCategorySlugRoute: typeof BlogCategorySlugRoute
   CareersJobsSlugRoute: typeof CareersJobsSlugRoute
@@ -1848,6 +1861,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiClassVideosIngestRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/mcp': {
+      id: '/api/public/mcp'
+      path: '/api/public/mcp'
+      fullPath: '/api/public/mcp'
+      preLoaderRoute: typeof ApiPublicMcpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/og': {
       id: '/api/public/og'
       path: '/api/public/og'
@@ -2084,6 +2104,7 @@ const rootRouteChildren: RootRouteChildren = {
   TalentIndexRoute: TalentIndexRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   ApiClassVideosIngestRoute: ApiClassVideosIngestRoute,
+  ApiPublicMcpRoute: ApiPublicMcpRoute,
   ApiPublicOgRoute: ApiPublicOgRoute,
   BlogCategorySlugRoute: BlogCategorySlugRoute,
   CareersJobsSlugRoute: CareersJobsSlugRoute,

@@ -47,7 +47,7 @@ const SITEMAP = resolve("public/sitemap.xml");
 const LLMS = resolve("public/llms.txt");
 const LLMS_FULL = resolve("public/llms-full.txt");
 // Public MCP server (Model Context Protocol) that AI assistants can connect to for live data.
-const MCP_URL = "https://flxwtwzjslufglpwfjdx.supabase.co/functions/v1/mcp";
+const MCP_URL = "https://techfaculty.ng/api/public/mcp";
 
 // The pricing plan each department enrols into. A department without one is taken
 // through the Custom Programme, where students pick modules from any department.

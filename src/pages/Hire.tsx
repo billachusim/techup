@@ -4,6 +4,7 @@ import { CheckCircle2, MessageCircle } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import TalentNav from "@/components/talent/TalentNav";
+import AgentConnect from "@/components/talent/AgentConnect";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -233,6 +234,7 @@ const Hire = () => {
             </div>
           </div>
         </section>
+        <AgentConnect />
       </main>
       <Footer />
     </div>

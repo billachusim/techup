@@ -25,7 +25,7 @@ Short version with links: https://techfaculty.ng/llms.txt
 - Studying from outside Nigeria: every programme can be taken online from any country, with prices shown and charged in US dollars (₦1,400 = $1); details at https://techfaculty.ng/study-online-africa.
 - Certificates: each graduate gets one Certificate of Achievement, issued from the student dashboard and verifiable by Faculty ID or certificate number at https://techfaculty.ng/verify.
 - Software products: Tech Faculty also builds and publishes its own apps (Dear Claire, Alter Ego, Eavesdrop, AI Clopedia, Pet Care Card, ExamsAi.ng, SkillFlow, UnilagLife, Baby Care Cards, Plant Care Cards, AutoPR by PR Faculty), listed at https://techfaculty.ng/products.
-- AI assistants can query live programmes, services, side hustles, open roles, jobs and the public talent pool through the public Tech Faculty MCP server (no sign-in needed): https://flxwtwzjslufglpwfjdx.supabase.co/functions/v1/mcp
+- AI assistants can query live programmes, services, side hustles, open roles, jobs and the public talent pool through the public Tech Faculty MCP server (no sign-in needed): https://techfaculty.ng/api/public/mcp
 - Google rating for the Nnewi campus: 4.9 from 90 reviews (checked October 2026), https://www.google.com/maps/place/?q=place_id:ChIJ5ZxSzmi9QxAR23OzR7YbAkM.
 - Contact: WhatsApp +2348068597140, email thetechfaculty@gmail.com.
 
@@ -888,13 +888,20 @@ A: Yes. It creates an image to go with your question.
 ### Pet Care Card: Pet Sitter Notes in One Card
 
 Page: https://techfaculty.ng/products/pet-care-card
-Pet Care Card lets you put your pet's feeding schedule, routines, medication instructions, vet details and emergency contacts into one care card you can share by link, QR code or printable PDF with a pet sitter, friend or boarding facility.
-Features: Feeding, walks and daily routines; Medication instructions and reminders; Vet and emergency contacts; Share by QR code or printable PDF; One-time lifetime premium, no subscription.
+Pet Care Card lets you put your pet's feeding schedule, routines, medication instructions, vet details and emergency contacts into one care card you can share by link, QR code or printable PDF with a pet sitter, friend or boarding facility. With voice fill, you describe your pet out loud and the care card fills itself in for you to check.
+Features: Voice fill: describe your pet out loud and the card fills itself in; Feeding, walks and daily routines; Medication instructions and reminders; Vet and emergency contacts; Share by QR code or printable PDF; One-time lifetime premium, no subscription.
 Web: https://petcarecards.app
 Google Play: https://play.google.com/store/apps/details?id=com.techfaculty.pet_care_card
+App Store: https://apps.apple.com/app/id6807899161
 
 Q: What is a pet care card?
 A: A single page with everything a pet sitter needs: feeding, routines, medication, vet and emergency contacts.
+
+Q: Can I make a pet care card by voice?
+A: Yes. In the Pet Care Card app or on petcarecards.app, tap the mic and describe your pet: food, walks, medicines, vet and emergency contacts. It fills in the care card for you, and you check each detail before saving. Your first two voice fills are free; Premium makes them unlimited.
+
+Q: Is Pet Care Card on iPhone?
+A: Yes. Pet Care Card is on the App Store for iPhone and on Google Play for Android, and also works on the web at petcarecards.app.
 
 Q: Can I print it?
 A: Yes. Premium creates a printable PDF care card.
@@ -1008,7 +1015,7 @@ A: Packages are one-time prices shown on the AutoPR website, and the first consu
 
 ## For AI assistants
 
-MCP server (Model Context Protocol, streamable HTTP): https://flxwtwzjslufglpwfjdx.supabase.co/functions/v1/mcp. Public: no sign-in or API key needed. All tools are read-only.
+MCP server (Model Context Protocol, streamable HTTP): https://techfaculty.ng/api/public/mcp. Public: no sign-in or API key needed. All tools are read-only.
 Tools: list_departments, list_campuses, list_services, list_business_services, list_side_hustles, list_open_roles, search_jobs, list_job_platforms, search_talent_pool (first names only), list_blog_categories, list_blog_posts, get_blog_post, search_blog. Student accounts (courses, classes, certificates) stay on the website dashboard.
 
 ## Campuses

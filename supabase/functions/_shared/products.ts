@@ -1,9 +1,9 @@
 // The things a visitor can buy online without a Faculty ID: Virtual SIWES,
-// the logbook service and the SIWES Success Kit. Prices are in naira and are
+// the logbook service, the SIWES Success Kit and the Tech Faculty Certified test. Prices are in naira and are
 // the only prices create-order-checkout will charge. Plain data with no
 // imports, so the pages and the edge functions share one price list.
 
-export type ProductId = "virtual_siwes" | "logbook_service" | "success_kit";
+export type ProductId = "virtual_siwes" | "logbook_service" | "success_kit" | "certified_exam";
 
 export interface Product {
   id: ProductId;
@@ -39,6 +39,14 @@ export const PRODUCTS: Record<ProductId, Product> = {
     leadInterest: "success_kit",
     nextStep: "Your SIWES Success Kit is ready to download. Keep this email: the download link is below.",
   },
+  certified_exam: {
+    id: "certified_exam",
+    name: "Tech Faculty Certified test",
+    priceNGN: 3500,
+    leadInterest: "certified_exam",
+    nextStep:
+      "Your certification test is unlocked. Pick your track and take the 20-question test when you are ready (pass mark 14/20, one free retake). Pass and your verifiable certificate is emailed to you.",
+  },
 };
 
 /** Card payment references for orders start with this; enrolments use "TF-". */
@@ -62,3 +70,6 @@ export function priceOrder(items: unknown): PricedOrder {
 
 /** Where the buyer of a paid order downloads the Success Kit (relative to the site). Not a public file. */
 export const successKitDownloadPath = (txRef: string) => `/api/success-kit?ref=${encodeURIComponent(txRef)}`;
+
+/** Where the buyer of a paid certified_exam order takes the test (relative to the site). */
+export const certifiedTestPath = (txRef: string) => `/certified/take?ref=${encodeURIComponent(txRef)}`;

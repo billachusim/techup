@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -20,12 +20,20 @@ import { LoginForm } from "@/components/Auth/LoginForm";
 import { Link } from "@/lib/router-compat";
 
 const GetStarted = () => {
-  const [activeTab, setActiveTab] = useState<"login" | "signup">("login");
+  // Most visitors here are new (rep links, "Sign Up Free"), so Sign Up is the default tab.
+  const [activeTab, setActiveTab] = useState<"login" | "signup">("signup");
   const [showForgotPasswordDialog, setShowForgotPasswordDialog] = useState(false);
   const [forgotPasswordEmail, setForgotPasswordEmail] = useState("");
   const [isResettingPassword, setIsResettingPassword] = useState(false);
   const { toast } = useToast();
   const { isLoggedIn, userData, logout } = useUser();
+
+  // Rep links (/r/CODE) and "Sign Up Free" land on /#get-started: bring the form into view.
+  useEffect(() => {
+    if (typeof window === "undefined" || window.location.hash !== "#get-started") return;
+    const t = window.setTimeout(() => document.getElementById("get-started")?.scrollIntoView({ behavior: "smooth" }), 300);
+    return () => window.clearTimeout(t);
+  }, []);
 
   const handleSignupSuccess = () => {
     setActiveTab("login");

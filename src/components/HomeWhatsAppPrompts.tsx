@@ -18,8 +18,20 @@ const HomeWhatsAppPrompts = () => {
 
   const alreadyLead = hasCapturedLead();
 
+  // Never cover the sign-up form: hide the WhatsApp prompts while it is on screen.
+  const signupInView = () => {
+    const el = typeof document !== "undefined" ? document.getElementById("get-started") : null;
+    if (!el) return false;
+    const r = el.getBoundingClientRect();
+    return r.top < window.innerHeight && r.bottom > 0;
+  };
+
   useEffect(() => {
-    const onScroll = () => setSticky(window.scrollY > 500);
+    const onScroll = () => {
+      const covering = signupInView();
+      setSticky(window.scrollY > 500 && !covering);
+      if (covering) setPrompt(false);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -46,6 +58,7 @@ const HomeWhatsAppPrompts = () => {
     };
 
     const onScroll = () => {
+      if (signupInView()) return;
       const depth = (window.scrollY + window.innerHeight) / document.body.scrollHeight;
       if (depth > 0.55) show();
     };

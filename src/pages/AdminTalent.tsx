@@ -39,6 +39,7 @@ import {
   type TalentProfile,
   type TalentRole,
 } from "@/lib/talent";
+import { inviteTally } from "@/lib/talent-invites";
 
 type MatchRow = {
   id: string; score: number; reason: string | null; status: string; source: string;
@@ -957,6 +958,25 @@ const AdminTalent = () => {
 
               {/* TALENT */}
               <TabsContent value="talent" className="space-y-3 pt-6">
+                {(() => {
+                  const tally = inviteTally(talents, new Date(Date.now() - 7 * 864e5));
+                  if (!tally.length) return null;
+                  return (
+                    <div className="rounded-lg border border-border bg-card p-4">
+                      <p className="font-medium">Side-hustle invites, last 7 days</p>
+                      <p className="mb-2 text-xs text-muted-foreground">
+                        Real new profiles that named an inviter (unique phone, at least one skill). ₦1,000 per 10, inside the ₦5k weekly cap.
+                      </p>
+                      <ul className="space-y-1 text-sm">
+                        {tally.map((r) => (
+                          <li key={r.inviter} title={r.names.join(", ")}>
+                            <strong>{r.inviter}</strong>: {r.count} signup{r.count === 1 ? "" : "s"} · owed ₦{r.payNGN.toLocaleString("en-NG")}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  );
+                })()}
                 {talents.length === 0 && (
                   <p className="rounded-lg border border-border bg-card p-8 text-center text-sm text-muted-foreground">
                     No talent profiles yet. Share techfaculty.ng/talent in the WhatsApp group.

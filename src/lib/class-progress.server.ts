@@ -315,7 +315,12 @@ export async function queueNextClass(
     classKey: `${next.course_id}:${next.class_number}`,
     classTitle: cleanTitle(next.title),
     classNumber: next.class_number,
-    date: new Date(next.scheduled_at).toDateString(),
+    // Students move at their own pace, so a timetable slot can already be in the past
+    // (e.g. "Thu Nov 20 2025"). Only show a date when it is still ahead.
+    date:
+      next.scheduled_at && new Date(next.scheduled_at).getTime() > Date.now()
+        ? new Date(next.scheduled_at).toDateString()
+        : undefined,
     courseId: next.course_id,
     courseName: next.course_name,
   });

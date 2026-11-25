@@ -24,6 +24,7 @@ type FormState = {
   email: string;
   phone: string;
   whatsapp: string;
+  invited_by: string;
   city: string;
   country: string;
   headline: string;
@@ -48,7 +49,7 @@ type FormState = {
 };
 
 const empty: FormState = {
-  full_name: "", email: "", phone: "", whatsapp: "", city: "", country: "Nigeria",
+  full_name: "", email: "", phone: "", whatsapp: "", invited_by: "", city: "", country: "Nigeria",
   headline: "", bio: "", linkedin_url: "", github_url: "", portfolio_url: "", intro_video_url: "",
   skills: [], tools: "", languages: "", years_experience: "", hours_per_week: "", work_mode: "remote",
   rate_amount: "", rate_currency: "NGN", availability: "open", cv_path: null,
@@ -99,6 +100,7 @@ const TalentProfile = () => {
           email: profile.email ?? auth.user.email ?? "",
           phone: profile.phone ?? "",
           whatsapp: profile.whatsapp ?? "",
+          invited_by: profile.invited_by ?? "",
           city: profile.city ?? "",
           country: profile.country ?? "Nigeria",
           headline: profile.headline ?? "",
@@ -243,6 +245,7 @@ const TalentProfile = () => {
         email: form.email.trim() || null,
         phone: form.phone.trim().slice(0, 40),
         whatsapp: form.whatsapp.trim().slice(0, 40) || null,
+        invited_by: form.invited_by.trim().slice(0, 80) || null,
         city: form.city.trim().slice(0, 80),
         country: form.country.trim() || "Nigeria",
         headline: form.headline.trim().slice(0, 160) || null,
@@ -367,6 +370,16 @@ const TalentProfile = () => {
                 <div>
                   <Label htmlFor="whatsapp">WhatsApp number</Label>
                   <Input id="whatsapp" value={form.whatsapp} onChange={(e) => set("whatsapp", e.target.value)} />
+                </div>
+                <div>
+                  <Label htmlFor="invited_by">Who invited you? (optional)</Label>
+                  <Input
+                    id="invited_by"
+                    value={form.invited_by}
+                    onChange={(e) => set("invited_by", e.target.value)}
+                    placeholder="Their name or phone number"
+                    maxLength={80}
+                  />
                 </div>
                 <div>
                   <Label htmlFor="email">Email</Label>

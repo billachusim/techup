@@ -2399,6 +2399,7 @@ export type Database = {
           hours_per_week: number | null
           id: string
           intro_video_url: string | null
+          invited_by: string | null
           is_client_interested: boolean
           is_public: boolean
           is_vetted: boolean
@@ -2446,6 +2447,7 @@ export type Database = {
           hours_per_week?: number | null
           id?: string
           intro_video_url?: string | null
+          invited_by?: string | null
           is_client_interested?: boolean
           is_public?: boolean
           is_vetted?: boolean
@@ -2493,6 +2495,7 @@ export type Database = {
           hours_per_week?: number | null
           id?: string
           intro_video_url?: string | null
+          invited_by?: string | null
           is_client_interested?: boolean
           is_public?: boolean
           is_vetted?: boolean

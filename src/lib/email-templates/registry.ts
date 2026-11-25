@@ -17,7 +17,7 @@ import {
   hiringRequestAdmin,
   hrMessage,
 } from './marketplace'
-import { adminMorningDigest, adminWeeklyReport, orderPaidAdmin } from './admin'
+import { adminApplicationsDigest, adminMorningDigest, adminWeeklyReport, orderPaidAdmin } from './admin'
 import { studentWelcome, classUnlocked, studentWorkReviewed, graduateReviewRequest, certificateIssued, checkoutReminder, paymentConfirmed, orderConfirmed, classReminder, payLink, payLinkCancelled, balanceReminder, balancePaid } from './student'
 
 export interface TemplateEntry {
@@ -64,6 +64,7 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   'certificate-issued': certificateIssued,
   'admin-morning-digest': adminMorningDigest,
   'admin-weekly-report': adminWeeklyReport,
+  'admin-applications-digest': adminApplicationsDigest,
   'checkout-reminder': checkoutReminder,
   'payment-confirmed': paymentConfirmed,
   'order-confirmed': orderConfirmed,

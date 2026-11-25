@@ -132,6 +132,40 @@ export const orderPaidAdmin = {
   previewData: { name: 'Ada Obi', email: 'ada@example.com', phone: '08030000000', items: 'Virtual SIWES placement', amount: '₦45,000', reference: '1234567' },
 } satisfies TemplateEntry
 
+type AppRow = { role: string; count: number; names: string[] }
+
+// Staff: applications digest, a few times a day (replaces one email per application)
+const ApplicationsDigest = ({ total = 0, rows = [], since = '' }: { total?: number; rows?: AppRow[]; since?: string }) => (
+  <Html lang="en" dir="ltr">
+    <Head />
+    <Preview>{`${total} new application${total === 1 ? '' : 's'} since ${since}`}</Preview>
+    <Body style={main}>
+      <Container style={container}>
+        <Text style={brand}>TECH FACULTY</Text>
+        <Heading style={h1}>{`${total} new application${total === 1 ? '' : 's'}`}</Heading>
+        <Text style={text}>Since {since}.</Text>
+        {rows.map((r) => (
+          <Text key={r.role} style={text}>
+            <b>{r.count}</b> · {r.role}
+            {r.names.length ? <><br />{r.names.join(', ')}{r.count > r.names.length ? ' and others' : ''}</> : null}
+          </Text>
+        ))}
+        <Button style={button} href={`${SITE}/admin/talent`}>Review in admin</Button>
+        <Hr style={hr} />
+        <Text style={footer}>Sent at about 09:00, 14:00 and 19:00 Lagos time when there are new applications.</Text>
+      </Container>
+    </Body>
+  </Html>
+)
+
+export const adminApplicationsDigest = {
+  component: ApplicationsDigest,
+  subject: (d) => `${(d.total as number) ?? 0} new applications to review`,
+  displayName: 'Applications digest (staff)',
+  to: 'nachusim@gmail.com',
+  previewData: { total: 3, since: '9:00 AM', rows: [{ role: 'AI Video Creator (Pay per Task)', count: 2, names: ['Ada Obi', 'Chidi Eze'] }, { role: 'Lead Tutor', count: 1, names: ['Ngozi Okafor'] }] },
+} satisfies TemplateEntry
+
 const main = { backgroundColor: '#ffffff', fontFamily: 'Arial, Helvetica, sans-serif' }
 const container = { padding: '28px 24px', maxWidth: '560px' }
 const brand = { fontSize: '12px', letterSpacing: '2px', fontWeight: 700, color: '#000000', margin: '0 0 16px' }

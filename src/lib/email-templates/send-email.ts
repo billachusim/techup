@@ -37,11 +37,6 @@ export async function sendTemplateEmail(
   to: string,
   options: SendTemplateEmailOptions = {}
 ): Promise<SendTemplateEmailResult> {
-  const apiKey = process.env['LOVABLE_API_KEY']
-  if (!apiKey) {
-    throw new Error('LOVABLE_API_KEY is not configured')
-  }
-
   const template = TEMPLATES[templateName]
   if (!template) {
     throw new Error(
@@ -65,6 +60,16 @@ export async function sendTemplateEmail(
       ? template.subject(templateData)
       : template.subject
 
+  const idempotencyKey = options.idempotencyKey || crypto.randomUUID()
+
+  const apiKey = process.env['LOVABLE_API_KEY']
+  if (!apiKey) {
+    throw new Error('LOVABLE_API_KEY is not configured')
+  }
+
+  // Lovable is the main sender (Bill, 25 Nov 2026). Resend is only an overflow
+  // backup: used when Lovable refuses a send (for example its email limit) and
+  // only if RESEND_API_KEY is set (free plan: 3,000 a month, 100 a day).
   try {
     await sendLovableEmail(
       {
@@ -76,7 +81,7 @@ export async function sendTemplateEmail(
         text,
         purpose: 'transactional',
         label: templateName,
-        idempotency_key: options.idempotencyKey || crypto.randomUUID(),
+        idempotency_key: idempotencyKey,
         reply_to: options.replyTo,
       },
       { apiKey, sendUrl: process.env['LOVABLE_SEND_URL'] }
@@ -85,8 +90,55 @@ export async function sendTemplateEmail(
     if (error instanceof EmailAPIError && error.code === 'recipient_suppressed') {
       return { sent: false, reason: 'recipient_suppressed' }
     }
+    if (process.env['RESEND_API_KEY']) {
+      const viaResend = await sendViaResend({ to: recipient, subject, html, text, replyTo: options.replyTo, idempotencyKey, label: templateName })
+      if (viaResend) {
+        console.warn('lovable email failed, sent via Resend backup', templateName, (error as Error).message)
+        return { sent: true }
+      }
+    }
     throw error
   }
 
   return { sent: true }
+}
+
+// From address on the Resend-verified root domain.
+const RESEND_FROM = `${SITE_NAME} <noreply@techfaculty.ng>`
+
+/** Backup sender through Resend's HTTP API. Returns false (never throws). */
+export async function sendViaResend(msg: {
+  to: string
+  subject: string
+  html: string
+  text: string
+  replyTo?: string
+  idempotencyKey: string
+  label: string
+}): Promise<boolean> {
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${process.env['RESEND_API_KEY']}`,
+        'Content-Type': 'application/json',
+        'Idempotency-Key': msg.idempotencyKey,
+      },
+      body: JSON.stringify({
+        from: RESEND_FROM,
+        to: [msg.to],
+        subject: msg.subject,
+        html: msg.html,
+        text: msg.text,
+        reply_to: msg.replyTo,
+        tags: [{ name: 'template', value: msg.label.replace(/[^A-Za-z0-9_-]/g, '_') }],
+      }),
+    })
+    if (res.ok) return true
+    console.warn('resend backup send failed', msg.label, res.status)
+    return false
+  } catch (e) {
+    console.warn('resend backup send error', msg.label, (e as Error).message)
+    return false
+  }
 }

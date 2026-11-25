@@ -154,6 +154,30 @@ export type Database = {
           },
         ]
       }
+      applications_digest_sends: {
+        Row: {
+          covered_from: string
+          covered_until: string
+          id: string
+          sent_at: string
+          total: number
+        }
+        Insert: {
+          covered_from: string
+          covered_until: string
+          id?: string
+          sent_at?: string
+          total?: number
+        }
+        Update: {
+          covered_from?: string
+          covered_until?: string
+          id?: string
+          sent_at?: string
+          total?: number
+        }
+        Relationships: []
+      }
       balance_reminders: {
         Row: {
           created_at: string

@@ -45,7 +45,7 @@ export const notifyMarketplaceEvent = createServerFn({ method: "POST" })
       const p = app?.talent_profiles, r = app?.talent_roles;
       if (!app || p?.user_id !== context.userId) return { ok: false };
       await send("application-received", p.email, { name: p.full_name, roleTitle: r?.title, company: r?.company }, app.id);
-      await send("new-application-admin", "staff", { talentName: p.full_name, roleTitle: r?.title, company: r?.company }, app.id);
+      // Staff no longer get one email per application: they come in the applications digest (3x a day).
       return { ok: true };
     }
 

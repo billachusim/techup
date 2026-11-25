@@ -48,6 +48,7 @@ import { Route as AdminWhatsappRouteImport } from './routes/admin.whatsapp'
 import { Route as ApiAdminDigestRouteImport } from './routes/api.admin-digest'
 import { Route as ApiAdminWeeklyReportRouteImport } from './routes/api.admin-weekly-report'
 import { Route as ApiAiWorkReviewRouteImport } from './routes/api.ai-work-review'
+import { Route as ApiApplicationsDigestRouteImport } from './routes/api.applications-digest'
 import { Route as ApiBriefFollowupsRouteImport } from './routes/api.brief-followups'
 import { Route as ApiCertificateAutoIssueRouteImport } from './routes/api.certificate-auto-issue'
 import { Route as ApiCertifiedRouteImport } from './routes/api.certified'
@@ -303,6 +304,11 @@ const ApiAdminWeeklyReportRoute = ApiAdminWeeklyReportRouteImport.update({
 const ApiAiWorkReviewRoute = ApiAiWorkReviewRouteImport.update({
   id: '/api/ai-work-review',
   path: '/api/ai-work-review',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiApplicationsDigestRoute = ApiApplicationsDigestRouteImport.update({
+  id: '/api/applications-digest',
+  path: '/api/applications-digest',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiBriefFollowupsRoute = ApiBriefFollowupsRouteImport.update({
@@ -651,6 +657,7 @@ export interface FileRoutesByFullPath {
   '/api/admin-digest': typeof ApiAdminDigestRoute
   '/api/admin-weekly-report': typeof ApiAdminWeeklyReportRoute
   '/api/ai-work-review': typeof ApiAiWorkReviewRoute
+  '/api/applications-digest': typeof ApiApplicationsDigestRoute
   '/api/brief-followups': typeof ApiBriefFollowupsRoute
   '/api/certificate-auto-issue': typeof ApiCertificateAutoIssueRoute
   '/api/certified': typeof ApiCertifiedRoute
@@ -752,6 +759,7 @@ export interface FileRoutesByTo {
   '/api/admin-digest': typeof ApiAdminDigestRoute
   '/api/admin-weekly-report': typeof ApiAdminWeeklyReportRoute
   '/api/ai-work-review': typeof ApiAiWorkReviewRoute
+  '/api/applications-digest': typeof ApiApplicationsDigestRoute
   '/api/brief-followups': typeof ApiBriefFollowupsRoute
   '/api/certificate-auto-issue': typeof ApiCertificateAutoIssueRoute
   '/api/certified': typeof ApiCertifiedRoute
@@ -854,6 +862,7 @@ export interface FileRoutesById {
   '/api/admin-digest': typeof ApiAdminDigestRoute
   '/api/admin-weekly-report': typeof ApiAdminWeeklyReportRoute
   '/api/ai-work-review': typeof ApiAiWorkReviewRoute
+  '/api/applications-digest': typeof ApiApplicationsDigestRoute
   '/api/brief-followups': typeof ApiBriefFollowupsRoute
   '/api/certificate-auto-issue': typeof ApiCertificateAutoIssueRoute
   '/api/certified': typeof ApiCertifiedRoute
@@ -957,6 +966,7 @@ export interface FileRouteTypes {
     | '/api/admin-digest'
     | '/api/admin-weekly-report'
     | '/api/ai-work-review'
+    | '/api/applications-digest'
     | '/api/brief-followups'
     | '/api/certificate-auto-issue'
     | '/api/certified'
@@ -1058,6 +1068,7 @@ export interface FileRouteTypes {
     | '/api/admin-digest'
     | '/api/admin-weekly-report'
     | '/api/ai-work-review'
+    | '/api/applications-digest'
     | '/api/brief-followups'
     | '/api/certificate-auto-issue'
     | '/api/certified'
@@ -1159,6 +1170,7 @@ export interface FileRouteTypes {
     | '/api/admin-digest'
     | '/api/admin-weekly-report'
     | '/api/ai-work-review'
+    | '/api/applications-digest'
     | '/api/brief-followups'
     | '/api/certificate-auto-issue'
     | '/api/certified'
@@ -1261,6 +1273,7 @@ export interface RootRouteChildren {
   ApiAdminDigestRoute: typeof ApiAdminDigestRoute
   ApiAdminWeeklyReportRoute: typeof ApiAdminWeeklyReportRoute
   ApiAiWorkReviewRoute: typeof ApiAiWorkReviewRoute
+  ApiApplicationsDigestRoute: typeof ApiApplicationsDigestRoute
   ApiBriefFollowupsRoute: typeof ApiBriefFollowupsRoute
   ApiCertificateAutoIssueRoute: typeof ApiCertificateAutoIssueRoute
   ApiCertifiedRoute: typeof ApiCertifiedRoute
@@ -1592,6 +1605,13 @@ declare module '@tanstack/react-router' {
       path: '/api/ai-work-review'
       fullPath: '/api/ai-work-review'
       preLoaderRoute: typeof ApiAiWorkReviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/applications-digest': {
+      id: '/api/applications-digest'
+      path: '/api/applications-digest'
+      fullPath: '/api/applications-digest'
+      preLoaderRoute: typeof ApiApplicationsDigestRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/brief-followups': {
@@ -2097,6 +2117,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAdminDigestRoute: ApiAdminDigestRoute,
   ApiAdminWeeklyReportRoute: ApiAdminWeeklyReportRoute,
   ApiAiWorkReviewRoute: ApiAiWorkReviewRoute,
+  ApiApplicationsDigestRoute: ApiApplicationsDigestRoute,
   ApiBriefFollowupsRoute: ApiBriefFollowupsRoute,
   ApiCertificateAutoIssueRoute: ApiCertificateAutoIssueRoute,
   ApiCertifiedRoute: ApiCertifiedRoute,

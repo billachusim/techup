@@ -217,7 +217,7 @@ const TalentRoleDetail = () => {
                 </Badge>
               ))}
             </div>
-            <h1 className="text-2xl font-bold sm:text-3xl md:text-4xl">{displayRoleTitle(role.title)}</h1>
+            <h1 className="text-2xl font-bold sm:text-3xl md:text-4xl">{displayRoleTitle(role.title, role.slug)}</h1>
             <LeaderboardLink className="mt-2" label="See who is working and getting paid on the Talent leaderboard" />
             <p className="text-muted-foreground">{role.company}</p>
             <div className="grid gap-2 pt-2 text-sm text-muted-foreground sm:grid-cols-2">

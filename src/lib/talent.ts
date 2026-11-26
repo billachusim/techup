@@ -342,7 +342,41 @@ export const weeksSince = (isoDate: string) => {
  * Cleaner public titles (Bill, 26 Nov 2026): no "(Pay per Task)" or "(Commission)" in the
  * title itself. How someone is paid shows under the title instead.
  */
-export const displayRoleTitle = (title: string) =>
+/**
+ * Public role titles approved by Bill (26 Nov 2026), keyed by slug. The database title
+ * stays as the keyword-rich SEO title (page <title>, search) and the URLs never change.
+ */
+export const ROLE_DISPLAY_TITLES: Record<string, string> = {
+  "claire-anonymous-advisor-on-the-dear-claire-app-women-pay-per-task-4696": "Relationship Advisor, Dear Claire (Women)",
+  "deal-finder-bring-clients-earn-10-commission-9735": "Business Development Associate",
+  "lead-caller-close-enrolments-and-deals-commission-1707": "Sales Closer",
+  "qa-expert-paid-reviewer-centres-apps-and-services-remote-and-physical-nigeria-wi-5474": "Quality Assurance Reviewer",
+  "app-ambassador-installs-and-daily-users-pay-per-task-0622": "App Ambassador",
+  "engagement-crew-pay-per-task-4288": "Community Engagement Associate",
+  "whatsapp-community-moderator-pay-per-task-4011": "Community Moderator (WhatsApp)",
+  "social-media-account-setup-pay-per-task-0552": "Social Media Setup Specialist",
+  "social-media-account-manager-pay-per-task-7695": "Social Media Account Manager",
+  "bootcamp-growth-researcher-pay-per-task-9760": "Growth Researcher",
+  "location-scout-pay-per-task-1409": "Location Scout",
+  "marketing-sales-representative": "Field Representative, Training",
+  "video-editor-physical-anambra-nnewi-preferred-1503": "Video Editor (Nnewi)",
+  "web-development-tutor-and-siwes-supervisor-on-site-nationwide-5696": "Web Development Tutor & SIWES Supervisor",
+  "cyber-security-tutor": "Cybersecurity Tutor",
+  "personal-assistant-nnewi": "Personal Assistant (Nnewi)",
+  "location-manager-tech-faculty-centres-nationwide-4284": "Lead Tutor",
+  "field-sales-rep-aboutbot-nnewi-onitsha": "Field Sales Representative, Aboutbot",
+  "side-hustles-marketing-social-media": "Freelance Marketing & Social Media Specialist",
+  "side-hustles-cybersecurity": "Freelance Cybersecurity Specialist",
+  "side-hustles-content-creative": "Freelance Content Creator",
+  "side-hustles-ai-automation": "Freelance AI & Automation Specialist",
+  "side-hustles-admin-support": "Freelance Virtual Assistant",
+  "side-hustles-field-sales": "Freelance Field Sales Representative",
+  "side-hustles-web-development": "Freelance Web Developer",
+  "side-hustles-testing-qa": "Freelance QA Tester",
+};
+
+export const displayRoleTitle = (title: string, slug?: string | null) =>
+  (slug && ROLE_DISPLAY_TITLES[slug]) ||
   title
     .replace(/\s*\((?:Women,\s*)?Pay per Task\)\s*/gi, (m) => (/women/i.test(m) ? " (Women)" : ""))
     .replace(/\s*\(Commission\)\s*/gi, "")

@@ -16,6 +16,9 @@ const FOLLOW: Item[] = [
   { id: "fb", label: "Follow and like Tech Faculty on Facebook", href: "https://facebook.com/TechFacultyNG" },
   { id: "x", label: "Follow Tech Faculty on X", href: "https://x.com/TechFacultyNG" },
   { id: "li", label: "Follow Tech Faculty on LinkedIn", href: "https://www.linkedin.com/company/techfaculty" },
+  { id: "ig", label: "Follow Tech Faculty on Instagram", href: "https://www.instagram.com/techfacultyng/" },
+  { id: "tt", label: "Follow Tech Faculty on TikTok", href: "https://www.tiktok.com/@thetechfaculty" },
+  { id: "yt", label: "Subscribe to Tech Faculty on YouTube", href: "https://www.youtube.com/@TheTechFaculty" },
 ];
 
 const LINKEDIN_PROFILE: Record<"talent" | "student", Item> = {

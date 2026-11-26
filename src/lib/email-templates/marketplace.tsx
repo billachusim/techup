@@ -18,7 +18,7 @@ const Layout = ({ preview, title, children, cta, href }: { preview: string; titl
         {cta && href && <Button style={button} href={href}>{cta}</Button>}
         <Hr style={hr} />
         <Text style={footer}>
-          Stay in good standing: follow us on <a href="https://www.linkedin.com/company/techfaculty">LinkedIn</a>, <a href="https://facebook.com/TechFacultyNG">Facebook</a> and <a href="https://x.com/TechFacultyNG">X</a>, add Tech Faculty to your LinkedIn profile, and leave an <a href="https://search.google.com/local/writereview?placeid=ChIJ5ZxSzmi9QxAR23OzR7YbAkM">honest Google review</a>.
+          Stay in good standing: follow us on <a href="https://www.linkedin.com/company/techfaculty">LinkedIn</a>, <a href="https://facebook.com/TechFacultyNG">Facebook</a>, <a href="https://www.instagram.com/techfacultyng/">Instagram</a>, <a href="https://www.tiktok.com/@thetechfaculty">TikTok</a>, <a href="https://www.youtube.com/@TheTechFaculty">YouTube</a> and <a href="https://x.com/TechFacultyNG">X</a>, add Tech Faculty to your LinkedIn profile, and leave an <a href="https://search.google.com/local/writereview?placeid=ChIJ5ZxSzmi9QxAR23OzR7YbAkM">honest Google review</a>.
         </Text>
         <Text style={footer}>Tech Faculty Talent Marketplace · Train, Certify and Employ</Text>
       </Container>

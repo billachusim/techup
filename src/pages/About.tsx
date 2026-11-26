@@ -65,6 +65,10 @@ const About = () => {
             "sameAs": [
               "https://twitter.com/TechFacultyNG",
               "https://www.linkedin.com/company/techfaculty",
+              "https://www.facebook.com/techfacultyng",
+              "https://www.instagram.com/techfacultyng/",
+              "https://www.tiktok.com/@thetechfaculty",
+              "https://www.youtube.com/@TheTechFaculty",
               "https://www.wikidata.org/wiki/Q141702083"
             ]
           },

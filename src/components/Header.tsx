@@ -48,6 +48,7 @@ const navGroups = [
       { label: "SIWES / IT placements", href: "/siwes" },
       { label: "Virtual SIWES (online IT)", href: "/virtual-siwes" },
       { label: "SIWES Success Kit", href: "/siwes-success-kit" },
+      { label: "Pricing", description: "Plans and fees", href: "/#pricing" },
     ],
   },
   {
@@ -68,6 +69,7 @@ const navGroups = [
       { label: "Services for businesses", href: "/services" },
       { label: "Business partnerships", href: "/business-partnerships" },
       { label: "School collaborations", href: "/school-collaborations" },
+      { label: "About us", href: "/about" },
     ],
   },
 ];
@@ -155,7 +157,7 @@ const Header = () => {
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between gap-4">
           {/* Logo */}
-          <Link to="/" className="flex min-w-0 shrink items-center gap-2 sm:gap-2.5" aria-label="Tech Faculty home">
+          <Link to="/" className="flex shrink-0 items-center gap-2 sm:gap-2.5" aria-label="Tech Faculty home">
             <img src={logo} alt="" className="h-8 w-8 shrink-0 sm:h-9 sm:w-9" />
             <div className="min-w-0">
               <div className="truncate text-sm font-bold leading-tight sm:text-base">Tech Faculty</div>
@@ -165,9 +167,6 @@ const Header = () => {
 
           {/* Desktop Nav */}
           <nav className="hidden min-w-0 flex-1 items-center justify-end gap-0.5 lg:flex" aria-label="Main navigation">
-            <Button asChild variant="ghost" size="sm" className={isActive("/") ? "bg-muted font-semibold text-foreground" : "text-muted-foreground"}>
-              <Link to="/">Home</Link>
-            </Button>
 
             {navGroups.map((group) => (
               <DropdownMenu key={group.label}>
@@ -198,14 +197,8 @@ const Header = () => {
               </DropdownMenu>
             ))}
 
-            <Button asChild variant="ghost" size="sm" className="text-muted-foreground">
-              <Link to="/#pricing" onClick={() => handleNavClick("/#pricing")}>Pricing</Link>
-            </Button>
             <Button asChild variant="ghost" size="sm" className={`gap-1.5 ${isActive("/locations") ? "bg-muted font-semibold text-foreground" : "text-muted-foreground"}`}>
               <Link to="/locations"><MapPin className="h-3.5 w-3.5" /> Locations</Link>
-            </Button>
-            <Button asChild variant="ghost" size="sm" className={isActive("/about") ? "bg-muted font-semibold text-foreground" : "text-muted-foreground"}>
-              <Link to="/about">About</Link>
             </Button>
 
             <div className="ml-2 flex items-center gap-1 border-l border-border pl-3">
@@ -244,8 +237,9 @@ const Header = () => {
                   variant="outline"
                   onClick={logout}
                   className="gap-1"
+                  aria-label="Log out"
                 >
-                  Log Out <LogOut size={14} />
+                  <span className="hidden xl:inline">Log Out</span> <LogOut size={14} />
                 </Button>
               </>
             ) : (

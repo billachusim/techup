@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Crown, Medal, Trophy, Users, CheckCircle2, Wallet, Flame, Target, Star } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { CHALLENGE_WINNERS, dailyChallenge, drawPosition, lagosDate, weeklyChallenge } from "@/lib/challenges";
+import { CHALLENGE_WINNERS, REVENUE_TASKS_NOTE, dailyChallenge, drawPosition, lagosDate, weeklyChallenge } from "@/lib/challenges";
 import { BADGES, badgesFor, filterBoard, findMe, nextMilestone, weeklyStreak, type Board } from "@/lib/leaderboard-game";
 import ShareCards, { type ShareMoment } from "@/components/talent/ShareCards";
 import { Link } from "@/lib/router-compat";
@@ -146,10 +146,14 @@ const TalentLeaderboard = () => {
             </div>
           ))}
         </div>
+        <p className="-mt-1 text-xs text-muted-foreground">
+          {REVENUE_TASKS_NOTE}{" "}
+          <Link to="/side-hustles" className="text-link hover:underline">Find revenue tasks</Link>
+        </p>
         <details className="rounded-xl border border-border bg-background p-4 text-sm">
           <summary className="cursor-pointer font-medium">How winners are picked (nobody can cheat it)</summary>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-muted-foreground">
-            <li>Tasks count in the order HR approves them, not when you send them, so nobody can time their way to 1st, 5th or 10th.</li>
+            <li>Revenue tasks count in the order HR approves them, not when you send them, so nobody can time their way to 1st, 5th or 10th.</li>
             <li>
               Random draws use a public formula on the date: the FNV-1a hash of the date text (for example 2026-11-26), divided by
               the number of entries; the remainder plus 1 is the winning entry. It is only worked out after the day closes, so

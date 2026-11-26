@@ -18,23 +18,27 @@ export type Challenge = {
   date: string;
 };
 
-export const DAILY_PRIZE = "N500 bonus";
-export const WEEKLY_PRIZE = "N2,000 bonus";
+export const DAILY_PRIZE = "N1,500 bonus";
+export const WEEKLY_PRIZE = "N5,000 bonus";
+
+/** Bill, 26 Nov 2026: challenges only count work that brings in, or is about to bring in, money. */
+export const REVENUE_TASKS_NOTE =
+  "Only revenue tasks count: business track logs, sales follow-ups and closes, paid service orders, and enrolments or sales with your code.";
 
 const DAILY_TEMPLATES: Omit<Challenge, "id" | "kind" | "prize" | "date">[] = [
-  { title: "First task of the day", rule: "The first task HR approves today wins." },
-  { title: "Number 5 wins", rule: "The 5th task HR approves today wins." },
-  { title: "Lucky draw", rule: "One approved task from today is picked at random with the public draw formula." },
-  { title: "Number 10 wins", rule: "The 10th task HR approves today wins. If fewer than 10, the last one approved wins." },
-  { title: "Priority task day", rule: "Every approved Priority task today enters a draw. One random winner." },
-  { title: "Share day", rule: "Share your rank, badge or earnings card on WhatsApp status and send HR a screenshot today. One random winner." },
-  { title: "Recruiter day", rule: "Every real talent signup today that names you in \"Who invited you?\" is one entry in a draw. One random winner." },
+  { title: "First revenue task of the day", rule: "The first revenue task HR approves today wins." },
+  { title: "Number 5 wins", rule: "The 5th revenue task HR approves today wins." },
+  { title: "Lucky draw", rule: "Every revenue task approved today is one entry. One is picked at random with the public draw formula." },
+  { title: "Number 10 wins", rule: "The 10th revenue task HR approves today wins. If fewer than 10, the last one approved wins." },
+  { title: "First sale of the day", rule: "The first person whose customer pays today (any service, product or enrolment) wins." },
+  { title: "Business track day", rule: "Every 10 approved business logs today is one entry in a draw. One random winner." },
+  { title: "Closer day", rule: "Every paid order or enrolment you bring in today is one entry in a draw. One random winner." },
 ];
 
 const WEEKLY_TEMPLATES: Omit<Challenge, "id" | "kind" | "prize" | "date">[] = [
   { title: "Most businesses logged this week", rule: "Log businesses with a name, phone number and one proof. Most approved logs by Sunday wins." },
-  { title: "Most tasks approved this week", rule: "Most approved tasks from Monday to Sunday wins. Ties go to whoever reached the number first." },
-  { title: "Top recruiter this week", rule: "Most real talent signups naming you in \"Who invited you?\" this week wins." },
+  { title: "Most revenue brought in this week", rule: "Most money actually received from customers you brought in, Monday to Sunday, wins." },
+  { title: "Most paying customers this week", rule: "Most customers who paid (any amount) through you this week wins. Ties go to whoever got there first." },
 ];
 
 /** Days since 1 Jan 1970 (UTC) for an ISO date. */

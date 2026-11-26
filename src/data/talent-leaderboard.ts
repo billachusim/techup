@@ -47,14 +47,14 @@ export const LEADERBOARD: LeaderboardEntry[] = [
  * talent AND revenue they brought in. All thresholds confirmed by Bill.
  */
 
-/** Milestone rewards (Bill approved 26 Nov 2026). */
+/** Milestone rewards (Bill approved 26 Nov 2026; raised the same day at his request). */
 export const MILESTONES: { at: string; reward: string }[] = [
-  { at: "10 tasks", reward: "Tech Faculty T-shirt" },
-  { at: "25 tasks", reward: "N5,000 bonus + certificate of excellence" },
-  { at: "50 tasks", reward: "Merch pack + review for contractor" },
-  { at: "Top 3 each month", reward: "N3,000 / N2,000 / N1,000 bonus" },
-  { at: "December", reward: "+N1,000 on every approved task" },
-];
+  { at: "10 tasks", reward: "Tech Faculty T-shirt + N2,500 bonus" },
+  { at: "25 tasks", reward: "N10,000 bonus + certificate of excellence" },
+  { at: "50 tasks", reward: "N25,000 bonus + merch pack + Contractor review" },
+  { at: "Top 3 each month", reward: "N10,000 / N7,000 / N5,000 bonus" },
+  { at: "December", reward: "+N1,500 on every approved task" },
+]
 
 /**
  * Ladder steps with their rules and badge styles.

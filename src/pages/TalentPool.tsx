@@ -128,6 +128,11 @@ const TalentPool = () => {
               <Link to="/hire"><Button size="lg">Send a hiring brief</Button></Link>
               <Link to="/talent/profile"><Button size="lg" variant="outline">Add my profile</Button></Link>
             </div>
+            <p className="mt-4 text-sm">
+              <Link to="/careers#leaderboard" className="font-medium text-link hover:underline">
+                See the Talent leaderboard: who is working and getting paid
+              </Link>
+            </p>
           </div>
         </section>
 

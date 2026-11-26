@@ -191,6 +191,11 @@ const TalentDashboard = () => {
                 {profile ? `Welcome, ${profile.full_name.split(" ")[0]}` : "Your talent dashboard"}
               </h1>
               <p className="mt-1 text-muted-foreground">Your matches, applications and availability in one place.</p>
+              <p className="mt-1 text-sm">
+                <Link to="/careers#leaderboard" className="font-medium text-link hover:underline">
+                  Climb the Talent leaderboard and unlock milestone rewards
+                </Link>
+              </p>
               {profile?.faculty_id && (
                 <p className="mt-2 text-sm">
                   Faculty ID: <span className="font-mono font-medium">{profile.faculty_id}</span>

@@ -8,18 +8,47 @@ function sameKey(a: string, b: string) {
   return diff === 0;
 }
 
-// Called by the Google Apps Script in the Finance Master with the
-// "talent-payouts-sync" secret from cron_secrets. Body: { rows: SheetPayoutRow[] }.
+/**
+ * Google identity check: the Apps Script in the Finance Master sends
+ * ScriptApp.getIdentityToken() as a Bearer token. We verify it with Google and only
+ * accept it when the Google email is verified and belongs to a site admin.
+ * No shared secret has to be copied anywhere.
+ */
+async function googleAdminAllowed(token: string) {
+  const res = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(token)}`);
+  if (!res.ok) return false;
+  const info = (await res.json()) as { email?: string; email_verified?: string | boolean; iss?: string; exp?: string };
+  const verified = info.email_verified === true || info.email_verified === "true";
+  const issuerOk = info.iss === "https://accounts.google.com" || info.iss === "accounts.google.com";
+  if (!info.email || !verified || !issuerOk || Number(info.exp ?? 0) * 1000 < Date.now()) return false;
+  const email = info.email.toLowerCase();
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data: admins } = await supabaseAdmin.from("user_roles").select("user_id").eq("role", "admin");
+  for (const a of admins ?? []) {
+    const { data } = await supabaseAdmin.auth.admin.getUserById(a.user_id);
+    if (data.user?.email?.toLowerCase() === email) return true;
+  }
+  return false;
+}
+
+// Called by the Google Apps Script in the Finance Master, either with a Google
+// identity token (preferred) or the "talent-payouts-sync" secret from cron_secrets.
+// Body: { rows: SheetPayoutRow[] }.
 export const Route = createFileRoute("/api/talent-payouts-sync")({
   server: {
     handlers: {
       POST: async ({ request }) => {
         const given = request.headers.get("x-sync-secret") ?? "";
-        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-        const { data } = await supabaseAdmin.from("cron_secrets").select("secret").eq("job", "talent-payouts-sync").maybeSingle();
-        if (!given || !data?.secret || !sameKey(given, data.secret)) {
-          return Response.json({ error: "Not allowed" }, { status: 401 });
+        const bearer = (request.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
+        let allowed = false;
+        if (given) {
+          const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+          const { data } = await supabaseAdmin.from("cron_secrets").select("secret").eq("job", "talent-payouts-sync").maybeSingle();
+          allowed = !!data?.secret && sameKey(given, data.secret);
+        } else if (bearer) {
+          allowed = await googleAdminAllowed(bearer).catch(() => false);
         }
+        if (!allowed) return Response.json({ error: "Not allowed" }, { status: 401 });
         let body: { rows?: unknown };
         try {
           body = await request.json();

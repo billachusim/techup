@@ -46,7 +46,7 @@ export default defineTool({
       matched: found.length,
       returned: sideHustles.length,
       payment: "Paid weekly, every Friday, for every task a Tech Faculty manager approves.",
-      howToApply: `Open the side hustle's applyUrl and tap Apply (free; first-timers build a talent profile once), then do a short free entry task.`,
+      howToApply: `Open the side hustle's applyUrl and tap Apply (free; first-timers build a talent profile once), then you get your first paid tasks by Slack DM the same day.`,
       sideHustles,
     };
     return { content: [{ type: "text", text: JSON.stringify(result, null, 2) }], structuredContent: result };

@@ -213,7 +213,7 @@ const selectionStepsText = (role: { selection_process?: string | null; interview
   if (p === "assessment") return "Shortlisted talent will be emailed a short assessment link. Selected talent then join the project's private Slack channel, where tasks are given in DMs.";
   if (p === "interview") return `Shortlisted talent will be emailed a link to book an interview (${via}). Selected talent then join the project's private Slack channel, where tasks are given in DMs.`;
   if (p === "assessment_interview") return `Shortlisted talent will be emailed an assessment link, then a link to book an interview (${via}). Selected talent then join the project's private Slack channel, where tasks are given in DMs.`;
-  return "Everyone who applies joins the Tech Faculty Slack. Matched talent do a short free entry task, then join the project's private Slack channel, where paid tasks are given in DMs.";
+  return "No assessment or interview: everyone who applies joins the Tech Faculty Slack. You'll get your first paid tasks by Slack DM the same day.";
 };
 
 export const MATCH_STATUS_LABEL: Record<string, string> = {

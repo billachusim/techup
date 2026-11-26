@@ -338,8 +338,8 @@ const TalentDashboard = () => {
                         )}
                         {MATCHED_STATUSES.includes(match.status) && match.status !== "trial" && !(match.status === "approved" && (match.talent_roles?.work_trial_works ?? 0) > 0) && (
                           <p className="mt-3 text-xs text-muted-foreground">
-                            Next step is a short assessment or interview on WhatsApp. If you do not hear back within two days,
-                            reach out to the project manager yourself.
+                            You'll get your first paid tasks by Slack DM the same day. If you have not heard from us by the end of
+                            the day, reach out to the project manager yourself.
                           </p>
                         )}
                         <div className="mt-4 flex flex-wrap gap-2">

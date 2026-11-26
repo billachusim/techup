@@ -75,7 +75,7 @@ export async function syncMatchSlack(matchId: string): Promise<{ ok: boolean; no
           await postChannelMessage(
             role.slack_channel_id,
             match.status === "approved" || match.status === "trial"
-              ? `Welcome <@${slackUserId}> to *${role?.title ?? "this project"}*. Your free entry task and any paid tasks will come to you by DM.`
+              ? `Welcome <@${slackUserId}> to *${role?.title ?? "this project"}*. Your first paid tasks will come to you by Slack DM the same day.`
               : `<@${slackUserId}> has been selected for *${role?.title ?? "this project"}*${role?.company ? ` (${role.company})` : ""}. Welcome aboard.`,
           );
         }

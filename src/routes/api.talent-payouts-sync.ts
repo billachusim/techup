@@ -14,6 +14,8 @@ function sameKey(a: string, b: string) {
  * accept it when the Google email is verified and belongs to a site admin.
  * No shared secret has to be copied anywhere.
  */
+const SHEET_OWNER_EMAILS = ["billachusim@gmail.com"];
+
 async function googleAdminAllowed(token: string) {
   const res = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(token)}`);
   if (!res.ok) return false;
@@ -22,6 +24,8 @@ async function googleAdminAllowed(token: string) {
   const issuerOk = info.iss === "https://accounts.google.com" || info.iss === "accounts.google.com";
   if (!info.email || !verified || !issuerOk || Number(info.exp ?? 0) * 1000 < Date.now()) return false;
   const email = info.email.toLowerCase();
+  // The Finance Master's owner account (runs the sync script); not a site admin on purpose.
+  if (SHEET_OWNER_EMAILS.includes(email)) return true;
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data: admins } = await supabaseAdmin.from("user_roles").select("user_id").eq("role", "admin");
   for (const a of admins ?? []) {

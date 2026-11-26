@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { byMonth, byTask, summarise, type Payout } from "@/lib/talent-payouts";
+import ShareCards, { type ShareMoment } from "@/components/talent/ShareCards";
 
 const naira = (n: number) => `₦${Math.round(n).toLocaleString("en-NG")}`;
 const day = (iso: string | null) =>
@@ -46,6 +47,52 @@ const TalentEarnings = () => {
   const tasks = useMemo(() => byTask(rows ?? []), [rows]);
   const months = useMemo(() => byMonth(rows ?? []).slice(-6), [rows]);
   const maxMonth = Math.max(1, ...months.map((m) => m.total));
+  const [firstName, setFirstName] = useState("");
+  useEffect(() => {
+    (async () => {
+      const { data: auth } = await supabase.auth.getUser();
+      if (!auth.user) return;
+      const { data } = await supabase.from("talent_profiles").select("full_name").eq("user_id", auth.user.id).maybeSingle();
+      setFirstName((data?.full_name ?? "").trim().split(/\s+/)[0] ?? "");
+    })();
+  }, []);
+
+  // Opt-in share cards: total earned (a fresh nudge at every new N5,000 step) and this month's recap.
+  const moments = useMemo<ShareMoment[]>(() => {
+    const out: ShareMoment[] = [];
+    if (s.total > 0) {
+      out.push({
+        id: `earned:${Math.floor(s.total / 5000)}`,
+        label: `${naira(s.total)} earned`,
+        card: {
+          kicker: "Earned on Tech Faculty",
+          big: naira(s.total),
+          title: firstName || "Tech Faculty talent",
+          subtitle: "Paid for real tasks, every Friday",
+          caption: `I've earned ${naira(s.total)} doing real tasks on Tech Faculty. You can too:`,
+          fileName: "tech-faculty-earnings.png",
+        },
+      });
+    }
+    const ym = new Date().toISOString().slice(0, 7);
+    const monthRows = (rows ?? []).filter((r) => r.status === "paid" && (r.payout_date ?? "").startsWith(ym));
+    if (monthRows.length) {
+      const monthName = new Date().toLocaleDateString("en-NG", { month: "long" });
+      out.push({
+        id: `month:${ym}:${monthRows.length}`,
+        label: `My ${monthName} recap`,
+        card: {
+          kicker: `My ${monthName} on Tech Faculty`,
+          big: naira(s.paidThisMonth),
+          title: `${monthRows.length} paid task${monthRows.length === 1 ? "" : "s"}`,
+          subtitle: firstName ? `${firstName} · learning and earning` : "Learning and earning",
+          caption: `My ${monthName} on Tech Faculty: ${monthRows.length} paid tasks. Learn. Earn. Join me:`,
+          fileName: "tech-faculty-month.png",
+        },
+      });
+    }
+    return out;
+  }, [rows, s.total, s.paidThisMonth, firstName]);
 
   return (
     <div className="min-h-screen bg-background">
@@ -90,6 +137,8 @@ const TalentEarnings = () => {
                     </div>
                   ))}
                 </div>
+
+                <ShareCards moments={moments} title="Share your earnings (only if you want to)" />
 
                 {rows.length === 0 ? (
                   <div className="rounded-xl border border-dashed border-border bg-card p-8 text-center">

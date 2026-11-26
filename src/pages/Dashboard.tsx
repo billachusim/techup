@@ -14,6 +14,7 @@ import { HandoutModal, type ClassPack } from "@/components/HandoutModal";
 import { CertificateCard } from "@/components/CertificateCard";
 import { StudentClassroom } from "@/components/student/StudentClassroom";
 import { ReferralCard } from "@/components/student/ReferralCard";
+import StudentNav, { STUDENT_TABS, isStudentTab, type StudentTab } from "@/components/student/StudentNav";
 import { BalanceDue } from "@/components/student/BalanceDue";
 import { LocationPrompt } from "@/components/student/LocationPrompt";
 import { isFreePlan } from "../../supabase/functions/_shared/enrollment-access.ts";
@@ -61,6 +62,22 @@ type ClassContent = {
 };
 
 const Dashboard = () => {
+  // Tabs live in the URL hash (#courses, #certificates...) so links and the back button work.
+  const [tab, setTabState] = useState<StudentTab>("home");
+  useEffect(() => {
+    const read = () => {
+      const h = window.location.hash.replace(/^#/, "");
+      setTabState(isStudentTab(h) ? h : "home");
+    };
+    read();
+    window.addEventListener("hashchange", read);
+    return () => window.removeEventListener("hashchange", read);
+  }, []);
+  const setTab = (t: StudentTab) => {
+    setTabState(t);
+    window.history.replaceState(null, "", t === "home" ? window.location.pathname : `#${t}`);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
   const [enrollmentData, setEnrollmentData] = useState<Tables<"enrollments"> | null>(null);
   const [coursesData, setCoursesData] = useState<CourseEnrollment[]>([]);
   const [lecturesData, setLecturesData] = useState<Lecture[]>([]);
@@ -404,8 +421,8 @@ const Dashboard = () => {
           <div className="container mx-auto max-w-2xl py-24 px-4 text-center space-y-6">
             <h1 className="text-3xl font-bold">Student Dashboard</h1>
             <p className="text-muted-foreground">Please log in to access your dashboard.</p>
-            <Link to="/#get-started">
-              <Button size="lg">Go to Login</Button>
+            <Link to="/login?next=/dashboard">
+              <Button size="lg">Sign in</Button>
             </Link>
           </div>
         </main>
@@ -418,81 +435,29 @@ const Dashboard = () => {
     <div className="min-h-screen bg-background">
       <Header />
       <main className="pt-20">
-        <section className="py-16 px-4">
-          <div className="container mx-auto max-w-6xl space-y-6">
+        <StudentNav tab={tab} onSelect={setTab} />
+        <section className="py-8 px-4 md:py-10">
+          <div className="container mx-auto max-w-5xl space-y-6">
             {/* Header with Sign Out */}
-            <div className="flex justify-between items-center">
-              <div>
-                <h1 className="text-3xl md:text-4xl font-bold mb-2">
-                  Welcome Back, {userData?.name}!
+            <div className="flex justify-between items-start gap-3">
+              <div className="min-w-0">
+                <h1 className="text-2xl md:text-3xl font-bold mb-1">
+                  {tab === "home" ? `Welcome back, ${userData?.name ?? ""}` : STUDENT_TABS.find((t) => t.id === tab)?.label}
                 </h1>
                 <p className="text-muted-foreground">
                   Your Faculty ID: <span className="font-mono font-semibold text-foreground">{userData?.faculty_id}</span>
                 </p>
               </div>
-              <Button variant="outline" onClick={handleSignOut}>
-                <LogOut className="mr-2" size={18} />
-                Sign Out
+              <Button variant="ghost" size="sm" onClick={handleSignOut} className="shrink-0">
+                <LogOut className="mr-2" size={16} />
+                Sign out
               </Button>
             </div>
+            {tab === "home" && (
+              <>
             <LocationPrompt />
 
-            <div className="grid md:grid-cols-2 gap-6">
-              {/* Profile Certificate Card */}
-              <Card className="bg-gradient-to-br from-card via-background to-card border-2 border-primary/20 shadow-xl">
-                <CardContent className="p-8 space-y-6 relative overflow-hidden">
-                  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.03] pointer-events-none">
-                    <BadgeCheck size={300} className="text-primary" />
-                  </div>
-                  <div className="absolute top-0 left-0 w-20 h-20 border-t-4 border-l-4 border-primary/30 rounded-tl-lg" />
-                  <div className="absolute top-0 right-0 w-20 h-20 border-t-4 border-r-4 border-primary/30 rounded-tr-lg" />
-                  <div className="absolute bottom-0 left-0 w-20 h-20 border-b-4 border-l-4 border-primary/30 rounded-bl-lg" />
-                  <div className="absolute bottom-0 right-0 w-20 h-20 border-b-4 border-r-4 border-primary/30 rounded-br-lg" />
-                  <div className="flex justify-center pt-4">
-                    <img src={techFacultyLogo} alt="Tech Faculty" className="h-16 w-auto object-contain" />
-                  </div>
-                  <div className="text-center space-y-2">
-                    <h3 className="text-2xl font-bold bg-gradient-to-r from-primary via-[hsl(170,100%,47%)] to-[hsl(180,100%,45%)] bg-clip-text text-transparent">Student Profile</h3>
-                    <p className="text-xs text-muted-foreground uppercase tracking-widest">Tech Faculty NG</p>
-                  </div>
-                  <div className="space-y-4 py-4">
-                    <div className="text-center border-b border-border/50 pb-2">
-                      <p className="text-2xl font-bold text-foreground">{userData?.name}</p>
-                      <p className="text-sm text-muted-foreground mt-1">Student Name</p>
-                    </div>
-                    <div className="grid grid-cols-2 gap-4 text-center">
-                      <div className="border-r border-border/50">
-                        <p className="font-mono text-sm font-semibold text-primary">{userData?.faculty_id}</p>
-                        <p className="text-xs text-muted-foreground mt-1">Faculty ID</p>
-                      </div>
-                      <div>
-                        <Badge variant={enrollmentData?.plan_name === "Developer Pro" ? "default" : "secondary"} className="text-xs">
-                          {!enrollmentData?.plan_name || ["Bootcamp Starter", "Free Bootcamp"].includes(enrollmentData.plan_name) ? "Free AI Course" : enrollmentData.plan_name}
-                        </Badge>
-                        <p className="text-xs text-muted-foreground mt-1">Plan</p>
-                        {enrollmentData?.status === "pending" && !isFreePlan(enrollmentData.plan_name) && (
-                          <p className="text-xs font-medium text-amber-600 mt-1">Awaiting payment</p>
-                        )}
-                      </div>
-                    </div>
-                    <div className="text-center border-t border-border/50 pt-4 space-y-2">
-                      <div>
-                        <p className="text-xs text-muted-foreground">Department</p>
-                        <p className="font-medium text-sm">{userData?.department || "Not assigned"}</p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="border-t border-border/50 pt-4">
-                    <p className="text-xs text-center text-muted-foreground mb-3 uppercase tracking-wide">In Partnership With</p>
-                    <div className="flex justify-center items-center gap-4 flex-wrap">
-                      <img src={googleLogo} alt="Google" className="h-8 w-auto object-contain opacity-70 hover:opacity-100 transition-opacity" />
-                      <img src={microsoftLogo} alt="Microsoft" className="h-8 w-auto object-contain opacity-70 hover:opacity-100 transition-opacity" />
-                      <img src={fmstiLogo} alt="Federal Ministry of Science Technology and Innovation" className="h-10 w-auto object-contain opacity-70 hover:opacity-100 transition-opacity" />
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-
+            <div className="grid gap-6 md:grid-cols-2 md:[&>*:only-child]:col-span-2">
               {enrollmentData && <BalanceDue enrollment={enrollmentData} />}
 
               {/* Next Lecture Card */}
@@ -579,6 +544,12 @@ const Dashboard = () => {
 
 
 
+
+              </>
+            )}
+
+            {tab === "courses" && (
+              <>
             {/* Courses and Progress */}
             <Card>
               <CardContent className="p-6 space-y-4">
@@ -679,8 +650,13 @@ const Dashboard = () => {
               </CardContent>
             </Card>
 
+              </>
+            )}
+
+            {tab === "certificates" && (
+              <>
             {/* Certificates */}
-            {certificates.length > 0 && (
+            {certificates.length > 0 ? (
               <Card>
                 <CardContent className="p-6">
                   <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
@@ -693,9 +669,75 @@ const Dashboard = () => {
                   </div>
                 </CardContent>
               </Card>
+            ) : (
+              <Card>
+                <CardContent className="p-8 text-center text-muted-foreground">
+                  <BadgeCheck className="mx-auto mb-2 opacity-50" size={32} />
+                  <p>Your certificates appear here when you finish a course.</p>
+                </CardContent>
+              </Card>
+            )}
+              </>
             )}
 
-            <ReferralCard />
+            {tab === "invite" && <ReferralCard />}
+
+            {tab === "profile" && (
+              <div className="grid gap-6 md:grid-cols-2">
+              {/* Profile Certificate Card */}
+              <Card className="bg-gradient-to-br from-card via-background to-card border-2 border-primary/20 shadow-xl">
+                <CardContent className="p-8 space-y-6 relative overflow-hidden">
+                  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.03] pointer-events-none">
+                    <BadgeCheck size={300} className="text-primary" />
+                  </div>
+                  <div className="absolute top-0 left-0 w-20 h-20 border-t-4 border-l-4 border-primary/30 rounded-tl-lg" />
+                  <div className="absolute top-0 right-0 w-20 h-20 border-t-4 border-r-4 border-primary/30 rounded-tr-lg" />
+                  <div className="absolute bottom-0 left-0 w-20 h-20 border-b-4 border-l-4 border-primary/30 rounded-bl-lg" />
+                  <div className="absolute bottom-0 right-0 w-20 h-20 border-b-4 border-r-4 border-primary/30 rounded-br-lg" />
+                  <div className="flex justify-center pt-4">
+                    <img src={techFacultyLogo} alt="Tech Faculty" className="h-16 w-auto object-contain" />
+                  </div>
+                  <div className="text-center space-y-2">
+                    <h3 className="text-2xl font-bold bg-gradient-to-r from-primary via-[hsl(170,100%,47%)] to-[hsl(180,100%,45%)] bg-clip-text text-transparent">Student Profile</h3>
+                    <p className="text-xs text-muted-foreground uppercase tracking-widest">Tech Faculty NG</p>
+                  </div>
+                  <div className="space-y-4 py-4">
+                    <div className="text-center border-b border-border/50 pb-2">
+                      <p className="text-2xl font-bold text-foreground">{userData?.name}</p>
+                      <p className="text-sm text-muted-foreground mt-1">Student Name</p>
+                    </div>
+                    <div className="grid grid-cols-2 gap-4 text-center">
+                      <div className="border-r border-border/50">
+                        <p className="font-mono text-sm font-semibold text-primary">{userData?.faculty_id}</p>
+                        <p className="text-xs text-muted-foreground mt-1">Faculty ID</p>
+                      </div>
+                      <div>
+                        <Badge variant={enrollmentData?.plan_name === "Developer Pro" ? "default" : "secondary"} className="text-xs">
+                          {!enrollmentData?.plan_name || ["Bootcamp Starter", "Free Bootcamp"].includes(enrollmentData.plan_name) ? "Free AI Course" : enrollmentData.plan_name}
+                        </Badge>
+                        <p className="text-xs text-muted-foreground mt-1">Plan</p>
+                        {enrollmentData?.status === "pending" && !isFreePlan(enrollmentData.plan_name) && (
+                          <p className="text-xs font-medium text-amber-600 mt-1">Awaiting payment</p>
+                        )}
+                      </div>
+                    </div>
+                    <div className="text-center border-t border-border/50 pt-4 space-y-2">
+                      <div>
+                        <p className="text-xs text-muted-foreground">Department</p>
+                        <p className="font-medium text-sm">{userData?.department || "Not assigned"}</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="border-t border-border/50 pt-4">
+                    <p className="text-xs text-center text-muted-foreground mb-3 uppercase tracking-wide">In Partnership With</p>
+                    <div className="flex justify-center items-center gap-4 flex-wrap">
+                      <img src={googleLogo} alt="Google" className="h-8 w-auto object-contain opacity-70 hover:opacity-100 transition-opacity" />
+                      <img src={microsoftLogo} alt="Microsoft" className="h-8 w-auto object-contain opacity-70 hover:opacity-100 transition-opacity" />
+                      <img src={fmstiLogo} alt="Federal Ministry of Science Technology and Innovation" className="h-10 w-auto object-contain opacity-70 hover:opacity-100 transition-opacity" />
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
 
             {/* Quick Actions */}
             <Card>
@@ -721,6 +763,8 @@ const Dashboard = () => {
                 </div>
               </CardContent>
             </Card>
+              </div>
+            )}
           </div>
         </section>
       </main>

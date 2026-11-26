@@ -2,7 +2,10 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
-// Google review link for the Nnewi Tech Faculty (Tech Hub) listing.
+import { reviewLinkFor } from "@/lib/review-location";
+
+// Fallback: the Nnewi Tech Faculty (Tech Hub) listing, where most past graduates trained.
+// Graduates are sent to their own city's centre when we know it (Bill, 26 Nov 2026).
 const REVIEW_URL = "https://search.google.com/local/writereview?placeid=ChIJ5ZxSzmi9QxAR23OzR7YbAkM";
 
 const Input = z.object({
@@ -40,11 +43,14 @@ export const requestGraduateReview = createServerFn({ method: "POST" })
     // A typed email wins; otherwise use the email on the student's profile.
     let email = data.email;
     let name = cert.student_name as string | null;
-    if (!email && cert.faculty_id) {
+    let reviewUrl = REVIEW_URL;
+    if (cert.faculty_id) {
       const { data: profile } = await supabaseAdmin
-        .from("profiles").select("name, email").eq("faculty_id", cert.faculty_id).maybeSingle();
-      email = profile?.email ?? undefined;
+        .from("profiles").select("id, name, email, location").eq("faculty_id", cert.faculty_id).maybeSingle();
+      if (!email) email = profile?.email ?? undefined;
       name = name || profile?.name || null;
+      const own = profile ? reviewLinkFor(profile.location, profile.id) : null;
+      if (own) reviewUrl = own.url;
     }
     if (!email) return { status: "no_email" };
     email = email.toLowerCase();
@@ -57,7 +63,7 @@ export const requestGraduateReview = createServerFn({ method: "POST" })
     try {
       const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
       const res = await sendTemplateEmail("graduate-review-request", email, {
-        templateData: { name, courseName: cert.course_name, reviewUrl: REVIEW_URL },
+        templateData: { name, courseName: cert.course_name, reviewUrl },
         idempotencyKey: `graduate-review-request-${email}`,
       });
       return res.sent ? { status: "sent", email } : { status: "suppressed", email };

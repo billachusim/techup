@@ -37,7 +37,9 @@ const emptyLog = { title: "", link_url: "", summary: "" };
  * Slack (WhatsApp as backup), not on this site (Bill, 2026-11-09).
  */
 const ProjectWorkspace = ({ roleId, roleTitle, company, profileId, mode = "selected", trialWorks = 1, trialDueAt, trialBrief }: Props) => {
-  const isTrial = mode === "trial";
+  // Bill, 26 Nov 2026: talent no longer submit work on the website. Tasks and
+  // submissions run on Slack DM, email, WhatsApp or Drive, and HR logs them.
+  const isTrial = false && mode === "trial";
   const [workspace, setWorkspace] = useState<Workspace | null>(null);
   const [logs, setLogs] = useState<TalentDeliverable[]>([]);
   const [loading, setLoading] = useState(true);
@@ -169,7 +171,7 @@ const ProjectWorkspace = ({ roleId, roleTitle, company, profileId, mode = "selec
 
       {!isTrial && (
         <p className="text-sm text-muted-foreground">
-          Your tasks, updates and check-ins happen on the project Slack channel, with WhatsApp as a backup.
+          Your tasks come by Slack DM. Submit your work there (a Google Drive link is fine), or reply by email or WhatsApp. HR logs it for you.
         </p>
       )}
 

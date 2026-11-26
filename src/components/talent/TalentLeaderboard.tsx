@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import { Crown, Medal, Trophy, Users, CheckCircle2, Wallet, Flame, Share2, Target, Star } from "lucide-react";
+import { Crown, Medal, Trophy, Users, CheckCircle2, Wallet, Flame, Target, Star } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { BADGES, badgesFor, filterBoard, findMe, nextMilestone, weeklyStreak, type Board } from "@/lib/leaderboard-game";
-import { shareRankImage } from "@/lib/share-rank-image";
+import ShareCards, { type ShareMoment } from "@/components/talent/ShareCards";
 import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import {
@@ -31,7 +31,6 @@ const TalentLeaderboard = () => {
   const [city, setCity] = useState("");
   const [track, setTrack] = useState<Track | "">("");
   const [myName, setMyName] = useState<string | null>(null);
-  const [sharing, setSharing] = useState(false);
 
   const cities = useMemo(() => [...new Set(ranked.map((e) => e.city).filter(Boolean) as string[])].sort(), [ranked]);
   const tracks = useMemo(() => [...new Set(ranked.map((e) => e.track))].sort() as Track[], [ranked]);
@@ -51,6 +50,48 @@ const TalentLeaderboard = () => {
     })();
   }, []);
   const me = myName !== null ? findMe(ranked, myName) : null;
+  const myMoments: ShareMoment[] = me
+    ? [
+        {
+          id: `rank:${LEADERBOARD_UPDATED}:${me.rank}`,
+          label: `You're #${me.rank} this week`,
+          card: {
+            kicker: "Tech Faculty Talent Leaderboard",
+            big: `#${me.rank}`,
+            title: me.entry.firstName,
+            subtitle: `${me.entry.tasks} task${me.entry.tasks === 1 ? "" : "s"} done · ${me.entry.step}`,
+            caption: `I'm #${me.rank} on the Tech Faculty Talent Leaderboard. I get paid for real tasks. Join me:`,
+            fileName: "tech-faculty-rank.png",
+          },
+        },
+        ...badgesOf(me.entry).map((b) => ({
+          id: `badge:${b.id}`,
+          label: `${b.label} badge`,
+          card: {
+            kicker: "New badge on Tech Faculty",
+            big: b.emoji,
+            title: b.label,
+            subtitle: `${me.entry.firstName} · ${b.hint}`,
+            caption: `I just earned the "${b.label}" badge on Tech Faculty. Real tasks, real pay. Join me:`,
+            fileName: `tech-faculty-badge-${b.id}.png`,
+          },
+        })),
+        ...(streakOf(me.entry) >= 2
+          ? [{
+              id: `streak:${streakOf(me.entry)}`,
+              label: `${streakOf(me.entry)}-week streak`,
+              card: {
+                kicker: "Tech Faculty Talent",
+                big: `🔥${streakOf(me.entry)}`,
+                title: `${streakOf(me.entry)} weeks in a row`,
+                subtitle: `${me.entry.firstName} keeps delivering every week`,
+                caption: `${streakOf(me.entry)} weeks in a row of paid tasks on Tech Faculty. Join me:`,
+                fileName: "tech-faculty-streak.png",
+              },
+            }]
+          : []),
+      ]
+    : [];
 
   // Kept for any in-page #leaderboard anchors.
   useEffect(() => {
@@ -116,17 +157,9 @@ const TalentLeaderboard = () => {
                     })()}
                   </p>
                 </div>
-                <Button
-                  size="sm"
-                  disabled={sharing}
-                  onClick={async () => {
-                    setSharing(true);
-                    await shareRankImage({ firstName: me.entry.firstName, rank: me.rank, tasks: me.entry.tasks, step: me.entry.step });
-                    setSharing(false);
-                  }}
-                >
-                  <Share2 className="mr-1.5" size={14} /> Share my rank
-                </Button>
+                <div className="w-full">
+                  <ShareCards moments={myMoments} title="Your share cards" />
+                </div>
               </div>
             ) : (
               <p className="text-sm">

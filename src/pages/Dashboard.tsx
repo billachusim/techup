@@ -781,7 +781,8 @@ const Dashboard = () => {
         scheduledAt={viewIsCurrent ? nextLecture?.scheduled_at : null}
         onSubmitTask={() => {
           setHandoutModalOpen(false);
-          setTimeout(() => document.getElementById("work-link")?.scrollIntoView({ behavior: "smooth", block: "center" }), 200);
+          if (tab !== "home") setTab("home");
+          setTimeout(() => document.getElementById("work-link")?.scrollIntoView({ behavior: "smooth", block: "center" }), 400);
         }}
       />
     </div>

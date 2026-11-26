@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { Link } from "@/lib/router-compat";
+import { useEffect, useMemo, useState } from "react";
+import { Link, useNavigate } from "@/lib/router-compat";
 import { useQuery } from "@tanstack/react-query";
 import { BriefcaseBusiness, Search, Sparkles, UserRoundSearch } from "lucide-react";
 import Header from "@/components/Header";
@@ -8,7 +8,7 @@ import PlatformPartners from "@/components/jobs/PlatformPartners";
 import RoleCard from "@/components/talent/RoleCard";
 import TalentNav from "@/components/talent/TalentNav";
 import HiringRequestForm from "@/components/talent/HiringRequestForm";
-import TalentLeaderboard from "@/components/talent/TalentLeaderboard";
+import { Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -22,6 +22,11 @@ const steps = [
 ];
 
 const Careers = () => {
+  // Old shared links (/careers#leaderboard) now open the leaderboard page.
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.location.hash === "#leaderboard") navigate("/leaderboard", { replace: true });
+  }, [navigate]);
   const { isLoggedIn, facultyId, userData } = useUser();
   const [search, setSearch] = useState("");
   const [type, setType] = useState("all");
@@ -117,7 +122,23 @@ const Careers = () => {
           </div>
         </section>
 
-        <TalentLeaderboard />
+        <section className="px-4 pt-4">
+          <div className="container mx-auto max-w-6xl">
+            <Link
+              to="/leaderboard"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/30 bg-primary/10 p-5 transition-colors hover:bg-primary/15"
+            >
+              <span className="flex items-center gap-3">
+                <Trophy className="text-primary" size={28} />
+                <span>
+                  <span className="block font-semibold">Talent leaderboard</span>
+                  <span className="block text-sm text-muted-foreground">See who is working and getting paid, the ladder and this month's rewards.</span>
+                </span>
+              </span>
+              <span className="text-sm font-medium text-link">Open the leaderboard</span>
+            </Link>
+          </div>
+        </section>
 
         <section className="px-4 py-16" aria-labelledby="open-roles-heading">
           <div className="container mx-auto max-w-6xl">

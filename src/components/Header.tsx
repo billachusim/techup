@@ -37,7 +37,7 @@ const navGroups = [
       { label: "Jobs and open roles", description: "Remote, hybrid and on-site work", href: "/careers" },
       { label: "Earning dashboard", description: "Your tasks, matches and projects", href: "/talent/dashboard" },
       { label: "My earnings", href: "/talent/earnings" },
-      { label: "Leaderboard", href: "/careers#leaderboard" },
+      { label: "Leaderboard", href: "/leaderboard" },
     ],
   },
   {

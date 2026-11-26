@@ -1,5 +1,5 @@
 /**
- * Public Talent leaderboard (Bill, 26 Nov 2026), shown on /careers#leaderboard.
+ * Public Talent leaderboard (Bill, 26 Nov 2026), shown on /leaderboard.
  *
  * Source of truth is the Finance Master "Tasker leaderboard" tab, NOT the
  * website database (Lovable doesn't hold payment data). The SEO desk refreshes

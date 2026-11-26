@@ -97,7 +97,8 @@ const TalentLeaderboard = () => {
         )}
 
         <div className="rounded-xl border border-border bg-background p-4">
-          <p className="mb-2 text-sm font-semibold">The Talent Ladder</p>
+          <p className="text-sm font-semibold">The Talent Ladder: how you progress and get paid</p>
+          <p className="mb-3 text-xs text-muted-foreground">Everyone starts at Trial. Deliver well, earn and bring in sales, and you move up a step.</p>
           <ol className="grid gap-2 text-xs sm:grid-cols-5">
             {LADDER.map((l) => (
               <li key={l.step} className="space-y-1">
@@ -112,7 +113,8 @@ const TalentLeaderboard = () => {
         </div>
 
         <div className="rounded-xl border border-border bg-background p-4">
-          <p className="mb-2 text-sm font-semibold">Milestone rewards</p>
+          <p className="text-sm font-semibold">Milestone rewards</p>
+          <p className="mb-2 text-xs text-muted-foreground">Bonuses are paid on top of your weekly task pay.</p>
           <ul className="grid gap-2 text-sm sm:grid-cols-5">
             {MILESTONES.map((m) => (
               <li key={m.at} className="rounded-lg bg-muted/40 p-2">

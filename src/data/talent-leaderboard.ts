@@ -60,11 +60,11 @@ export const MILESTONES: { at: string; reward: string }[] = [
  * Ladder steps with their rules and badge styles.
  */
 export const LADDER: { step: LadderStep; rule: string; className: string }[] = [
-  { step: "Trial", rule: "Paid trial, up to N5k a week, no contract", className: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40" },
-  { step: "Contractor", rule: "N20k paid + N10k revenue brought in", className: "bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/40" },
-  { step: "Pro", rule: "N200k paid + N100k revenue brought in", className: "bg-violet-500/15 text-violet-700 dark:text-violet-300 border-violet-500/40" },
-  { step: "Expert", rule: "N1M paid + N500k revenue brought in", className: "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/40" },
-  { step: "Specialist", rule: "N3M paid + N2M revenue brought in", className: "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-500/40" },
+  { step: "Trial", rule: "Start here: small paid tasks, up to N5k a week in total, no contract", className: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40" },
+  { step: "Contractor", rule: "After about a month and N20k earned (plus N10k revenue brought in): a contract, N5k to N10k per task, up to N20k a week", className: "bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/40" },
+  { step: "Pro", rule: "N200k earned + N100k revenue brought in", className: "bg-violet-500/15 text-violet-700 dark:text-violet-300 border-violet-500/40" },
+  { step: "Expert", rule: "N1M earned + N500k revenue brought in", className: "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/40" },
+  { step: "Specialist", rule: "N3M earned + N2M revenue brought in", className: "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-500/40" },
 ];
 
 export const ladderStyle = (step: LadderStep) => LADDER.find((l) => l.step === step)?.className ?? LADDER[0].className;

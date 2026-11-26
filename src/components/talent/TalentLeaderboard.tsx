@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Crown, Medal, Trophy, Users, CheckCircle2, Wallet, Flame, Target, Star } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { CHALLENGE_WINNERS, dailyChallenge, lagosDate, weeklyChallenge } from "@/lib/challenges";
+import { CHALLENGE_WINNERS, dailyChallenge, drawPosition, lagosDate, weeklyChallenge } from "@/lib/challenges";
 import { BADGES, badgesFor, filterBoard, findMe, nextMilestone, weeklyStreak, type Board } from "@/lib/leaderboard-game";
 import ShareCards, { type ShareMoment } from "@/components/talent/ShareCards";
 import { Link } from "@/lib/router-compat";
@@ -28,6 +28,8 @@ const podiumIcon = [Crown, Trophy, Medal];
 const TalentLeaderboard = () => {
   const ranked = rankedLeaderboard();
   const today = lagosDate();
+  const [drawDate, setDrawDate] = useState(today);
+  const [drawCount, setDrawCount] = useState("");
   const [board, setBoard] = useState<Board>("month");
   const [city, setCity] = useState("");
   const [track, setTrack] = useState<Track | "">("");
@@ -155,6 +157,35 @@ const TalentLeaderboard = () => {
             </li>
             <li>Only approved, real work counts. One prize per person per day. Bonuses are paid with your weekly task pay.</li>
           </ul>
+          <div className="mt-3 flex flex-wrap items-end gap-2 rounded-lg bg-muted/40 p-3">
+            <label className="text-xs">
+              Date
+              <input
+                type="date"
+                value={drawDate}
+                onChange={(ev) => setDrawDate(ev.target.value)}
+                className="mt-0.5 block h-9 rounded-md border border-border bg-background px-2 text-sm"
+              />
+            </label>
+            <label className="text-xs">
+              Number of entries
+              <input
+                type="number"
+                min={1}
+                inputMode="numeric"
+                value={drawCount}
+                onChange={(ev) => setDrawCount(ev.target.value)}
+                className="mt-0.5 block h-9 w-28 rounded-md border border-border bg-background px-2 text-sm"
+              />
+            </label>
+            <p className="pb-2 text-sm">
+              {Number(drawCount) > 0 ? (
+                <>Winning entry: <strong>#{drawPosition(drawDate, Math.floor(Number(drawCount)))}</strong></>
+              ) : (
+                <span className="text-muted-foreground">Check any draw yourself</span>
+              )}
+            </p>
+          </div>
         </details>
         {CHALLENGE_WINNERS.length > 0 && (
           <div className="rounded-xl border border-border bg-background p-4">

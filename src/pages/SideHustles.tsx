@@ -87,7 +87,7 @@ const HustleDetail = ({ slug }: { slug: string }) => {
           manager checks it, and you are paid for every approved task. Take as
           tasks around school, work or business. You start on small paid
           trial tasks (up to {naira(5_000)} a week) and move up to{" "}
-          <Link to="/careers#leaderboard" className="text-link hover:underline">Contractor</Link>{" "}
+          <Link to="/leaderboard" className="text-link hover:underline">Contractor</Link>{" "}
           pay of {naira(pay)} per task as you deliver.
         </p>
         <div>

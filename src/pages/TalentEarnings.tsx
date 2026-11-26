@@ -61,7 +61,7 @@ const TalentEarnings = () => {
                   Total earned to date <strong className="text-foreground">{naira(s.total)}</strong>
                 </p>
               </div>
-              <Link to="/careers#leaderboard" className="text-sm font-medium text-link hover:underline">
+              <Link to="/leaderboard" className="text-sm font-medium text-link hover:underline">
                 See the Talent leaderboard
               </Link>
             </div>

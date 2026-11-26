@@ -21,7 +21,7 @@ const podiumIcon = [Crown, Trophy, Medal];
 const TalentLeaderboard = () => {
   const ranked = rankedLeaderboard();
 
-  // Links from the talent menu, directory, dashboard and footer land on /careers#leaderboard.
+  // Kept for any in-page #leaderboard anchors.
   useEffect(() => {
     if (typeof window === "undefined" || window.location.hash !== "#leaderboard") return;
     const t = window.setTimeout(() => document.getElementById("leaderboard")?.scrollIntoView({ behavior: "smooth" }), 300);

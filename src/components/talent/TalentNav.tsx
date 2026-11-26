@@ -13,7 +13,7 @@ const isActive = (pathname: string, rawHash: string, to: string) => {
   const [path, frag] = to.split("#");
   const clean = path.split("?")[0];
   if (frag) return pathname === clean && hash === frag;
-  return pathname === clean && !(clean === "/careers" && hash === "leaderboard");
+  return pathname === clean;
 };
 
 /**
@@ -32,7 +32,7 @@ const TalentNav = () => {
     { to: "/careers", label: "Explore", icon: Compass },
     { to: "/talent/dashboard", label: "Home", icon: Home },
     { to: "/talent/earnings", label: "Earnings", icon: Wallet },
-    { to: "/careers#leaderboard", label: "Leaderboard", icon: Trophy },
+    { to: "/leaderboard", label: "Leaderboard", icon: Trophy },
     { to: "/talent/profile", label: "Profile", icon: User },
   ];
   const secondary: NavItem[] = [
@@ -53,7 +53,7 @@ const TalentNav = () => {
     const items = [
       { to: "/careers", label: "Open roles" },
       { to: "/talent/pool", label: "Talent directory" },
-      { to: "/careers#leaderboard", label: "Leaderboard" },
+      { to: "/leaderboard", label: "Leaderboard" },
       { to: "/hire", label: "Hire talent" },
       { to: "/login?next=/talent/profile", label: "Join as talent" },
     ];

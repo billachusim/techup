@@ -1,0 +1,180 @@
+import { useEffect, useMemo, useState } from "react";
+import { Link } from "@/lib/router-compat";
+import { CalendarClock, CheckCircle2, Clock3, Loader2, Wallet } from "lucide-react";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import TalentNav from "@/components/talent/TalentNav";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { supabase } from "@/integrations/supabase/client";
+import { byMonth, byTask, summarise, type Payout } from "@/lib/talent-payouts";
+
+const naira = (n: number) => `₦${Math.round(n).toLocaleString("en-NG")}`;
+const day = (iso: string | null) =>
+  iso ? new Date(`${iso}T12:00:00`).toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" }) : "—";
+const monthLabel = (ym: string) => new Date(`${ym}-15T12:00:00`).toLocaleDateString("en-NG", { month: "short" });
+
+const STATUS: Record<string, { label: string; className: string }> = {
+  paid: { label: "Paid", className: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40" },
+  approved: { label: "Approved · paid Friday", className: "bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/40" },
+  pending: { label: "In review", className: "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/40" },
+};
+const KIND: Record<string, string> = { task: "Task", bonus: "Bonus", commission: "Commission", referral: "Referral", other: "Other" };
+
+/** /talent/earnings: what the signed-in talent earned, for which task, and its status. */
+const TalentEarnings = () => {
+  const [rows, setRows] = useState<Payout[] | null>(null);
+  const [signedIn, setSignedIn] = useState(true);
+
+  useEffect(() => {
+    (async () => {
+      const { data: auth } = await supabase.auth.getUser();
+      if (!auth.user) {
+        setSignedIn(false);
+        setRows([]);
+        return;
+      }
+      const { data } = await supabase
+        .from("talent_payouts")
+        .select("id, payout_date, task, kind, status, amount, currency")
+        .order("payout_date", { ascending: false, nullsFirst: true });
+      setRows((data ?? []) as Payout[]);
+    })();
+  }, []);
+
+  const s = useMemo(() => summarise(rows ?? []), [rows]);
+  const tasks = useMemo(() => byTask(rows ?? []), [rows]);
+  const months = useMemo(() => byMonth(rows ?? []).slice(-6), [rows]);
+  const maxMonth = Math.max(1, ...months.map((m) => m.total));
+
+  return (
+    <div className="min-h-screen bg-background">
+      <Header />
+      <main className="pt-20">
+        <TalentNav />
+        <section className="px-4 py-10">
+          <div className="container mx-auto max-w-5xl space-y-8">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <h1 className="text-2xl font-bold sm:text-3xl">Earnings</h1>
+                <p className={`mt-1 text-sm text-muted-foreground ${signedIn ? "" : "hidden"}`}>
+                  Total earned to date <strong className="text-foreground">{naira(s.total)}</strong>
+                </p>
+              </div>
+              <Link to="/careers#leaderboard" className="text-sm font-medium text-link hover:underline">
+                See the Talent leaderboard
+              </Link>
+            </div>
+
+            {rows === null && <Loader2 className="animate-spin" />}
+
+            {!signedIn && (
+              <div className="rounded-xl border border-border bg-card p-8 text-center">
+                <p className="font-medium">Sign in to see your earnings.</p>
+                <Button asChild className="mt-4"><Link to="/login?next=/talent/earnings">Sign in</Link></Button>
+              </div>
+            )}
+
+            {rows && signedIn && (
+              <>
+                <div className="grid gap-3 sm:grid-cols-3">
+                  {[
+                    { icon: CalendarClock, label: "Next payout (Friday)", value: naira(s.upcoming), note: "Approved, paid this Friday" },
+                    { icon: Clock3, label: "In review", value: naira(s.pending), note: "Waiting for HR to verify" },
+                    { icon: CheckCircle2, label: "Paid this month", value: naira(s.paidThisMonth), note: `${s.paidThisMonthCount} payout${s.paidThisMonthCount === 1 ? "" : "s"}` },
+                  ].map((c) => (
+                    <div key={c.label} className="rounded-xl border border-border bg-card p-4">
+                      <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><c.icon size={14} /> {c.label}</p>
+                      <p className="mt-1 text-2xl font-bold">{c.value}</p>
+                      <p className="text-xs text-muted-foreground">{c.note}</p>
+                    </div>
+                  ))}
+                </div>
+
+                {rows.length === 0 ? (
+                  <div className="rounded-xl border border-dashed border-border bg-card p-8 text-center">
+                    <Wallet className="mx-auto mb-2 text-link" />
+                    <p className="font-medium">No earnings yet</p>
+                    <p className="mt-1 text-sm text-muted-foreground">Take your first paid task and it will show here once HR verifies it.</p>
+                    <Button asChild className="mt-4"><Link to="/side-hustles">Find a task</Link></Button>
+                  </div>
+                ) : (
+                  <>
+                    {months.length > 0 && (
+                      <div className="rounded-xl border border-border bg-card p-4">
+                        <p className="mb-3 text-sm font-semibold">Paid over time</p>
+                        <div className="flex h-40 items-end gap-2 sm:gap-4">
+                          {months.map((m) => (
+                            <div key={m.month} className="flex flex-1 flex-col items-center gap-1">
+                              <span className="text-[10px] text-muted-foreground sm:text-xs">{naira(m.total)}</span>
+                              <div className="w-full rounded-t-md bg-primary/80" style={{ height: `${Math.max(6, (m.total / maxMonth) * 110)}px` }} />
+                              <span className="text-xs text-muted-foreground">{monthLabel(m.month)}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {tasks.length > 0 && (
+                      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                        {tasks.slice(0, 6).map((t) => (
+                          <div key={t.task} className="rounded-xl border border-border bg-card p-4">
+                            <p className="truncate text-sm font-medium">{t.task}</p>
+                            <p className="mt-1 text-xl font-bold">{naira(t.total)}</p>
+                            <p className="text-xs text-muted-foreground">Total earned</p>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Desktop table */}
+                    <div className="hidden overflow-hidden rounded-xl border border-border bg-card md:block">
+                      <table className="w-full text-sm">
+                        <thead className="bg-muted/40 text-left text-xs text-muted-foreground">
+                          <tr><th className="px-4 py-3">Date</th><th className="px-4 py-3">Task</th><th className="px-4 py-3">Type</th><th className="px-4 py-3">Status</th><th className="px-4 py-3 text-right">Amount</th></tr>
+                        </thead>
+                        <tbody className="divide-y divide-border">
+                          {rows.map((r) => (
+                            <tr key={r.id}>
+                              <td className="px-4 py-3 whitespace-nowrap">{day(r.payout_date)}</td>
+                              <td className="px-4 py-3">{r.task}</td>
+                              <td className="px-4 py-3 text-muted-foreground">{KIND[r.kind] ?? r.kind}</td>
+                              <td className="px-4 py-3"><Badge variant="outline" className={STATUS[r.status]?.className}>{STATUS[r.status]?.label ?? r.status}</Badge></td>
+                              <td className="px-4 py-3 text-right font-semibold">{naira(Number(r.amount))}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+
+                    {/* Mobile cards */}
+                    <div className="space-y-2 md:hidden">
+                      {rows.map((r) => (
+                        <div key={r.id} className="rounded-xl border border-border bg-card p-4">
+                          <div className="flex items-start justify-between gap-3">
+                            <div>
+                              <p className="text-sm font-medium">{r.task}</p>
+                              <p className="text-xs text-muted-foreground">{day(r.payout_date)} · {KIND[r.kind] ?? r.kind}</p>
+                            </div>
+                            <p className="font-semibold">{naira(Number(r.amount))}</p>
+                          </div>
+                          <Badge variant="outline" className={`mt-2 ${STATUS[r.status]?.className ?? ""}`}>{STATUS[r.status]?.label ?? r.status}</Badge>
+                        </div>
+                      ))}
+                    </div>
+                  </>
+                )}
+                <p className="text-xs text-muted-foreground">
+                  Updated from our payment records after each Wednesday verification. Payouts go out on Fridays. A question about a payment? Message HR on WhatsApp.
+                </p>
+              </>
+            )}
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </div>
+  );
+};
+
+export default TalentEarnings;

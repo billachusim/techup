@@ -87,6 +87,7 @@ import { Route as TagSplatRouteImport } from './routes/tag.$'
 import { Route as TalentIndexRouteImport } from './routes/talent.index'
 import { Route as TalentDashboardRouteImport } from './routes/talent.dashboard'
 import { Route as TalentEarningsRouteImport } from './routes/talent.earnings'
+import { Route as TalentLeaderboardRouteImport } from './routes/talent.leaderboard'
 import { Route as TalentProfileRouteImport } from './routes/talent.profile'
 import { Route as TalentReferralsRouteImport } from './routes/talent.referrals'
 import { Route as TeamBillAchusimRouteImport } from './routes/team.bill-achusim'
@@ -506,6 +507,11 @@ const TalentEarningsRoute = TalentEarningsRouteImport.update({
   path: '/talent/earnings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TalentLeaderboardRoute = TalentLeaderboardRouteImport.update({
+  id: '/talent/leaderboard',
+  path: '/talent/leaderboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TalentProfileRoute = TalentProfileRouteImport.update({
   id: '/talent/profile',
   path: '/talent/profile',
@@ -709,6 +715,7 @@ export interface FileRoutesByFullPath {
   '/tag/$': typeof TagSplatRoute
   '/talent/dashboard': typeof TalentDashboardRoute
   '/talent/earnings': typeof TalentEarningsRoute
+  '/talent/leaderboard': typeof TalentLeaderboardRoute
   '/talent/profile': typeof TalentProfileRoute
   '/talent/referrals': typeof TalentReferralsRoute
   '/team/bill-achusim': typeof TeamBillAchusimRoute
@@ -815,6 +822,7 @@ export interface FileRoutesByTo {
   '/tag/$': typeof TagSplatRoute
   '/talent/dashboard': typeof TalentDashboardRoute
   '/talent/earnings': typeof TalentEarningsRoute
+  '/talent/leaderboard': typeof TalentLeaderboardRoute
   '/talent/profile': typeof TalentProfileRoute
   '/talent/referrals': typeof TalentReferralsRoute
   '/team/bill-achusim': typeof TeamBillAchusimRoute
@@ -922,6 +930,7 @@ export interface FileRoutesById {
   '/tag/$': typeof TagSplatRoute
   '/talent/dashboard': typeof TalentDashboardRoute
   '/talent/earnings': typeof TalentEarningsRoute
+  '/talent/leaderboard': typeof TalentLeaderboardRoute
   '/talent/profile': typeof TalentProfileRoute
   '/talent/referrals': typeof TalentReferralsRoute
   '/team/bill-achusim': typeof TeamBillAchusimRoute
@@ -1030,6 +1039,7 @@ export interface FileRouteTypes {
     | '/tag/$'
     | '/talent/dashboard'
     | '/talent/earnings'
+    | '/talent/leaderboard'
     | '/talent/profile'
     | '/talent/referrals'
     | '/team/bill-achusim'
@@ -1136,6 +1146,7 @@ export interface FileRouteTypes {
     | '/tag/$'
     | '/talent/dashboard'
     | '/talent/earnings'
+    | '/talent/leaderboard'
     | '/talent/profile'
     | '/talent/referrals'
     | '/team/bill-achusim'
@@ -1242,6 +1253,7 @@ export interface FileRouteTypes {
     | '/tag/$'
     | '/talent/dashboard'
     | '/talent/earnings'
+    | '/talent/leaderboard'
     | '/talent/profile'
     | '/talent/referrals'
     | '/team/bill-achusim'
@@ -1348,6 +1360,7 @@ export interface RootRouteChildren {
   TagSplatRoute: typeof TagSplatRoute
   TalentDashboardRoute: typeof TalentDashboardRoute
   TalentEarningsRoute: typeof TalentEarningsRoute
+  TalentLeaderboardRoute: typeof TalentLeaderboardRoute
   TalentProfileRoute: typeof TalentProfileRoute
   TalentReferralsRoute: typeof TalentReferralsRoute
   TeamBillAchusimRoute: typeof TeamBillAchusimRoute
@@ -1932,6 +1945,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TalentEarningsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/talent/leaderboard': {
+      id: '/talent/leaderboard'
+      path: '/talent/leaderboard'
+      fullPath: '/talent/leaderboard'
+      preLoaderRoute: typeof TalentLeaderboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/talent/profile': {
       id: '/talent/profile'
       path: '/talent/profile'
@@ -2224,6 +2244,7 @@ const rootRouteChildren: RootRouteChildren = {
   TagSplatRoute: TagSplatRoute,
   TalentDashboardRoute: TalentDashboardRoute,
   TalentEarningsRoute: TalentEarningsRoute,
+  TalentLeaderboardRoute: TalentLeaderboardRoute,
   TalentProfileRoute: TalentProfileRoute,
   TalentReferralsRoute: TalentReferralsRoute,
   TeamBillAchusimRoute: TeamBillAchusimRoute,

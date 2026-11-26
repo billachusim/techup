@@ -25,7 +25,7 @@ const Careers = () => {
   // Old shared links (/careers#leaderboard) now open the leaderboard page.
   const navigate = useNavigate();
   useEffect(() => {
-    if (typeof window !== "undefined" && window.location.hash === "#leaderboard") navigate("/leaderboard", { replace: true });
+    if (typeof window !== "undefined" && window.location.hash === "#leaderboard") navigate("/talent/leaderboard", { replace: true });
   }, [navigate]);
   const { isLoggedIn, facultyId, userData } = useUser();
   const [search, setSearch] = useState("");
@@ -125,7 +125,7 @@ const Careers = () => {
         <section className="px-4 pt-4">
           <div className="container mx-auto max-w-6xl">
             <Link
-              to="/leaderboard"
+              to="/talent/leaderboard"
               className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/30 bg-primary/10 p-5 transition-colors hover:bg-primary/15"
             >
               <span className="flex items-center gap-3">

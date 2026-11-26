@@ -1,5 +1,5 @@
 /**
- * Public Talent leaderboard (Bill, 26 Nov 2026), shown on /leaderboard.
+ * Public Talent leaderboard (Bill, 26 Nov 2026), shown on /talent/leaderboard.
  *
  * Source of truth is the Finance Master "Tasker leaderboard" tab, NOT the
  * website database (Lovable doesn't hold payment data). The SEO desk refreshes
@@ -20,7 +20,15 @@ export type LeaderboardEntry = {
   tasks: number;
   /** ISO date of the last delivered task. */
   lastActive: string;
+  /** Approved tasks this month (LEADERBOARD_STATS.month). */
+  monthTasks: number;
+  /** Main kind of work, for the track boards. */
+  track: Track;
+  /** Monday (ISO date) of every week with at least one approved task. Drives the weekly streak. */
+  activeWeeks: string[];
 };
+
+export type Track = "Field sales" | "Video" | "Testing" | "Admin & VA" | "Recruiting" | "Posting" | "Other";
 
 export const LEADERBOARD_UPDATED = "2026-11-26";
 
@@ -33,14 +41,25 @@ export const LEADERBOARD_STATS = {
 };
 
 export const LEADERBOARD: LeaderboardEntry[] = [
-  { firstName: "Olisa", city: "Nnewi", step: "Trial", revenueRank: 0, tasks: 18, lastActive: "2026-11-16" },
-  { firstName: "Abdul-Ghaffur", city: "Kano", step: "Trial", revenueRank: 0, tasks: 1, lastActive: "2026-11-25" },
-  { firstName: "Josiah", step: "Trial", revenueRank: 0, tasks: 1, lastActive: "2026-11-24" },
-  { firstName: "Kiama", step: "Trial", revenueRank: 0, tasks: 1, lastActive: "2026-11-24" },
-  { firstName: "Irene", step: "Trial", revenueRank: 0, tasks: 1, lastActive: "2026-11-13" },
-  { firstName: "Christy", step: "Trial", revenueRank: 0, tasks: 1, lastActive: "2026-11-11" },
-  { firstName: "Jennifer", step: "Trial", revenueRank: 0, tasks: 1, lastActive: "2026-11-10" },
+  { firstName: "Olisa", city: "Nnewi", step: "Trial", revenueRank: 0, tasks: 18, monthTasks: 18, track: "Field sales", lastActive: "2026-11-16", activeWeeks: ["2026-11-02", "2026-11-16"] },
+  { firstName: "Abdul-Ghaffur", city: "Kano", step: "Trial", revenueRank: 0, tasks: 1, monthTasks: 1, track: "Admin & VA", lastActive: "2026-11-25", activeWeeks: ["2026-11-23"] },
+  { firstName: "Josiah", step: "Trial", revenueRank: 0, tasks: 1, monthTasks: 1, track: "Testing", lastActive: "2026-11-24", activeWeeks: ["2026-11-23"] },
+  { firstName: "Kiama", step: "Trial", revenueRank: 0, tasks: 1, monthTasks: 1, track: "Testing", lastActive: "2026-11-24", activeWeeks: ["2026-11-23"] },
+  { firstName: "Irene", step: "Trial", revenueRank: 0, tasks: 1, monthTasks: 1, track: "Video", lastActive: "2026-11-13", activeWeeks: ["2026-11-09"] },
+  { firstName: "Christy", step: "Trial", revenueRank: 0, tasks: 1, monthTasks: 1, track: "Video", lastActive: "2026-11-11", activeWeeks: ["2026-11-09"] },
+  { firstName: "Jennifer", step: "Trial", revenueRank: 0, tasks: 1, monthTasks: 1, track: "Video", lastActive: "2026-11-10", activeWeeks: ["2026-11-09"] },
 ];
+
+/** Monthly winners (top 3 by the ranking rule), added after each month closes. */
+export const HALL_OF_FAME: { month: string; winners: string[] }[] = [];
+
+/** This week's challenge (Bill, 26 Nov 2026: weekly challenges inside the bonus budget). HR judges it each Monday. */
+export const WEEKLY_CHALLENGE: { title: string; prize: string; endsOn: string; how: string } | null = {
+  title: "Most businesses logged this week",
+  prize: "N2,000 bonus",
+  endsOn: "2026-11-29",
+  how: "Log businesses with a name, phone number and one proof (photo, chat screenshot or link). HR counts them on Monday.",
+};
 
 /**
  * Talent Ladder (Bill, 25-26 Nov 2026). A step needs BOTH total paid to the
@@ -60,7 +79,7 @@ export const MILESTONES: { at: string; reward: string }[] = [
  * Ladder steps with their rules and badge styles.
  */
 export const LADDER: { step: LadderStep; rule: string; className: string }[] = [
-  { step: "Trial", rule: "Start here: small paid tasks, up to N5k a week in total, no contract", className: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40" },
+  { step: "Trial", rule: "Start here: a free entry task, then small paid tasks, up to N5k a week in total, no contract", className: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40" },
   { step: "Contractor", rule: "After about a month and N20k earned (plus N10k revenue brought in): a contract, N5k to N10k per task, up to N20k a week", className: "bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/40" },
   { step: "Pro", rule: "N200k earned + N100k revenue brought in", className: "bg-violet-500/15 text-violet-700 dark:text-violet-300 border-violet-500/40" },
   { step: "Expert", rule: "N1M earned + N500k revenue brought in", className: "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/40" },

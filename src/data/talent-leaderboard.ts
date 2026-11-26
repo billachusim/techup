@@ -53,13 +53,7 @@ export const LEADERBOARD: LeaderboardEntry[] = [
 /** Monthly winners (top 3 by the ranking rule), added after each month closes. */
 export const HALL_OF_FAME: { month: string; winners: string[] }[] = [];
 
-/** This week's challenge (Bill, 26 Nov 2026: weekly challenges inside the bonus budget). HR judges it each Monday. */
-export const WEEKLY_CHALLENGE: { title: string; prize: string; endsOn: string; how: string } | null = {
-  title: "Most businesses logged this week",
-  prize: "N2,000 bonus",
-  endsOn: "2026-11-29",
-  how: "Log businesses with a name, phone number and one proof (photo, chat screenshot or link). HR counts them on Monday.",
-};
+/* Daily and weekly challenges rotate automatically: see src/lib/challenges.ts. */
 
 /**
  * Talent Ladder (Bill, 25-26 Nov 2026). A step needs BOTH total paid to the

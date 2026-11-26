@@ -31,7 +31,7 @@ const RoleCard = ({ role }: { role: TalentRole }) => (
           {(role.company || "T").trim().charAt(0).toUpperCase()}
         </span>
         <div className="min-w-0">
-          <h3 className="text-lg font-semibold leading-snug tracking-tight">{displayRoleTitle(role.title)}</h3>
+          <h3 className="text-lg font-semibold leading-snug tracking-tight">{displayRoleTitle(role.title, role.slug)}</h3>
           <p className="text-xs text-muted-foreground">{role.company}</p>
         </div>
       </div>

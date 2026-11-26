@@ -335,7 +335,7 @@ const TalentDashboard = () => {
                       <div key={match.id} className="rounded-lg border border-border bg-card p-5">
                         <div className="flex flex-wrap items-start justify-between gap-3">
                           <div>
-                            <h3 className="font-semibold">{displayRoleTitle(match.talent_roles?.title ?? "Role")}</h3>
+                            <h3 className="font-semibold">{displayRoleTitle(match.talent_roles?.title ?? "Role", match.talent_roles?.slug)}</h3>
                             <p className="text-sm text-muted-foreground">{match.talent_roles?.company}</p>
                           </div>
                           <Badge variant={match.status === "declined" ? "outline" : "default"}>
@@ -414,7 +414,7 @@ const TalentDashboard = () => {
                     {otherApplications.map((app) => (
                       <div key={app.id} className="flex flex-wrap items-center justify-between gap-3 p-4">
                         <div>
-                          <p className="font-medium">{displayRoleTitle(app.talent_roles?.title ?? "Role")}</p>
+                          <p className="font-medium">{displayRoleTitle(app.talent_roles?.title ?? "Role", app.talent_roles?.slug)}</p>
                           <p className="text-xs text-muted-foreground">
                             {app.talent_roles?.company} · {new Date(app.created_at).toLocaleDateString("en-GB")}
                           </p>

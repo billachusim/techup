@@ -5,6 +5,7 @@ import {
   LEADERBOARD_STATS,
   LEADERBOARD_UPDATED,
   LADDER,
+  MILESTONES,
   ladderStyle,
   rankedLeaderboard,
 } from "@/data/talent-leaderboard";
@@ -100,6 +101,18 @@ const TalentLeaderboard = () => {
           <p className="mt-3 text-xs text-muted-foreground">
             Ranked by revenue brought in, then tasks delivered. First names only. Updated {shortDate(LEADERBOARD_UPDATED)}.
           </p>
+        </div>
+
+        <div className="rounded-xl border border-border bg-background p-4">
+          <p className="mb-2 text-sm font-semibold">Milestone rewards</p>
+          <ul className="grid gap-2 text-sm sm:grid-cols-5">
+            {MILESTONES.map((m) => (
+              <li key={m.at} className="rounded-lg bg-muted/40 p-2">
+                <p className="text-xs font-medium text-link">{m.at}</p>
+                <p className="text-xs text-muted-foreground">{m.reward.replace(/N(\d)/g, "₦$1")}</p>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="text-center">

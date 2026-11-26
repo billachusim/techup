@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useUser } from "@/contexts/UserContext";
-import { EMPLOYMENT_LABEL, fetchPublishedRoles, roleLocationLabel } from "@/lib/talent";
+import { EMPLOYMENT_LABEL, fetchPublishedRoles, payRank, roleLocationLabel } from "@/lib/talent";
 
 const steps = [
   { icon: UserRoundSearch, title: "Build one profile", body: "Add your skills, CV, availability and preferred rate once, then keep improving your profile." },
@@ -45,7 +45,9 @@ const Careers = () => {
   );
   const filtered = useMemo(() => {
     const query = search.trim().toLowerCase();
-    return roles.filter((role) => {
+    // Best-paying roles first (Bill, 26 Nov 2026); filters still apply.
+    const byPay = [...roles].sort((a, b) => payRank(b) - payRank(a));
+    return byPay.filter((role) => {
       if (type !== "all" && role.employment_type !== type) return false;
       if (category !== "all" && role.category !== category) return false;
       if (workplace === "remote" && !role.is_remote) return false;

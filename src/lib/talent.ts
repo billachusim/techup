@@ -337,3 +337,30 @@ export const weeksSince = (isoDate: string) => {
   if (Number.isNaN(start)) return 0;
   return Math.max(1, Math.floor((Date.now() - start) / (7 * 24 * 60 * 60 * 1000)) + 1);
 };
+
+/**
+ * Cleaner public titles (Bill, 26 Nov 2026): no "(Pay per Task)" or "(Commission)" in the
+ * title itself. How someone is paid shows under the title instead.
+ */
+export const displayRoleTitle = (title: string) =>
+  title
+    .replace(/\s*\((?:Women,\s*)?Pay per Task\)\s*/gi, (m) => (/women/i.test(m) ? " (Women)" : ""))
+    .replace(/\s*\(Commission\)\s*/gi, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+
+const UNIT_FACTOR: Record<string, number> = { WEEK: 4, weekly: 4, week: 4, DAY: 22, day: 22 };
+
+/**
+ * Rough monthly value of a role's top pay, used to list the best-paying roles first.
+ * Uses budget_max, then budget_min, then the largest naira amount in pay_text.
+ * Commission-only roles with no figure sort last.
+ */
+export const payRank = (role: Pick<TalentRole, "budget_min" | "budget_max" | "budget_unit"> & { pay_text?: string | null }) => {
+  let top = role.budget_max ?? role.budget_min ?? 0;
+  if (!top && role.pay_text) {
+    const nums = [...role.pay_text.matchAll(/[₦N]\s?([\d,]{3,})/g)].map((m) => Number(m[1].replace(/,/g, "")));
+    top = nums.length ? Math.max(...nums) : 0;
+  }
+  return top * (UNIT_FACTOR[role.budget_unit] ?? 1);
+};

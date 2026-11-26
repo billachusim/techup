@@ -1,6 +1,6 @@
 import { Link } from "@/lib/router-compat";
-import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowRight, GraduationCap, Wallet } from "lucide-react";
+import { useUser } from "@/contexts/UserContext";
 import { useState, useEffect } from "react";
 import JoinWhatsAppButton from "@/components/JoinWhatsAppButton";
 import { COMMUNITY_WHATSAPP_URL } from "@/lib/whatsapp";
@@ -19,6 +19,10 @@ const taglines = [
 
 const Hero = () => {
   const [currentTagline, setCurrentTagline] = useState(0);
+  const { isLoggedIn } = useUser();
+  // Signed-out visitors sign in (or create an account) first, then land on the dashboard.
+  const earnHref = isLoggedIn ? "/talent/dashboard" : "/login?next=/talent/dashboard";
+  const learnHref = isLoggedIn ? "/dashboard" : "/login?next=/dashboard";
   // Visitors outside Nigeria get an "online from <country>" line; Nigeria sees none.
   const { country: visitorCountry } = useVisitorLocation();
   // State only after the visitor shared their location ("Find my nearest centre").
@@ -73,6 +77,50 @@ const Hero = () => {
           </span>
         </h1>
 
+        <p className="text-lg md:text-xl font-medium text-foreground max-w-2xl mx-auto">
+          Learn a tech skill, or start earning today from paid tasks and jobs.
+        </p>
+
+        {/* CTAs: earn first, learn second */}
+        <div className="mx-auto grid max-w-xl gap-3 pt-2 sm:grid-cols-2">
+          <Link
+            to={earnHref}
+            className="group flex items-center gap-3 rounded-xl bg-gradient-to-r from-primary to-[hsl(180,100%,45%)] px-5 py-4 text-left text-primary-foreground shadow-lg transition-opacity hover:opacity-90"
+          >
+            <Wallet className="shrink-0" size={26} />
+            <span className="flex-1">
+              <span className="block text-lg font-bold leading-tight">Start earning</span>
+              <span className="block text-xs font-medium opacity-90">Paid tasks, side hustles and jobs</span>
+            </span>
+            <ArrowRight className="shrink-0 transition-transform group-hover:translate-x-0.5" size={20} />
+          </Link>
+          <Link
+            to={learnHref}
+            className="group flex items-center gap-3 rounded-xl border-2 border-border bg-background px-5 py-4 text-left transition-colors hover:border-primary/50"
+          >
+            <GraduationCap className="shrink-0 text-primary" size={26} />
+            <span className="flex-1">
+              <span className="block text-lg font-bold leading-tight">Start learning</span>
+              <span className="block text-xs text-muted-foreground">Courses, classes and certificates</span>
+            </span>
+            <ArrowRight className="shrink-0 transition-transform group-hover:translate-x-0.5" size={20} />
+          </Link>
+        </div>
+
+        <div className="flex flex-col items-center gap-1">
+          <JoinWhatsAppButton
+            size="sm"
+            variant="link"
+            url={COMMUNITY_WHATSAPP_URL}
+            groupName="the Tech Faculty WhatsApp community"
+            captureSource="home-hero"
+            captureContext="Homepage hero"
+            label="Or join our free WhatsApp community"
+            className="text-muted-foreground"
+          />
+          <p className="text-xs text-muted-foreground">Get job alerts, paid tasks and class updates first.</p>
+        </div>
+
         <p className="text-sm md:text-base text-muted-foreground font-medium min-h-[1.5em]">
           {device ? (
             `Tech training in ${device.state}`
@@ -102,33 +150,6 @@ const Hero = () => {
           Our top students start earning through internships as early as month 3.
         </p>
 
-        {/* CTAs */}
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
-          <JoinWhatsAppButton
-            size="lg"
-            url={COMMUNITY_WHATSAPP_URL}
-            groupName="the Tech Faculty WhatsApp community"
-            captureSource="home-hero"
-            captureContext="Homepage hero"
-            className="bg-gradient-to-r from-primary to-[hsl(180,100%,45%)] hover:opacity-90 shadow-lg font-semibold text-background"
-          />
-          <Button
-            size="lg"
-            variant="outline"
-            onClick={() => {
-              const element = document.getElementById("get-started");
-              element?.scrollIntoView({ behavior: "smooth" });
-            }}
-            className="font-semibold"
-          >
-            Tech Up Now
-            <ArrowRight className="ml-2" size={20} />
-          </Button>
-        </div>
-
-        <p className="text-sm text-muted-foreground">
-          Free to join — get program updates, events, and job alerts first.
-        </p>
       </div>
     </section>
   );

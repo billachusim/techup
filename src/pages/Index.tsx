@@ -125,11 +125,11 @@ const Index = () => {
       <Header />
       <main>
         <Hero />
+        <LatestJobs />
         <StatsBar />
         <FeaturedPrograms />
         <HowItWorks />
         <ProgrammesSection />
-        <LatestJobs />
         <UpcomingEvents />
         <GraduateStories limit={3} />
         <Testimonials />

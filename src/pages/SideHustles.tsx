@@ -1,4 +1,5 @@
 import { Link, useParams } from "@/lib/router-compat";
+import LeaderboardLink from "@/components/talent/LeaderboardLink";
 import { ArrowRight, CheckCircle2, MessageCircle } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -130,6 +131,7 @@ const HustleDetail = ({ slug }: { slug: string }) => {
             </Button>
           </a>
         </div>
+        <LeaderboardLink />
         <p className="text-sm text-muted-foreground">
           No skills yet? Learn them first with a{" "}
           <Link to="/departments" className="text-link hover:underline">
@@ -162,10 +164,8 @@ const HustleIndex = () => (
           Pick a side hustle below, then tap Apply on its page. Your application
           goes straight to our team.
         </p>
-        <p className="text-sm">
-          <Link to="/careers#leaderboard" className="font-medium text-link hover:underline">
-            See the Talent leaderboard: who is working and getting paid
-          </Link>
+        <p>
+          <LeaderboardLink />
         </p>
       </div>
       {SERVICE_CATEGORIES.map((c) => (

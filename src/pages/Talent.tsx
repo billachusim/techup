@@ -1,4 +1,5 @@
 import { Link } from "@/lib/router-compat";
+import LeaderboardLink from "@/components/talent/LeaderboardLink";
 import { useQuery } from "@tanstack/react-query";
 import { UserCheck, Sparkles, Briefcase, Building2, ArrowRight, ShieldCheck } from "lucide-react";
 import Header from "@/components/Header";
@@ -64,6 +65,7 @@ const Talent = () => {
               done — websites, data, design, marketing, support and AI work. Build your profile once, and we match you
               to openings as they come in.
             </p>
+            <LeaderboardLink />
             <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link to={joinHref}>
                 <Button size="lg">Join the talent pool</Button>

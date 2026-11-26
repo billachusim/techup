@@ -1,4 +1,5 @@
 import { notifyMarketplaceEvent } from "@/lib/marketplace-emails.functions";
+import LeaderboardLink from "@/components/talent/LeaderboardLink";
 import { Link, useNavigate, useParams } from "@/lib/router-compat";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -217,6 +218,7 @@ const TalentRoleDetail = () => {
               ))}
             </div>
             <h1 className="text-2xl font-bold sm:text-3xl md:text-4xl">{role.title}</h1>
+            <LeaderboardLink className="mt-2" label="See who is working and getting paid on the Talent leaderboard" />
             <p className="text-muted-foreground">{role.company}</p>
             <div className="grid gap-2 pt-2 text-sm text-muted-foreground sm:grid-cols-2">
               <p className="flex items-center gap-2"><MapPin size={14} /> {roleLocationLabel(role)}</p>

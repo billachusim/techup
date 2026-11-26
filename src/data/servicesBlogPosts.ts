@@ -230,7 +230,7 @@ Prices are where a standard task starts. Bigger or rush jobs are quoted before w
 
 ## Want to earn doing this work?
 
-Every service on this page is also a [pay-per-task side hustle](/side-hustles). Talent earns ${naira(PRICE_TIERS.small.talentPay)} to ${naira(PRICE_TIERS.big.talentPay)} per task, paid weekly, with ${OPENINGS_PER_SERVICE} openings for each role.
+Every service on this page is also a [pay-per-task side hustle](/side-hustles). Talent start on small paid trial tasks (up to ${naira(5_000)} a week) and earn ${naira(PRICE_TIERS.small.talentPay)} to ${naira(PRICE_TIERS.big.talentPay)} per task as Contractors, paid weekly, with ${OPENINGS_PER_SERVICE} openings for each role.
 
 ## Frequently asked questions
 

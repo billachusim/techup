@@ -7,7 +7,7 @@ export const Route = createFileRoute("/side-hustles/")({
     pageHead({
       title: "Pay-per-Task Side Hustles in Nigeria, Paid Weekly",
       description:
-        "Earn ₦5,000 to ₦10,000 per task doing small jobs for real businesses: video editing, social media, flyers, app testing, data entry and more. Paid weekly.",
+        "Start with small paid tasks for real businesses (up to ₦5,000 a week), then earn ₦5,000 to ₦10,000 per task as a Contractor: video editing, social media, flyers, app testing, data entry and more. Paid weekly.",
       path: "/side-hustles",
     }),
   component: SideHustles,

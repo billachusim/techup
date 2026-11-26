@@ -36,7 +36,7 @@ const HustleDetail = ({ slug }: { slug: string }) => {
     "@context": "https://schema.org",
     "@type": "JobPosting",
     title: `${svc.hustleTitle} (Pay per Task)`,
-    description: `<p>Earn ${naira(pay)} per task as a ${svc.hustleTitle} with Tech Faculty. Businesses order "${svc.name}" (${svc.unit}); you deliver and get paid weekly.</p><p>What you need:</p><ul>${svc.hustleNeeds
+    description: `<p>Start as a ${svc.hustleTitle} on paid trial tasks (up to ${naira(5_000)} a week), then earn ${naira(pay)} per task as a Tech Faculty Contractor. Businesses order "${svc.name}" (${svc.unit}); you deliver and get paid weekly.</p><p>What you need:</p><ul>${svc.hustleNeeds
       .map((n) => `<li>${n}</li>`)
       .join("")}</ul>`,
     datePosted: LISTED_ON,
@@ -69,7 +69,8 @@ const HustleDetail = ({ slug }: { slug: string }) => {
         </h1>
         <VisitorStateLine>{(st) => `Open to talent in ${st}: remote tasks plus field work in your area`}</VisitorStateLine>
         <div className="flex flex-wrap gap-3">
-          <Badge className="text-base">Earn {naira(pay)} per task</Badge>
+          <Badge className="text-base">Trial: up to {naira(5_000)} a week</Badge>
+          <Badge className="text-base" variant="secondary">Contractor: {naira(pay)} per task</Badge>
           <Badge variant="outline">Paid weekly</Badge>
           <Badge variant="outline">{OPENINGS_PER_SERVICE} openings</Badge>
           <Badge variant="outline">Remote or in your city</Badge>
@@ -84,7 +85,10 @@ const HustleDetail = ({ slug }: { slug: string }) => {
           </Link>{" "}
           from Tech Faculty ({svc.unit}). You do the work, a Tech Faculty
           manager checks it, and you are paid for every approved task. Take as
-          many tasks as you can handle around school, work or business.
+          tasks around school, work or business. You start on small paid
+          trial tasks (up to {naira(5_000)} a week) and move up to{" "}
+          <Link to="/careers#leaderboard" className="text-link hover:underline">Contractor</Link>{" "}
+          pay of {naira(pay)} per task as you deliver.
         </p>
         <div>
           <h2 className="mb-2 text-xl font-semibold">A typical task</h2>
@@ -156,9 +160,10 @@ const HustleIndex = () => (
         <p className="text-lg leading-relaxed text-muted-foreground">
           {SERVICES.length} ways to earn from small tasks for real businesses:
           video editing, social media, flyer distribution, app testing, data
-          entry, cybersecurity and more. Earn {naira(5_000)} to {naira(10_000)}{" "}
-          per task, paid weekly, with {OPENINGS_PER_SERVICE} openings per side
-          hustle.
+          entry, cybersecurity and more. Start with small paid tasks, up to{" "}
+          {naira(5_000)} a week, then move up to {naira(5_000)} to{" "}
+          {naira(10_000)} per task as a Contractor. Paid weekly, with{" "}
+          {OPENINGS_PER_SERVICE} openings per side hustle.
         </p>
         <p className="text-muted-foreground">
           Pick a side hustle below, then tap Apply on its page. Your application
@@ -188,7 +193,7 @@ const HustleIndex = () => (
               >
                 <div className="font-medium text-link">{s.hustleTitle}</div>
                 <div className="text-sm text-foreground">
-                  Earn {naira(talentPay(s))} per task · paid weekly
+                  Trial up to {naira(5_000)}/week · Contractor {naira(talentPay(s))}/task
                 </div>
               </Link>
             ))}

@@ -4,6 +4,9 @@ import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import RoleCard from "@/components/talent/RoleCard";
 import { fetchPublishedRoles } from "@/lib/talent";
+import JobCard from "@/components/jobs/JobCard";
+import { fetchJobs } from "@/lib/jobs";
+import { pickGlobalJobs, pickMarketplaceRoles } from "@/lib/home-roles";
 
 const LatestJobs = () => {
   const { data: roles = [], isLoading } = useQuery({
@@ -11,7 +14,13 @@ const LatestJobs = () => {
     queryFn: () => fetchPublishedRoles(),
     staleTime: 1000 * 60 * 10,
   });
-  const featured = roles.slice(0, 6);
+  const { data: jobs = [] } = useQuery({
+    queryKey: ["jobs-home-top"],
+    queryFn: () => fetchJobs(300),
+    staleTime: 1000 * 60 * 10,
+  });
+  const featured = pickMarketplaceRoles(roles, 3);
+  const global = pickGlobalJobs(jobs, 6 - featured.length);
 
   return (
     <section className="bg-secondary/20 px-4 py-16">
@@ -19,7 +28,7 @@ const LatestJobs = () => {
         <div className="space-y-3 text-center">
           <h2 className="text-2xl font-bold md:text-3xl">Open roles for African talent</h2>
           <p className="mx-auto max-w-2xl text-muted-foreground">
-            Build one Tech Faculty talent profile and get matched to our openings and approved business projects.
+            Paid Tech Faculty roles plus selected global remote AI and software contracts open to African talent.
           </p>
         </div>
 
@@ -27,9 +36,10 @@ const LatestJobs = () => {
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: 3 }).map((_, index) => <div key={index} className="h-56 animate-pulse rounded-lg border border-border bg-card" />)}
           </div>
-        ) : featured.length > 0 ? (
+        ) : featured.length + global.length > 0 ? (
           <div className="grid gap-6 text-left sm:grid-cols-2 lg:grid-cols-3">
             {featured.map((role) => <RoleCard key={role.id} role={role} />)}
+            {global.map((job) => <JobCard key={job.id} job={job} />)}
           </div>
         ) : (
           <div className="rounded-lg border border-border bg-card p-8 text-center text-muted-foreground">

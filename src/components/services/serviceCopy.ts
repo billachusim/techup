@@ -23,7 +23,7 @@ export const SERVICE_FAQS = [
 ];
 
 export const HUSTLE_STEPS = [
-  "Join the Tech Faculty talent pool (free) and mention this side hustle.",
+  "Open this side hustle's role page and tap Apply (free). If you have no talent profile yet, you build it once, then the application is sent.",
   "Pass a short skills check or sample task.",
   "Pick up tasks as businesses order them. Take as many or as few as you can handle.",
   "Get paid weekly, every Friday, for every approved task.",

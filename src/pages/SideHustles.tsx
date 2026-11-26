@@ -17,6 +17,7 @@ import {
   getService,
   getServiceCategory,
   servicesInCategory,
+  sideHustleRolePath,
   talentPay,
 } from "@/data/services";
 
@@ -114,10 +115,9 @@ const HustleDetail = ({ slug }: { slug: string }) => {
           </ol>
         </div>
         <div className="flex flex-wrap gap-3">
-          <Link to="/talent">
+          <Link to={sideHustleRolePath(svc.category)}>
             <Button>
-              Apply: join the talent pool{" "}
-              <ArrowRight size={16} className="ml-2" />
+              Apply now (free) <ArrowRight size={16} className="ml-2" />
             </Button>
           </Link>
           <a
@@ -158,16 +158,22 @@ const HustleIndex = () => (
           per task, paid weekly, with {OPENINGS_PER_SERVICE} openings per side
           hustle.
         </p>
-        <Link to="/talent">
-          <Button>
-            Join the talent pool (free){" "}
-            <ArrowRight size={16} className="ml-2" />
-          </Button>
-        </Link>
+        <p className="text-muted-foreground">
+          Pick a side hustle below, then tap Apply on its page. Your application
+          goes straight to our team.
+        </p>
       </div>
       {SERVICE_CATEGORIES.map((c) => (
         <div key={c.slug}>
-          <h2 className="mb-3 text-xl font-semibold">{c.name}</h2>
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-xl font-semibold">{c.name}</h2>
+            <Link
+              to={sideHustleRolePath(c.slug)}
+              className="text-sm text-link hover:underline"
+            >
+              Apply: {c.name} <ArrowRight size={14} className="inline" />
+            </Link>
+          </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {servicesInCategory(c.slug).map((s) => (
               <Link

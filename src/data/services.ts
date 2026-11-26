@@ -1273,6 +1273,10 @@ export const talentPay = (svc: Service) => PRICE_TIERS[svc.size].talentPay;
 
 export const getService = (slug: string) =>
   SERVICES.find((x) => x.slug === slug);
+/** Talent role page where applicants for a side hustle category apply (one role per category). */
+export const sideHustleRolePath = (categorySlug: string) =>
+  `/talent/roles/side-hustles-${categorySlug}`;
+
 export const getServiceCategory = (slug: string) =>
   SERVICE_CATEGORIES.find((c) => c.slug === slug);
 export const servicesInCategory = (slug: string) =>

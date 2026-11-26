@@ -1,6 +1,12 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
-import { OPENINGS_PER_SERVICE, SERVICES, SERVICE_CATEGORIES, talentPay } from "../../../data/services";
+import {
+  OPENINGS_PER_SERVICE,
+  SERVICES,
+  SERVICE_CATEGORIES,
+  sideHustleRolePath,
+  talentPay,
+} from "../../../data/services";
 import { SITE, matches } from "../_shared/publicClient";
 
 const categorySlugs = SERVICE_CATEGORIES.map((c) => c.slug) as [string, ...string[]];
@@ -33,13 +39,14 @@ export default defineTool({
       needs: [...s.hustleNeeds],
       openings: OPENINGS_PER_SERVICE,
       url: `${SITE}/side-hustles/${s.slug}`,
+      applyUrl: `${SITE}${sideHustleRolePath(s.category)}`,
     }));
     const result = {
       total: SERVICES.length,
       matched: found.length,
       returned: sideHustles.length,
       payment: "Paid weekly, every Friday, for every task a Tech Faculty manager approves.",
-      howToApply: `Join the free talent pool at ${SITE}/talent and mention the side hustle, then pass a short skills check or sample task.`,
+      howToApply: `Open the side hustle's applyUrl and tap Apply (free; first-timers build a talent profile once), then do a short free entry task.`,
       sideHustles,
     };
     return { content: [{ type: "text", text: JSON.stringify(result, null, 2) }], structuredContent: result };

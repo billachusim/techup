@@ -47,13 +47,13 @@ export const LEADERBOARD: LeaderboardEntry[] = [
  * talent AND revenue they brought in. All thresholds confirmed by Bill.
  */
 
-/** Milestone rewards (Bill approved 26 Nov 2026; raised the same day at his request). */
+/** Milestone rewards (Bill, 26 Nov 2026, final amounts). Milestone bonuses stack as talent climb. */
 export const MILESTONES: { at: string; reward: string }[] = [
-  { at: "10 tasks", reward: "Tech Faculty T-shirt + N2,500 bonus" },
-  { at: "25 tasks", reward: "N10,000 bonus + certificate of excellence" },
-  { at: "50 tasks", reward: "N25,000 bonus + merch pack + Contractor review" },
+  { at: "10 tasks", reward: "N5,000 bonus" },
+  { at: "25 tasks", reward: "N7,000 bonus + certificate of excellence" },
+  { at: "50 tasks", reward: "N10,000 bonus + merch pack (T-shirt and more) + Contractor review" },
   { at: "Top 3 each month", reward: "N10,000 / N7,000 / N5,000 bonus" },
-  { at: "December", reward: "+N1,500 on every approved task" },
+  { at: "December", reward: "N1,500 bonus on every approved task" },
 ]
 
 /**

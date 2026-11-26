@@ -18,3 +18,12 @@ describe("applications digest", () => {
     expect(rows.map((r) => r.role)).toEqual(["AI Video Creator", "Lead Tutor", "Unknown role"]);
   });
 });
+
+describe("applications digest headline", () => {
+  it("names applications and automatic matches", async () => {
+    const { digestHeadline } = await import("../../src/lib/email-templates/admin");
+    expect(digestHeadline(3, 0)).toBe("3 new applications");
+    expect(digestHeadline(1, 2)).toBe("1 new application and 2 new automatic matches");
+    expect(digestHeadline(0, 1)).toBe("1 new automatic match");
+  });
+});

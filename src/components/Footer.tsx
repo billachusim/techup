@@ -76,6 +76,7 @@ const Footer = () => {
               <Link to="/blog" className="hover:text-link transition-colors">Blog</Link>
               <Link to="/build-in-public" className="hover:text-link transition-colors">Build in Public Guide</Link>
               <Link to="/careers" className="hover:text-link transition-colors">Careers</Link>
+              <a href="/careers#leaderboard" className="hover:text-link transition-colors">Talent Leaderboard</a>
               <Link to="/products" className="hover:text-link transition-colors">Products</Link>
               <a href="/verify" className="hover:text-link transition-colors">Verify Certificate</a>
               <Link to="/tech-store" className="hover:text-link transition-colors flex items-center gap-1">

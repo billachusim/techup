@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Crown, Medal, Trophy, Users, CheckCircle2, Wallet } from "lucide-react";
 import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
@@ -19,6 +20,13 @@ const podiumIcon = [Crown, Trophy, Medal];
 /** Public Talent leaderboard: proof that talent are working and getting paid. */
 const TalentLeaderboard = () => {
   const ranked = rankedLeaderboard();
+
+  // Links from the talent menu, directory, dashboard and footer land on /careers#leaderboard.
+  useEffect(() => {
+    if (typeof window === "undefined" || window.location.hash !== "#leaderboard") return;
+    const t = window.setTimeout(() => document.getElementById("leaderboard")?.scrollIntoView({ behavior: "smooth" }), 300);
+    return () => window.clearTimeout(t);
+  }, []);
   const podium = ranked.slice(0, 3);
   const rest = ranked.slice(3);
 

@@ -17,6 +17,7 @@ const TalentNav = () => {
   const items: NavItem[] = [
     { to: "/careers", label: "Open roles" },
     { to: "/talent/pool", label: "Talent directory" },
+    { to: "/careers#leaderboard", label: "Leaderboard" },
     { to: "/hire", label: "Hire talent" },
     isLoggedIn
       ? { to: "/talent/dashboard", label: "My dashboard" }
@@ -30,7 +31,7 @@ const TalentNav = () => {
       <div className="container mx-auto max-w-6xl px-4">
         <ul className="-mx-1 flex items-center gap-1 overflow-x-auto py-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {items.map((item) => {
-            const active = pathname === item.to.split("?")[0];
+            const active = !item.to.includes("#") && pathname === item.to.split("?")[0];
             return (
               <li key={item.to} className="shrink-0">
                 <Link

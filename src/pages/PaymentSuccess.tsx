@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams, Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import SocialTasks from "@/components/SocialTasks";
 import { CheckCircle, LayoutDashboard, ArrowRight, Loader2, Clock, XCircle } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -109,6 +110,8 @@ const PaymentSuccess = () => {
                 </ul>
               </div>
               )}
+
+              {state === "active" && <SocialTasks audience="student" showReview={false} />}
 
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link to="/dashboard" className="flex-1">

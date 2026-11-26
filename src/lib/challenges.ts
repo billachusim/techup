@@ -21,24 +21,34 @@ export type Challenge = {
 export const DAILY_PRIZE = "N1,500 bonus";
 export const WEEKLY_PRIZE = "N5,000 bonus";
 
-/** Bill, 26 Nov 2026: challenges only count work that brings in, or is about to bring in, money. */
-export const REVENUE_TASKS_NOTE =
-  "Only revenue tasks count: business track logs, sales follow-ups and closes, paid service orders, and enrolments or sales with your code.";
+/**
+ * Bill, 26 Nov 2026: engagement and publicity challenges come first (anything that brings
+ * Nigerians to the website, the brand or a personal brand), revenue challenges from
+ * Priority tasks second. 5 engagement days and 2 revenue days a week.
+ */
+export const CHALLENGES_NOTE =
+  "Engagement days count approved WhatsApp statuses, social posts, videos and shares about Tech Faculty. Revenue days count business logs, sales, paid orders and enrolments.";
 
-const DAILY_TEMPLATES: Omit<Challenge, "id" | "kind" | "prize" | "date">[] = [
-  { title: "First revenue task of the day", rule: "The first revenue task HR approves today wins." },
-  { title: "Number 5 wins", rule: "The 5th revenue task HR approves today wins." },
-  { title: "Lucky draw", rule: "Every revenue task approved today is one entry. One is picked at random with the public draw formula." },
-  { title: "Number 10 wins", rule: "The 10th revenue task HR approves today wins. If fewer than 10, the last one approved wins." },
-  { title: "First sale of the day", rule: "The first person whose customer pays today (any service, product or enrolment) wins." },
-  { title: "Business track day", rule: "Every 10 approved business logs today is one entry in a draw. One random winner." },
-  { title: "Closer day", rule: "Every paid order or enrolment you bring in today is one entry in a draw. One random winner." },
+type Template = Omit<Challenge, "id" | "kind" | "prize" | "date"> & { focus: "engagement" | "revenue" };
+
+/** Monday to Sunday. Engagement first: 5 engagement days, 2 revenue days. */
+const DAILY_BY_WEEKDAY: Template[] = [
+  { focus: "engagement", title: "Status day", rule: "Post a Tech Faculty card or flyer on your WhatsApp status and send HR a screenshot. Every approved status is one entry in a draw." },
+  { focus: "engagement", title: "Social post day", rule: "Post about Tech Faculty on Facebook, TikTok, X, Instagram or LinkedIn with a techfaculty.ng link. Every approved post is one entry in a draw." },
+  { focus: "revenue", title: "First sale of the day", rule: "The first person whose customer pays today (any service, product or enrolment) wins." },
+  { focus: "engagement", title: "Video day", rule: "Make a short video about Tech Faculty on TikTok or YouTube Shorts. The 5th approved video wins (fewer than 5: the last one)." },
+  { focus: "engagement", title: "Group share day", rule: "Share a techfaculty.ng page (side hustles, careers or a course) in 3 WhatsApp groups and send HR the screenshots. Every approved share set is one entry in a draw." },
+  { focus: "revenue", title: "Business track day", rule: "Every 10 approved business logs or every paid order you bring in today is one entry in a draw." },
+  { focus: "engagement", title: "Invite day", rule: "Every real talent signup today that names you in \"Who invited you?\" is one entry in a draw." },
 ];
 
-const WEEKLY_TEMPLATES: Omit<Challenge, "id" | "kind" | "prize" | "date">[] = [
-  { title: "Most businesses logged this week", rule: "Log businesses with a name, phone number and one proof. Most approved logs by Sunday wins." },
-  { title: "Most revenue brought in this week", rule: "Most money actually received from customers you brought in, Monday to Sunday, wins." },
-  { title: "Most paying customers this week", rule: "Most customers who paid (any amount) through you this week wins. Ties go to whoever got there first." },
+const WEEKLY_ENGAGEMENT: Template[] = [
+  { focus: "engagement", title: "Most approved posts and statuses this week", rule: "Most approved WhatsApp statuses, social posts and videos about Tech Faculty, Monday to Sunday, wins." },
+  { focus: "engagement", title: "Top inviter this week", rule: "Most real talent signups naming you in \"Who invited you?\" this week wins." },
+];
+const WEEKLY_REVENUE: Template[] = [
+  { focus: "revenue", title: "Most businesses logged this week", rule: "Log businesses with a name, phone number and one proof. Most approved logs by Sunday wins." },
+  { focus: "revenue", title: "Most revenue brought in this week", rule: "Most money actually received from customers you brought in, Monday to Sunday, wins." },
 ];
 
 /** Days since 1 Jan 1970 (UTC) for an ISO date. */
@@ -55,16 +65,19 @@ export function mondayOf(iso: string): string {
   return d.toISOString().slice(0, 10);
 }
 
-export function dailyChallenge(iso: string): Challenge {
-  const t = DAILY_TEMPLATES[((dayNumber(iso) % DAILY_TEMPLATES.length) + DAILY_TEMPLATES.length) % DAILY_TEMPLATES.length];
+const pick = <T,>(list: T[], n: number) => list[((n % list.length) + list.length) % list.length];
+
+export function dailyChallenge(iso: string): Challenge & { focus: Template["focus"] } {
+  const weekday = (new Date(`${iso}T00:00:00Z`).getUTCDay() + 6) % 7; // Monday = 0
+  const t = DAILY_BY_WEEKDAY[weekday];
   return { ...t, id: `daily:${iso}`, kind: "daily", prize: DAILY_PRIZE, date: iso };
 }
 
-export function weeklyChallenge(iso: string): Challenge {
+export function weeklyChallenge(iso: string): Challenge & { focus: Template["focus"] } {
   const monday = mondayOf(iso);
-  // Week of 23 Nov 2026 (the first challenge, already announced) is template 0.
+  // Week of 23 Nov 2026 (already announced: most businesses logged) is week 0. Weeks alternate revenue / engagement.
   const week = Math.floor((dayNumber(monday) - dayNumber("2026-11-23")) / 7);
-  const t = WEEKLY_TEMPLATES[((week % WEEKLY_TEMPLATES.length) + WEEKLY_TEMPLATES.length) % WEEKLY_TEMPLATES.length];
+  const t = week % 2 === 0 ? pick(WEEKLY_REVENUE, week / 2) : pick(WEEKLY_ENGAGEMENT, (week - 1) / 2);
   return { ...t, id: `weekly:${monday}`, kind: "weekly", prize: WEEKLY_PRIZE, date: monday };
 }
 

@@ -14,6 +14,7 @@ import { HandoutModal, type ClassPack } from "@/components/HandoutModal";
 import { CertificateCard } from "@/components/CertificateCard";
 import { StudentClassroom } from "@/components/student/StudentClassroom";
 import { ReferralCard } from "@/components/student/ReferralCard";
+import SocialTasks from "@/components/SocialTasks";
 import StudentNav, { STUDENT_TABS, isStudentTab, type StudentTab } from "@/components/student/StudentNav";
 import { BalanceDue } from "@/components/student/BalanceDue";
 import { LocationPrompt } from "@/components/student/LocationPrompt";
@@ -545,6 +546,10 @@ const Dashboard = () => {
 
 
 
+                <SocialTasks
+                  audience="student"
+                  showReview={coursesData.some((c) => (c.course_progress?.[0]?.classes_completed || 0) >= 2)}
+                />
               </>
             )}
 

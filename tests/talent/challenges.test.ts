@@ -2,12 +2,18 @@ import { describe, expect, it } from "vitest";
 import { dailyChallenge, drawPosition, lagosDate, mondayOf, weeklyChallenge } from "@/lib/challenges";
 
 describe("challenges", () => {
-  it("rotates daily challenges by date", () => {
-    const a = dailyChallenge("2026-11-26");
-    const b = dailyChallenge("2026-11-27");
-    expect(a.id).toBe("daily:2026-11-26");
-    expect(a.title).not.toBe(b.title);
-    expect(dailyChallenge("2026-12-03").title).toBe(a.title); // 7 templates: repeats weekly
+  it("runs engagement first: 5 engagement days and 2 revenue days a week", () => {
+    const week = ["2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29"].map(dailyChallenge);
+    expect(week.filter((c) => c.focus === "engagement")).toHaveLength(5);
+    expect(week[0].title).toBe("Status day");
+    expect(dailyChallenge("2026-12-03").title).toBe(dailyChallenge("2026-11-26").title);
+    expect(dailyChallenge("2026-11-26").id).toBe("daily:2026-11-26");
+  });
+
+  it("alternates weekly revenue and engagement, starting with the announced one", () => {
+    expect(weeklyChallenge("2026-11-26").title).toBe("Most businesses logged this week");
+    expect(weeklyChallenge("2026-12-01").focus).toBe("engagement");
+    expect(weeklyChallenge("2026-12-08").focus).toBe("revenue");
   });
 
   it("keeps one weekly challenge per Monday", () => {

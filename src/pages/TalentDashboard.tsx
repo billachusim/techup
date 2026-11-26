@@ -25,6 +25,7 @@ import {
   type TalentEngagement,
   type TalentProfile,
 } from "@/lib/talent";
+import SocialTasks from "@/components/SocialTasks";
 import ProjectWorkspace from "@/components/talent/ProjectWorkspace";
 
 const MATCHED_STATUSES = ["approved", "accepted", "trial", "assessment", "interview", "hired"];
@@ -273,6 +274,8 @@ const TalentDashboard = () => {
                   </Link>
                 ))}
               </div>
+
+              <SocialTasks audience="talent" />
 
               <div className="flex flex-wrap gap-2">
                 {profile.is_client_interested && <Badge>A client is interested in you</Badge>}

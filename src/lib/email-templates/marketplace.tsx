@@ -45,7 +45,7 @@ const NewApplicationAdmin = ({ talentName, roleTitle, company }: { talentName?: 
 const STATUS_COPY: Record<string, { title: string; body: string }> = {
   approved: { title: "You've been matched to a project", body: 'Our matching system and team think you are a strong fit. Open your dashboard to accept or decline.' },
   accepted: { title: "You're selected for the project", body: 'Welcome to the team. Your work runs on the project Slack channel, with WhatsApp as a backup. Your dashboard has the project links.' },
-  trial: { title: 'Next step: a short work trial', body: 'Before we confirm your selection, we would like to see your work. Open your dashboard to read the trial brief and submit your work there.' },
+  trial: { title: 'Next step: a short work trial', body: 'Your first paid tasks come to you by Slack DM. Submit your work there (a Google Drive link is fine), or reply to this email.' },
   trial_declined: { title: 'Update on your work trial', body: 'Thank you for the work you submitted. We have gone with other talent for this role this time. You stay in the Tech Faculty talent pool and we will match you to other roles that fit.' },
   assessment: { title: 'Next step: assessment', body: 'You have moved to the assessment stage. Our team will share the assessment on WhatsApp shortly.' },
   interview: { title: 'Next step: interview', body: 'You have moved to the interview stage. Our team will reach out on WhatsApp to schedule it.' },
@@ -100,16 +100,16 @@ const MatchUpdate = ({ name, roleTitle, company, status, assessmentUrl, intervie
           <a href={slackUrl} style={{ color: '#000000' }}>Join the Tech Faculty Slack</a> with this same email address. We add you to the talent pool automatically once you're in.
         </Text>
       )}
-      {status !== 'trial_declined' && <Text style={muted}>No update after two days? Message your project manager from your dashboard.</Text>}
+      {status !== 'trial_declined' && <Text style={muted}>No task by the end of the day? Message your project manager on WhatsApp.</Text>}
     </Layout>
   )
 }
 
 // 4. Talent: work log reviewed
 const DeliverableReviewed = ({ name, title, roleTitle, status, note }: { name?: string; title?: string; roleTitle?: string; status?: string; note?: string }) => (
-  <Layout preview={`Your work was ${status === 'needs_changes' ? 'returned for changes' : 'reviewed'}`} title={status === 'needs_changes' ? 'Changes requested' : 'Work reviewed'} cta="View on your dashboard" href={`${SITE}/talent/dashboard`}>
+  <Layout preview={`Your work was ${status === 'needs_changes' ? 'returned for changes' : 'reviewed'}`} title={status === 'needs_changes' ? 'Changes requested' : 'Work reviewed'} cta="Open Slack" href="https://tech-faculty.slack.com">
     <Text style={text}>{hi(name)}</Text>
-    <Text style={text}>Your work <b>{title ?? ''}</b> for <b>{roleTitle ?? 'the role'}</b> was {status === 'needs_changes' ? 'returned for changes. You can submit an improved version from your dashboard' : 'reviewed'}.</Text>
+    <Text style={text}>Your work <b>{title ?? ''}</b> for <b>{roleTitle ?? 'the role'}</b> was {status === 'needs_changes' ? 'returned for changes. Send the improved version on Slack, by email or on WhatsApp' : 'reviewed'}.</Text>
     {note && <Text style={quote}>{note}</Text>}
   </Layout>
 )

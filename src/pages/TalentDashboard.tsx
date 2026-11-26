@@ -333,7 +333,7 @@ const TalentDashboard = () => {
                         )}
                         {match.status === "trial" && (
                           <p className="mt-3 text-xs text-muted-foreground">
-                            Your work trial is open under Your projects above. Submit your work there before the due date.
+                            Your tasks come by Slack DM. Submit your work there (a Google Drive link is fine), or reply by email or WhatsApp. HR logs it for you.
                           </p>
                         )}
                         {MATCHED_STATUSES.includes(match.status) && match.status !== "trial" && !(match.status === "approved" && (match.talent_roles?.work_trial_works ?? 0) > 0) && (

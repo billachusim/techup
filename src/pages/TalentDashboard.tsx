@@ -195,7 +195,7 @@ const TalentDashboard = () => {
               </h1>
               <p className="mt-1 text-muted-foreground">Your matches, applications and availability in one place.</p>
               <p className="mt-1 text-sm">
-                <Link to="/leaderboard" className="font-medium text-link hover:underline">
+                <Link to="/talent/leaderboard" className="font-medium text-link hover:underline">
                   Climb the Talent leaderboard and unlock milestone rewards
                 </Link>
               </p>

@@ -1,10 +1,17 @@
-import { useEffect } from "react";
-import { Crown, Medal, Trophy, Users, CheckCircle2, Wallet } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { Crown, Medal, Trophy, Users, CheckCircle2, Wallet, Flame, Share2, Target, Star } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { BADGES, badgesFor, filterBoard, findMe, nextMilestone, weeklyStreak, type Board } from "@/lib/leaderboard-game";
+import { shareRankImage } from "@/lib/share-rank-image";
 import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import {
+  HALL_OF_FAME,
   LEADERBOARD_STATS,
   LEADERBOARD_UPDATED,
+  WEEKLY_CHALLENGE,
+  type LeaderboardEntry,
+  type Track,
   LADDER,
   MILESTONES,
   ladderStyle,
@@ -20,6 +27,30 @@ const podiumIcon = [Crown, Trophy, Medal];
 /** Public Talent leaderboard: proof that talent are working and getting paid. */
 const TalentLeaderboard = () => {
   const ranked = rankedLeaderboard();
+  const [board, setBoard] = useState<Board>("month");
+  const [city, setCity] = useState("");
+  const [track, setTrack] = useState<Track | "">("");
+  const [myName, setMyName] = useState<string | null>(null);
+  const [sharing, setSharing] = useState(false);
+
+  const cities = useMemo(() => [...new Set(ranked.map((e) => e.city).filter(Boolean) as string[])].sort(), [ranked]);
+  const tracks = useMemo(() => [...new Set(ranked.map((e) => e.track))].sort() as Track[], [ranked]);
+  const monthOrder = useMemo(() => filterBoard(ranked, { board: "month" }), [ranked]);
+  const shown = useMemo(() => filterBoard(ranked, { board, city, track }), [ranked, board, city, track]);
+  const streakOf = (e: LeaderboardEntry) => weeklyStreak(e.activeWeeks);
+  const badgesOf = (e: LeaderboardEntry) =>
+    badgesFor(e, { streak: streakOf(e), monthRank: monthOrder.findIndex((m) => m.firstName === e.firstName) });
+
+  // Signed-in talent see their own rank card.
+  useEffect(() => {
+    (async () => {
+      const { data: auth } = await supabase.auth.getUser();
+      if (!auth.user) return;
+      const { data } = await supabase.from("talent_profiles").select("full_name").eq("user_id", auth.user.id).maybeSingle();
+      setMyName(data?.full_name ?? "");
+    })();
+  }, []);
+  const me = myName !== null ? findMe(ranked, myName) : null;
 
   // Kept for any in-page #leaderboard anchors.
   useEffect(() => {
@@ -27,8 +58,8 @@ const TalentLeaderboard = () => {
     const t = window.setTimeout(() => document.getElementById("leaderboard")?.scrollIntoView({ behavior: "smooth" }), 300);
     return () => window.clearTimeout(t);
   }, []);
-  const podium = ranked.slice(0, 3);
-  const rest = ranked.slice(3);
+  const podium = shown.slice(0, 3);
+  const rest = shown.slice(3);
 
   return (
     <section id="leaderboard" className="scroll-mt-24 border-y border-border bg-card/40 px-4 py-16" aria-labelledby="leaderboard-heading">
@@ -54,6 +85,107 @@ const TalentLeaderboard = () => {
           ))}
         </div>
 
+        {WEEKLY_CHALLENGE && (
+          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4">
+            <Target className="shrink-0 text-amber-600" size={24} />
+            <div className="min-w-0 flex-1">
+              <p className="text-xs font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-300">This week's challenge</p>
+              <p className="font-semibold">
+                {WEEKLY_CHALLENGE.title}: {WEEKLY_CHALLENGE.prize.replace(/N(\d)/g, "₦$1")}
+              </p>
+              <p className="text-xs text-muted-foreground">
+                {WEEKLY_CHALLENGE.how} Ends {shortDate(WEEKLY_CHALLENGE.endsOn)}.
+              </p>
+            </div>
+          </div>
+        )}
+
+        {myName !== null && (
+          <div className="rounded-xl border border-primary/40 bg-primary/5 p-4">
+            {me ? (
+              <div className="flex flex-wrap items-center gap-4">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary text-xl font-bold text-primary-foreground">#{me.rank}</div>
+                <div className="min-w-0 flex-1">
+                  <p className="font-semibold">You are #{me.rank} on the board, {me.entry.firstName}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {me.entry.tasks} task{me.entry.tasks === 1 ? "" : "s"} done
+                    {streakOf(me.entry) > 0 && ` · ${streakOf(me.entry)}-week streak`}
+                    {(() => {
+                      const n = nextMilestone(me.entry.tasks);
+                      return n ? ` · ${n.left} more to the ${n.at}-task bonus` : " · all task milestones reached";
+                    })()}
+                  </p>
+                </div>
+                <Button
+                  size="sm"
+                  disabled={sharing}
+                  onClick={async () => {
+                    setSharing(true);
+                    await shareRankImage({ firstName: me.entry.firstName, rank: me.rank, tasks: me.entry.tasks, step: me.entry.step });
+                    setSharing(false);
+                  }}
+                >
+                  <Share2 className="mr-1.5" size={14} /> Share my rank
+                </Button>
+              </div>
+            ) : (
+              <p className="text-sm">
+                <strong>You are not on the board yet.</strong> Do your free entry task, then your first paid task, and you will show up
+                here after the next weekly update.{" "}
+                <Link to="/side-hustles" className="font-medium text-link hover:underline">Find a task</Link>
+              </p>
+            )}
+          </div>
+        )}
+
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="inline-flex rounded-full border border-border bg-background p-1" role="tablist" aria-label="Board">
+            {([
+              ["month", `This month (${LEADERBOARD_STATS.month})`],
+              ["all", "All time"],
+            ] as [Board, string][]).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={board === id}
+                onClick={() => setBoard(id)}
+                className={`rounded-full px-3 py-1.5 text-sm ${board === id ? "bg-primary font-semibold text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <select
+            aria-label="City"
+            value={city}
+            onChange={(ev) => setCity(ev.target.value)}
+            className="h-9 rounded-full border border-border bg-background px-3 text-sm"
+          >
+            <option value="">All cities</option>
+            {cities.map((c) => (
+              <option key={c} value={c}>{c}</option>
+            ))}
+          </select>
+          <select
+            aria-label="Track"
+            value={track}
+            onChange={(ev) => setTrack(ev.target.value as Track | "")}
+            className="h-9 rounded-full border border-border bg-background px-3 text-sm"
+          >
+            <option value="">All kinds of work</option>
+            {tracks.map((t) => (
+              <option key={t} value={t}>{t}</option>
+            ))}
+          </select>
+        </div>
+
+        {shown.length === 0 && (
+          <p className="rounded-xl border border-dashed border-border bg-background p-6 text-center text-sm text-muted-foreground">
+            Nobody here yet. Be the first: <Link to="/side-hustles" className="text-link hover:underline">take a task</Link>.
+          </p>
+        )}
+
         <ol className="grid gap-3 sm:grid-cols-3" aria-label="Top 3 talent">
           {podium.map((t, i) => {
             const Icon = podiumIcon[i];
@@ -69,7 +201,17 @@ const TalentLeaderboard = () => {
                 {t.city && <p className="text-xs text-muted-foreground">{t.city}</p>}
                 <span className={`mt-2 inline-block rounded-full border px-2.5 py-0.5 text-xs font-medium ${cls}`}>{t.step}</span>
                 <p className="mt-2 text-sm">
-                  <strong>{t.tasks}</strong> task{t.tasks === 1 ? "" : "s"}
+                  <strong>{board === "month" ? t.monthTasks : t.tasks}</strong> task{(board === "month" ? t.monthTasks : t.tasks) === 1 ? "" : "s"}
+                  {streakOf(t) > 0 && (
+                    <span className="ml-2 inline-flex items-center text-orange-600" title={`${streakOf(t)}-week streak`}>
+                      <Flame size={14} />{streakOf(t)}
+                    </span>
+                  )}
+                </p>
+                <p className="mt-1 space-x-0.5 text-base" aria-label="Badges">
+                  {badgesOf(t).map((b) => (
+                    <span key={b.id} title={b.label}>{b.emoji}</span>
+                  ))}
                 </p>
               </li>
             );
@@ -83,18 +225,58 @@ const TalentLeaderboard = () => {
               return (
                 <li key={t.firstName} className="flex items-center gap-3 px-4 py-3 text-sm">
                   <span className="w-6 text-muted-foreground">{i + 4}</span>
-                  <span className="flex-1 font-medium">
+                  <span className="min-w-0 flex-1 font-medium">
                     {t.firstName}
                     {t.city && <span className="ml-1 font-normal text-muted-foreground">· {t.city}</span>}
+                    <span className="ml-1.5" aria-label="Badges">
+                      {badgesOf(t).map((b) => (
+                        <span key={b.id} title={b.label}>{b.emoji}</span>
+                      ))}
+                    </span>
                   </span>
+                  {streakOf(t) > 0 && (
+                    <span className="inline-flex items-center text-orange-600" title={`${streakOf(t)}-week streak`}>
+                      <Flame size={14} />{streakOf(t)}
+                    </span>
+                  )}
                   <span className={`rounded-full border px-2 py-0.5 text-xs ${cls}`}>{t.step}</span>
-                  <span className="w-16 text-right">{t.tasks} task{t.tasks === 1 ? "" : "s"}</span>
+                  <span className="w-16 text-right">{board === "month" ? t.monthTasks : t.tasks} task{(board === "month" ? t.monthTasks : t.tasks) === 1 ? "" : "s"}</span>
                   <span className="hidden w-16 text-right text-xs text-muted-foreground sm:inline">{shortDate(t.lastActive)}</span>
                 </li>
               );
             })}
           </ol>
         )}
+
+        <div className="grid gap-3 md:grid-cols-2">
+          <div className="rounded-xl border border-border bg-background p-4">
+            <p className="flex items-center gap-1.5 text-sm font-semibold"><Star size={16} className="text-amber-500" /> Hall of fame</p>
+            {HALL_OF_FAME.length ? (
+              <ul className="mt-2 space-y-1.5 text-sm">
+                {HALL_OF_FAME.map((h) => (
+                  <li key={h.month}>
+                    <span className="font-medium">{h.month}:</span> {h.winners.map((w, i) => `${["🥇", "🥈", "🥉"][i] ?? ""} ${w}`).join("  ")}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-2 text-sm text-muted-foreground">
+                The first monthly winners go up on 1 December. The top 3 each month get ₦10,000, ₦7,000 and ₦5,000.
+              </p>
+            )}
+          </div>
+          <div className="rounded-xl border border-border bg-background p-4">
+            <p className="text-sm font-semibold">Badges you can earn</p>
+            <ul className="mt-2 grid grid-cols-2 gap-1.5 text-xs">
+              {BADGES.map((b) => (
+                <li key={b.id} className="flex items-center gap-1.5" title={b.hint}>
+                  <span className="text-base">{b.emoji}</span> {b.label}
+                </li>
+              ))}
+              <li className="flex items-center gap-1.5 text-orange-600"><Flame size={14} /> <span className="text-foreground">Weekly streak</span></li>
+            </ul>
+          </div>
+        </div>
 
         <div className="rounded-xl border border-border bg-background p-4">
           <p className="text-sm font-semibold">The Talent Ladder: how you progress and get paid</p>

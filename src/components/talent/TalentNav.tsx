@@ -32,7 +32,7 @@ const TalentNav = () => {
     { to: "/careers", label: "Explore", icon: Compass },
     { to: "/talent/dashboard", label: "Home", icon: Home },
     { to: "/talent/earnings", label: "Earnings", icon: Wallet },
-    { to: "/leaderboard", label: "Leaderboard", icon: Trophy },
+    { to: "/talent/leaderboard", label: "Leaderboard", icon: Trophy },
     { to: "/talent/profile", label: "Profile", icon: User },
   ];
   const secondary: NavItem[] = [
@@ -53,7 +53,7 @@ const TalentNav = () => {
     const items = [
       { to: "/careers", label: "Open roles" },
       { to: "/talent/pool", label: "Talent directory" },
-      { to: "/leaderboard", label: "Leaderboard" },
+      { to: "/talent/leaderboard", label: "Leaderboard" },
       { to: "/hire", label: "Hire talent" },
       { to: "/login?next=/talent/profile", label: "Join as talent" },
     ];

@@ -2165,6 +2165,7 @@ var SERVICES = [
 ];
 var businessPrice = (svc) => svc.businessFrom ?? PRICE_TIERS[svc.size].businessFrom;
 var talentPay = (svc) => PRICE_TIERS[svc.size].talentPay;
+var sideHustleRolePath = (categorySlug) => `/talent/roles/side-hustles-${categorySlug}`;
 var servicesInCategory = (slug) => SERVICES.filter((x) => x.category === slug);
 var ROWS = {
   "content-creative": [
@@ -8096,14 +8097,15 @@ var list_side_hustles_default = defineTool9({
       task: `${s2.name} (${s2.unit})`,
       needs: [...s2.hustleNeeds],
       openings: OPENINGS_PER_SERVICE,
-      url: `${SITE}/side-hustles/${s2.slug}`
+      url: `${SITE}/side-hustles/${s2.slug}`,
+      applyUrl: `${SITE}${sideHustleRolePath(s2.category)}`
     }));
     const result = {
       total: SERVICES.length,
       matched: found.length,
       returned: sideHustles.length,
       payment: "Paid weekly, every Friday, for every task a Tech Faculty manager approves.",
-      howToApply: `Join the free talent pool at ${SITE}/talent and mention the side hustle, then pass a short skills check or sample task.`,
+      howToApply: `Open the side hustle's applyUrl and tap Apply (free; first-timers build a talent profile once), then do a short free entry task.`,
       sideHustles
     };
     return { content: [{ type: "text", text: JSON.stringify(result, null, 2) }], structuredContent: result };

@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { byMonth, byTask, summarise, type Payout } from "@/lib/talent-payouts";
 import ShareCards, { type ShareMoment } from "@/components/talent/ShareCards";
+import SocialTasks from "@/components/SocialTasks";
 
 const naira = (n: number) => `₦${Math.round(n).toLocaleString("en-NG")}`;
 const day = (iso: string | null) =>
@@ -213,6 +214,7 @@ const TalentEarnings = () => {
                     </div>
                   </>
                 )}
+                <SocialTasks audience="talent" />
                 <p className="text-xs text-muted-foreground">
                   Updated from our payment records after each Wednesday verification. Payouts go out on Fridays. A question about a payment? Message HR on WhatsApp.
                 </p>

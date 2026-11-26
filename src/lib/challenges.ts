@@ -24,22 +24,22 @@ export const WEEKLY_PRIZE = "N5,000 bonus";
 /**
  * Bill, 26 Nov 2026: engagement and publicity challenges come first (anything that brings
  * Nigerians to the website, the brand or a personal brand), revenue challenges from
- * Priority tasks second. 5 engagement days and 2 revenue days a week.
+ * Priority tasks second. 4 engagement days and 3 revenue days a week (Bill, 26 Nov 15:10).
  */
 export const CHALLENGES_NOTE =
   "Engagement days count approved WhatsApp statuses, social posts, videos and shares about Tech Faculty. Revenue days count business logs, sales, paid orders and enrolments.";
 
 type Template = Omit<Challenge, "id" | "kind" | "prize" | "date"> & { focus: "engagement" | "revenue" };
 
-/** Monday to Sunday. Engagement first: 5 engagement days, 2 revenue days. */
+/** Monday to Sunday. Engagement first: 4 engagement days, 3 revenue days. */
 const DAILY_BY_WEEKDAY: Template[] = [
   { focus: "engagement", title: "Status day", rule: "Post a Tech Faculty card or flyer on your WhatsApp status and send HR a screenshot. Every approved status is one entry in a draw." },
   { focus: "engagement", title: "Social post day", rule: "Post about Tech Faculty on Facebook, TikTok, X, Instagram or LinkedIn with a techfaculty.ng link. Every approved post is one entry in a draw." },
   { focus: "revenue", title: "First sale of the day", rule: "The first person whose customer pays today (any service, product or enrolment) wins." },
   { focus: "engagement", title: "Video day", rule: "Make a short video about Tech Faculty on TikTok or YouTube Shorts. The 5th approved video wins (fewer than 5: the last one)." },
-  { focus: "engagement", title: "Group share day", rule: "Share a techfaculty.ng page (side hustles, careers or a course) in 3 WhatsApp groups and send HR the screenshots. Every approved share set is one entry in a draw." },
-  { focus: "revenue", title: "Business track day", rule: "Every 10 approved business logs or every paid order you bring in today is one entry in a draw." },
-  { focus: "engagement", title: "Invite day", rule: "Every real talent signup today that names you in \"Who invited you?\" is one entry in a draw." },
+  { focus: "revenue", title: "Closer day", rule: "Every paid order or enrolment you bring in today is one entry in a draw. One random winner." },
+  { focus: "revenue", title: "Business track day", rule: "Every 10 approved business logs today is one entry in a draw. One random winner." },
+  { focus: "engagement", title: "Share and invite day", rule: "Share a techfaculty.ng page in 3 WhatsApp groups (send HR the screenshots) or bring real talent signups that name you in \"Who invited you?\". Each approved share set or signup is one entry in a draw." },
 ];
 
 const WEEKLY_ENGAGEMENT: Template[] = [

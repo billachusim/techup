@@ -4,8 +4,9 @@ import { GOOGLE_WRITE_REVIEW_URL } from "@/data/googleReviews";
 import { cn } from "@/lib/utils";
 
 /**
- * "Support Tech Faculty" checklist (Bill, 26 Nov 2026): shown to every talent we pay and to
- * every student. Follows, likes and shares are simple social tasks; the review is a free,
+ * Follow-and-support checklist (Bill, 26 Nov 2026): expected of every talent, student and
+ * staff member to stay in good standing (checked from time to time), shown at many points:
+ * dashboards, enrolment, earnings page and emails. Follows, likes and shares are simple social tasks; the review is a free,
  * honest ask (never paid, never "5 stars only") so our Google profiles stay safe.
  * Students: following is a standing requirement; the review appears midway through the programme.
  */
@@ -16,6 +17,21 @@ const FOLLOW: Item[] = [
   { id: "x", label: "Follow Tech Faculty on X", href: "https://x.com/TechFacultyNG" },
   { id: "li", label: "Follow Tech Faculty on LinkedIn", href: "https://www.linkedin.com/company/techfaculty" },
 ];
+
+const LINKEDIN_PROFILE: Record<"talent" | "student", Item> = {
+  student: {
+    id: "li-profile",
+    label: "Add Tech Faculty to your LinkedIn profile (Education)",
+    href: "https://www.linkedin.com/in/me/edit/forms/education/new/",
+    note: "School: Tech Faculty. Add your programme as the degree or field of study.",
+  },
+  talent: {
+    id: "li-profile",
+    label: "Add Tech Faculty to your LinkedIn profile (Experience)",
+    href: "https://www.linkedin.com/in/me/edit/forms/position/new/",
+    note: "Company: Tech Faculty. Title: your track, e.g. Freelance Video Creator or Sales Rep.",
+  },
+};
 
 const SHARE: Item = {
   id: "status",
@@ -40,7 +56,7 @@ const read = (k: string) => {
 };
 
 const SocialTasks = ({ audience, showReview = true }: { audience: "talent" | "student"; showReview?: boolean }) => {
-  const items = [...FOLLOW, SHARE, ...(showReview ? [REVIEW] : [])];
+  const items = [...FOLLOW, LINKEDIN_PROFILE[audience], SHARE, ...(showReview ? [REVIEW] : [])];
   const [done, setDone] = useState<Record<string, boolean>>({});
   useEffect(() => {
     setDone(Object.fromEntries(items.map((i) => [i.id, read(key(audience, i.id))])));
@@ -63,12 +79,12 @@ const SocialTasks = ({ audience, showReview = true }: { audience: "talent" | "st
         <div>
           <p className="flex items-center gap-2 font-semibold">
             <Megaphone size={18} className="text-primary" />
-            {audience === "student" ? "Student checklist: follow Tech Faculty" : "Support Tech Faculty"}
+            {audience === "student" ? "Student checklist: follow and support Tech Faculty" : "Talent checklist: follow and support Tech Faculty"}
           </p>
           <p className="mt-0.5 text-xs text-muted-foreground">
             {audience === "student"
-              ? "Every student follows our pages so you never miss class news, jobs and paid tasks."
-              : "Quick social tasks. Optional, but they help more Nigerians find the work you do."}
+              ? "Every student does these to stay in good standing with us. We check from time to time."
+              : "Every talent we work with does these to stay in good standing. We check from time to time."}
           </p>
         </div>
         <span className="shrink-0 rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium">

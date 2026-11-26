@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Check, ExternalLink, Megaphone } from "lucide-react";
-import { GOOGLE_WRITE_REVIEW_URL } from "@/data/googleReviews";
 import { cn } from "@/lib/utils";
+import { supabase } from "@/integrations/supabase/client";
+import { reviewLinkFor } from "@/lib/review-location";
 
 /**
  * Follow-and-support checklist (Bill, 26 Nov 2026): expected of every talent, student and
@@ -42,12 +43,6 @@ const SHARE: Item = {
   href: `https://wa.me/?text=${encodeURIComponent("Learn a tech skill or earn from paid tasks with Tech Faculty: https://techfaculty.ng")}`,
 };
 
-const REVIEW: Item = {
-  id: "review",
-  label: "Leave an honest Google review",
-  href: GOOGLE_WRITE_REVIEW_URL,
-  note: "Free and optional. Say what you really think, good or bad.",
-};
 
 const key = (audience: string, id: string) => `tf-social:${audience}:${id}`;
 const read = (k: string) => {
@@ -58,13 +53,31 @@ const read = (k: string) => {
   }
 };
 
+/** Talent never get the review item (they haven't been to our centres). Students review the centre in their own city. */
 const SocialTasks = ({ audience, showReview = true }: { audience: "talent" | "student"; showReview?: boolean }) => {
-  const items = [...FOLLOW, LINKEDIN_PROFILE[audience], SHARE, ...(showReview ? [REVIEW] : [])];
+  const [review, setReview] = useState<Item | null>(null);
+  useEffect(() => {
+    if (audience !== "student" || !showReview) return;
+    (async () => {
+      const { data: auth } = await supabase.auth.getUser();
+      if (!auth.user) return;
+      const { data } = await supabase.from("profiles").select("location").eq("id", auth.user.id).maybeSingle();
+      const link = reviewLinkFor(data?.location, auth.user.id);
+      if (link)
+        setReview({
+          id: `review:${link.campus.slug}`,
+          label: `Leave an honest Google review for ${link.campus.name}`,
+          href: link.url,
+          note: "Say what you really think, good or bad.",
+        });
+    })();
+  }, [audience, showReview]);
+  const items = [...FOLLOW, LINKEDIN_PROFILE[audience], SHARE, ...(review ? [review] : [])];
   const [done, setDone] = useState<Record<string, boolean>>({});
   useEffect(() => {
     setDone(Object.fromEntries(items.map((i) => [i.id, read(key(audience, i.id))])));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [audience, showReview]);
+  }, [audience, review?.id]);
 
   const mark = (id: string) => {
     try {

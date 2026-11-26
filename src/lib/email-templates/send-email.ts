@@ -71,7 +71,7 @@ export async function sendTemplateEmail(
   // backup: used when Lovable refuses a send (for example its email limit) and
   // only if RESEND_API_KEY is set (free plan: 3,000 a month, 100 a day).
   try {
-    await sendLovableEmail(
+    await withRateLimitRetry(() => sendLovableEmail(
       {
         to: recipient,
         from: `${SITE_NAME} <noreply@${FROM_DOMAIN}>`,
@@ -85,7 +85,7 @@ export async function sendTemplateEmail(
         reply_to: options.replyTo,
       },
       { apiKey, sendUrl: process.env['LOVABLE_SEND_URL'] }
-    )
+    ))
   } catch (error) {
     if (error instanceof EmailAPIError && error.code === 'recipient_suppressed') {
       return { sent: false, reason: 'recipient_suppressed' }
@@ -101,6 +101,28 @@ export async function sendTemplateEmail(
   }
 
   return { sent: true }
+}
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
+
+/**
+ * Lovable's email service limits bursts per hour (HTTP 429 "rate_limited").
+ * Bulk sends (for example HR mailing many talent at once) hit it after ~80 quick
+ * sends. Wait the time the service asks for (capped) and try again, so a burst
+ * slows down instead of dropping emails.
+ */
+export async function withRateLimitRetry<T>(fn: () => Promise<T>, attempts = 4, maxWaitMs = 20_000): Promise<T> {
+  for (let i = 1; ; i++) {
+    try {
+      return await fn()
+    } catch (error) {
+      const rateLimited =
+        error instanceof EmailAPIError && (error.status === 429 || error.code === 'rate_limited')
+      if (!rateLimited || i >= attempts) throw error
+      const askedMs = ((error as EmailAPIError).retryAfterSeconds ?? 0) * 1000
+      await sleep(Math.min(maxWaitMs, Math.max(2_000 * i, askedMs)))
+    }
+  }
 }
 
 // From address on the Resend-verified root domain.

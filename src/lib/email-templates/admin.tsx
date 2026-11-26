@@ -134,15 +134,21 @@ export const orderPaidAdmin = {
 
 type AppRow = { role: string; count: number; names: string[] }
 
+const plural = (n: number, word: string, many = `${word}s`) => `${n} new ${n === 1 ? word : many}`
+export const digestHeadline = (total: number, matchTotal: number) =>
+  [total ? plural(total, 'application') : '', matchTotal ? plural(matchTotal, 'automatic match', 'automatic matches') : '']
+    .filter(Boolean)
+    .join(' and ') || '0 new applications'
+
 // Staff: applications digest, a few times a day (replaces one email per application)
-const ApplicationsDigest = ({ total = 0, rows = [], since = '' }: { total?: number; rows?: AppRow[]; since?: string }) => (
+const ApplicationsDigest = ({ total = 0, rows = [], matchTotal = 0, matchRows = [], since = '' }: { total?: number; rows?: AppRow[]; matchTotal?: number; matchRows?: AppRow[]; since?: string }) => (
   <Html lang="en" dir="ltr">
     <Head />
-    <Preview>{`${total} new application${total === 1 ? '' : 's'} since ${since}`}</Preview>
+    <Preview>{`${digestHeadline(total, matchTotal)} since ${since}`}</Preview>
     <Body style={main}>
       <Container style={container}>
         <Text style={brand}>TECH FACULTY</Text>
-        <Heading style={h1}>{`${total} new application${total === 1 ? '' : 's'}`}</Heading>
+        <Heading style={h1}>{digestHeadline(total, matchTotal)}</Heading>
         <Text style={text}>Since {since}.</Text>
         {rows.map((r) => (
           <Text key={r.role} style={text}>
@@ -150,9 +156,21 @@ const ApplicationsDigest = ({ total = 0, rows = [], since = '' }: { total?: numb
             {r.names.length ? <><br />{r.names.join(', ')}{r.count > r.names.length ? ' and others' : ''}</> : null}
           </Text>
         ))}
+        {matchTotal > 0 ? (
+          <>
+            <Heading as="h2" style={h2}>{`${matchTotal} automatic match${matchTotal === 1 ? '' : 'es'}`}</Heading>
+            <Text style={text}>New profiles the matcher paired with a role. They got a match email and a Slack invite.</Text>
+            {matchRows.map((r) => (
+              <Text key={`m-${r.role}`} style={text}>
+                <b>{r.count}</b> · {r.role}
+                {r.names.length ? <><br />{r.names.join(', ')}{r.count > r.names.length ? ' and others' : ''}</> : null}
+              </Text>
+            ))}
+          </>
+        ) : null}
         <Button style={button} href={`${SITE}/admin/talent`}>Review in admin</Button>
         <Hr style={hr} />
-        <Text style={footer}>Sent at about 09:00, 14:00 and 19:00 Lagos time when there are new applications.</Text>
+        <Text style={footer}>Sent at about 09:00, 14:00 and 19:00 Lagos time when there are new applications or matches.</Text>
       </Container>
     </Body>
   </Html>
@@ -160,10 +178,10 @@ const ApplicationsDigest = ({ total = 0, rows = [], since = '' }: { total?: numb
 
 export const adminApplicationsDigest = {
   component: ApplicationsDigest,
-  subject: (d) => `${(d.total as number) ?? 0} new applications to review`,
+  subject: (d) => `${digestHeadline((d.total as number) ?? 0, (d.matchTotal as number) ?? 0)} to review`,
   displayName: 'Applications digest (staff)',
   to: 'nachusim@gmail.com',
-  previewData: { total: 3, since: '9:00 AM', rows: [{ role: 'AI Video Creator (Pay per Task)', count: 2, names: ['Ada Obi', 'Chidi Eze'] }, { role: 'Lead Tutor', count: 1, names: ['Ngozi Okafor'] }] },
+  previewData: { total: 3, since: '9:00 AM', rows: [{ role: 'AI Video Creator (Pay per Task)', count: 2, names: ['Ada Obi', 'Chidi Eze'] }, { role: 'Lead Tutor', count: 1, names: ['Ngozi Okafor'] }], matchTotal: 2, matchRows: [{ role: 'Content & Creative Side Hustles (Pay per Task)', count: 2, names: ['Eden A.', 'Tobi K.'] }] },
 } satisfies TemplateEntry
 
 const main = { backgroundColor: '#ffffff', fontFamily: 'Arial, Helvetica, sans-serif' }

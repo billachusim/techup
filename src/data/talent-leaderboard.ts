@@ -44,8 +44,7 @@ export const LEADERBOARD: LeaderboardEntry[] = [
 
 /**
  * Talent Ladder (Bill, 25-26 Nov 2026). A step needs BOTH total paid to the
- * talent AND revenue they brought in. Specialist threshold is a proposal
- * pending Bill's confirmation.
+ * talent AND revenue they brought in. All thresholds confirmed by Bill.
  */
 
 /** Milestone rewards (Bill approved 26 Nov 2026). */

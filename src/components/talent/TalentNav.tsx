@@ -23,7 +23,12 @@ const TalentNav = () => {
       ? { to: "/talent/dashboard", label: "My dashboard" }
       : { to: "/login?next=/talent/profile", label: "Join as talent" },
   ];
-  if (isLoggedIn) items.push({ to: "/talent/profile", label: "My profile" });
+  if (isLoggedIn)
+    items.push(
+      { to: "/talent/earnings", label: "Earnings" },
+      { to: "/talent/referrals", label: "Referrals" },
+      { to: "/talent/profile", label: "My profile" },
+    );
   if (isStaff) items.push({ to: "/admin/talent", label: "Admin" });
 
   return (

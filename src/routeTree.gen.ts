@@ -58,6 +58,7 @@ import { Route as ApiLeadUnsubscribeRouteImport } from './routes/api.lead-unsubs
 import { Route as ApiPaymentFollowupsRouteImport } from './routes/api.payment-followups'
 import { Route as ApiSlackCommunityUpdateRouteImport } from './routes/api.slack-community-update'
 import { Route as ApiSuccessKitRouteImport } from './routes/api.success-kit'
+import { Route as ApiTalentPayoutsSyncRouteImport } from './routes/api.talent-payouts-sync'
 import { Route as ApiTalentSlackSyncRouteImport } from './routes/api.talent-slack-sync'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
@@ -84,7 +85,9 @@ import { Route as SiwesIndexRouteImport } from './routes/siwes.index'
 import { Route as TagSplatRouteImport } from './routes/tag.$'
 import { Route as TalentIndexRouteImport } from './routes/talent.index'
 import { Route as TalentDashboardRouteImport } from './routes/talent.dashboard'
+import { Route as TalentEarningsRouteImport } from './routes/talent.earnings'
 import { Route as TalentProfileRouteImport } from './routes/talent.profile'
+import { Route as TalentReferralsRouteImport } from './routes/talent.referrals'
 import { Route as TeamBillAchusimRouteImport } from './routes/team.bill-achusim'
 import { Route as VerifySplatRouteImport } from './routes/verify.$'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
@@ -356,6 +359,11 @@ const ApiSuccessKitRoute = ApiSuccessKitRouteImport.update({
   path: '/api/success-kit',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiTalentPayoutsSyncRoute = ApiTalentPayoutsSyncRouteImport.update({
+  id: '/api/talent-payouts-sync',
+  path: '/api/talent-payouts-sync',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiTalentSlackSyncRoute = ApiTalentSlackSyncRouteImport.update({
   id: '/api/talent-slack-sync',
   path: '/api/talent-slack-sync',
@@ -487,9 +495,19 @@ const TalentDashboardRoute = TalentDashboardRouteImport.update({
   path: '/talent/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TalentEarningsRoute = TalentEarningsRouteImport.update({
+  id: '/talent/earnings',
+  path: '/talent/earnings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TalentProfileRoute = TalentProfileRouteImport.update({
   id: '/talent/profile',
   path: '/talent/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TalentReferralsRoute = TalentReferralsRouteImport.update({
+  id: '/talent/referrals',
+  path: '/talent/referrals',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TeamBillAchusimRoute = TeamBillAchusimRouteImport.update({
@@ -667,6 +685,7 @@ export interface FileRoutesByFullPath {
   '/api/payment-followups': typeof ApiPaymentFollowupsRoute
   '/api/slack-community-update': typeof ApiSlackCommunityUpdateRoute
   '/api/success-kit': typeof ApiSuccessKitRoute
+  '/api/talent-payouts-sync': typeof ApiTalentPayoutsSyncRoute
   '/api/talent-slack-sync': typeof ApiTalentSlackSyncRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/category/$': typeof CategorySplatRoute
@@ -682,7 +701,9 @@ export interface FileRoutesByFullPath {
   '/side-hustles/$slug': typeof SideHustlesSlugRoute
   '/tag/$': typeof TagSplatRoute
   '/talent/dashboard': typeof TalentDashboardRoute
+  '/talent/earnings': typeof TalentEarningsRoute
   '/talent/profile': typeof TalentProfileRoute
+  '/talent/referrals': typeof TalentReferralsRoute
   '/team/bill-achusim': typeof TeamBillAchusimRoute
   '/verify/$': typeof VerifySplatRoute
   '/admin/': typeof AdminIndexRoute
@@ -769,6 +790,7 @@ export interface FileRoutesByTo {
   '/api/payment-followups': typeof ApiPaymentFollowupsRoute
   '/api/slack-community-update': typeof ApiSlackCommunityUpdateRoute
   '/api/success-kit': typeof ApiSuccessKitRoute
+  '/api/talent-payouts-sync': typeof ApiTalentPayoutsSyncRoute
   '/api/talent-slack-sync': typeof ApiTalentSlackSyncRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/category/$': typeof CategorySplatRoute
@@ -784,7 +806,9 @@ export interface FileRoutesByTo {
   '/side-hustles/$slug': typeof SideHustlesSlugRoute
   '/tag/$': typeof TagSplatRoute
   '/talent/dashboard': typeof TalentDashboardRoute
+  '/talent/earnings': typeof TalentEarningsRoute
   '/talent/profile': typeof TalentProfileRoute
+  '/talent/referrals': typeof TalentReferralsRoute
   '/team/bill-achusim': typeof TeamBillAchusimRoute
   '/verify/$': typeof VerifySplatRoute
   '/admin': typeof AdminIndexRoute
@@ -872,6 +896,7 @@ export interface FileRoutesById {
   '/api/payment-followups': typeof ApiPaymentFollowupsRoute
   '/api/slack-community-update': typeof ApiSlackCommunityUpdateRoute
   '/api/success-kit': typeof ApiSuccessKitRoute
+  '/api/talent-payouts-sync': typeof ApiTalentPayoutsSyncRoute
   '/api/talent-slack-sync': typeof ApiTalentSlackSyncRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/category/$': typeof CategorySplatRoute
@@ -887,7 +912,9 @@ export interface FileRoutesById {
   '/side-hustles/$slug': typeof SideHustlesSlugRoute
   '/tag/$': typeof TagSplatRoute
   '/talent/dashboard': typeof TalentDashboardRoute
+  '/talent/earnings': typeof TalentEarningsRoute
   '/talent/profile': typeof TalentProfileRoute
+  '/talent/referrals': typeof TalentReferralsRoute
   '/team/bill-achusim': typeof TeamBillAchusimRoute
   '/verify/$': typeof VerifySplatRoute
   '/admin/': typeof AdminIndexRoute
@@ -976,6 +1003,7 @@ export interface FileRouteTypes {
     | '/api/payment-followups'
     | '/api/slack-community-update'
     | '/api/success-kit'
+    | '/api/talent-payouts-sync'
     | '/api/talent-slack-sync'
     | '/blog/$slug'
     | '/category/$'
@@ -991,7 +1019,9 @@ export interface FileRouteTypes {
     | '/side-hustles/$slug'
     | '/tag/$'
     | '/talent/dashboard'
+    | '/talent/earnings'
     | '/talent/profile'
+    | '/talent/referrals'
     | '/team/bill-achusim'
     | '/verify/$'
     | '/admin/'
@@ -1078,6 +1108,7 @@ export interface FileRouteTypes {
     | '/api/payment-followups'
     | '/api/slack-community-update'
     | '/api/success-kit'
+    | '/api/talent-payouts-sync'
     | '/api/talent-slack-sync'
     | '/blog/$slug'
     | '/category/$'
@@ -1093,7 +1124,9 @@ export interface FileRouteTypes {
     | '/side-hustles/$slug'
     | '/tag/$'
     | '/talent/dashboard'
+    | '/talent/earnings'
     | '/talent/profile'
+    | '/talent/referrals'
     | '/team/bill-achusim'
     | '/verify/$'
     | '/admin'
@@ -1180,6 +1213,7 @@ export interface FileRouteTypes {
     | '/api/payment-followups'
     | '/api/slack-community-update'
     | '/api/success-kit'
+    | '/api/talent-payouts-sync'
     | '/api/talent-slack-sync'
     | '/blog/$slug'
     | '/category/$'
@@ -1195,7 +1229,9 @@ export interface FileRouteTypes {
     | '/side-hustles/$slug'
     | '/tag/$'
     | '/talent/dashboard'
+    | '/talent/earnings'
     | '/talent/profile'
+    | '/talent/referrals'
     | '/team/bill-achusim'
     | '/verify/$'
     | '/admin/'
@@ -1283,6 +1319,7 @@ export interface RootRouteChildren {
   ApiPaymentFollowupsRoute: typeof ApiPaymentFollowupsRoute
   ApiSlackCommunityUpdateRoute: typeof ApiSlackCommunityUpdateRoute
   ApiSuccessKitRoute: typeof ApiSuccessKitRoute
+  ApiTalentPayoutsSyncRoute: typeof ApiTalentPayoutsSyncRoute
   ApiTalentSlackSyncRoute: typeof ApiTalentSlackSyncRoute
   BlogSlugRoute: typeof BlogSlugRoute
   CategorySplatRoute: typeof CategorySplatRoute
@@ -1297,7 +1334,9 @@ export interface RootRouteChildren {
   SideHustlesSlugRoute: typeof SideHustlesSlugRoute
   TagSplatRoute: typeof TagSplatRoute
   TalentDashboardRoute: typeof TalentDashboardRoute
+  TalentEarningsRoute: typeof TalentEarningsRoute
   TalentProfileRoute: typeof TalentProfileRoute
+  TalentReferralsRoute: typeof TalentReferralsRoute
   TeamBillAchusimRoute: typeof TeamBillAchusimRoute
   VerifySplatRoute: typeof VerifySplatRoute
   AdminIndexRoute: typeof AdminIndexRoute
@@ -1677,6 +1716,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiSuccessKitRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/talent-payouts-sync': {
+      id: '/api/talent-payouts-sync'
+      path: '/api/talent-payouts-sync'
+      fullPath: '/api/talent-payouts-sync'
+      preLoaderRoute: typeof ApiTalentPayoutsSyncRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/talent-slack-sync': {
       id: '/api/talent-slack-sync'
       path: '/api/talent-slack-sync'
@@ -1859,11 +1905,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TalentDashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/talent/earnings': {
+      id: '/talent/earnings'
+      path: '/talent/earnings'
+      fullPath: '/talent/earnings'
+      preLoaderRoute: typeof TalentEarningsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/talent/profile': {
       id: '/talent/profile'
       path: '/talent/profile'
       fullPath: '/talent/profile'
       preLoaderRoute: typeof TalentProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/talent/referrals': {
+      id: '/talent/referrals'
+      path: '/talent/referrals'
+      fullPath: '/talent/referrals'
+      preLoaderRoute: typeof TalentReferralsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/team/bill-achusim': {
@@ -2127,6 +2187,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPaymentFollowupsRoute: ApiPaymentFollowupsRoute,
   ApiSlackCommunityUpdateRoute: ApiSlackCommunityUpdateRoute,
   ApiSuccessKitRoute: ApiSuccessKitRoute,
+  ApiTalentPayoutsSyncRoute: ApiTalentPayoutsSyncRoute,
   ApiTalentSlackSyncRoute: ApiTalentSlackSyncRoute,
   BlogSlugRoute: BlogSlugRoute,
   CategorySplatRoute: CategorySplatRoute,
@@ -2141,7 +2202,9 @@ const rootRouteChildren: RootRouteChildren = {
   SideHustlesSlugRoute: SideHustlesSlugRoute,
   TagSplatRoute: TagSplatRoute,
   TalentDashboardRoute: TalentDashboardRoute,
+  TalentEarningsRoute: TalentEarningsRoute,
   TalentProfileRoute: TalentProfileRoute,
+  TalentReferralsRoute: TalentReferralsRoute,
   TeamBillAchusimRoute: TeamBillAchusimRoute,
   VerifySplatRoute: VerifySplatRoute,
   AdminIndexRoute: AdminIndexRoute,

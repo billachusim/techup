@@ -7,7 +7,7 @@
  * Privacy: first names and city only. Never add surnames, phone numbers or
  * individual pay. Staff and TIC centre people are left out.
  */
-export type LadderStep = "Trial" | "Contract" | "Pro" | "Expert" | "Specialist";
+export type LadderStep = "Trial" | "Contractor" | "Pro" | "Expert" | "Specialist";
 
 export type LeaderboardEntry = {
   firstName: string;
@@ -47,9 +47,22 @@ export const LEADERBOARD: LeaderboardEntry[] = [
  * talent AND revenue they brought in. Specialist threshold is a proposal
  * pending Bill's confirmation.
  */
+
+/** Milestone rewards (Bill approved 26 Nov 2026). */
+export const MILESTONES: { at: string; reward: string }[] = [
+  { at: "10 tasks", reward: "Tech Faculty T-shirt" },
+  { at: "25 tasks", reward: "N5,000 bonus + certificate of excellence" },
+  { at: "50 tasks", reward: "Merch pack + review for contractor" },
+  { at: "Top 3 each month", reward: "N3,000 / N2,000 / N1,000 bonus" },
+  { at: "December", reward: "+N1,000 on every approved task" },
+];
+
+/**
+ * Ladder steps with their rules and badge styles.
+ */
 export const LADDER: { step: LadderStep; rule: string; className: string }[] = [
   { step: "Trial", rule: "Paid trial, up to N5k a week, no contract", className: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40" },
-  { step: "Contract", rule: "N20k paid + N10k revenue brought in", className: "bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/40" },
+  { step: "Contractor", rule: "N20k paid + N10k revenue brought in", className: "bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/40" },
   { step: "Pro", rule: "N200k paid + N100k revenue brought in", className: "bg-violet-500/15 text-violet-700 dark:text-violet-300 border-violet-500/40" },
   { step: "Expert", rule: "N1M paid + N500k revenue brought in", className: "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/40" },
   { step: "Specialist", rule: "N3M paid + N2M revenue brought in", className: "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-500/40" },

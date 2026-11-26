@@ -350,13 +350,31 @@ const TalentProfile = () => {
               </p>
             ) : (
               <p className="mt-3 text-xs text-muted-foreground">
-                Your profile is approved and listed as soon as you save it. A fuller profile ranks higher in matches. You get the Vetted badge by passing an assessment or work trial; Tech Faculty students and alumni are vetted automatically and get their Faculty ID linked here.
+                Your profile is approved and listed as soon as you save it. A fuller profile ranks higher in matches. You get the Vetted badge by completing your first paid tasks well; Tech Faculty students and alumni are vetted automatically and get their Faculty ID linked here.
               </p>
             )}
           </div>
 
-          <div className="mt-8 space-y-8">
-            <section className="space-y-4">
+          <nav aria-label="Profile sections" className="sticky top-20 z-20 -mx-4 mt-6 border-b border-border bg-background/95 px-4 py-2 backdrop-blur">
+            <ul className="flex gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {[
+                ["basics", "Basics"],
+                ["skills", "Skills and links"],
+                ["experience", "Experience"],
+                ["education", "Education"],
+                ["certificates", "Certificates"],
+              ].map(([id, label]) => (
+                <li key={id} className="shrink-0">
+                  <a href={`#${id}`} className="block rounded-full px-3 py-1.5 text-sm text-muted-foreground hover:bg-muted hover:text-foreground">
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="mt-6 space-y-6">
+            <section id="basics" className="scroll-mt-36 space-y-4 rounded-xl border border-border bg-card p-5 sm:p-6">
               <h2 className="text-lg font-semibold">Required details</h2>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
@@ -476,7 +494,7 @@ const TalentProfile = () => {
               </div>
             </section>
 
-            <section className="space-y-4">
+            <section id="skills" className="scroll-mt-36 space-y-4 rounded-xl border border-border bg-card p-5 sm:p-6">
               <div>
                 <h2 className="text-lg font-semibold">Optional — but it raises your matches</h2>
                 <p className="text-sm text-muted-foreground">You can come back and add these any time.</p>
@@ -565,7 +583,7 @@ const TalentProfile = () => {
               </div>
             </section>
 
-            <section className="space-y-4">
+            <section id="experience" className="scroll-mt-36 space-y-4 rounded-xl border border-border bg-card p-5 sm:p-6">
               <div>
                 <h2 className="text-lg font-semibold">Work experience</h2>
                 <p className="text-sm text-muted-foreground">
@@ -575,7 +593,7 @@ const TalentProfile = () => {
               <ExperienceEditor items={form.experiences} onChange={(v) => set("experiences", v)} />
             </section>
 
-            <section className="space-y-4">
+            <section id="education" className="scroll-mt-36 space-y-4 rounded-xl border border-border bg-card p-5 sm:p-6">
               <div>
                 <h2 className="text-lg font-semibold">Education</h2>
                 <p className="text-sm text-muted-foreground">Degrees, diplomas and training programmes.</p>
@@ -583,7 +601,7 @@ const TalentProfile = () => {
               <EducationEditor items={form.education} onChange={(v) => set("education", v)} />
             </section>
 
-            <section className="space-y-4">
+            <section id="certificates" className="scroll-mt-36 space-y-4 rounded-xl border border-border bg-card p-5 sm:p-6">
               <div>
                 <h2 className="text-lg font-semibold">Certificates</h2>
                 <p className="text-sm text-muted-foreground">Anything you have been awarded, including your Tech Faculty certificate.</p>

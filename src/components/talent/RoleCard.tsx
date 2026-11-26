@@ -1,5 +1,5 @@
 import { Link } from "@/lib/router-compat";
-import { MapPin, Wallet, ArrowRight, Users } from "lucide-react";
+import { MapPin, ArrowRight, Users } from "lucide-react";
 import {
   formatBudget,
   openingsLabel,
@@ -9,8 +9,17 @@ import {
 } from "@/lib/talent";
 
 const RoleCard = ({ role }: { role: TalentRole }) => (
-  <article className="flex flex-col justify-between rounded-lg border border-border bg-card p-5 transition-shadow hover:shadow-md">
+  <article className="relative flex flex-col justify-between rounded-xl border border-border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md">
     <div className="space-y-3">
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex items-center gap-2.5">
+          <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-sm font-bold text-primary">
+            {(role.company || "T").trim().charAt(0).toUpperCase()}
+          </span>
+          <p className="text-xs font-medium text-muted-foreground">{role.company}</p>
+        </div>
+      </div>
+      <p className="line-clamp-2 text-lg font-bold leading-snug text-foreground" title={formatBudget(role)}>{formatBudget(role)}</p>
       <div className="flex flex-wrap items-center gap-1.5">
         {roleBadges(role).map((badge) => (
           <span
@@ -25,14 +34,10 @@ const RoleCard = ({ role }: { role: TalentRole }) => (
           </span>
         ))}
       </div>
-      <div>
-        <h3 className="text-lg font-semibold leading-snug">{role.title}</h3>
-        <p className="mt-0.5 text-xs font-medium text-muted-foreground">{role.company}</p>
-      </div>
+      <h3 className="text-lg font-semibold leading-snug">{role.title}</h3>
       <p className="text-sm text-muted-foreground line-clamp-3">{role.summary}</p>
       <div className="space-y-1 text-xs text-muted-foreground">
         <p className="flex items-center gap-1.5"><MapPin size={12} /> {roleLocationLabel(role)}</p>
-        <p className="flex items-center gap-1.5"><Wallet size={12} /> {formatBudget(role)}</p>
         <p className="flex items-center gap-1.5 font-medium text-foreground"><Users size={12} /> {openingsLabel(role.openings)}</p>
       </div>
       {role.required_skills.length > 0 && (
@@ -47,7 +52,7 @@ const RoleCard = ({ role }: { role: TalentRole }) => (
     </div>
     <Link
       to={`/talent/roles/${role.slug}`}
-      className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-link hover:underline"
+      className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-link hover:underline after:absolute after:inset-0 after:content-['']"
     >
       View role and apply <ArrowRight size={14} />
     </Link>

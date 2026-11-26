@@ -1,7 +1,7 @@
 import { notifyMarketplaceEvent } from "@/lib/marketplace-emails.functions";
 import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate } from "@/lib/router-compat";
-import { Loader2, Sparkles, Briefcase, Pencil, ShieldCheck, Users2, MessageCircle, Wallet, Eye, ArrowLeft } from "lucide-react";
+import { Loader2, Sparkles, Briefcase, Pencil, ShieldCheck, Users2, MessageCircle, Wallet, Eye, ArrowLeft, Gift } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import TalentNav from "@/components/talent/TalentNav";
@@ -45,6 +45,7 @@ type MatchRow = {
 
 type ApplicationRow = {
   id: string;
+  role_id: string;
   status: string;
   created_at: string;
   talent_roles: { slug: string; title: string; company: string } | null;
@@ -92,7 +93,7 @@ const TalentDashboard = () => {
           .order("score", { ascending: false }),
         supabase
           .from("talent_applications")
-          .select("id, status, created_at, talent_roles(slug, title, company)")
+          .select("id, role_id, status, created_at, talent_roles(slug, title, company)")
           .eq("talent_profile_id", p.id)
           .order("created_at", { ascending: false }),
         supabase
@@ -120,6 +121,8 @@ const TalentDashboard = () => {
   useEffect(() => { load(); }, [load]);
 
   // Selected members get a workspace per project they are on.
+  const matchedRoleIds = new Set(matches.map((m) => m.role_id));
+  const otherApplications = applications.filter((a) => !matchedRoleIds.has(a.role_id));
   const activeProjects = matches.filter((m) => ["accepted", "trial", "assessment", "interview", "hired"].includes(m.status));
 
   const respond = async (matchId: string, status: "accepted" | "declined", hasTrial = false) => {
@@ -250,9 +253,25 @@ const TalentDashboard = () => {
                   <p className="mt-3 text-xs text-muted-foreground">
                     {profile.is_vetted
                       ? "You are prioritised for client projects."
-                      : "Pass an assessment or work trial for your main skill to get the Vetted badge. Tech Faculty students and alumni are vetted automatically."}
+                      : "Complete your first paid tasks well to get the Vetted badge. Tech Faculty students and alumni are vetted automatically."}
                   </p>
                 </div>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-3">
+                {[
+                  { to: "/talent/earnings", icon: Wallet, title: "Earnings", text: "Your pay, what is approved for Friday and what is paid" },
+                  { to: "/talent/referrals", icon: Gift, title: "Referrals", text: "₦1,000 for every 10 real talent you invite" },
+                  { to: "/side-hustles", icon: Sparkles, title: "Find paid tasks", text: "Side hustles open now, paid weekly" },
+                ].map((q) => (
+                  <Link key={q.to} to={q.to} className="group flex items-start gap-3 rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary/50">
+                    <q.icon size={20} className="mt-0.5 shrink-0 text-primary" />
+                    <span>
+                      <span className="block text-sm font-semibold group-hover:underline">{q.title}</span>
+                      <span className="block text-xs text-muted-foreground">{q.text}</span>
+                    </span>
+                  </Link>
+                ))}
               </div>
 
               <div className="flex flex-wrap gap-2">
@@ -387,9 +406,9 @@ const TalentDashboard = () => {
                 <h2 className="mb-4 flex items-center gap-2 text-xl font-bold">
                   <Briefcase size={18} className="text-primary" /> Your applications
                 </h2>
-                {applications.length ? (
+                {otherApplications.length ? (
                   <div className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-card">
-                    {applications.map((app) => (
+                    {otherApplications.map((app) => (
                       <div key={app.id} className="flex flex-wrap items-center justify-between gap-3 p-4">
                         <div>
                           <p className="font-medium">{app.talent_roles?.title ?? "Role"}</p>
@@ -403,7 +422,7 @@ const TalentDashboard = () => {
                   </div>
                 ) : (
                   <div className="rounded-lg border border-border bg-card p-8 text-center text-sm text-muted-foreground">
-                    You have not applied to anything yet.{" "}
+                    {applications.length ? "Every role you applied to is shown under Your matches above." : "You have not applied to anything yet."}{" "}
                     <Link to="/talent" className="text-link hover:underline">Browse open roles</Link>.
                   </div>
                 )}

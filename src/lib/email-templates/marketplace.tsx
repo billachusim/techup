@@ -45,7 +45,7 @@ const NewApplicationAdmin = ({ talentName, roleTitle, company }: { talentName?: 
 const STATUS_COPY: Record<string, { title: string; body: string }> = {
   approved: { title: "You've been matched to a project", body: 'Our matching system and team think you are a strong fit. Open your dashboard to accept or decline.' },
   accepted: { title: "You're selected for the project", body: 'Welcome to the team. Your work runs on the project Slack channel, with WhatsApp as a backup. Your dashboard has the project links.' },
-  trial: { title: 'Next step: a short work trial', body: 'Your first paid tasks come to you by Slack DM. Submit your work there (a Google Drive link is fine), or reply to this email.' },
+  trial: { title: 'Next step: your free entry task', body: 'You get a free entry task by Slack DM the same day, then paid tasks. Submit your work there (a Google Drive link is fine), or reply to this email.' },
   trial_declined: { title: 'Update on your work trial', body: 'Thank you for the work you submitted. We have gone with other talent for this role this time. You stay in the Tech Faculty talent pool and we will match you to other roles that fit.' },
   assessment: { title: 'Next step: assessment', body: 'You have moved to the assessment stage. Our team will share the assessment on WhatsApp shortly.' },
   interview: { title: 'Next step: interview', body: 'You have moved to the interview stage. Our team will reach out on WhatsApp to schedule it.' },

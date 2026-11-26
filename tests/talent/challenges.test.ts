@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { dailyChallenge, drawPosition, lagosDate, mondayOf, weeklyChallenge } from "@/lib/challenges";
 
 describe("challenges", () => {
-  it("runs engagement first: 5 engagement days and 2 revenue days a week", () => {
+  it("runs engagement first: 4 engagement days and 3 revenue days a week", () => {
     const week = ["2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29"].map(dailyChallenge);
-    expect(week.filter((c) => c.focus === "engagement")).toHaveLength(5);
+    expect(week.filter((c) => c.focus === "engagement")).toHaveLength(4);
     expect(week[0].title).toBe("Status day");
     expect(dailyChallenge("2026-12-03").title).toBe(dailyChallenge("2026-11-26").title);
     expect(dailyChallenge("2026-11-26").id).toBe("daily:2026-11-26");

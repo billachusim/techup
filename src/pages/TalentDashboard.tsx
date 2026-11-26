@@ -253,7 +253,7 @@ const TalentDashboard = () => {
                   <p className="mt-3 text-xs text-muted-foreground">
                     {profile.is_vetted
                       ? "You are prioritised for client projects."
-                      : "Complete your first paid tasks well to get the Vetted badge. Tech Faculty students and alumni are vetted automatically."}
+                      : "Complete your entry task and first paid tasks well to get the Vetted badge. Tech Faculty students and alumni are vetted automatically."}
                   </p>
                 </div>
               </div>
@@ -357,7 +357,7 @@ const TalentDashboard = () => {
                         )}
                         {MATCHED_STATUSES.includes(match.status) && match.status !== "trial" && !(match.status === "approved" && (match.talent_roles?.work_trial_works ?? 0) > 0) && (
                           <p className="mt-3 text-xs text-muted-foreground">
-                            You'll get your first paid tasks by Slack DM the same day. If you have not heard from us by the end of
+                            You'll get a free entry task from our real work by Slack DM the same day, then paid tasks. If you have not heard from us by the end of
                             the day, reach out to the project manager yourself.
                           </p>
                         )}

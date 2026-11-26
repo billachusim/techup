@@ -95,7 +95,7 @@ const TalentEarnings = () => {
                   <div className="rounded-xl border border-dashed border-border bg-card p-8 text-center">
                     <Wallet className="mx-auto mb-2 text-link" />
                     <p className="font-medium">No earnings yet</p>
-                    <p className="mt-1 text-sm text-muted-foreground">Take your first paid task and it will show here once HR verifies it.</p>
+                    <p className="mt-1 text-sm text-muted-foreground">Paid tasks show here once HR verifies them. Everyone starts with a free entry task, then paid tasks.</p>
                     <Button asChild className="mt-4"><Link to="/side-hustles">Find a task</Link></Button>
                   </div>
                 ) : (

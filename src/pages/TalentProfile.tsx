@@ -350,7 +350,7 @@ const TalentProfile = () => {
               </p>
             ) : (
               <p className="mt-3 text-xs text-muted-foreground">
-                Your profile is approved and listed as soon as you save it. A fuller profile ranks higher in matches. You get the Vetted badge by completing your first paid tasks well; Tech Faculty students and alumni are vetted automatically and get their Faculty ID linked here.
+                Your profile is approved and listed as soon as you save it. A fuller profile ranks higher in matches. You get the Vetted badge by completing your entry task and first paid tasks well; Tech Faculty students and alumni are vetted automatically and get their Faculty ID linked here.
               </p>
             )}
           </div>

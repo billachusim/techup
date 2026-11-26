@@ -2376,6 +2376,53 @@ export type Database = {
           },
         ]
       }
+      talent_payouts: {
+        Row: {
+          amount: number
+          currency: string
+          id: string
+          kind: string
+          payout_date: string | null
+          source_ref: string
+          status: string
+          synced_at: string
+          talent_profile_id: string | null
+          task: string
+        }
+        Insert: {
+          amount: number
+          currency?: string
+          id?: string
+          kind?: string
+          payout_date?: string | null
+          source_ref: string
+          status?: string
+          synced_at?: string
+          talent_profile_id?: string | null
+          task: string
+        }
+        Update: {
+          amount?: number
+          currency?: string
+          id?: string
+          kind?: string
+          payout_date?: string | null
+          source_ref?: string
+          status?: string
+          synced_at?: string
+          talent_profile_id?: string | null
+          task?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "talent_payouts_talent_profile_id_fkey"
+            columns: ["talent_profile_id"]
+            isOneToOne: false
+            referencedRelation: "talent_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       talent_profiles: {
         Row: {
           admin_notes: string | null
@@ -3176,6 +3223,7 @@ export type Database = {
       }
       get_department_code: { Args: { dept: string }; Returns: string }
       get_my_referral: { Args: never; Returns: Json }
+      get_my_talent_invites: { Args: never; Returns: Json }
       get_project_group_url: { Args: { _role_id: string }; Returns: string }
       get_project_workspace: {
         Args: { _role_id: string }

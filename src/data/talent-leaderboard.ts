@@ -1,0 +1,70 @@
+/**
+ * Public Talent leaderboard (Bill, 26 Nov 2026), shown on /careers#leaderboard.
+ *
+ * Source of truth is the Finance Master "Tasker leaderboard" tab, NOT the
+ * website database (Lovable doesn't hold payment data). The SEO desk refreshes
+ * this file every Wednesday after payment verification.
+ * Privacy: first names and city only. Never add surnames, phone numbers or
+ * individual pay. Staff and TIC centre people are left out.
+ */
+export type LadderStep = "Trial" | "Contract" | "Pro" | "Expert" | "Specialist";
+
+export type LeaderboardEntry = {
+  firstName: string;
+  city?: string;
+  /** Talent Ladder step, worked out privately from the Finance sheet (pay + revenue). Raw pay never goes in this file. */
+  step: LadderStep;
+  /** Revenue band only (not the exact amount): 0 = none yet. Used for ranking. */
+  revenueRank: number;
+  /** Approved/delivered tasks to date. */
+  tasks: number;
+  /** ISO date of the last delivered task. */
+  lastActive: string;
+};
+
+export const LEADERBOARD_UPDATED = "2026-11-26";
+
+/** Headline proof numbers for the month (all talent, staff included). */
+export const LEADERBOARD_STATS = {
+  month: "Nov 2026",
+  talentsPaid: 9,
+  tasksCompleted: 28,
+  totalPaidNGN: 202_200,
+};
+
+export const LEADERBOARD: LeaderboardEntry[] = [
+  { firstName: "Olisa", city: "Nnewi", step: "Trial", revenueRank: 0, tasks: 18, lastActive: "2026-11-16" },
+  { firstName: "Abdul-Ghaffur", city: "Kano", step: "Trial", revenueRank: 0, tasks: 1, lastActive: "2026-11-25" },
+  { firstName: "Josiah", step: "Trial", revenueRank: 0, tasks: 1, lastActive: "2026-11-24" },
+  { firstName: "Kiama", step: "Trial", revenueRank: 0, tasks: 1, lastActive: "2026-11-24" },
+  { firstName: "Irene", step: "Trial", revenueRank: 0, tasks: 1, lastActive: "2026-11-13" },
+  { firstName: "Christy", step: "Trial", revenueRank: 0, tasks: 1, lastActive: "2026-11-11" },
+  { firstName: "Jennifer", step: "Trial", revenueRank: 0, tasks: 1, lastActive: "2026-11-10" },
+];
+
+/**
+ * Talent Ladder (Bill, 25-26 Nov 2026). A step needs BOTH total paid to the
+ * talent AND revenue they brought in. Specialist threshold is a proposal
+ * pending Bill's confirmation.
+ */
+export const LADDER: { step: LadderStep; rule: string; className: string }[] = [
+  { step: "Trial", rule: "Paid trial, up to N5k a week, no contract", className: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40" },
+  { step: "Contract", rule: "N20k paid + N10k revenue brought in", className: "bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/40" },
+  { step: "Pro", rule: "N200k paid + N100k revenue brought in", className: "bg-violet-500/15 text-violet-700 dark:text-violet-300 border-violet-500/40" },
+  { step: "Expert", rule: "N1M paid + N500k revenue brought in", className: "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/40" },
+  { step: "Specialist", rule: "N3M paid + N2M revenue brought in", className: "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-500/40" },
+];
+
+export const ladderStyle = (step: LadderStep) => LADDER.find((l) => l.step === step)?.className ?? LADDER[0].className;
+
+const stepOrder = (s: LadderStep) => LADDER.findIndex((l) => l.step === s);
+
+/** Ranked like the Finance leaderboard: revenue brought in first, then delivery (tasks), then most recent. */
+export const rankedLeaderboard = (entries: LeaderboardEntry[] = LEADERBOARD) =>
+  [...entries].sort(
+    (a, b) =>
+      b.revenueRank - a.revenueRank ||
+      stepOrder(b.step) - stepOrder(a.step) ||
+      b.tasks - a.tasks ||
+      b.lastActive.localeCompare(a.lastActive),
+  );

@@ -162,6 +162,11 @@ const HustleIndex = () => (
           Pick a side hustle below, then tap Apply on its page. Your application
           goes straight to our team.
         </p>
+        <p className="text-sm">
+          <Link to="/careers#leaderboard" className="font-medium text-link hover:underline">
+            See the Talent leaderboard: who is working and getting paid
+          </Link>
+        </p>
       </div>
       {SERVICE_CATEGORIES.map((c) => (
         <div key={c.slug}>

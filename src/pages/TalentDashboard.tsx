@@ -271,35 +271,7 @@ const TalentDashboard = () => {
                 </div>
               </div>
 
-              {engagements.length > 0 && (
-                <section>
-                  <h2 className="mb-4 flex items-center gap-2 text-xl font-bold">
-                    <Wallet size={18} className="text-primary" /> Your work and pay
-                  </h2>
-                  <div className="space-y-3">
-                    {engagements.map((item) => (
-                      <div key={item.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-card p-4">
-                        <div>
-                          <p className="font-medium">{item.talent_roles?.title ?? "Project"}</p>
-                          <p className="text-xs text-muted-foreground">
-                            Started {new Date(item.started_on).toLocaleDateString("en-GB")} · week {weeksSince(item.started_on)}
-                            {item.note ? ` · ${item.note}` : ""}
-                          </p>
-                        </div>
-                        <div className="text-right">
-                          <p className="font-semibold">
-                            {item.weekly_amount != null ? `${formatMoney(Number(item.weekly_amount), item.currency)} per task` : "Pay per task"}
-                          </p>
-                          <Badge variant="outline" className="mt-1">{ENGAGEMENT_STATUS_LABEL[item.status] ?? item.status}</Badge>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                  <p className="mt-3 text-xs text-muted-foreground">
-                    Pay is per task, paid out weekly: tasks verified by Wednesday are paid that Friday. Payments are sent outside the platform. If a payment is late, message us on WhatsApp.
-                  </p>
-                </section>
-              )}
+
 
 
               {activeProjects.length > 0 && (

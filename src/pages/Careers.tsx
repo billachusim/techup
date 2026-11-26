@@ -8,6 +8,7 @@ import PlatformPartners from "@/components/jobs/PlatformPartners";
 import RoleCard from "@/components/talent/RoleCard";
 import TalentNav from "@/components/talent/TalentNav";
 import HiringRequestForm from "@/components/talent/HiringRequestForm";
+import TalentLeaderboard from "@/components/talent/TalentLeaderboard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -115,6 +116,8 @@ const Careers = () => {
             ))}
           </div>
         </section>
+
+        <TalentLeaderboard />
 
         <section className="px-4 py-16" aria-labelledby="open-roles-heading">
           <div className="container mx-auto max-w-6xl">

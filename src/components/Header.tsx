@@ -15,6 +15,8 @@ import {
   Menu,
   ShieldCheck,
   ShoppingBag,
+  Wallet,
+  GraduationCap,
 } from "lucide-react";
 import { useUser } from "@/contexts/UserContext";
 import { useIsStaff } from "@/hooks/useIsStaff";
@@ -27,6 +29,17 @@ import {
 import { CurrencyToggle } from "@/components/CurrencyToggle";
 
 const navGroups = [
+  {
+    label: "Earn",
+    icon: Wallet,
+    items: [
+      { label: "Paid tasks (side hustles)", description: "Small tasks, paid every week", href: "/side-hustles" },
+      { label: "Jobs and open roles", description: "Remote, hybrid and on-site work", href: "/careers" },
+      { label: "Earning dashboard", description: "Your tasks, matches and projects", href: "/talent/dashboard" },
+      { label: "My earnings", href: "/talent/earnings" },
+      { label: "Leaderboard", href: "/careers#leaderboard" },
+    ],
+  },
   {
     label: "Programmes",
     icon: BookOpen,
@@ -41,9 +54,6 @@ const navGroups = [
     label: "Explore",
     icon: Compass,
     items: [
-      { label: "Careers", href: "/careers" },
-      { label: "Side hustles (pay per task)", href: "/side-hustles" },
-      
       { label: "Events", href: "/events" },
       { label: "Tech hubs directory", href: "/hubs" },
     ],
@@ -60,6 +70,11 @@ const navGroups = [
       { label: "School collaborations", href: "/school-collaborations" },
     ],
   },
+];
+
+const dashboardLinks = [
+  { label: "Earning dashboard", description: "Paid tasks, matches and earnings", href: "/talent/dashboard", icon: Wallet },
+  { label: "Learning dashboard", description: "Your courses and classes", href: "/dashboard", icon: GraduationCap },
 ];
 
 const directLinks = [
@@ -204,11 +219,26 @@ const Header = () => {
                     </Link>
                   </Button>
                 )}
-                <Button asChild size="sm" variant="ghost" className="gap-1">
-                  <Link to="/dashboard">
-                    <LayoutDashboard size={14} /> Dashboard
-                  </Link>
-                </Button>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button size="sm" variant="ghost" className="gap-1">
+                      <LayoutDashboard size={14} /> Dashboard <ChevronDown className="h-3.5 w-3.5" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-60 p-1.5">
+                    {dashboardLinks.map((d) => (
+                      <DropdownMenuItem key={d.href} asChild className="p-0">
+                        <Link to={d.href} className="flex w-full items-start gap-2.5 rounded-sm px-3 py-2.5">
+                          <d.icon className="mt-0.5 h-4 w-4 text-primary" />
+                          <span>
+                            <span className="block font-medium">{d.label}</span>
+                            <span className="block text-xs text-muted-foreground">{d.description}</span>
+                          </span>
+                        </Link>
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
                 <Button
                   size="sm"
                   variant="outline"
@@ -295,11 +325,13 @@ const Header = () => {
                           </Link>
                         </Button>
                       )}
-                      <Button asChild variant="outline" className="w-full justify-start gap-2">
-                        <Link to="/dashboard" onClick={() => setMobileOpen(false)}>
-                          <LayoutDashboard size={16} /> Dashboard
-                        </Link>
-                      </Button>
+                      {dashboardLinks.map((d) => (
+                        <Button key={d.href} asChild variant="outline" className="w-full justify-start gap-2">
+                          <Link to={d.href} onClick={() => setMobileOpen(false)}>
+                            <d.icon size={16} /> {d.label}
+                          </Link>
+                        </Button>
+                      ))}
                       <Button
                         variant="outline"
                         onClick={() => { setMobileOpen(false); logout(); }}

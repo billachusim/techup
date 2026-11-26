@@ -250,3 +250,16 @@
     }
   }
 }
+
+/* Signed-in talent pages: room for the sidebar (desktop) and bottom tab bar (phones). */
+@media (min-width: 1024px) {
+  body.has-talent-shell main,
+  body.has-talent-shell footer {
+    padding-left: 15rem;
+  }
+}
+@media (max-width: 1023.98px) {
+  body.has-talent-shell {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+  }
+}

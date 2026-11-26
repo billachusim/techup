@@ -3592,7 +3592,7 @@ Prices are where a standard task starts. Bigger or rush jobs are quoted before w
 
 ## Want to earn doing this work?
 
-Every service on this page is also a [pay-per-task side hustle](/side-hustles). Talent earns ${naira(PRICE_TIERS.small.talentPay)} to ${naira(PRICE_TIERS.big.talentPay)} per task, paid weekly, with ${OPENINGS_PER_SERVICE} openings for each role.
+Every service on this page is also a [pay-per-task side hustle](/side-hustles). Talent start on small paid trial tasks (up to ${naira(5e3)} a week) and earn ${naira(PRICE_TIERS.small.talentPay)} to ${naira(PRICE_TIERS.big.talentPay)} per task as Contractors, paid weekly, with ${OPENINGS_PER_SERVICE} openings for each role.
 
 ## Frequently asked questions
 
@@ -8105,7 +8105,7 @@ var list_side_hustles_default = defineTool9({
       matched: found.length,
       returned: sideHustles.length,
       payment: "Paid weekly, every Friday, for every task a Tech Faculty manager approves.",
-      howToApply: `Open the side hustle's applyUrl and tap Apply (free; first-timers build a talent profile once), then do a short free entry task.`,
+      howToApply: `Open the side hustle's applyUrl and tap Apply (free; first-timers build a talent profile once), then you get your first paid tasks by Slack DM the same day.`,
       sideHustles
     };
     return { content: [{ type: "text", text: JSON.stringify(result, null, 2) }], structuredContent: result };

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Crown, Medal, Trophy, Users, CheckCircle2, Wallet, Flame, Target, Star } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { CHALLENGE_WINNERS, dailyChallenge, lagosDate, weeklyChallenge } from "@/lib/challenges";
 import { BADGES, badgesFor, filterBoard, findMe, nextMilestone, weeklyStreak, type Board } from "@/lib/leaderboard-game";
 import ShareCards, { type ShareMoment } from "@/components/talent/ShareCards";
 import { Link } from "@/lib/router-compat";
@@ -9,7 +10,6 @@ import {
   HALL_OF_FAME,
   LEADERBOARD_STATS,
   LEADERBOARD_UPDATED,
-  WEEKLY_CHALLENGE,
   type LeaderboardEntry,
   type Track,
   LADDER,
@@ -27,6 +27,7 @@ const podiumIcon = [Crown, Trophy, Medal];
 /** Public Talent leaderboard: proof that talent are working and getting paid. */
 const TalentLeaderboard = () => {
   const ranked = rankedLeaderboard();
+  const today = lagosDate();
   const [board, setBoard] = useState<Board>("month");
   const [city, setCity] = useState("");
   const [track, setTrack] = useState<Track | "">("");
@@ -126,18 +127,45 @@ const TalentLeaderboard = () => {
           ))}
         </div>
 
-        {WEEKLY_CHALLENGE && (
-          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4">
-            <Target className="shrink-0 text-amber-600" size={24} />
-            <div className="min-w-0 flex-1">
-              <p className="text-xs font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-300">This week's challenge</p>
-              <p className="font-semibold">
-                {WEEKLY_CHALLENGE.title}: {WEEKLY_CHALLENGE.prize.replace(/N(\d)/g, "₦$1")}
+        <div className="grid gap-3 sm:grid-cols-2">
+          {[dailyChallenge(today), weeklyChallenge(today)].map((c) => (
+            <div
+              key={c.id}
+              className={`rounded-xl border p-4 ${c.kind === "daily" ? "border-primary/40 bg-primary/10" : "border-amber-500/40 bg-amber-500/10"}`}
+            >
+              <p
+                className={`flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide ${c.kind === "daily" ? "text-link" : "text-amber-700 dark:text-amber-300"}`}
+              >
+                <Target size={14} /> {c.kind === "daily" ? "Today's challenge" : "This week's challenge"}
               </p>
-              <p className="text-xs text-muted-foreground">
-                {WEEKLY_CHALLENGE.how} Ends {shortDate(WEEKLY_CHALLENGE.endsOn)}.
-              </p>
+              <p className="mt-1 font-semibold">{c.title}</p>
+              <p className="text-sm text-muted-foreground">{c.rule}</p>
+              <p className="mt-2 text-sm font-semibold">Prize: {c.prize.replace(/N(\d)/g, "₦$1")}</p>
             </div>
+          ))}
+        </div>
+        <details className="rounded-xl border border-border bg-background p-4 text-sm">
+          <summary className="cursor-pointer font-medium">How winners are picked (nobody can cheat it)</summary>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-muted-foreground">
+            <li>Tasks count in the order HR approves them, not when you send them, so nobody can time their way to 1st, 5th or 10th.</li>
+            <li>
+              Random draws use a public formula on the date: the FNV-1a hash of the date text (for example 2026-11-26), divided by
+              the number of entries; the remainder plus 1 is the winning entry. It is only worked out after the day closes, so
+              nobody can know it in advance.
+            </li>
+            <li>Only approved, real work counts. One prize per person per day. Bonuses are paid with your weekly task pay.</li>
+          </ul>
+        </details>
+        {CHALLENGE_WINNERS.length > 0 && (
+          <div className="rounded-xl border border-border bg-background p-4">
+            <p className="text-sm font-semibold">Recent challenge winners</p>
+            <ul className="mt-2 flex flex-wrap gap-2 text-sm">
+              {CHALLENGE_WINNERS.slice(0, 8).map((w) => (
+                <li key={w.challengeId} className="rounded-full bg-muted px-3 py-1">
+                  🎉 {w.winner} · {w.title}
+                </li>
+              ))}
+            </ul>
           </div>
         )}
 

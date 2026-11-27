@@ -55,10 +55,14 @@ describe("AI summary files cover the services and side hustles", () => {
     }
   });
 
-  it("llms-full.txt states side hustle pay of ₦5,000 and ₦10,000 per task, paid weekly", () => {
+  it("llms-full.txt states free to join, the trial-to-Contractor pay ladder and Friday pay", () => {
     const full = read("public/llms-full.txt");
-    expect(full).toContain("₦5,000 per standard task or ₦10,000 per big task");
+    expect(full).toContain("Free to join");
+    expect(full).toContain("free entry task");
+    expect(full).toContain("up to ₦5,000 a week");
+    expect(full).toContain("₦5,000 to ₦10,000 per task");
     expect(full).toContain("paid weekly, every Friday");
+    expect(full).not.toContain("₦5,000 per standard task or ₦10,000 per big task");
   });
 });
 

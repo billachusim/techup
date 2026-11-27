@@ -21,13 +21,14 @@ export type SheetPayoutRow = {
 };
 
 /**
- * People pay only (talent, reps, tutors, staff). Founder refunds, vendors, ads, domains,
- * subscriptions and money coming in are not earnings and never sync.
+ * Talent pay only (Bill, 27 Nov 2026): pay-per-task work, bonuses and commissions for talent,
+ * side hustlers and reps. Staff salaries, tutor/manager packages, reimbursements, founder
+ * refunds, vendors, ads, domains, subscriptions and money coming in stay in the Finance Master.
  */
 export function isPeoplePayRow(category: string | null | undefined, payee: string | null | undefined): boolean {
   const c = (category ?? "").toLowerCase();
   const p = (payee ?? "").trim();
-  if (/founder|reimburse|ads\b|^ads|domain|subscription|refund received|money in|bill owes/.test(c)) return false;
+  if (/salary|location manager|tutor pay|special package|founder|reimburse|ads\b|^ads|domain|subscription|refund received|money in|bill owes/.test(c)) return false;
   if (/^(bill \(|hq \(|truehost|meta\b|nairaland|apple\b|fannabe)/i.test(p)) return false;
   return true;
 }

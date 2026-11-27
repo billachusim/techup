@@ -33,12 +33,12 @@ export type Track = "Field sales" | "Video" | "Testing" | "Admin & VA" | "Recrui
 
 export const LEADERBOARD_UPDATED = "2026-11-27";
 
-/** Headline proof numbers for the month (all talent, staff included). */
+/** Headline proof numbers for the month: talent task pay only (no staff salaries or business expenses). */
 export const LEADERBOARD_STATS = {
   month: "Nov 2026",
-  talentsPaid: 12,
-  tasksCompleted: 39,
-  totalPaidNGN: 225_400,
+  talentsPaid: 9,
+  tasksCompleted: 35,
+  totalPaidNGN: 130_400,
 };
 
 export const LEADERBOARD: LeaderboardEntry[] = [

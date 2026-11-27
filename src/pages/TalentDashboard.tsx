@@ -26,6 +26,7 @@ import { applyWhatsAppMessage, talentWhatsAppUrl, displayRoleTitle,
   type TalentProfile,
 } from "@/lib/talent";
 import SocialTasks from "@/components/SocialTasks";
+import TalentTasks from "@/components/talent/TalentTasks";
 import ProjectWorkspace from "@/components/talent/ProjectWorkspace";
 
 const MATCHED_STATUSES = ["approved", "accepted", "trial", "assessment", "interview", "hired"];
@@ -313,6 +314,8 @@ const TalentDashboard = () => {
 
 
 
+
+              <TalentTasks profileId={profile.id} family={(profile as { task_family?: string | null }).task_family ?? null} />
 
               {activeProjects.length > 0 && (
                 <section>

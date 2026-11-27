@@ -42,7 +42,7 @@ describe("classBriefingText", () => {
     });
     expect(text).toContain("Class 2 — Writing good prompts");
     expect(text).toContain("https://youtu.be/x");
-    expect(text).toContain("*Your task:* Write three prompts.");
+    expect(text).toContain("*Your assignment:* Write three prompts.");
     expect(text).toContain("techfaculty.ng/dashboard");
   });
 

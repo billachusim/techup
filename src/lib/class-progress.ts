@@ -43,7 +43,7 @@ export function classGroupNoticeText(input: {
   hasDm: boolean;
 }): string {
   const where = input.hasDm ? "Check your DMs" : "Check your email";
-  return `:books: ${input.who}, your next class is ready: *${input.classNumber ? `Class ${input.classNumber} — ` : ""}${input.classTitle}*. ${where} for the videos and your task.`;
+  return `:books: ${input.who}, your next class is ready: *${input.classNumber ? `Class ${input.classNumber} — ` : ""}${input.classTitle}*. ${where} for the videos and your assignment.`;
 }
 
 /** The private (DM) message that queues a class: title, date, videos, and the task to hand in. */
@@ -60,8 +60,8 @@ export function classBriefingText(input: {
     ? `\n:tv: Class videos:\n${input.videos.join("\n")}`
     : "";
   const task = input.task?.trim()
-    ? `\n:pencil: *Your task:* ${input.task.trim()}`
-    : "\n:pencil: Your task for this class is on your dashboard.";
+    ? `\n:pencil: *Your assignment:* ${input.task.trim()}`
+    : "\n:pencil: Your assignment for this class is on your dashboard.";
   return (
     head +
     videos +

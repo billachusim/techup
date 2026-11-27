@@ -13,12 +13,12 @@ export const whyPoints = [
   },
   {
     title: "Your portfolio builds itself",
-    body: "One post per class task becomes a portfolio of 10 to 20 real projects by the end of your course, with dates and links.",
+    body: "One post per class assignment becomes a portfolio of 10 to 20 real projects by the end of your course, with dates and links.",
   },
 ];
 
 export const routine = [
-  { step: "Do the class task", body: "Every class on your dashboard has one task. Do it properly. Use AI tools to help, but make the result your own." },
+  { step: "Do the class assignment", body: "Every class on your dashboard has one assignment. Do it properly. Use AI tools to help, but make the result your own." },
   { step: "Submit it on your dashboard", body: "Put your work in a shareable link (GitHub, live link, Figma, Google Doc) and submit it. The AI tutor gives feedback in minutes." },
   { step: "Post about it within 24 hours", body: "Share what you built, one thing you learned and the link. Use a template below. Short and honest beats long and polished." },
   { step: "Save it to your portfolio", body: "Add the link to your GitHub, a simple portfolio page and your Tech Faculty talent profile, so it is all in one place." },
@@ -58,12 +58,12 @@ export const keepPrivate = [
   "Your scores and tutor feedback (they stay between you and Tech Faculty)",
   "Your Faculty ID, phone number and home address",
   "Other students' names, faces or work without their permission",
-  "Client or company data from any real task",
+  "Client or company data from any real project",
 ];
 
 export const thirtyDayPlan = [
-  { week: "Week 1", body: "Introduce yourself: who you are, what you are learning and why. Post your first class task." },
-  { week: "Week 2", body: "Post each class task. Show one AI tool you now use every day and what it saves you." },
+  { week: "Week 1", body: "Introduce yourself: who you are, what you are learning and why. Post your first class assignment." },
+  { week: "Week 2", body: "Post each class assignment. Show one AI tool you now use every day and what it saves you." },
   { week: "Week 3", body: "Post a small project that solves a real problem for you, your family or a local business." },
   { week: "Week 4", body: "Share a recap: everything you built this month, with links, and what you are learning next." },
 ];
@@ -78,7 +78,7 @@ export const faqs = [
     a: "Yes. People follow beginners who improve week by week. Your first posts show where you started; your later posts show how far you have come.",
   },
   {
-    q: "What if my task did not pass yet?",
+    q: "What if my assignment did not pass yet?",
     a: "Share it anyway if you like, as a work in progress, and say what you are fixing. Never share your score or the tutor's feedback.",
   },
   {

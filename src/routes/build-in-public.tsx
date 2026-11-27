@@ -8,7 +8,7 @@ export const Route = createFileRoute("/build-in-public")({
     const head = pageHead({
       title: "Build in Public: Student Portfolio Guide",
       description:
-        "A free Tech Faculty NG guide to building in public: post each class task on LinkedIn, X or WhatsApp and grow a real tech portfolio employers can see.",
+        "A free Tech Faculty NG guide to building in public: post each class assignment on LinkedIn, X or WhatsApp and grow a real tech portfolio employers can see.",
       path: BUILD_IN_PUBLIC_PATH,
       type: "article",
     });

@@ -88,7 +88,7 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
     .sort((a, b) => ladderRank(b.min_level) - ladderRank(a.min_level) || a.sort - b.sort);
 
   return (
-    <section className="space-y-4">
+    <section id="tasks" className="scroll-mt-24 space-y-4">
       <div>
         <h2 className="flex items-center gap-2 text-xl font-bold">
           <ClipboardList size={18} className="text-primary" /> Your tasks

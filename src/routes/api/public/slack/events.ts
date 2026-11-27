@@ -19,7 +19,7 @@ export const Route = createFileRoute("/api/public/slack/events")({
     handlers: {
       POST: async ({ request }) => {
         const raw = await request.text();
-        let body: { type?: string; challenge?: string; event_id?: string; event?: SlackMessageEvent };
+        let body: { type?: string; challenge?: string; event_id?: string; event?: SlackMessageEvent & { user?: unknown } };
         try { body = JSON.parse(raw); } catch { return new Response("Bad request", { status: 400 }); }
         if (body.type === "url_verification") return Response.json({ challenge: body.challenge });
         if (request.headers.get("x-slack-retry-num")) return new Response("ok");
@@ -30,6 +30,21 @@ export const Route = createFileRoute("/api/public/slack/events")({
         if (!ok) return new Response("Unauthorized", { status: 401 });
 
         const e = body.event;
+        // Bill, 27 Nov 2026: new workspace members get the welcome DM with their free entry task
+        // (needs the team_join event subscribed in the Slack app; the daily talent sync covers it otherwise).
+        if (body.type === "event_callback" && (e as { type?: string } | undefined)?.type === "team_join") {
+          const u = (e as unknown as { user?: { id?: string; is_bot?: boolean; real_name?: string; profile?: { email?: string } } }).user;
+          if (u?.id && !u.is_bot) {
+            const { runAfterResponse } = await import("@/lib/worker-ctx");
+            const { sendSlackWelcome } = await import("@/lib/slack-welcome.server");
+            await runAfterResponse(() => sendSlackWelcome(u.id!, { email: u.profile?.email, name: u.real_name, source: "team_join" }).then(() => undefined));
+          }
+          return new Response("ok");
+        }
+
+        // Bill, 27 Nov 2026 (Slack audit): one answerer in Slack. The Slack desk routine answers;
+        // the website assistant only runs when SLACK_ASSISTANT_ENABLED is "true".
+        if (process.env["SLACK_ASSISTANT_ENABLED"] !== "true") return new Response("ok");
         const excluded = (process.env["SLACK_ASSISTANT_EXCLUDED_CHANNELS"] ?? "").split(",").map((s) => s.trim()).filter(Boolean);
         if (body.type === "event_callback" && e && body.event_id && shouldConsider(e, { excludedChannelIds: excluded })) {
           const { runAfterResponse } = await import("@/lib/worker-ctx");

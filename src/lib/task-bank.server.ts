@@ -36,6 +36,17 @@ async function findProfile(contact: string) {
   return null;
 }
 
+// Bill, 27 Nov 2026: the private role channel opens once the free entry task is approved.
+async function afterEntryApproved(profileId: string | null | undefined) {
+  if (!profileId) return;
+  try {
+    const { addToRoleChannelsAfterEntry } = await import("@/lib/match-slack.server");
+    await addToRoleChannelsAfterEntry(profileId);
+  } catch (e) {
+    console.error("role channel after entry failed", (e as Error).message);
+  }
+}
+
 export async function syncTaskBank(input: { tasks?: SheetTask[]; claims?: SheetClaimRow[]; levels?: { contact?: string; level?: string }[] }) {
   const out = { tasks: 0, retired: 0, statusUpdates: 0, created: 0, unmatched: 0, levels: 0, levelsUnmatched: 0 };
 
@@ -67,8 +78,9 @@ export async function syncTaskBank(input: { tasks?: SheetTask[]; claims?: SheetC
     const status = mapClaimStatus(c.status);
     if (!status) continue;
     if (c.claimId) {
-      const { data } = await db.from("task_claims").update({ status, status_at: new Date().toISOString() }).eq("id", c.claimId).neq("status", status).select("id");
+      const { data } = await db.from("task_claims").update({ status, status_at: new Date().toISOString() }).eq("id", c.claimId).neq("status", status).select("id, is_entry, talent_profile_id");
       out.statusUpdates += data?.length ?? 0;
+      for (const row of data ?? []) if (status === "approved" && row.is_entry) await afterEntryApproved(row.talent_profile_id);
       continue;
     }
     // HR-added row (e.g. an entry task given on WhatsApp/Slack).
@@ -84,6 +96,7 @@ export async function syncTaskBank(input: { tasks?: SheetTask[]; claims?: SheetC
       if (existing.status !== status) {
         await db.from("task_claims").update({ status, status_at: new Date().toISOString() }).eq("id", existing.id);
         out.statusUpdates++;
+        if (status === "approved" && entry) await afterEntryApproved(profileId);
       }
     } else {
       const { error } = await db.from("task_claims").insert({
@@ -94,7 +107,10 @@ export async function syncTaskBank(input: { tasks?: SheetTask[]; claims?: SheetC
         is_entry: entry,
         source_ref: c.ref,
       });
-      if (!error) out.created++;
+      if (!error) {
+        out.created++;
+        if (status === "approved" && entry) await afterEntryApproved(profileId);
+      }
     }
   }
 

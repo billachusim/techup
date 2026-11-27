@@ -123,8 +123,9 @@ export async function runAutoMatch(opts: { roleIds?: string[]; talentIds?: strin
     }
   }
 
-  // Project channels don't depend on the pause switch; a profile save alone doesn't need the scan.
-  if (opts.roleIds?.length || !opts.talentIds?.length) {
+  // Bill, 27 Nov 2026 (Slack audit): no more automatic #proj-… channels. Role channels are set by hand
+  // on the project; ensureProjectChannels stays for an explicit admin action only.
+  if (process.env["AUTO_PROJECT_CHANNELS"] === "true" && (opts.roleIds?.length || !opts.talentIds?.length)) {
     try {
       result.channelsCreated = (await ensureProjectChannels(opts.roleIds)).created;
     } catch (e) {

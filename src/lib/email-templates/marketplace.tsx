@@ -78,6 +78,7 @@ type MatchUpdateProps = {
   assessmentUrl?: string | null; interviewUrl?: string | null; interviewChannel?: string | null; slackUrl?: string | null;
   projectSlackUrl?: string | null; groupUrl?: string | null;
   trialWorks?: number | null; trialDays?: number | null; trialDueAt?: string | null; trialBrief?: string | null;
+  entryTasks?: { id: string; title: string; doneWhen?: string | null }[];
 }
 const trialLine = (works?: number | null, dueAt?: string | null) => {
   const n = works && works > 0 ? works : 1
@@ -85,7 +86,7 @@ const trialLine = (works?: number | null, dueAt?: string | null) => {
   const due = dueAt ? new Date(dueAt).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) : null
   return `Please submit ${what}${due ? ` by ${due}` : ''}.`
 }
-const MatchUpdate = ({ name, roleTitle, company, status, assessmentUrl, interviewUrl, interviewChannel, slackUrl, projectSlackUrl, groupUrl, trialWorks, trialDueAt, trialBrief }: MatchUpdateProps) => {
+const MatchUpdate = ({ name, roleTitle, company, status, assessmentUrl, interviewUrl, interviewChannel, slackUrl, projectSlackUrl, groupUrl, trialWorks, trialDueAt, trialBrief, entryTasks }: MatchUpdateProps) => {
   const c = STATUS_COPY[status ?? 'approved'] ?? STATUS_COPY.approved
   const via = interviewChannel === 'google_meet' ? 'Google Meet' : 'WhatsApp call'
   let body = c.body
@@ -113,6 +114,15 @@ const MatchUpdate = ({ name, roleTitle, company, status, assessmentUrl, intervie
       <Text style={text}>{body}</Text>
       {status === 'trial' && <Text style={text}>{trialLine(trialWorks, trialDueAt)}</Text>}
       {status === 'trial' && trialBrief && <Text style={quote}>{trialBrief}</Text>}
+      {(status === 'approved' || status === 'trial') && entryTasks && entryTasks.length > 0 && (
+        <>
+          <Text style={text}>Everyone starts with a free entry task by Slack DM the same day, then paid tasks. These are the same tasks you see on your dashboard. Pick ONE:</Text>
+          {entryTasks.map((t, i) => (
+            <Text key={t.id} style={quote}>{`${i + 1}. ${t.id} ${t.title.replace(/\.\s*$/, '')}.${t.doneWhen ? ` Done when: ${t.doneWhen.replace(/\.\s*$/, '')}.` : ''}`}</Text>
+          ))}
+          <Text style={text}>Send your work in your Slack DM with Tech Faculty NG (a copy on WhatsApp is fine).</Text>
+        </>
+      )}
       {(status === 'accepted' || status === 'hired') && groupUrl && (
         <Text style={text}><a href={groupUrl} style={{ color: '#000000' }}>Join the project WhatsApp group</a> for backup and quick follow-ups.</Text>
       )}

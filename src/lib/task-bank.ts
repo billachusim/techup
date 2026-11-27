@@ -78,3 +78,46 @@ export function cleanTask(t: SheetTask, sort: number) {
 
 /** Naira-style display: "N2,000" -> "₦2,000". */
 export const naira = (s: string | null | undefined) => (s ?? "").replace(/\bN(\d)/g, "₦$1").replace(/\bN5k/g, "₦5k");
+
+// ---- Uniform entry-task copy (Bill, 27 Nov 2026) ----
+// "Entry task must be the same copy on their dashboard, which also goes to email and Slack.
+// And WhatsApp as backups. So always uniform." The Slack welcome DM, the match emails and the
+// dashboard all build the entry menu from the same task_bank rows with these helpers.
+
+export type EntryTaskRow = { id: string; family: string; title: string; done_when: string | null; use_as: string; status?: string | null; sort?: number | null };
+
+/** Used when we don't know the talent's role family yet (same three the catch-up DMs used). */
+export const DEFAULT_ENTRY_TASK_IDS = ["COM-02", "SAL-01", "SAL-03"];
+
+export const isEntryEligible = (t: { use_as: string; status?: string | null }) =>
+  /^(free entry|both)/i.test(t.use_as) && (!t.status || /^live/i.test(t.status));
+
+/** The free entry tasks to offer: the talent's family first (as on the dashboard), else the defaults. */
+export function entryTaskMenu(tasks: EntryTaskRow[], family?: string | null, max = 3): EntryTaskRow[] {
+  const live = tasks.filter(isEntryEligible).sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0));
+  const mine = family ? live.filter((t) => t.family === family) : [];
+  if (mine.length) {
+    // Always keep the engagement crew task as an easy option when there is room.
+    const picked = mine.slice(0, max);
+    const com = live.find((t) => t.id === "COM-02");
+    if (com && picked.length < max && !picked.some((t) => t.id === com.id)) picked.push(com);
+    return picked;
+  }
+  return DEFAULT_ENTRY_TASK_IDS.map((id) => live.find((t) => t.id === id)).filter(Boolean) as EntryTaskRow[];
+}
+
+/** One line per task, exactly as the Task bank words it. */
+export const entryTaskLine = (t: EntryTaskRow, n: number) =>
+  `${n}. ${t.id} ${t.title.replace(/\.\s*$/, "")}.${t.done_when ? ` Done when: ${t.done_when.replace(/\.\s*$/, "")}.` : ""}`;
+
+/** The Slack welcome DM (same wording the 27 Nov catch-up DMs used). */
+export function entryWelcomeText(menu: EntryTaskRow[], opts: { firstName?: string | null } = {}): string {
+  const hi = opts.firstName ? `Hi ${opts.firstName}, welcome to Tech Faculty.` : "Hi there, welcome to Tech Faculty.";
+  return [
+    hi,
+    "Everyone starts with a free entry task by Slack DM the same day, then paid tasks. These are the same tasks you see on your dashboard at techfaculty.ng/talent. Pick ONE:",
+    menu.map((t, i) => entryTaskLine(t, i + 1)).join("\n"),
+    "Send your work here in this DM (a copy on WhatsApp is fine). If you already got your entry task by email or WhatsApp, carry on and send it here. If you are here only for classes, you can ignore this.",
+    "After this, small paid tasks open up: up to N5,000 a week in total at trial stage, paid Fridays.",
+  ].join("\n\n");
+}

@@ -4,6 +4,8 @@
 // role match yet. Talent without a Slack account get a short "join Slack with this
 // email" reminder: at most three, a week apart.
 
+import { isOffLimits } from "@/lib/off-limits";
+
 const REMINDER_GAP_MS = 7 * 24 * 60 * 60 * 1000;
 const MAX_REMINDERS = 3;
 
@@ -11,6 +13,7 @@ export type TalentPoolResult = {
   checked: number;
   added: number;
   reminded: number;
+  welcomed: number;
   failed: number;
 };
 
@@ -44,12 +47,14 @@ export async function syncTalentPool(limit = 300): Promise<TalentPoolResult> {
     checked: 0,
     added: 0,
     reminded: 0,
+    welcomed: 0,
     failed: 0,
   };
   const now = Date.now();
 
   for (const p of data ?? []) {
     result.checked++;
+    if (isOffLimits({ name: p.full_name, slackUserId: p.slack_user_id })) continue;
     try {
       let slackUserId = p.slack_user_id;
       if (!slackUserId) {
@@ -76,6 +81,13 @@ export async function syncTalentPool(limit = 300): Promise<TalentPoolResult> {
             SLACK_GENERAL_CHANNEL_ID,
             `Welcome <@${slackUserId}> to the Tech Faculty talent pool. Updates, assessments and new paid tasks are shared here.`,
           );
+        }
+        // Bill, 27 Nov 2026: Slack is primary, so everyone in the pool gets the free entry task by DM
+        // (once; the same Task bank copy as the dashboard and emails).
+        if (!isOffLimits({ name: p.full_name, slackUserId })) {
+          const { sendSlackWelcome } = await import("@/lib/slack-welcome.server");
+          const w = await sendSlackWelcome(slackUserId, { email: p.email, name: p.full_name, source: "talent_sync" });
+          if (w === "sent") result.welcomed++;
         }
         continue;
       }

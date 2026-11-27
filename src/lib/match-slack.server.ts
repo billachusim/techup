@@ -23,6 +23,10 @@ export async function syncMatchSlack(matchId: string): Promise<{ ok: boolean; no
   const profile = match.talent_profiles;
   const role = match.talent_roles;
   const notes: string[] = [];
+  const { isOffLimits } = await import("@/lib/off-limits");
+  if (isOffLimits({ name: profile?.full_name, slackUserId: profile?.slack_user_id })) {
+    return { ok: false, notes: ["This person is on the do-not-contact list. No Slack invite was sent."] };
+  }
 
   let slackUserId: string | null = profile?.slack_user_id ?? null;
   try {
@@ -44,9 +48,10 @@ export async function syncMatchSlack(matchId: string): Promise<{ ok: boolean; no
   }
 
   const wantsGeneral = ["approved", "accepted", "trial", "assessment", "interview", "hired", "onboarded", "offer_sent", "shortlisted", "interviewed"].includes(match.status);
-  // Bill, 22 Nov 2026: matched talent join the project's private channel too; tasks then go out in DMs
-  // and announcements in the private channel.
-  const wantsProject = ["approved", "trial", "accepted", "hired", "onboarded"].includes(match.status);
+  // Bill, 27 Nov 2026 (Slack audit, replaces the 22 Nov rule): a match alone no longer adds anyone to the
+  // project's private channel. Matched talent get their free entry task by DM first; the role channel
+  // follows once an entry task is approved (addToRoleChannelsAfterEntry) or when they are selected.
+  const wantsProject = ["accepted", "hired", "onboarded"].includes(match.status);
 
   if (wantsGeneral) {
     try {
@@ -74,9 +79,7 @@ export async function syncMatchSlack(matchId: string): Promise<{ ok: boolean; no
         if (outcome === "invited") {
           await postChannelMessage(
             role.slack_channel_id,
-            match.status === "approved" || match.status === "trial"
-              ? `Welcome <@${slackUserId}> to *${role?.title ?? "this project"}*. You'll get a free entry task by Slack DM the same day, then paid tasks.`
-              : `<@${slackUserId}> has been selected for *${role?.title ?? "this project"}*${role?.company ? ` (${role.company})` : ""}. Welcome aboard.`,
+            `<@${slackUserId}> has been selected for *${role?.title ?? "this project"}*${role?.company ? ` (${role.company})` : ""}. Welcome aboard.`,
           );
         }
         await supabaseAdmin.from("role_matches").update({ slack_invited_at: new Date().toISOString() }).eq("id", match.id);
@@ -90,13 +93,48 @@ export async function syncMatchSlack(matchId: string): Promise<{ ok: boolean; no
   return { ok: true, notes };
 }
 
+/**
+ * Bill, 27 Nov 2026: role channels only after the free entry task is approved. Called when an entry
+ * claim turns approved; adds the talent to the private channel of each role they are matched to.
+ */
+export async function addToRoleChannelsAfterEntry(talentProfileId: string): Promise<number> {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { findSlackUserByEmail, inviteToChannel, postChannelMessage } = await import("@/lib/slack.server");
+  const { isOffLimits } = await import("@/lib/off-limits");
+  const { data: rows } = await supabaseAdmin
+    .from("role_matches")
+    .select("id, talent_profiles(id, full_name, email, slack_user_id), talent_roles(title, slack_channel_id)")
+    .eq("talent_profile_id", talentProfileId)
+    .in("status", ["approved", "trial", "accepted", "hired", "onboarded"])
+    .is("slack_invited_at", null);
+  let added = 0;
+  for (const m of rows ?? []) {
+    const p = m.talent_profiles;
+    const channel = m.talent_roles?.slack_channel_id;
+    if (!p || !channel || isOffLimits({ name: p.full_name, slackUserId: p.slack_user_id })) continue;
+    try {
+      const slackUserId = p.slack_user_id ?? (await findSlackUserByEmail(p.email));
+      if (!slackUserId) continue;
+      const outcome = await inviteToChannel(channel, slackUserId);
+      if (outcome === "invited") {
+        added++;
+        await postChannelMessage(channel, `Welcome <@${slackUserId}> to *${m.talent_roles?.title ?? "this project"}*. Your free entry task is approved, so paid tasks are open for you now. Task briefs and submissions stay in your DM.`);
+      }
+      await supabaseAdmin.from("role_matches").update({ slack_invited_at: new Date().toISOString() }).eq("id", m.id);
+    } catch (e) {
+      console.error("role channel after entry failed", m.id, (e as Error).message);
+    }
+  }
+  return added;
+}
+
 /** Sends the existing "match / selection update" email when the stage has one. */
 export async function sendMatchEmail(matchId: string): Promise<void> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
   const { data: m } = await supabaseAdmin
     .from("role_matches")
-    .select("id, status, trial_started_at, trial_due_at, talent_profiles(full_name, email, slack_user_id), talent_roles(title, company, assessment_url, interview_url, interview_channel, work_trial_works, work_trial_days, trial_brief, slack_channel_url, whatsapp_group_url)")
+    .select("id, status, trial_started_at, trial_due_at, talent_profiles(full_name, email, slack_user_id, task_family), talent_roles(title, company, assessment_url, interview_url, interview_channel, work_trial_works, work_trial_days, trial_brief, slack_channel_url, whatsapp_group_url)")
     .eq("id", matchId)
     .maybeSingle();
   if (!m || !MATCH_EMAIL_STATUSES.includes(m.status) || !m.talent_profiles?.email) return;
@@ -109,6 +147,14 @@ export async function sendMatchEmail(matchId: string): Promise<void> {
   const { HR_REPLY_TO } = await import("@/lib/hr-api-rules");
   // Talent not yet in the workspace can't be added to the pool, so the email carries the join link.
   const slackUrl = m.talent_profiles.slack_user_id ? null : SLACK_JOIN_URL;
+  // Bill, 27 Nov 2026: the email lists the same free entry tasks as the Slack DM and the dashboard.
+  let entryTasks: { id: string; title: string; doneWhen: string | null }[] | undefined;
+  if (status === "approved" || status === "trial") {
+    const { entryTaskMenu } = await import("@/lib/task-bank");
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const { data: bank } = await (supabaseAdmin as any).from("task_bank").select("id, family, title, done_when, use_as, status, sort");
+    entryTasks = entryTaskMenu(bank ?? [], m.talent_profiles.task_family).map((t) => ({ id: t.id, title: t.title, doneWhen: t.done_when }));
+  }
   try {
     await sendTemplateEmail("match-update", m.talent_profiles.email, {
       templateData: {
@@ -116,6 +162,7 @@ export async function sendMatchEmail(matchId: string): Promise<void> {
         assessmentUrl: r?.assessment_url, interviewUrl: r?.interview_url, interviewChannel: r?.interview_channel, slackUrl,
         projectSlackUrl: r?.slack_channel_url, groupUrl: r?.whatsapp_group_url,
         trialWorks: r?.work_trial_works, trialDays: r?.work_trial_days, trialDueAt: m.trial_due_at, trialBrief: r?.trial_brief,
+        entryTasks,
       },
       idempotencyKey: `match-update-${m.id}-${status}`,
       replyTo: HR_REPLY_TO,

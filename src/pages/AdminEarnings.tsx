@@ -78,7 +78,7 @@ export default function AdminEarnings() {
   return (
     <div className="space-y-6">
       <p className="text-sm text-muted-foreground">
-        Everyone we pay for work (talent, reps, tutors, staff) from the Finance Master Payment requests tab, synced Wed and Fri evenings. Reimbursements, founder refunds, vendors and subscriptions are left out. Column O links a row to the person's website profile so they see it on their own Earnings page.
+        Talent pay for tasks (side hustlers, creators, testers, reps) from the Finance Master Payment requests tab, synced Wed and Fri evenings. Staff salaries and business expenses stay in the Finance Master. Column O links a row to the person's website profile so they see it on their own Earnings page.
       </p>
             <div className="flex flex-wrap gap-2">
               <select aria-label="Month" value={month} onChange={(e) => setMonth(e.target.value)} className="h-9 rounded-md border border-border bg-background px-2 text-sm">

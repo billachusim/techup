@@ -34,9 +34,13 @@ describe("talent payouts", () => {
 
 import { isPeoplePayRow, payeeLabel } from "@/lib/talent-payouts";
 describe("people pay rows", () => {
-  it("keeps talent, reps, tutors and staff; drops refunds, vendors and subscriptions", () => {
+  it("keeps talent pay only; drops salaries, refunds, vendors and subscriptions", () => {
     expect(isPeoplePayRow("Rep pay (pay per task)", "Olisa (OLISA01, Aboutbot field rep, Nnewi)")).toBe(true);
-    expect(isPeoplePayRow("Staff salary", "MTech / Emtech (EmTech Hub, staff)")).toBe(true);
+    expect(isPeoplePayRow("Staff salary", "MTech / Emtech (EmTech Hub, staff)")).toBe(false);
+    expect(isPeoplePayRow("Tutor pay (final)", "Paschal")).toBe(false);
+    expect(isPeoplePayRow("Location manager (special package)", "Dave")).toBe(false);
+    expect(isPeoplePayRow("Content creator (trial)", "Irene Okeke")).toBe(true);
+    expect(isPeoplePayRow("Side hustle paid task (business track)", "Cleopatra")).toBe(true);
     expect(isPeoplePayRow("Founder reimbursement", "Bill (personal Moniepoint)")).toBe(false);
     expect(isPeoplePayRow("Ads", "Nairaland banner ads")).toBe(false);
     expect(isPeoplePayRow("Domain renewal", "Truehost Nigeria")).toBe(false);

@@ -4,7 +4,7 @@
 //    rows for entry tasks with a contact and no claim id).
 // 3. Returns every claim from the last 60 days so the script can write new site claims into the tab.
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { cleanTask, mapClaimStatus, type SheetTask } from "@/lib/task-bank";
+import { cleanTask, mapClaimStatus, normaliseStep, type SheetTask } from "@/lib/task-bank";
 import { phoneKey, emailKey } from "@/lib/talent-payouts";
 
 // New tables are not in the generated types yet.
@@ -36,8 +36,20 @@ async function findProfile(contact: string) {
   return null;
 }
 
-export async function syncTaskBank(input: { tasks?: SheetTask[]; claims?: SheetClaimRow[] }) {
-  const out = { tasks: 0, retired: 0, statusUpdates: 0, created: 0, unmatched: 0 };
+export async function syncTaskBank(input: { tasks?: SheetTask[]; claims?: SheetClaimRow[]; levels?: { contact?: string; level?: string }[] }) {
+  const out = { tasks: 0, retired: 0, statusUpdates: 0, created: 0, unmatched: 0, levels: 0, levelsUnmatched: 0 };
+
+  // 'Talent levels' tab: HR/GM set each talent's ladder step.
+  for (const l of input.levels ?? []) {
+    if (!l.contact || !l.level) continue;
+    const profileId = await findProfile(l.contact);
+    if (!profileId) {
+      out.levelsUnmatched++;
+      continue;
+    }
+    const { error } = await db.from("talent_profiles").update({ ladder_step: normaliseStep(l.level) }).eq("id", profileId);
+    if (!error) out.levels++;
+  }
 
   if (Array.isArray(input.tasks)) {
     const rows = input.tasks.map((t, i) => cleanTask(t, i)).filter(Boolean) as NonNullable<ReturnType<typeof cleanTask>>[];

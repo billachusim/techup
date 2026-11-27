@@ -21,3 +21,23 @@ describe("task bank", () => {
     expect(naira("N2,000 per approved report")).toBe("₦2,000 per approved report");
   });
 });
+
+import { ladderRank, levelPayNote, payFor } from "@/lib/task-bank";
+describe("task levels", () => {
+  it("ranks the ladder", () => {
+    expect(ladderRank("Trial")).toBe(0);
+    expect(ladderRank("contractor")).toBe(1);
+    expect(ladderRank("Specialist")).toBe(4);
+    expect(ladderRank("")).toBe(0);
+  });
+  it("uses Contractor pay from Contractor up when set", () => {
+    const t = { trial_pay: "N2,000", contractor_pay: "N7,000" };
+    expect(payFor(t, "Trial")).toBe("N2,000");
+    expect(payFor(t, "Contractor")).toBe("N7,000");
+    expect(payFor({ trial_pay: "N2,000", contractor_pay: null }, "Pro")).toBe("N2,000");
+  });
+  it("explains pay by level", () => {
+    expect(levelPayNote("Trial")).toContain("₦5,000 a week");
+    expect(levelPayNote("Contractor")).toContain("₦20,000 a week");
+  });
+});

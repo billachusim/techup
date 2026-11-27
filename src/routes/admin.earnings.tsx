@@ -1,14 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import AdminEarnings from "@/pages/AdminEarnings";
-import { pageHead } from "@/lib/seo";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
+// Earnings now lives as a tab inside Admin > Jobs (Bill, 27 Nov 2026).
 export const Route = createFileRoute("/admin/earnings")({
-  head: () =>
-    pageHead({
-      title: "Admin · Talent earnings",
-      description: "Talent pay totals and payout log for Tech Faculty NG.",
-      path: "/admin/earnings",
-      noindex: true,
-    }),
-  component: AdminEarnings,
+  beforeLoad: () => {
+    throw redirect({ href: "/admin/talent?tab=earnings", replace: true });
+  },
 });

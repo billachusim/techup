@@ -1,11 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Loader2 } from "lucide-react";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import AdminNav from "@/components/admin/AdminNav";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Link } from "@/lib/router-compat";
 import { useIsStaff } from "@/hooks/useIsStaff";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -29,9 +24,9 @@ const STATUS: Record<string, { label: string; className: string }> = {
   pending: { label: "In review", className: "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/40" },
 };
 
-/** Admin: everyone's talent pay from the Finance Master sync — totals, per person and the full log (Bill, 27 Nov 2026). */
+/** Admin Jobs > Earnings tab: everyone's talent pay from the Finance Master sync — totals, per person and the full log (Bill, 27 Nov 2026). */
 export default function AdminEarnings() {
-  const { loading, isAdmin } = useIsStaff();
+  const { isAdmin } = useIsStaff();
   const [rows, setRows] = useState<Row[] | null>(null);
   const [month, setMonth] = useState<string>(new Date().toISOString().slice(0, 7));
   const [status, setStatus] = useState<string>("all");
@@ -73,30 +68,13 @@ export default function AdminEarnings() {
     [rows],
   );
 
+  if (!isAdmin) return <p className="text-sm text-muted-foreground">Admins only.</p>;
+  if (rows === null) return <Loader2 className="h-5 w-5 animate-spin" />;
   return (
-    <div className="min-h-screen flex flex-col">
-      <Header />
-      <main className="flex-1 container mx-auto px-4 pt-28 pb-16 max-w-5xl space-y-6">
-        <AdminNav />
-        <div>
-          <h1 className="text-2xl font-bold">Talent earnings</h1>
-          <p className="text-sm text-muted-foreground">
-            Everyone&apos;s task pay from the Finance Master (Payment requests rows with a talent email or phone in column O), synced Wed and Fri evenings.
-          </p>
-        </div>
-        {loading ? (
-          <Loader2 className="h-5 w-5 animate-spin" />
-        ) : !isAdmin ? (
-          <div className="space-y-4">
-            <p className="text-sm text-muted-foreground">This page is for Tech Faculty admins.</p>
-            <Link to="/login?next=/admin/earnings">
-              <Button>Sign in</Button>
-            </Link>
-          </div>
-        ) : rows === null ? (
-          <Loader2 className="h-5 w-5 animate-spin" />
-        ) : (
-          <>
+    <div className="space-y-6">
+      <p className="text-sm text-muted-foreground">
+        Everyone&apos;s task pay from the Finance Master (Payment requests rows with a talent email or phone in column O), synced Wed and Fri evenings.
+      </p>
             <div className="flex flex-wrap gap-2">
               <select aria-label="Month" value={month} onChange={(e) => setMonth(e.target.value)} className="h-9 rounded-md border border-border bg-background px-2 text-sm">
                 <option value="all">All months</option>
@@ -191,10 +169,6 @@ export default function AdminEarnings() {
                 </table>
               </div>
             </div>
-          </>
-        )}
-      </main>
-      <Footer />
     </div>
   );
 }

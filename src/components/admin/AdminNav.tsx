@@ -11,7 +11,6 @@ const ITEMS = [
   { to: "/admin/students", label: "Students" },
   { to: "/admin/class-videos", label: "Class videos" },
   { to: "/admin/talent", label: "Jobs" },
-  { to: "/admin/earnings", label: "Jobs · Earnings", adminOnly: true },
   { to: "/admin/certificates", label: "Certificates", adminOnly: true },
   { to: "/admin/referrals", label: "Referrals", adminOnly: true },
   { to: "/admin/reps", label: "Reps", adminOnly: true },

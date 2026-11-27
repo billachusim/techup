@@ -67,7 +67,7 @@ const NewApplicationAdmin = ({ talentName, roleTitle, company }: { talentName?: 
 const STATUS_COPY: Record<string, { title: string; body: string }> = {
   approved: { title: "You've been matched to a project", body: 'Our matching system and team think you are a strong fit. Open your dashboard to accept or decline.' },
   accepted: { title: "You're selected for the project", body: 'Welcome to the team. Your work runs on the project Slack channel, with WhatsApp as a backup. Your dashboard has the project links.' },
-  trial: { title: 'Next step: your free entry task', body: 'You get a free entry task by Slack DM the same day, then paid tasks. Submit your work there (a Google Drive link is fine), or reply to this email.' },
+  trial: { title: 'Next step: your free entry task', body: 'You get a free entry task, sent to you on Slack the same day you join (no rush, do it at your own pace), then paid tasks. Submit your work there (a Google Drive link is fine), or reply to this email.' },
   trial_declined: { title: 'Update on your work trial', body: 'Thank you for the work you submitted. We have gone with other talent for this role this time. You stay in the Tech Faculty talent pool and we will match you to other roles that fit.' },
   assessment: { title: 'Next step: assessment', body: 'You have moved to the assessment stage. Our team will share the assessment on WhatsApp shortly.' },
   interview: { title: 'Next step: interview', body: 'You have moved to the interview stage. Our team will reach out on WhatsApp to schedule it.' },
@@ -117,7 +117,7 @@ const MatchUpdate = ({ name, roleTitle, company, status, assessmentUrl, intervie
       {status === 'trial' && trialBrief && <Text style={quote}>{trialBrief}</Text>}
       {(status === 'approved' || status === 'trial') && entryTasks && entryTasks.length > 0 && (
         <>
-          <Text style={text}>Everyone starts with a free entry task by Slack DM the same day, then paid tasks. These are the same tasks you see on your dashboard. Pick ONE:</Text>
+          <Text style={text}>Everyone starts with a free entry task, sent to you on Slack the same day you join (no rush, do it at your own pace), then paid tasks. These are the same tasks you see on your dashboard. Pick ONE:</Text>
           {entryTasks.map((t, i) => (
             <Text key={t.id} style={quote}>{`${i + 1}. ${taskLabel(t)}.${t.doneWhen ? ` Done when: ${t.doneWhen.replace(/\.\s*$/, '')}.` : ''}`}</Text>
           ))}
@@ -164,7 +164,7 @@ const ProfileSubmitted = ({ name, strength, facultyId }: { name?: string; streng
     {facultyId ? (
       <Text style={text}>Your Faculty ID is <b>{facultyId}</b>. Keep it for applications and certificates.</Text>
     ) : (
-      <Text style={text}>Add your CV, skills, experience and availability: a fuller profile ranks higher in matches. You get a free entry task by Slack DM the same day, then paid tasks; doing them well earns the Vetted badge. Tech Faculty students and alumni are vetted automatically and get priority matching in their field.</Text>
+      <Text style={text}>Add your CV, skills, experience and availability: a fuller profile ranks higher in matches. You get a free entry task, sent to you on Slack the same day you join (no rush, do it at your own pace), then paid tasks; doing them well earns the Vetted badge. Tech Faculty students and alumni are vetted automatically and get priority matching in their field.</Text>
     )}
     <Text style={text}>
       Join the Tech Faculty talent Slack with this same email address. It is where we share updates, assessments and new paid tasks:{' '}

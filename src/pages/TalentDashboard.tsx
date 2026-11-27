@@ -380,7 +380,7 @@ const TalentDashboard = () => {
                         )}
                         {MATCHED_STATUSES.includes(match.status) && match.status !== "trial" && !(match.status === "approved" && (match.talent_roles?.work_trial_works ?? 0) > 0) && (
                           <p className="mt-3 text-xs text-muted-foreground">
-                            You'll get a free entry task by Slack DM the same day, then paid tasks. If you have not heard from us by the end of
+                            You'll get a free entry task, sent to you on Slack the same day you join (no rush, do it at your own pace), then paid tasks. If you have not heard from us by the end of
                             the day, reach out to the project manager yourself.
                           </p>
                         )}

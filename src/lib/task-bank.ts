@@ -127,7 +127,7 @@ export function entryWelcomeText(menu: EntryTaskRow[], opts: { firstName?: strin
   const hi = opts.firstName ? `Hi ${opts.firstName}, welcome to Tech Faculty.` : "Hi there, welcome to Tech Faculty.";
   return [
     hi,
-    "Everyone starts with a free entry task by Slack DM the same day, then paid tasks. These are the same tasks you see on your dashboard at techfaculty.ng/talent. Pick ONE:",
+    "Everyone starts with a free entry task, sent to you on Slack the same day you join (no rush, do it at your own pace), then paid tasks. These are the same tasks you see on your dashboard at techfaculty.ng/talent. Pick ONE:",
     menu.map((t, i) => entryTaskLine(t, i + 1)).join("\n"),
     "Send your work here in this DM (a copy on WhatsApp is fine). If you already got your entry task by email or WhatsApp, carry on and send it here. If you are here only for classes, you can ignore this.",
     "After this, small paid tasks open up: up to N5,000 a week in total at trial stage, paid Fridays.",

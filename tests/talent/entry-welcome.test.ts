@@ -22,7 +22,7 @@ describe("uniform entry-task copy", () => {
   });
   it("quotes the Task bank wording exactly", () => {
     const text = entryWelcomeText(entryTaskMenu(bank, null));
-    expect(text).toContain("a free entry task by Slack DM the same day, then paid tasks");
+    expect(text).toContain("a free entry task, sent to you on Slack the same day you join (no rush, do it at your own pace), then paid tasks");
     expect(text).toContain("1. Engagement crew (code COM-02). Done when: screenshots of each action.");
     expect(text).toContain("up to N5,000 a week in total at trial stage");
   });

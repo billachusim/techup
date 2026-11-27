@@ -71,6 +71,33 @@ export type Database = {
         }
         Relationships: []
       }
+      admin_email_queue: {
+        Row: {
+          body_text: string
+          created_at: string
+          digest_day: string | null
+          id: string
+          subject: string
+          template: string
+        }
+        Insert: {
+          body_text?: string
+          created_at?: string
+          digest_day?: string | null
+          id?: string
+          subject: string
+          template: string
+        }
+        Update: {
+          body_text?: string
+          created_at?: string
+          digest_day?: string | null
+          id?: string
+          subject?: string
+          template?: string
+        }
+        Relationships: []
+      }
       admin_weekly_report_sends: {
         Row: {
           report: Json

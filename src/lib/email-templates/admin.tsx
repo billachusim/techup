@@ -6,26 +6,73 @@ const SITE = 'https://techfaculty.ng'
 
 type Row = { label: string; count: number; path: string }
 
-// Staff: morning digest of what is waiting in /admin
-const MorningDigest = ({ rows = [] }: { rows?: Row[] }) => {
+type HeldEmail = { subject: string; body: string; at: string }
+type AppsBlock = { total: number; rows: AppRow[]; matchTotal: number; matchRows: AppRow[]; since: string } | null
+
+const shortBody = (body: string) =>
+  body
+    .split(/\n+/)
+    .map((l) => l.trim())
+    .filter((l) => l && !/^TECH FACULTY$/i.test(l) && !/Train, Certify and Employ|Stay in good standing/i.test(l))
+    .slice(0, 6)
+    .join(' · ')
+    .slice(0, 400)
+
+// Staff: ONE morning email (Bill, 27 Nov 2026): what is waiting in /admin, new applications
+// and matches, and every staff notification held since yesterday.
+const MorningDigest = ({ rows = [], apps = null, held = [] }: { rows?: Row[]; apps?: AppsBlock; held?: HeldEmail[] }) => {
   const waiting = rows.filter((r) => r.count > 0)
   const total = waiting.reduce((n, r) => n + r.count, 0)
   return (
     <Html lang="en" dir="ltr">
       <Head />
-      <Preview>{`${total} thing${total === 1 ? '' : 's'} waiting in Tech Faculty admin`}</Preview>
+      <Preview>{`${total} waiting in admin${held.length ? `, ${held.length} new notification${held.length === 1 ? '' : 's'}` : ''}${apps?.total ? `, ${apps.total} application${apps.total === 1 ? '' : 's'}` : ''}`}</Preview>
       <Body style={main}>
         <Container style={container}>
           <Text style={brand}>TECH FACULTY</Text>
-          <Heading style={h1}>Needs you today</Heading>
-          {waiting.map((r) => (
-            <Text key={r.label} style={text}>
-              <b>{r.count}</b> {r.label.toLowerCase()} · <Link href={`${SITE}${r.path}`} style={link}>open</Link>
-            </Text>
-          ))}
+          <Heading style={h1}>Your morning digest</Heading>
+          {waiting.length ? (
+            <>
+              <Heading as="h2" style={h2}>Needs you today</Heading>
+              {waiting.map((r) => (
+                <Text key={r.label} style={text}>
+                  <b>{r.count}</b> {r.label.toLowerCase()} · <Link href={`${SITE}${r.path}`} style={link}>open</Link>
+                </Text>
+              ))}
+            </>
+          ) : null}
+          {held.length ? (
+            <>
+              <Heading as="h2" style={h2}>{`New since yesterday (${held.length})`}</Heading>
+              {held.map((h, i) => (
+                <Text key={i} style={text}>
+                  <b>{h.subject}</b>
+                  <br />
+                  <span style={{ color: '#666666', fontSize: '13px' }}>{shortBody(h.body)}</span>
+                </Text>
+              ))}
+            </>
+          ) : null}
+          {apps && (apps.total || apps.matchTotal) ? (
+            <>
+              <Heading as="h2" style={h2}>{digestHeadline(apps.total, apps.matchTotal)}</Heading>
+              <Text style={text}>Since {apps.since}.</Text>
+              {apps.rows.map((r) => (
+                <Text key={r.role} style={text}>
+                  <b>{r.count}</b> · {r.role}
+                  {r.names.length ? <><br />{r.names.join(', ')}{r.count > r.names.length ? ' and others' : ''}</> : null}
+                </Text>
+              ))}
+              {apps.matchRows.map((r) => (
+                <Text key={`m-${r.role}`} style={text}>
+                  <b>{r.count}</b> auto-matched · {r.role}
+                </Text>
+              ))}
+            </>
+          ) : null}
           <Button style={button} href={`${SITE}/admin`}>Open admin</Button>
           <Hr style={hr} />
-          <Text style={footer}>Sent every morning when something is waiting. Nothing waiting, no email.</Text>
+          <Text style={footer}>One email a day at about 07:00 Lagos time. Users, talent and clients still get their own emails instantly.</Text>
         </Container>
       </Body>
     </Html>
@@ -37,7 +84,14 @@ export const adminMorningDigest = {
   subject: (d) => {
     const rows = ((d.rows as Row[] | undefined) ?? []).filter((r) => r.count > 0)
     const total = rows.reduce((n, r) => n + r.count, 0)
-    return `Needs you today: ${total} waiting in Tech Faculty admin`
+    const held = ((d.held as HeldEmail[] | undefined) ?? []).length
+    const apps = (d.apps as AppsBlock) ?? null
+    const parts = [
+      total ? `${total} waiting` : '',
+      held ? `${held} new notification${held === 1 ? '' : 's'}` : '',
+      apps?.total ? `${apps.total} application${apps.total === 1 ? '' : 's'}` : '',
+    ].filter(Boolean)
+    return `Morning digest: ${parts.join(', ') || 'all clear'}`
   },
   displayName: 'Morning digest (staff)',
   to: 'nachusim@gmail.com',
@@ -45,9 +99,9 @@ export const adminMorningDigest = {
     rows: [
       { label: 'New leads', count: 3, path: '/admin/leads' },
       { label: 'Payments to confirm', count: 2, path: '/admin/students' },
-      { label: 'Work awaiting review', count: 5, path: '/admin/students' },
-      { label: 'Talent requests', count: 0, path: '/admin/talent' },
     ],
+    held: [{ subject: 'New hiring request: Okeke Stores', body: 'Chidi Okeke\nOnline ordering website\n+2348000000000', at: '2026-11-26T15:00:00Z' }],
+    apps: { total: 2, since: 'Thu 07:00', rows: [{ role: 'Lead Tutor', count: 2, names: ['Ada Obi', 'Chidi Eze'] }], matchTotal: 0, matchRows: [] },
   },
 } satisfies TemplateEntry
 

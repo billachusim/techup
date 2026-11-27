@@ -18,6 +18,18 @@ export type SendTemplateEmailResult =
   | { sent: true }
   | { sent: false; reason: 'recipient_suppressed' }
 
+/**
+ * Staff notifications held for the 07:00 morning digest instead of sent one by one
+ * (Bill, 27 Nov 2026: save the email quota). Emails to users, talent and clients are
+ * never held.
+ */
+export const HELD_FOR_DIGEST = new Set([
+  'hiring-request-admin',
+  'intro-request-admin',
+  'new-application-admin',
+  'order-paid-admin',
+])
+
 export interface SendTemplateEmailOptions {
   templateData?: Record<string, unknown>
   /** Dedupes retries of the same logical send; defaults to a random UUID (no dedupe). */
@@ -61,6 +73,17 @@ export async function sendTemplateEmail(
       : template.subject
 
   const idempotencyKey = options.idempotencyKey || crypto.randomUUID()
+
+  if (HELD_FOR_DIGEST.has(templateName)) {
+    const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
+    // admin_email_queue is new and not in the generated types yet.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const { error } = await (supabaseAdmin as any)
+      .from('admin_email_queue')
+      .insert({ template: templateName, subject, body_text: text.slice(0, 1500) })
+    if (!error) return { sent: true }
+    console.warn('could not hold staff email for the digest, sending now', templateName, error.message)
+  }
 
   const apiKey = process.env['LOVABLE_API_KEY']
   if (!apiKey) {

@@ -1,5 +1,5 @@
-// Applications digest for staff (Bill, 25 Nov 2026): instead of one email per
-// talent application, pg_cron calls /api/applications-digest at about 09:00,
+// Applications digest for staff (Bill, 25 Nov 2026; since 27 Nov 2026 folded into the
+// one 07:00 morning digest). Previously pg_cron called /api/applications-digest at about 09:00,
 // 14:00 and 19:00 Lagos time. Each run covers applications since the previous
 // sent digest (kept in applications_digest_sends) and sends nothing when there
 // are none. It also lists new automatic matches (role_matches.source = 'auto'). Applicants still get their own "application received" email.
@@ -25,15 +25,16 @@ export function groupApplications(apps: AppRow[], namesPerRole = 8) {
     .sort((a, b) => b.count - a.count);
 }
 
-export async function runApplicationsDigest(now = new Date()) {
+/** New applications and automatic matches since the last covered digest. */
+export async function collectApplications(now = new Date()) {
   const { data: last } = await db
     .from("applications_digest_sends")
     .select("covered_until")
     .order("covered_until", { ascending: false })
     .limit(1)
     .maybeSingle();
-  // First run: look back 8 hours.
-  const since = last?.covered_until ?? new Date(now.getTime() - 8 * 3600_000).toISOString();
+  // First run: look back 24 hours.
+  const since: string = last?.covered_until ?? new Date(now.getTime() - 24 * 3600_000).toISOString();
   const until = now.toISOString();
 
   const { data, error } = await supabaseAdmin
@@ -58,26 +59,46 @@ export async function runApplicationsDigest(now = new Date()) {
     .limit(2000);
   if (matchError) throw new Error(matchError.message);
   const matches = (matchData ?? []) as unknown as AppRow[];
-  if (!apps.length && !matches.length) return { status: "nothing_new" as const, since };
-
-  const rows = groupApplications(apps);
-  const matchRows = groupApplications(matches);
   const sinceLabel = new Date(since).toLocaleString("en-GB", { timeZone: "Africa/Lagos", weekday: "short", hour: "2-digit", minute: "2-digit" });
-  const { data: claim, error: claimError } = await db
+  return {
+    since,
+    until,
+    sinceLabel,
+    total: apps.length,
+    rows: groupApplications(apps),
+    matchTotal: matches.length,
+    matchRows: groupApplications(matches),
+  };
+}
+
+/** Marks a window of applications as covered. Returns the claim id, or null if another run already did. */
+export async function claimApplicationsWindow(since: string, until: string, total: number): Promise<string | null> {
+  const { data: claim, error } = await db
     .from("applications_digest_sends")
-    .insert({ covered_from: since, covered_until: until, total: apps.length })
+    .insert({ covered_from: since, covered_until: until, total })
     .select("id")
     .single();
-  if (claimError || !claim) return { status: "already_sent" as const };
+  return error || !claim ? null : (claim.id as string);
+}
 
+export async function releaseApplicationsWindow(id: string) {
+  await db.from("applications_digest_sends").delete().eq("id", id);
+}
+
+/** Standalone applications email (kept for manual runs; the 07:00 morning digest now includes applications). */
+export async function runApplicationsDigest(now = new Date()) {
+  const a = await collectApplications(now);
+  if (!a.total && !a.matchTotal) return { status: "nothing_new" as const, since: a.since };
+  const id = await claimApplicationsWindow(a.since, a.until, a.total);
+  if (!id) return { status: "already_sent" as const };
   try {
     await sendTemplateEmail("admin-applications-digest", "", {
-      templateData: { total: apps.length, rows, matchTotal: matches.length, matchRows, since: sinceLabel },
-      idempotencyKey: `applications-digest-${claim.id}`,
+      templateData: { total: a.total, rows: a.rows, matchTotal: a.matchTotal, matchRows: a.matchRows, since: a.sinceLabel },
+      idempotencyKey: `applications-digest-${id}`,
     });
-    return { status: "sent" as const, total: apps.length, matches: matches.length };
+    return { status: "sent" as const, total: a.total, matches: a.matchTotal };
   } catch (e) {
-    await db.from("applications_digest_sends").delete().eq("id", claim.id);
+    await releaseApplicationsWindow(id);
     throw e;
   }
 }

@@ -27,7 +27,7 @@ export type SheetPayoutRow = {
 export function isPeoplePayRow(category: string | null | undefined, payee: string | null | undefined): boolean {
   const c = (category ?? "").toLowerCase();
   const p = (payee ?? "").trim();
-  if (/founder|ads\b|^ads|domain|subscription|refund received|money in|bill owes/.test(c)) return false;
+  if (/founder|reimburse|ads\b|^ads|domain|subscription|refund received|money in|bill owes/.test(c)) return false;
   if (/^(bill \(|hq \(|truehost|meta\b|nairaland|apple\b|fannabe)/i.test(p)) return false;
   return true;
 }

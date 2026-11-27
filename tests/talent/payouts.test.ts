@@ -41,6 +41,8 @@ describe("people pay rows", () => {
     expect(isPeoplePayRow("Ads", "Nairaland banner ads")).toBe(false);
     expect(isPeoplePayRow("Domain renewal", "Truehost Nigeria")).toBe(false);
     expect(isPeoplePayRow("Refund received (money in)", "Fannabe")).toBe(false);
+    expect(isPeoplePayRow("Class transport reimbursement", "ZIGGYCONNECT")).toBe(false);
+    expect(isPeoplePayRow("Reimbursement", "Chukwuoke Emmanuella")).toBe(false);
   });
   it("shortens payee names", () => {
     expect(payeeLabel("Olisa (OLISA01, Aboutbot field rep, Nnewi)")).toBe("Olisa");

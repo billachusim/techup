@@ -129,9 +129,13 @@ export async function syncTalentPool(limit = 60, budgetMs = 40_000): Promise<Tal
       result.reminded++;
     } catch (e) {
       const message = (e as Error).message;
-      // Slack's email lookup allows roughly 50 a minute. When it says slow down, stop this
+      // Slack's email lookup allows about 100 a minute. When it says slow down, stop this
       // run cleanly; the next run carries on where this one stopped.
-      if (message.includes("ratelimited")) {
+      const status = (e as { status?: number }).status;
+      const code = (e as { code?: string }).code;
+      // Same for the email service's workspace-wide hourly limit (HTTP 429 "rate_limited"):
+      // stop instead of letting one person's invite eat the whole run (27 Nov 2026).
+      if (/ratelimited|rate limit|\[429\]/i.test(message) || status === 429 || code === "rate_limited") {
         result.checked--;
         break;
       }

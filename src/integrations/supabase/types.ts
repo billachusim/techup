@@ -2477,6 +2477,7 @@ export type Database = {
           is_client_interested: boolean
           is_public: boolean
           is_vetted: boolean
+          ladder_step: string
           languages: string[]
           linkedin_url: string | null
           phone: string | null
@@ -2526,6 +2527,7 @@ export type Database = {
           is_client_interested?: boolean
           is_public?: boolean
           is_vetted?: boolean
+          ladder_step?: string
           languages?: string[]
           linkedin_url?: string | null
           phone?: string | null
@@ -2575,6 +2577,7 @@ export type Database = {
           is_client_interested?: boolean
           is_public?: boolean
           is_vetted?: boolean
+          ladder_step?: string
           languages?: string[]
           linkedin_url?: string | null
           phone?: string | null
@@ -2749,9 +2752,11 @@ export type Database = {
       }
       task_bank: {
         Row: {
+          contractor_pay: string | null
           done_when: string | null
           family: string
           id: string
+          min_level: string
           sort: number
           status: string
           synced_at: string
@@ -2760,9 +2765,11 @@ export type Database = {
           use_as: string
         }
         Insert: {
+          contractor_pay?: string | null
           done_when?: string | null
           family: string
           id: string
+          min_level?: string
           sort?: number
           status?: string
           synced_at?: string
@@ -2771,9 +2778,11 @@ export type Database = {
           use_as?: string
         }
         Update: {
+          contractor_pay?: string | null
           done_when?: string | null
           family?: string
           id?: string
+          min_level?: string
           sort?: number
           status?: string
           synced_at?: string
@@ -3392,6 +3401,7 @@ export type Database = {
       is_staff: { Args: { _user_id: string }; Returns: boolean }
       is_student_faculty_id: { Args: { _fid: string }; Returns: boolean }
       issue_talent_faculty_id: { Args: { _talent_id: string }; Returns: string }
+      ladder_rank: { Args: { p_step: string }; Returns: number }
       lead_email_key: {
         Args: { _contact: string; _email: string }
         Returns: string

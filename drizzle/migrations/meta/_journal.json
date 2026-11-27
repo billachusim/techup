@@ -498,6 +498,13 @@
       "when": 1795784807288,
       "tag": "0070_task_bank_claims",
       "breakpoints": true
+    },
+    {
+      "idx": 71,
+      "version": "7",
+      "when": 1795787025477,
+      "tag": "0071_task_levels",
+      "breakpoints": true
     }
   ]
 }

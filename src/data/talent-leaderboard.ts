@@ -76,9 +76,9 @@ export const MILESTONES: { at: string; reward: string }[] = [
 export const LADDER: { step: LadderStep; unlock: string; pay: string; rule: string; className: string }[] = [
   { step: "Trial", unlock: "After your free entry task", pay: "Up to ₦5,000 a week", rule: "Start here: a free entry task, then small paid tasks, up to N5k a week in total, no contract", className: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40" },
   { step: "Contractor", unlock: "About 1 month · ₦20,000 earned", pay: "₦5k–₦10k per task · up to ₦20,000 a week", rule: "After about a month and N20k earned: a contract, N5k to N10k per task, up to N20k a week", className: "bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/40" },
-  { step: "Pro", unlock: "₦200,000 earned", pay: "Up to ₦50,000 a week", rule: "N200k earned: up to N50k a week", className: "bg-violet-500/15 text-violet-700 dark:text-violet-300 border-violet-500/40" },
-  { step: "Expert", unlock: "₦1,000,000 earned", pay: "Up to ₦175,000 a week (about ₦700k a month)", rule: "N1M earned: up to N175k a week", className: "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/40" },
-  { step: "Specialist", unlock: "₦3,000,000 earned", pay: "₦300,000+ a week", rule: "N3M earned: N300k+ a week", className: "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-500/40" },
+  { step: "Pro", unlock: "₦200,000 earned", pay: "₦10k–₦25k per task · up to ₦50,000 a week", rule: "N200k earned: N10k to N25k per task, up to N50k a week", className: "bg-violet-500/15 text-violet-700 dark:text-violet-300 border-violet-500/40" },
+  { step: "Expert", unlock: "₦1,000,000 earned", pay: "₦25k–₦75k per task · up to ₦175,000 a week", rule: "N1M earned: N25k to N75k per task, up to N175k a week (about N700k a month)", className: "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/40" },
+  { step: "Specialist", unlock: "₦3,000,000 earned", pay: "₦75k–₦200k+ per task · ₦300,000+ a week", rule: "N3M earned: N75k to N200k+ per task, N300k+ a week", className: "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-500/40" },
 ];
 
 export const ladderStyle = (step: LadderStep) => LADDER.find((l) => l.step === step)?.className ?? LADDER[0].className;

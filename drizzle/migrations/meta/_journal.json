@@ -505,6 +505,13 @@
       "when": 1795787025477,
       "tag": "0071_task_levels",
       "breakpoints": true
+    },
+    {
+      "idx": 72,
+      "version": "7",
+      "when": 1795787191496,
+      "tag": "0072_entry_tasks_claimable",
+      "breakpoints": true
     }
   ]
 }

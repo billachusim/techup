@@ -2036,6 +2036,38 @@ export type Database = {
         }
         Relationships: []
       }
+      slack_welcome_dms: {
+        Row: {
+          sent_at: string
+          slack_user_id: string
+          source: string
+          talent_profile_id: string | null
+          task_ids: string[]
+        }
+        Insert: {
+          sent_at?: string
+          slack_user_id: string
+          source?: string
+          talent_profile_id?: string | null
+          task_ids?: string[]
+        }
+        Update: {
+          sent_at?: string
+          slack_user_id?: string
+          source?: string
+          talent_profile_id?: string | null
+          task_ids?: string[]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "slack_welcome_dms_talent_profile_id_fkey"
+            columns: ["talent_profile_id"]
+            isOneToOne: false
+            referencedRelation: "talent_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       student_class_briefings: {
         Row: {
           class_key: string

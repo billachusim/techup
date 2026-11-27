@@ -519,6 +519,20 @@
       "when": 1795790260823,
       "tag": "0073_payout_payee",
       "breakpoints": true
+    },
+    {
+      "idx": 74,
+      "version": "7",
+      "when": 1795817736833,
+      "tag": "0074_slack_welcome_dms",
+      "breakpoints": true
+    },
+    {
+      "idx": 75,
+      "version": "7",
+      "when": 1795817741039,
+      "tag": "0075_talent_slack_sync_every_2h",
+      "breakpoints": true
     }
   ]
 }

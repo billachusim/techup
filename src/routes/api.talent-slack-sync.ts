@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { sameKey } from "@/lib/hr-api-rules";
 
-// Called by the talent-slack-sync pg_cron job every morning (07:00 Lagos) with the
+// Called by the talent-slack-sync pg_cron job every 2 hours (06:17-22:17 Lagos) with the
 // "talent-slack-sync" secret from cron_secrets. Anyone else is refused. Each run is
 // logged to scheduled_job_runs.
 export const Route = createFileRoute("/api/talent-slack-sync")({

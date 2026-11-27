@@ -2491,6 +2491,7 @@ export type Database = {
           slack_invite_sent_at: string | null
           slack_user_id: string | null
           source: string
+          task_family: string | null
           tools: string[]
           updated_at: string
           user_id: string | null
@@ -2539,6 +2540,7 @@ export type Database = {
           slack_invite_sent_at?: string | null
           slack_user_id?: string | null
           source?: string
+          task_family?: string | null
           tools?: string[]
           updated_at?: string
           user_id?: string | null
@@ -2587,6 +2589,7 @@ export type Database = {
           slack_invite_sent_at?: string | null
           slack_user_id?: string | null
           source?: string
+          task_family?: string | null
           tools?: string[]
           updated_at?: string
           user_id?: string | null
@@ -2743,6 +2746,89 @@ export type Database = {
           work_trial_works?: number
         }
         Relationships: []
+      }
+      task_bank: {
+        Row: {
+          done_when: string | null
+          family: string
+          id: string
+          sort: number
+          status: string
+          synced_at: string
+          title: string
+          trial_pay: string | null
+          use_as: string
+        }
+        Insert: {
+          done_when?: string | null
+          family: string
+          id: string
+          sort?: number
+          status?: string
+          synced_at?: string
+          title: string
+          trial_pay?: string | null
+          use_as?: string
+        }
+        Update: {
+          done_when?: string | null
+          family?: string
+          id?: string
+          sort?: number
+          status?: string
+          synced_at?: string
+          title?: string
+          trial_pay?: string | null
+          use_as?: string
+        }
+        Relationships: []
+      }
+      task_claims: {
+        Row: {
+          claimed_at: string
+          fit_score: number | null
+          id: string
+          is_entry: boolean
+          source_ref: string | null
+          status: string
+          status_at: string
+          talent_profile_id: string
+          task_id: string
+          task_title: string
+        }
+        Insert: {
+          claimed_at?: string
+          fit_score?: number | null
+          id?: string
+          is_entry?: boolean
+          source_ref?: string | null
+          status?: string
+          status_at?: string
+          talent_profile_id: string
+          task_id: string
+          task_title: string
+        }
+        Update: {
+          claimed_at?: string
+          fit_score?: number | null
+          id?: string
+          is_entry?: boolean
+          source_ref?: string | null
+          status?: string
+          status_at?: string
+          talent_profile_id?: string
+          task_id?: string
+          task_title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "task_claims_talent_profile_id_fkey"
+            columns: ["talent_profile_id"]
+            isOneToOne: false
+            referencedRelation: "talent_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       user_roles: {
         Row: {
@@ -3187,6 +3273,7 @@ export type Database = {
       }
       claim_my_talent_profile: { Args: never; Returns: string }
       claim_talent_faculty_id: { Args: never; Returns: string }
+      claim_task: { Args: { p_task_id: string }; Returns: string }
       claim_whatsapp_lead_followups: {
         Args: { p_approved_template_names: string[]; p_limit: number }
         Returns: {
@@ -3370,6 +3457,10 @@ export type Database = {
         }
         Returns: number
       }
+      rate_task_fit: {
+        Args: { p_claim: string; p_score: number }
+        Returns: undefined
+      }
       record_my_faculty_id: {
         Args: { _department: string; _old_id: string }
         Returns: string
@@ -3397,6 +3488,7 @@ export type Database = {
         Returns: boolean
       }
       seed_all_course_lectures: { Args: never; Returns: undefined }
+      set_my_task_family: { Args: { p_family: string }; Returns: undefined }
       set_whatsapp_auto_answer: {
         Args: { _enabled: boolean }
         Returns: undefined

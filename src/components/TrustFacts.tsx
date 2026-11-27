@@ -13,7 +13,7 @@ export const TALENT_FAQS = [
   },
   {
     q: "How does it start?",
-    a: "You get a free entry task by Slack DM the same day, then paid tasks. Submit your work in Slack (DM), with a copy on WhatsApp.",
+    a: "You get a free entry task, sent to you on Slack the same day you join (no rush, do it at your own pace), then paid tasks. Submit your work in Slack (DM), with a copy on WhatsApp.",
   },
   {
     q: "How much and when am I paid?",

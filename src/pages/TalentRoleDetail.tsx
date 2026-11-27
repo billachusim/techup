@@ -280,7 +280,7 @@ const TalentRoleDetail = () => {
               <h2 className="text-lg font-semibold">You have been matched to this role</h2>
               <p className="mt-1 text-sm text-muted-foreground">
                 {role.selection_process === "direct" || !role.selection_process
-                  ? "You'll get a free entry task by Slack DM the same day, then paid tasks."
+                  ? "You'll get a free entry task, sent to you on Slack the same day you join (no rush, do it at your own pace), then paid tasks."
                   : "Watch your email for the assessment or interview link."}{" "}
                 If you have not heard from us by the end of the day, message the project manager yourself.
               </p>

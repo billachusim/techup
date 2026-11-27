@@ -198,7 +198,7 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
           </div>
           {entryOpen.length === 0 ? (
             <p className="rounded-xl border border-dashed border-border bg-card p-5 text-sm text-muted-foreground">
-              Your free entry task comes by Slack DM the same day. You can also pick a different area above.
+              We also send your free entry task on Slack the same day you join. No rush: do it at your own pace. You can also pick a different area above.
             </p>
           ) : (
             <div className="grid gap-3 md:grid-cols-2">

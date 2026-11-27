@@ -377,28 +377,24 @@ const TalentLeaderboard = () => {
           </div>
         </div>
 
-        <div className="rounded-xl border border-border bg-background p-4 sm:p-5">
-          <p className="font-semibold">The Talent Ladder: how far you can go</p>
-          <p className="mb-4 text-xs text-muted-foreground">Do good work, keep earning, move up.</p>
-          <div className="mb-3 rounded-lg border border-dashed border-border px-3 py-2 text-sm">
-            <span className="font-medium">Free entry task</span> <span className="text-muted-foreground">· by Slack DM the same day</span>
-          </div>
-          <ol className="space-y-1">
-            {LADDER.map((l, i) => (
-              <li key={l.step}>
-                <div className="flex justify-center py-0.5 text-muted-foreground" aria-hidden>↓</div>
-                <div className={`flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2.5 ${l.className}`}>
-                  <div className="min-w-0">
-                    <p className="font-semibold">{l.step}</p>
-                    <p className="text-xs opacity-80">{l.unlock}</p>
-                  </div>
-                  <p className={`text-right font-bold ${i >= 2 ? "text-base sm:text-lg" : "text-sm"}`}>{l.pay}</p>
-                </div>
+        <div className="rounded-xl border border-border bg-background p-4">
+          <p className="text-sm font-semibold">The Talent Ladder</p>
+          <p className="mb-2 text-xs text-muted-foreground">
+            Free entry task → Trial → Contractor → Pro → Expert → Specialist. Keep delivering and you move up.
+          </p>
+          <ul className="space-y-2">
+            {LADDER.map((l) => (
+              <li key={l.step} className="rounded-lg bg-muted/40 p-2.5">
+                <p className="flex flex-wrap items-center gap-2 text-xs">
+                  <span className={`rounded-full border px-2 py-0.5 font-medium ${l.className}`}>{l.step}</span>
+                  <span className="text-muted-foreground">{l.unlock}</span>
+                </p>
+                <p className="mt-1 text-sm font-medium">{l.pay}</p>
               </li>
             ))}
-          </ol>
+          </ul>
           <p className="mt-3 text-xs text-muted-foreground">
-            Paid every Friday. First names only on the board. Updated {shortDate(LEADERBOARD_UPDATED)}.
+            Your free entry task is sent to you on Slack the same day you join. No rush: do it at your own pace. Paid every Friday.
           </p>
         </div>
 

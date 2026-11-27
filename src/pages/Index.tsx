@@ -5,6 +5,7 @@ import FeaturedPrograms from "@/components/FeaturedPrograms";
 import HowItWorks from "@/components/HowItWorks";
 import ProgrammesSection from "@/components/ProgrammesSection";
 import LatestJobs from "@/components/LatestJobs";
+import ProofStrip from "@/components/ProofStrip";
 import UpcomingEvents from "@/components/UpcomingEvents";
 import Testimonials from "@/components/Testimonials";
 import GraduateStories from "@/components/GraduateStories";
@@ -125,6 +126,7 @@ const Index = () => {
       <Header />
       <main>
         <Hero />
+        <ProofStrip />
         <LatestJobs />
         <StatsBar />
         <FeaturedPrograms />

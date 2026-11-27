@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import VisitorStateLine from "@/components/VisitorStateLine";
 import { Badge } from "@/components/ui/badge";
 import { HUSTLE_STEPS } from "@/components/services/serviceCopy";
+import ProofStrip from "@/components/ProofStrip";
+import TrustFacts, { talentFaqJsonLd } from "@/components/TrustFacts";
 import { SITE_URL } from "@/lib/seo";
 import { naira } from "@/lib/fees";
 import { talentWhatsAppUrl } from "@/lib/talent";
@@ -119,6 +121,7 @@ const HustleDetail = ({ slug }: { slug: string }) => {
             ))}
           </ol>
         </div>
+        <TrustFacts />
         <div className="flex flex-wrap gap-3">
           <Link to={sideHustleRolePath(svc.category)}>
             <Button>
@@ -173,6 +176,9 @@ const HustleIndex = () => (
           <LeaderboardLink />
         </p>
       </div>
+      <ProofStrip compact />
+      <TrustFacts />
+      <script type="application/ld+json">{JSON.stringify(talentFaqJsonLd())}</script>
       {SERVICE_CATEGORIES.map((c) => (
         <div key={c.slug}>
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">

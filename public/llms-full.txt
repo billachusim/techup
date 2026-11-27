@@ -19,7 +19,7 @@ Short version with links: https://techfaculty.ng/llms.txt
 - Virtual SIWES (online industrial training placement): ₦45,000. Logbook review, signing, stamping and two-way courier delivery: ₦15,000.
 - SIWES Success Kit: ₦4,500.
 - Pay-per-task services for businesses: 107 fixed-price tasks in 8 categories (Content & Creative, Marketing & Social Media, Field Sales & Reps, Web & Development, Testing & QA, Cybersecurity, AI & Automation, Admin & Virtual Assistance), from ₦7,500 per task at https://techfaculty.ng/services. Standard orders can be paid online immediately; custom or bulk work gets a quote with a pay link. No salary, no contract.
-- Side hustles for talent: the same 107 tasks are paid work for Nigerians at https://techfaculty.ng/side-hustles: ₦5,000 per standard task or ₦10,000 per big task, paid weekly every Friday for approved tasks, 50 openings per side hustle. Joining the talent pool is free.
+- Side hustles for talent: the same 107 tasks are paid work for Nigerians at https://techfaculty.ng/side-hustles. Free to join (Tech Faculty never charges talent a registration or joining fee). Everyone starts with a free entry task by Slack DM the same day, then paid tasks: trial talent earn up to ₦5,000 a week in total for the first month, then Contractors earn ₦5,000 to ₦10,000 per task (up to ₦20,000 a week). Approved tasks are paid every Friday to Nigerian bank accounts. Real payouts are listed on the public leaderboard at https://techfaculty.ng/talent/leaderboard.
 - Jobs and talent marketplace at https://techfaculty.ng/careers: Tech Faculty roles and client projects (apply with one free talent profile), plus curated remote tech and AI-training jobs open to Nigerians from partner platforms (Micro1, Ask Ethos, Atlas Capture, Mercor, Outlier, Handshake AI, Alignerr, Toloka, Turing), refreshed twice a month.
 - Hiring: businesses can browse the public talent pool at https://techfaculty.ng/talent/pool or send a brief at https://techfaculty.ng/hire. A Vetted badge means the person passed a Tech Faculty assessment or work trial, or is a Tech Faculty student or graduate.
 - Studying from outside Nigeria: every programme can be taken online from any country, with prices shown and charged in US dollars (₦1,400 = $1); details at https://techfaculty.ng/study-online-africa.
@@ -531,13 +531,13 @@ Hand off the small admin jobs that eat your day: customer replies, inbox clean-u
 ## Side hustles for talent (pay per task)
 
 Page: https://techfaculty.ng/side-hustles
-Every business service above is also a paid side hustle. Talent earn ₦5,000 per standard task or ₦10,000 per big task; Testing & QA tasks pay ₦5,000 each (three days of use, then screenshots and a written report). A Tech Faculty manager checks each task and approved tasks are paid weekly, every Friday. Each side hustle has 50 openings, and remote tasks are open nationwide while field work is in covered cities.
+Every business service above is also a paid side hustle. Talent start with a free entry task, then earn up to ₦5,000 a week in total across small tasks for the first month; after that, Contractors earn ₦5,000 to ₦10,000 per task (up to ₦20,000 a week). Testing & QA tasks are three days of use, then screenshots and a written report. A Tech Faculty manager checks each task and approved tasks are paid weekly, every Friday. Each side hustle has 50 openings, and remote tasks are open nationwide while field work is in covered cities.
 
 How to start:
-1. Join the Tech Faculty talent pool (free) and mention this side hustle.
-2. Pass a short skills check or sample task.
+1. Open this side hustle's role page and tap Apply (free). If you have no talent profile yet, you build it once, then the application is sent.
+2. Do your free entry task, which comes by Slack DM the same day. Then paid tasks open up.
 3. Pick up tasks as businesses order them. Take as many or as few as you can handle.
-4. Get paid weekly, every Friday, for every approved task.
+4. Get paid weekly, every Friday, for every approved task. Joining is free: we never charge talent a fee.
 
 ### Content & Creative side hustles (₦5,000 or ₦10,000 per task)
 
@@ -1208,7 +1208,7 @@ A: Yes. During school holidays we run teen tracks in Digital Creation, Coding, A
 - Nigerian Tech Salaries 2026: Sourced Pay by Role (https://techfaculty.ng/reports/nigeria-tech-salaries): Sourced 2026 report on Nigerian tech pay: monthly naira ranges for 65 roles, the minimum wage gap, what startups pay senior hires, a free CSV and how to cite it.
 - University Bootcamps & School Partnerships (https://techfaculty.ng/school-collaborations): Bring tech bootcamps to your campus. Tech Faculty NG partners with universities for Python, AI, Data Science training and student certification programs. Licensed by FMSTI via NBTI.
 - Pay-per-Task Services for Small Businesses in Nigeria (https://techfaculty.ng/services): 100+ pay-per-task services for Nigerian small businesses: AI videos, social media, field reps, websites, app testing and cybersecurity. No hiring, pay per task.
-- Pay-per-Task Side Hustles in Nigeria, Paid Weekly (https://techfaculty.ng/side-hustles): Earn ₦5,000 to ₦10,000 per task doing small jobs for real businesses: video editing, social media, flyers, app testing, data entry and more. Paid weekly.
+- Pay-per-Task Side Hustles in Nigeria, Paid Weekly (https://techfaculty.ng/side-hustles): Start with small paid tasks for real businesses (up to ₦5,000 a week), then earn ₦5,000 to ₦10,000 per task as a Contractor: video editing, social media, flyers, app testing, data entry and more. Paid weekly.
 - SIWES & IT Placement in Nigeria (https://techfaculty.ng/siwes): Do your SIWES/IT placement at Tech Faculty NG, with no separate placement fee on site. Learn & Pay for mentored real-world experience or Tutor & Earn to teach and get paid.
 - SIWES Success Kit: Logbook & Report Pack (https://techfaculty.ng/siwes-success-kit): Land and finish your SIWES placement properly: free 7-step checklist plus the SIWES Success Kit — placement email templates, student CV, logbook pack and report outline.
 - SIWES by Course of Study in Nigeria (https://techfaculty.ng/siwes/courses): Find the right tech SIWES placement for your course: engineering, mass communication, statistics, accounting, OTM and computer science, online or on site.

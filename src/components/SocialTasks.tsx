@@ -3,9 +3,10 @@ import { Check, ExternalLink, Megaphone } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { supabase } from "@/integrations/supabase/client";
 import { reviewLinkFor } from "@/lib/review-location";
+import { SLACK_JOIN_URL } from "@/data/coursePrograms";
 
 /**
- * Follow-and-support checklist (Bill, 26 Nov 2026): expected of every talent, student and
+ * Good standing checklist (Bill, 26 Nov 2026; talent also "Join our Slack" from 28 Nov): expected of every talent, student and
  * staff member to stay in good standing (checked from time to time), shown at many points:
  * dashboards, enrolment, earnings page and emails. Follows, likes and shares are simple social tasks; the review is a free,
  * honest ask (never paid, never "5 stars only") so our Google profiles stay safe.
@@ -72,14 +73,40 @@ const SocialTasks = ({ audience, showReview = true }: { audience: "talent" | "st
         });
     })();
   }, [audience, showReview]);
-  const items = [...FOLLOW, LINKEDIN_PROFILE[audience], SHARE, ...(review ? [review] : [])];
+  // Talent: joining Slack with the profile email is part of good standing (Bill, 28 Nov 2026).
+  // It ticks from real data once the sync finds them in Slack, not just from a click.
+  const [slack, setSlack] = useState<{ email: string | null; joined: boolean } | null>(null);
+  useEffect(() => {
+    if (audience !== "talent") return;
+    (async () => {
+      const { data: auth } = await supabase.auth.getUser();
+      if (!auth.user) return;
+      const { data } = await supabase
+        .from("talent_profiles")
+        .select("email, slack_general_joined_at")
+        .eq("user_id", auth.user.id)
+        .maybeSingle();
+      setSlack({ email: data?.email ?? null, joined: !!data?.slack_general_joined_at });
+    })();
+  }, [audience]);
+  const slackItem: Item | null =
+    audience === "talent"
+      ? {
+          id: "slack",
+          label: "Join our Slack",
+          href: SLACK_JOIN_URL,
+          note: `Join with ${slack?.email ?? "your profile email"} so we add you automatically. Tasks come there and you submit your work there.`,
+        }
+      : null;
+  const items = [...(slackItem ? [slackItem] : []), ...FOLLOW, LINKEDIN_PROFILE[audience], SHARE, ...(review ? [review] : [])];
   const [done, setDone] = useState<Record<string, boolean>>({});
   useEffect(() => {
-    setDone(Object.fromEntries(items.map((i) => [i.id, read(key(audience, i.id))])));
+    setDone(Object.fromEntries(items.map((i) => [i.id, i.id === "slack" ? !!slack?.joined : read(key(audience, i.id))])));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [audience, review?.id]);
+  }, [audience, review?.id, slack?.joined]);
 
   const mark = (id: string) => {
+    if (id === "slack") return;
     try {
       localStorage.setItem(key(audience, id), "1");
     } catch {
@@ -95,7 +122,7 @@ const SocialTasks = ({ audience, showReview = true }: { audience: "talent" | "st
         <div>
           <p className="flex items-center gap-2 font-semibold">
             <Megaphone size={18} className="text-primary" />
-            {audience === "student" ? "Student checklist: follow and support Tech Faculty" : "Talent checklist: follow and support Tech Faculty"}
+            {audience === "student" ? "Student checklist: follow and support Tech Faculty" : "Talent checklist: join Slack, follow and support Tech Faculty"}
           </p>
           <p className="mt-0.5 text-xs text-muted-foreground">
             {audience === "student"

@@ -1,3 +1,4 @@
+import { trackEvent } from "@/lib/analytics";
 import { getSupabase } from "@/integrations/supabase/lazy";
 import type { Database } from "@/integrations/supabase/types";
 
@@ -426,6 +427,12 @@ export const prepareWhatsAppTab = (): Window | null => {
 
 export const sendToWhatsApp = (tab: Window | null, message: string, { fallbackInPage = false } = {}) => {
   const url = talentWhatsAppUrl(message);
+  // Counted like every other WhatsApp tap (the pre-opened tab bypasses the window.open hook).
+  trackEvent("whatsapp_click", {
+    link_type: "chat",
+    page_path: typeof window !== "undefined" ? window.location.pathname : "",
+    trigger: "form_submit",
+  });
   if (tab && !tab.closed) {
     tab.location.href = url;
     return true;

@@ -2406,9 +2406,11 @@ export type Database = {
       talent_payouts: {
         Row: {
           amount: number
+          category: string | null
           currency: string
           id: string
           kind: string
+          payee: string | null
           payout_date: string | null
           source_ref: string
           status: string
@@ -2418,9 +2420,11 @@ export type Database = {
         }
         Insert: {
           amount: number
+          category?: string | null
           currency?: string
           id?: string
           kind?: string
+          payee?: string | null
           payout_date?: string | null
           source_ref: string
           status?: string
@@ -2430,9 +2434,11 @@ export type Database = {
         }
         Update: {
           amount?: number
+          category?: string | null
           currency?: string
           id?: string
           kind?: string
+          payee?: string | null
           payout_date?: string | null
           source_ref?: string
           status?: string

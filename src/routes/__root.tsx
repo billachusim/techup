@@ -21,6 +21,9 @@ import { DEFAULT_OG_IMAGE, LOGO_URL } from "@/lib/seo";
 import NotFound from "@/pages/NotFound";
 import appCss from "../styles.css?url";
 
+/** In-memory stand-in for blocked localStorage/sessionStorage (in-app browsers). */
+const STORAGE_SHIM = `(function(){function mem(){var m={};return{getItem:function(k){return Object.prototype.hasOwnProperty.call(m,k)?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]},clear:function(){m={}},key:function(i){return Object.keys(m)[i]||null},get length(){return Object.keys(m).length}}}['localStorage','sessionStorage'].forEach(function(n){try{var s=window[n],t='__tf_probe';s.setItem(t,t);s.removeItem(t)}catch(e){try{Object.defineProperty(window,n,{value:mem(),configurable:true})}catch(e2){}}})})();`;
+
 // Toast UIs are only needed once something calls toast(), so they load after
 // hydration instead of shipping in the main bundle. Both toast stores keep
 // toasts raised before the Toaster mounts and show them once it does.
@@ -160,6 +163,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
     ],
     scripts: [
+      // Some in-app browsers (often inside WhatsApp, Instagram or Facebook) block site storage,
+      // and reading localStorage then throws, which crashed sign-in and the dashboards. This runs
+      // first and swaps in an in-memory store for that visit only (Bill/GM, 27 Nov 2026).
+      { children: STORAGE_SHIM },
       {
         src: "https://www.googletagmanager.com/gtag/js?id=G-1DG9P7LVRX",
         async: true,

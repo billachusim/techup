@@ -57,8 +57,8 @@ export const HALL_OF_FAME: { month: string; winners: string[] }[] = [];
 /* Daily and weekly challenges rotate automatically: see src/lib/challenges.ts. */
 
 /**
- * Talent Ladder (Bill, 25-26 Nov 2026). A step needs BOTH total paid to the
- * talent AND revenue they brought in. All thresholds confirmed by Bill.
+ * Talent Ladder (Bill, 25-27 Nov 2026). Public copy shows earnings and weekly pay only;
+ * the revenue condition and revenue ranking stay internal (Bill, 27 Nov 2026).
  */
 
 /** Milestone rewards (Bill, 26 Nov 2026, final amounts). Milestone bonuses stack as talent climb. */
@@ -73,19 +73,19 @@ export const MILESTONES: { at: string; reward: string }[] = [
 /**
  * Ladder steps with their rules and badge styles.
  */
-export const LADDER: { step: LadderStep; rule: string; className: string }[] = [
-  { step: "Trial", rule: "Start here: a free entry task, then small paid tasks, up to N5k a week in total, no contract", className: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40" },
-  { step: "Contractor", rule: "After about a month and N20k earned (plus N10k revenue brought in): a contract, N5k to N10k per task, up to N20k a week", className: "bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/40" },
-  { step: "Pro", rule: "N200k earned + N100k revenue brought in", className: "bg-violet-500/15 text-violet-700 dark:text-violet-300 border-violet-500/40" },
-  { step: "Expert", rule: "N1M earned + N500k revenue brought in", className: "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/40" },
-  { step: "Specialist", rule: "N3M earned + N2M revenue brought in", className: "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-500/40" },
+export const LADDER: { step: LadderStep; unlock: string; pay: string; rule: string; className: string }[] = [
+  { step: "Trial", unlock: "After your free entry task", pay: "Up to ₦5,000 a week", rule: "Start here: a free entry task, then small paid tasks, up to N5k a week in total, no contract", className: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40" },
+  { step: "Contractor", unlock: "About 1 month · ₦20,000 earned", pay: "₦5k–₦10k per task · up to ₦20,000 a week", rule: "After about a month and N20k earned: a contract, N5k to N10k per task, up to N20k a week", className: "bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/40" },
+  { step: "Pro", unlock: "₦200,000 earned", pay: "Up to ₦50,000 a week", rule: "N200k earned: up to N50k a week", className: "bg-violet-500/15 text-violet-700 dark:text-violet-300 border-violet-500/40" },
+  { step: "Expert", unlock: "₦1,000,000 earned", pay: "Up to ₦175,000 a week (about ₦700k a month)", rule: "N1M earned: up to N175k a week", className: "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/40" },
+  { step: "Specialist", unlock: "₦3,000,000 earned", pay: "₦300,000+ a week", rule: "N3M earned: N300k+ a week", className: "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-500/40" },
 ];
 
 export const ladderStyle = (step: LadderStep) => LADDER.find((l) => l.step === step)?.className ?? LADDER[0].className;
 
 const stepOrder = (s: LadderStep) => LADDER.findIndex((l) => l.step === s);
 
-/** Ranked like the Finance leaderboard: revenue brought in first, then delivery (tasks), then most recent. */
+/** Ranked like the Finance leaderboard (internal rule: revenue band first, then ladder step, tasks, recency). Not shown publicly. */
 export const rankedLeaderboard = (entries: LeaderboardEntry[] = LEADERBOARD) =>
   [...entries].sort(
     (a, b) =>

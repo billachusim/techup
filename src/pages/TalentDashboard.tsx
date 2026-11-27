@@ -315,7 +315,11 @@ const TalentDashboard = () => {
 
 
 
-              <TalentTasks profileId={profile.id} family={(profile as { task_family?: string | null }).task_family ?? null} />
+              <TalentTasks
+                profileId={profile.id}
+                family={(profile as { task_family?: string | null }).task_family ?? null}
+                step={(profile as { ladder_step?: string | null }).ladder_step ?? "Trial"}
+              />
 
               {activeProjects.length > 0 && (
                 <section>

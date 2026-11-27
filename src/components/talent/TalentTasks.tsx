@@ -3,14 +3,14 @@ import { CheckCircle2, Circle, ClipboardList, Loader2, MessageCircle, Slack } fr
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-import { CLAIM_STEPS, TASK_FAMILIES, naira, type ClaimStatus } from "@/lib/task-bank";
+import { CLAIM_STEPS, TASK_FAMILIES, ladderRank, levelPayNote, naira, normaliseStep, payFor, type ClaimStatus } from "@/lib/task-bank";
 import { cn } from "@/lib/utils";
 
 // task_bank / task_claims are new and not in the generated types yet.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const db = supabase as any;
 
-type Task = { id: string; family: string; title: string; done_when: string | null; use_as: string; trial_pay: string | null; sort: number };
+type Task = { id: string; family: string; title: string; done_when: string | null; use_as: string; trial_pay: string | null; contractor_pay: string | null; min_level: string; sort: number };
 type Claim = { id: string; task_id: string; task_title: string; status: ClaimStatus; is_entry: boolean; fit_score: number | null; claimed_at: string };
 
 const STEP_LABEL: Record<ClaimStatus, string> = { claimed: "Claimed", submitted: "Submitted", approved: "Approved", paid: "Paid", released: "Released" };
@@ -22,7 +22,8 @@ const MAX_HELD = 2;
  * hold up to 2 at a time. Status moves on its own as HR/GM update the sheet:
  * Claimed -> Submitted -> Approved -> Paid.
  */
-const TalentTasks = ({ profileId, family: initialFamily }: { profileId: string; family: string | null }) => {
+const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { profileId: string; family: string | null; step?: string | null }) => {
+  const step = normaliseStep(rawStep);
   const { toast } = useToast();
   const [family, setFamily] = useState<string | null>(initialFamily);
   const [tasks, setTasks] = useState<Task[] | null>(null);
@@ -31,7 +32,7 @@ const TalentTasks = ({ profileId, family: initialFamily }: { profileId: string; 
 
   const load = useCallback(async () => {
     const [{ data: t }, { data: c }] = await Promise.all([
-      db.from("task_bank").select("id, family, title, done_when, use_as, trial_pay, sort").order("sort"),
+      db.from("task_bank").select("id, family, title, done_when, use_as, trial_pay, contractor_pay, min_level, sort").order("sort"),
       db.from("task_claims").select("id, task_id, task_title, status, is_entry, fit_score, claimed_at").eq("talent_profile_id", profileId).order("claimed_at", { ascending: false }).limit(30),
     ]);
     setTasks((t ?? []) as Task[]);
@@ -78,7 +79,10 @@ const TalentTasks = ({ profileId, family: initialFamily }: { profileId: string; 
   const sortedClaims = [...visibleClaims].sort((a, b) => (a.status === "claimed" ? -1 : 0) - (b.status === "claimed" ? -1 : 0));
   const taskById = new Map(tasks.map((t) => [t.id, t]));
   const heldIds = new Set(held.map((c) => c.task_id));
-  const open = tasks.filter((t) => t.family === family && !/^free entry/i.test(t.use_as) && !heldIds.has(t.id));
+  const open = tasks
+    .filter((t) => t.family === family && !/^free entry/i.test(t.use_as) && !heldIds.has(t.id) && ladderRank(t.min_level) <= ladderRank(step))
+    // Tasks made for their level first.
+    .sort((a, b) => ladderRank(b.min_level) - ladderRank(a.min_level) || a.sort - b.sort);
 
   return (
     <section className="space-y-4">
@@ -87,7 +91,8 @@ const TalentTasks = ({ profileId, family: initialFamily }: { profileId: string; 
           <ClipboardList size={18} className="text-primary" /> Your tasks
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Trial pay is up to ₦5,000 a week for your first month. Every task is reviewed and paid by our rules, on Fridays.
+          <span className="mr-1.5 inline-block rounded-full border border-primary/40 bg-primary/10 px-2 py-0.5 text-xs font-semibold text-foreground">{step}</span>
+          {levelPayNote(step)}
         </p>
       </div>
 
@@ -145,9 +150,9 @@ const TalentTasks = ({ profileId, family: initialFamily }: { profileId: string; 
                         <span className="font-medium">Done when:</span> <span className="text-muted-foreground">{t.done_when}</span>
                       </p>
                     )}
-                    {t?.trial_pay && (
+                    {t && payFor(t, step) && (
                       <p>
-                        <span className="font-medium">Pay:</span> <span className="text-muted-foreground">{naira(t.trial_pay)}</span>
+                        <span className="font-medium">Pay:</span> <span className="text-muted-foreground">{naira(payFor(t, step))}</span>
                       </p>
                     )}
                     <p className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg bg-muted/50 p-3">
@@ -209,7 +214,10 @@ const TalentTasks = ({ profileId, family: initialFamily }: { profileId: string; 
                     <p className="text-xs font-medium text-muted-foreground">{t.id}</p>
                     <h3 className="mt-0.5 font-semibold leading-snug">{t.title}</h3>
                     {t.done_when && <p className="mt-2 text-sm text-muted-foreground">Done when: {t.done_when}</p>}
-                    {t.trial_pay && <p className="mt-2 text-sm text-foreground/80">{naira(t.trial_pay)}</p>}
+                    {payFor(t, step) && <p className="mt-2 text-sm text-foreground/80">{naira(payFor(t, step))}</p>}
+                    {ladderRank(t.min_level) > 0 && (
+                      <p className="mt-1 text-xs font-medium text-link">{t.min_level} task</p>
+                    )}
                   </div>
                   <Button className="mt-4 w-full" disabled={held.length >= MAX_HELD || busy !== null} onClick={() => claim(t.id)}>
                     {busy === t.id ? <Loader2 size={14} className="mr-2 animate-spin" /> : null}

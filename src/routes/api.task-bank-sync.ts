@@ -8,7 +8,7 @@ export const Route = createFileRoute("/api/task-bank-sync")({
       POST: async ({ request }) => {
         const { googleSyncAllowed } = await import("@/lib/google-sync-auth.server");
         if (!(await googleSyncAllowed(request))) return Response.json({ error: "Not allowed" }, { status: 401 });
-        let body: { tasks?: unknown; claims?: unknown };
+        let body: { tasks?: unknown; claims?: unknown; levels?: unknown };
         try {
           body = await request.json();
         } catch {
@@ -16,7 +16,7 @@ export const Route = createFileRoute("/api/task-bank-sync")({
         }
         const { syncTaskBank } = await import("@/lib/task-bank.server");
         try {
-          return Response.json(await syncTaskBank({ tasks: body.tasks as never, claims: body.claims as never }));
+          return Response.json(await syncTaskBank({ tasks: body.tasks as never, claims: body.claims as never, levels: body.levels as never }));
         } catch (e) {
           console.error("task-bank-sync error", (e as Error).message);
           return Response.json({ error: "Sync failed" }, { status: 500 });

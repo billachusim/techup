@@ -595,7 +595,7 @@ const Dashboard = () => {
                                 {[1, 2, 3, 4].map((checkpoint) => {
                                   const isCompleted = classesCompleted >= checkpoint;
                                   const isNext = checkpoint === classesCompleted + 1;
-                                  // Classes are marked done automatically when the task for them passes.
+                                  // Classes are marked done automatically when the assignment for them passes.
                                   return (
                                     <button
                                       type="button"

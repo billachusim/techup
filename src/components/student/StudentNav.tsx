@@ -61,7 +61,7 @@ const StudentNav = ({ tab, onSelect }: { tab: StudentTab; onSelect: (t: StudentT
           <Wallet size={18} className="mt-0.5 text-primary" />
           <span>
             <span className="block font-semibold">Start earning</span>
-            <span className="block text-xs text-muted-foreground">Paid tasks while you learn</span>
+            <span className="block text-xs text-muted-foreground">Paid side hustles while you learn</span>
           </span>
         </Link>
       </aside>

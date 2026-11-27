@@ -55,7 +55,7 @@ const BuildInPublic = () => (
             Build in public: turn every class into your portfolio
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-            Employers and clients want to see what you can build, not just a certificate. Share each class task
+            Employers and clients want to see what you can build, not just a certificate. Share each class assignment
             as you go, and by the end of your course you will have a public portfolio of real work.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -63,7 +63,7 @@ const BuildInPublic = () => (
               <a href="/#free-bootcamp">Start the Free AI Course</a>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <Link to="/dashboard">Go to my class tasks</Link>
+              <Link to="/dashboard">Go to my class assignments</Link>
             </Button>
           </div>
         </div>

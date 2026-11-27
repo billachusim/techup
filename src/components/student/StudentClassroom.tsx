@@ -166,7 +166,7 @@ export const StudentClassroom = ({ facultyId, department, courseName, classNumbe
         // If this call is cut short, the scheduled sweep picks the work up within minutes.
         runAiReview({ data: { deliverableId: data.id } }).then(loadDeliverables, () => undefined);
       }
-      toast({ title: "Task submitted", description: "Your AI tutor is marking it now. You'll get feedback here and by email in a few minutes. When it passes, your next class unlocks." });
+      toast({ title: "Assignment submitted", description: "Your AI tutor is marking it now. You'll get feedback here and by email in a few minutes. When it passes, your next class unlocks." });
     } catch (e) {
       toast({ title: "Could not submit", description: (e as Error).message, variant: "destructive" });
     } finally {
@@ -229,7 +229,7 @@ export const StudentClassroom = ({ facultyId, department, courseName, classNumbe
         <CardContent className="p-6 space-y-4">
           <div className="flex items-center gap-2">
             <Upload className="h-5 w-5" />
-            <h3 className="font-semibold">{classNumber ? `Your Class ${classNumber} task` : "Your class task"}</h3>
+            <h3 className="font-semibold">{classNumber ? `Your Class ${classNumber} assignment` : "Your class assignment"}</h3>
           </div>
           {classTitle && (
             <p className="text-sm text-muted-foreground">
@@ -240,13 +240,13 @@ export const StudentClassroom = ({ facultyId, department, courseName, classNumbe
             <div className="rounded-lg border bg-muted/40 p-3 text-sm whitespace-pre-line">{classTask}</div>
           )}
           <p className="text-xs text-muted-foreground">
-            Do the task, put your work in a shareable link and submit it below. The AI tutor marks it in a few minutes. A pass (50% or more) finishes this class and unlocks the next one; otherwise you get feedback and can submit again. Then share it to grow your portfolio:{" "}
+            Do the assignment, put your work in a shareable link and submit it below. The AI tutor marks it in a few minutes. A pass (50% or more) finishes this class and unlocks the next one; otherwise you get feedback and can submit again. Then share it to grow your portfolio:{" "}
             <a href="/build-in-public" className="text-link underline">build-in-public guide</a>.
           </p>
           <div className="grid gap-3">
             <div className="space-y-1.5">
               <Label htmlFor="work-title">What did you do?</Label>
-              <Input id="work-title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder={classNumber ? `e.g. Class ${classNumber} task: my portfolio page` : "e.g. My portfolio page"} maxLength={160} />
+              <Input id="work-title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder={classNumber ? `e.g. Class ${classNumber} assignment: my portfolio page` : "e.g. My portfolio page"} maxLength={160} />
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="work-link">Link to your work</Label>
@@ -258,7 +258,7 @@ export const StudentClassroom = ({ facultyId, department, courseName, classNumbe
             </div>
             <Button onClick={submit} disabled={saving}>
               {saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-              Submit my task
+              Submit my assignment
             </Button>
           </div>
 

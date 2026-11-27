@@ -59,7 +59,7 @@ export const HandoutModal = ({ open, onOpenChange, pack, loading, locked, schedu
     y += 4;
     if (pack.description) { write("Overview", 13, 7); write(stripMd(pack.description)); y += 4; }
     if (pack.videos.length) { write("Class videos", 13, 7); pack.videos.forEach((v) => write(`• ${v.title}: ${v.url}`, 10)); y += 4; }
-    if (pack.task) { write("Your task", 13, 7); write(pack.task); y += 4; }
+    if (pack.task) { write("Your assignment", 13, 7); write(pack.task); y += 4; }
     if (pack.handoutContent) { write("Class notes", 13, 7); write(stripMd(pack.handoutContent)); y += 4; }
     if (pack.reading.length) { write("Further reading", 13, 7); pack.reading.forEach((r) => write(`• ${r.title}: ${r.url}`, 10)); }
     doc.save(`${pack.courseName}-Class-${pack.classNumber}-Handout.pdf`);
@@ -77,7 +77,7 @@ export const HandoutModal = ({ open, onOpenChange, pack, loading, locked, schedu
           <div className="py-12 text-center space-y-2">
             <Lock className="mx-auto h-8 w-8 text-muted-foreground" />
             <DialogTitle>This class is locked</DialogTitle>
-            <DialogDescription>It opens when the task for the class before it passes.</DialogDescription>
+            <DialogDescription>It opens when the assignment for the class before it passes.</DialogDescription>
           </div>
         ) : (
           <div className="space-y-6">
@@ -114,10 +114,10 @@ export const HandoutModal = ({ open, onOpenChange, pack, loading, locked, schedu
 
             {pack.task && (
               <section className="space-y-2 rounded-lg border border-primary/40 bg-primary/5 p-4">
-                <h3 className="flex items-center gap-2 font-semibold"><Pencil className="h-5 w-5 text-primary" />Your task</h3>
+                <h3 className="flex items-center gap-2 font-semibold"><Pencil className="h-5 w-5 text-primary" />Your assignment</h3>
                 <p className="text-sm leading-relaxed whitespace-pre-wrap">{pack.task}</p>
                 {isCurrent && onSubmitTask && (
-                  <Button size="sm" onClick={onSubmitTask} className="mt-1">Submit your work</Button>
+                  <Button size="sm" onClick={onSubmitTask} className="mt-1">Submit your assignment</Button>
                 )}
               </section>
             )}

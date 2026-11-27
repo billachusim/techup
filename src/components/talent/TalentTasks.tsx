@@ -62,7 +62,7 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
       toast({ title: "Could not claim this task", description: error.message, variant: "destructive" });
       return;
     }
-    toast({ title: "Task claimed", description: "Do the work, then submit it in Slack (DM) with a copy on WhatsApp." });
+    toast({ title: "Task chosen", description: "Do the work, then submit it in Slack (DM) with a copy on WhatsApp." });
     load();
   };
 
@@ -74,11 +74,13 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
   if (tasks === null) return <Loader2 className="animate-spin text-muted-foreground" />;
 
   const entryApproved = claims.some((c) => c.status === "approved" || c.status === "paid");
-  const held = claims.filter((c) => c.status === "claimed");
+  const held = claims.filter((c) => c.status === "claimed" && !c.is_entry);
+  const heldAny = claims.filter((c) => c.status === "claimed");
   const visibleClaims = claims.filter((c) => c.status !== "released").slice(0, 8);
   const sortedClaims = [...visibleClaims].sort((a, b) => (a.status === "claimed" ? -1 : 0) - (b.status === "claimed" ? -1 : 0));
   const taskById = new Map(tasks.map((t) => [t.id, t]));
-  const heldIds = new Set(held.map((c) => c.task_id));
+  const heldIds = new Set(heldAny.map((c) => c.task_id));
+  const entryOpen = tasks.filter((t) => t.family === family && /^(free entry|both)/i.test(t.use_as) && !heldIds.has(t.id));
   const open = tasks
     .filter((t) => t.family === family && !/^free entry/i.test(t.use_as) && !heldIds.has(t.id) && ladderRank(t.min_level) <= ladderRank(step))
     // Tasks made for their level first.
@@ -145,12 +147,13 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
                 </ol>
                 {c.status === "claimed" && (
                   <div className="mt-4 space-y-2 text-sm">
+                    {c.is_entry && <p className="text-muted-foreground">This is a free entry task. Once it is approved, paid tasks open up for you.</p>}
                     {t?.done_when && (
                       <p>
                         <span className="font-medium">Done when:</span> <span className="text-muted-foreground">{t.done_when}</span>
                       </p>
                     )}
-                    {t && payFor(t, step) && (
+                    {t && !c.is_entry && payFor(t, step) && (
                       <p>
                         <span className="font-medium">Pay:</span> <span className="text-muted-foreground">{naira(payFor(t, step))}</span>
                       </p>
@@ -186,11 +189,34 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
       )}
 
       {family && !entryApproved && (
-        <div className="rounded-xl border border-dashed border-border bg-card p-5 text-sm">
-          <p className="font-semibold">Start with your free entry task</p>
-          <p className="mt-1 text-muted-foreground">
-            You get a free entry task by Slack DM the same day, then paid tasks. Once it is approved, paid tasks for {family} appear here for you to pick.
-          </p>
+        <div className="space-y-3">
+          <div className="rounded-xl border border-primary/30 bg-primary/5 p-4 text-sm">
+            <p className="font-semibold">Choose a free entry task</p>
+            <p className="mt-1 text-muted-foreground">
+              Pick one below, do it, and submit it in Slack (DM) with a copy on WhatsApp. The same tasks also come to you by Slack DM. After that, paid tasks open up for you to choose.
+            </p>
+          </div>
+          {entryOpen.length === 0 ? (
+            <p className="rounded-xl border border-dashed border-border bg-card p-5 text-sm text-muted-foreground">
+              Your free entry task comes by Slack DM the same day. You can also pick a different area above.
+            </p>
+          ) : (
+            <div className="grid gap-3 md:grid-cols-2">
+              {entryOpen.map((t) => (
+                <article key={t.id} className="flex flex-col justify-between rounded-xl border border-border bg-card p-5">
+                  <div>
+                    <p className="text-xs font-medium text-muted-foreground">Free entry task · {t.id}</p>
+                    <h3 className="mt-0.5 font-semibold leading-snug">{t.title}</h3>
+                    {t.done_when && <p className="mt-2 text-sm text-muted-foreground">Done when: {t.done_when}</p>}
+                  </div>
+                  <Button className="mt-4 w-full" disabled={busy !== null} onClick={() => claim(t.id)}>
+                    {busy === t.id ? <Loader2 size={14} className="mr-2 animate-spin" /> : null}
+                    Choose this task
+                  </Button>
+                </article>
+              ))}
+            </div>
+          )}
         </div>
       )}
 

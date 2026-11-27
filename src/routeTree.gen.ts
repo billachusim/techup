@@ -61,6 +61,7 @@ import { Route as ApiSlackCommunityUpdateRouteImport } from './routes/api.slack-
 import { Route as ApiSuccessKitRouteImport } from './routes/api.success-kit'
 import { Route as ApiTalentPayoutsSyncRouteImport } from './routes/api.talent-payouts-sync'
 import { Route as ApiTalentSlackSyncRouteImport } from './routes/api.talent-slack-sync'
+import { Route as ApiTaskBankSyncRouteImport } from './routes/api.task-bank-sync'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as CareersIndexRouteImport } from './routes/careers.index'
@@ -374,6 +375,11 @@ const ApiTalentPayoutsSyncRoute = ApiTalentPayoutsSyncRouteImport.update({
 const ApiTalentSlackSyncRoute = ApiTalentSlackSyncRouteImport.update({
   id: '/api/talent-slack-sync',
   path: '/api/talent-slack-sync',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTaskBankSyncRoute = ApiTaskBankSyncRouteImport.update({
+  id: '/api/task-bank-sync',
+  path: '/api/task-bank-sync',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
@@ -700,6 +706,7 @@ export interface FileRoutesByFullPath {
   '/api/success-kit': typeof ApiSuccessKitRoute
   '/api/talent-payouts-sync': typeof ApiTalentPayoutsSyncRoute
   '/api/talent-slack-sync': typeof ApiTalentSlackSyncRoute
+  '/api/task-bank-sync': typeof ApiTaskBankSyncRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/category/$': typeof CategorySplatRoute
   '/certified/take': typeof CertifiedTakeRoute
@@ -807,6 +814,7 @@ export interface FileRoutesByTo {
   '/api/success-kit': typeof ApiSuccessKitRoute
   '/api/talent-payouts-sync': typeof ApiTalentPayoutsSyncRoute
   '/api/talent-slack-sync': typeof ApiTalentSlackSyncRoute
+  '/api/task-bank-sync': typeof ApiTaskBankSyncRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/category/$': typeof CategorySplatRoute
   '/certified/take': typeof CertifiedTakeRoute
@@ -915,6 +923,7 @@ export interface FileRoutesById {
   '/api/success-kit': typeof ApiSuccessKitRoute
   '/api/talent-payouts-sync': typeof ApiTalentPayoutsSyncRoute
   '/api/talent-slack-sync': typeof ApiTalentSlackSyncRoute
+  '/api/task-bank-sync': typeof ApiTaskBankSyncRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/category/$': typeof CategorySplatRoute
   '/certified/take': typeof CertifiedTakeRoute
@@ -1024,6 +1033,7 @@ export interface FileRouteTypes {
     | '/api/success-kit'
     | '/api/talent-payouts-sync'
     | '/api/talent-slack-sync'
+    | '/api/task-bank-sync'
     | '/blog/$slug'
     | '/category/$'
     | '/certified/take'
@@ -1131,6 +1141,7 @@ export interface FileRouteTypes {
     | '/api/success-kit'
     | '/api/talent-payouts-sync'
     | '/api/talent-slack-sync'
+    | '/api/task-bank-sync'
     | '/blog/$slug'
     | '/category/$'
     | '/certified/take'
@@ -1238,6 +1249,7 @@ export interface FileRouteTypes {
     | '/api/success-kit'
     | '/api/talent-payouts-sync'
     | '/api/talent-slack-sync'
+    | '/api/task-bank-sync'
     | '/blog/$slug'
     | '/category/$'
     | '/certified/take'
@@ -1346,6 +1358,7 @@ export interface RootRouteChildren {
   ApiSuccessKitRoute: typeof ApiSuccessKitRoute
   ApiTalentPayoutsSyncRoute: typeof ApiTalentPayoutsSyncRoute
   ApiTalentSlackSyncRoute: typeof ApiTalentSlackSyncRoute
+  ApiTaskBankSyncRoute: typeof ApiTaskBankSyncRoute
   BlogSlugRoute: typeof BlogSlugRoute
   CategorySplatRoute: typeof CategorySplatRoute
   DepartmentsSlugRoute: typeof DepartmentsSlugRoute
@@ -1761,6 +1774,13 @@ declare module '@tanstack/react-router' {
       path: '/api/talent-slack-sync'
       fullPath: '/api/talent-slack-sync'
       preLoaderRoute: typeof ApiTalentSlackSyncRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/task-bank-sync': {
+      id: '/api/task-bank-sync'
+      path: '/api/task-bank-sync'
+      fullPath: '/api/task-bank-sync'
+      preLoaderRoute: typeof ApiTaskBankSyncRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/': {
@@ -2230,6 +2250,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiSuccessKitRoute: ApiSuccessKitRoute,
   ApiTalentPayoutsSyncRoute: ApiTalentPayoutsSyncRoute,
   ApiTalentSlackSyncRoute: ApiTalentSlackSyncRoute,
+  ApiTaskBankSyncRoute: ApiTaskBankSyncRoute,
   BlogSlugRoute: BlogSlugRoute,
   CategorySplatRoute: CategorySplatRoute,
   DepartmentsSlugRoute: DepartmentsSlugRoute,

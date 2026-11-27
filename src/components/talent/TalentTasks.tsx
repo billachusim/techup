@@ -1,0 +1,228 @@
+import { useCallback, useEffect, useState } from "react";
+import { CheckCircle2, Circle, ClipboardList, Loader2, MessageCircle, Slack } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
+import { CLAIM_STEPS, TASK_FAMILIES, naira, type ClaimStatus } from "@/lib/task-bank";
+import { cn } from "@/lib/utils";
+
+// task_bank / task_claims are new and not in the generated types yet.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const db = supabase as any;
+
+type Task = { id: string; family: string; title: string; done_when: string | null; use_as: string; trial_pay: string | null; sort: number };
+type Claim = { id: string; task_id: string; task_title: string; status: ClaimStatus; is_entry: boolean; fit_score: number | null; claimed_at: string };
+
+const STEP_LABEL: Record<ClaimStatus, string> = { claimed: "Claimed", submitted: "Submitted", approved: "Approved", paid: "Paid", released: "Released" };
+const MAX_HELD = 2;
+
+/**
+ * Tasks on the talent dashboard (Bill, 27 Nov 2026): claim only, no submission here.
+ * After the free entry task is approved, talent see live tasks from their role family and
+ * hold up to 2 at a time. Status moves on its own as HR/GM update the sheet:
+ * Claimed -> Submitted -> Approved -> Paid.
+ */
+const TalentTasks = ({ profileId, family: initialFamily }: { profileId: string; family: string | null }) => {
+  const { toast } = useToast();
+  const [family, setFamily] = useState<string | null>(initialFamily);
+  const [tasks, setTasks] = useState<Task[] | null>(null);
+  const [claims, setClaims] = useState<Claim[]>([]);
+  const [busy, setBusy] = useState<string | null>(null);
+
+  const load = useCallback(async () => {
+    const [{ data: t }, { data: c }] = await Promise.all([
+      db.from("task_bank").select("id, family, title, done_when, use_as, trial_pay, sort").order("sort"),
+      db.from("task_claims").select("id, task_id, task_title, status, is_entry, fit_score, claimed_at").eq("talent_profile_id", profileId).order("claimed_at", { ascending: false }).limit(30),
+    ]);
+    setTasks((t ?? []) as Task[]);
+    setClaims((c ?? []) as Claim[]);
+  }, [profileId]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  const pickFamily = async (f: string) => {
+    setBusy(f);
+    const { error } = await db.rpc("set_my_task_family", { p_family: f });
+    setBusy(null);
+    if (error) {
+      toast({ title: "Could not save", description: error.message, variant: "destructive" });
+      return;
+    }
+    setFamily(f);
+  };
+
+  const claim = async (taskId: string) => {
+    setBusy(taskId);
+    const { error } = await db.rpc("claim_task", { p_task_id: taskId });
+    setBusy(null);
+    if (error) {
+      toast({ title: "Could not claim this task", description: error.message, variant: "destructive" });
+      return;
+    }
+    toast({ title: "Task claimed", description: "Do the work, then submit it in Slack (DM) with a copy on WhatsApp." });
+    load();
+  };
+
+  const rate = async (claimId: string, score: number) => {
+    const { error } = await db.rpc("rate_task_fit", { p_claim: claimId, p_score: score });
+    if (!error) setClaims((cs) => cs.map((c) => (c.id === claimId ? { ...c, fit_score: score } : c)));
+  };
+
+  if (tasks === null) return <Loader2 className="animate-spin text-muted-foreground" />;
+
+  const entryApproved = claims.some((c) => c.status === "approved" || c.status === "paid");
+  const held = claims.filter((c) => c.status === "claimed");
+  const visibleClaims = claims.filter((c) => c.status !== "released").slice(0, 8);
+  const sortedClaims = [...visibleClaims].sort((a, b) => (a.status === "claimed" ? -1 : 0) - (b.status === "claimed" ? -1 : 0));
+  const taskById = new Map(tasks.map((t) => [t.id, t]));
+  const heldIds = new Set(held.map((c) => c.task_id));
+  const open = tasks.filter((t) => t.family === family && !/^free entry/i.test(t.use_as) && !heldIds.has(t.id));
+
+  return (
+    <section className="space-y-4">
+      <div>
+        <h2 className="flex items-center gap-2 text-xl font-bold">
+          <ClipboardList size={18} className="text-primary" /> Your tasks
+        </h2>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Trial pay is up to ₦5,000 a week for your first month. Every task is reviewed and paid by our rules, on Fridays.
+        </p>
+      </div>
+
+      {!family ? (
+        <div className="rounded-xl border border-border bg-card p-5">
+          <p className="font-semibold">Which kind of work fits you best?</p>
+          <p className="mt-1 text-sm text-muted-foreground">We show you tasks from this area. You can change it later.</p>
+          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+            {TASK_FAMILIES.map((f) => (
+              <Button key={f} variant="outline" className="justify-start" disabled={busy !== null} onClick={() => pickFamily(f)}>
+                {busy === f ? <Loader2 size={14} className="mr-2 animate-spin" /> : null}
+                {f}
+              </Button>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <p className="text-xs text-muted-foreground">
+          Showing tasks for <strong className="text-foreground">{family}</strong> ·{" "}
+          <button type="button" className="text-link hover:underline" onClick={() => setFamily(null)}>
+            change
+          </button>
+        </p>
+      )}
+
+      {sortedClaims.length > 0 && (
+        <div className="space-y-3">
+          {sortedClaims.map((c) => {
+            const t = taskById.get(c.task_id);
+            const stepIndex = CLAIM_STEPS.indexOf(c.status);
+            return (
+              <article key={c.id} className={cn("rounded-xl border bg-card p-5", c.status === "claimed" ? "border-primary/50" : "border-border")}>
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium text-muted-foreground">
+                      {c.is_entry ? "Free entry task" : t?.family ?? "Task"} · {c.task_id}
+                    </p>
+                    <h3 className="mt-0.5 font-semibold leading-snug">{c.task_title}</h3>
+                  </div>
+                  <span className="rounded-full bg-primary/15 px-2.5 py-0.5 text-xs font-semibold text-foreground">{STEP_LABEL[c.status]}</span>
+                </div>
+                <ol className="mt-3 flex items-center gap-1 text-[11px] sm:text-xs" aria-label="Task status">
+                  {CLAIM_STEPS.map((s, i) => (
+                    <li key={s} className="flex flex-1 items-center gap-1">
+                      {i <= stepIndex ? <CheckCircle2 size={14} className="shrink-0 text-primary" /> : <Circle size={14} className="shrink-0 text-muted-foreground/50" />}
+                      <span className={i <= stepIndex ? "font-medium" : "text-muted-foreground"}>{STEP_LABEL[s]}</span>
+                      {i < CLAIM_STEPS.length - 1 && <span className="mx-1 h-px flex-1 bg-border" />}
+                    </li>
+                  ))}
+                </ol>
+                {c.status === "claimed" && (
+                  <div className="mt-4 space-y-2 text-sm">
+                    {t?.done_when && (
+                      <p>
+                        <span className="font-medium">Done when:</span> <span className="text-muted-foreground">{t.done_when}</span>
+                      </p>
+                    )}
+                    {t?.trial_pay && (
+                      <p>
+                        <span className="font-medium">Pay:</span> <span className="text-muted-foreground">{naira(t.trial_pay)}</span>
+                      </p>
+                    )}
+                    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg bg-muted/50 p-3">
+                      <Slack size={14} className="text-primary" /> Submit your work in Slack (DM), that is a must.
+                      <MessageCircle size={14} className="text-primary" /> Also send a copy on WhatsApp.
+                    </p>
+                  </div>
+                )}
+                {c.status !== "claimed" && c.fit_score === null && (
+                  <div className="mt-4">
+                    <p className="text-sm font-medium">Did this task fit you?</p>
+                    <div className="mt-1.5 flex gap-1.5">
+                      {[1, 2, 3, 4, 5].map((n) => (
+                        <button
+                          key={n}
+                          type="button"
+                          onClick={() => rate(c.id, n)}
+                          className="h-9 w-9 rounded-full border border-border text-sm font-medium hover:border-primary hover:bg-primary/10"
+                          aria-label={`${n} out of 5`}
+                        >
+                          {n}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      )}
+
+      {family && !entryApproved && (
+        <div className="rounded-xl border border-dashed border-border bg-card p-5 text-sm">
+          <p className="font-semibold">Start with your free entry task</p>
+          <p className="mt-1 text-muted-foreground">
+            You get a free entry task by Slack DM the same day, then paid tasks. Once it is approved, paid tasks for {family} appear here for you to pick.
+          </p>
+        </div>
+      )}
+
+      {family && entryApproved && (
+        <div className="space-y-3">
+          <div className="flex items-end justify-between gap-2">
+            <p className="font-semibold">Open tasks for you</p>
+            <p className="text-xs text-muted-foreground">
+              Holding {held.length} of {MAX_HELD}
+            </p>
+          </div>
+          {open.length === 0 ? (
+            <p className="rounded-xl border border-dashed border-border bg-card p-5 text-sm text-muted-foreground">
+              No open tasks in this area right now. New ones are added every week.
+            </p>
+          ) : (
+            <div className="grid gap-3 md:grid-cols-2">
+              {open.map((t) => (
+                <article key={t.id} className="flex flex-col justify-between rounded-xl border border-border bg-card p-5">
+                  <div>
+                    <p className="text-xs font-medium text-muted-foreground">{t.id}</p>
+                    <h3 className="mt-0.5 font-semibold leading-snug">{t.title}</h3>
+                    {t.done_when && <p className="mt-2 text-sm text-muted-foreground">Done when: {t.done_when}</p>}
+                    {t.trial_pay && <p className="mt-2 text-sm text-foreground/80">{naira(t.trial_pay)}</p>}
+                  </div>
+                  <Button className="mt-4 w-full" disabled={held.length >= MAX_HELD || busy !== null} onClick={() => claim(t.id)}>
+                    {busy === t.id ? <Loader2 size={14} className="mr-2 animate-spin" /> : null}
+                    {held.length >= MAX_HELD ? "Submit a task to claim more" : "Claim this task"}
+                  </Button>
+                </article>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+    </section>
+  );
+};
+
+export default TalentTasks;

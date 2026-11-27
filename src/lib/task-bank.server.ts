@@ -1,0 +1,111 @@
+// Two-way sync with the Finance Master (Apps Script calls /api/task-bank-sync):
+// 1. Task bank tab -> task_bank (public fields only; tasks missing from the sheet are retired).
+// 2. 'Task claims' tab statuses -> task_claims (HR/GM set Submitted / Approved / Paid; HR can add
+//    rows for entry tasks with a contact and no claim id).
+// 3. Returns every claim from the last 60 days so the script can write new site claims into the tab.
+import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import { cleanTask, mapClaimStatus, type SheetTask } from "@/lib/task-bank";
+import { phoneKey, emailKey } from "@/lib/talent-payouts";
+
+// New tables are not in the generated types yet.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const db = supabaseAdmin as any;
+
+export type SheetClaimRow = {
+  claimId?: string;
+  ref?: string;          // stable key for HR-added rows (e.g. the sheet row's first-entered timestamp)
+  contact?: string;      // email or phone, needed for HR-added rows
+  taskId?: string;
+  taskTitle?: string;
+  status?: string;
+  entry?: boolean | string;
+};
+
+async function findProfile(contact: string) {
+  const email = emailKey(contact);
+  if (email) {
+    const { data } = await db.from("talent_profiles").select("id").ilike("email", email).limit(1).maybeSingle();
+    if (data) return data.id as string;
+  }
+  const phone = phoneKey(contact);
+  if (phone.length === 10) {
+    const { data } = await db.from("talent_profiles").select("id, phone, whatsapp").or(`phone.ilike.%${phone},whatsapp.ilike.%${phone}`).limit(5);
+    const hit = (data ?? []).find((p: { phone: string | null; whatsapp: string | null }) => phoneKey(p.phone) === phone || phoneKey(p.whatsapp) === phone);
+    if (hit) return hit.id as string;
+  }
+  return null;
+}
+
+export async function syncTaskBank(input: { tasks?: SheetTask[]; claims?: SheetClaimRow[] }) {
+  const out = { tasks: 0, retired: 0, statusUpdates: 0, created: 0, unmatched: 0 };
+
+  if (Array.isArray(input.tasks)) {
+    const rows = input.tasks.map((t, i) => cleanTask(t, i)).filter(Boolean) as NonNullable<ReturnType<typeof cleanTask>>[];
+    if (rows.length) {
+      const { error } = await db.from("task_bank").upsert(rows.map((r) => ({ ...r, synced_at: new Date().toISOString() })), { onConflict: "id" });
+      if (error) throw new Error(error.message);
+      out.tasks = rows.length;
+      const ids = rows.map((r) => r.id);
+      const { data: retired } = await db.from("task_bank").update({ status: "retired" }).not("id", "in", `(${ids.map((i) => `"${i}"`).join(",")})`).select("id");
+      out.retired = retired?.length ?? 0;
+    }
+  }
+
+  for (const c of input.claims ?? []) {
+    const status = mapClaimStatus(c.status);
+    if (!status) continue;
+    if (c.claimId) {
+      const { data } = await db.from("task_claims").update({ status, status_at: new Date().toISOString() }).eq("id", c.claimId).neq("status", status).select("id");
+      out.statusUpdates += data?.length ?? 0;
+      continue;
+    }
+    // HR-added row (e.g. an entry task given on WhatsApp/Slack).
+    if (!c.ref || !c.contact || !c.taskId) continue;
+    const profileId = await findProfile(c.contact);
+    if (!profileId) {
+      out.unmatched++;
+      continue;
+    }
+    const entry = c.entry === true || /^(y|yes|true|entry)/i.test(String(c.entry ?? ""));
+    const { data: existing } = await db.from("task_claims").select("id, status").eq("source_ref", c.ref).maybeSingle();
+    if (existing) {
+      if (existing.status !== status) {
+        await db.from("task_claims").update({ status, status_at: new Date().toISOString() }).eq("id", existing.id);
+        out.statusUpdates++;
+      }
+    } else {
+      const { error } = await db.from("task_claims").insert({
+        task_id: c.taskId.trim(),
+        task_title: (c.taskTitle ?? c.taskId).trim().slice(0, 600),
+        talent_profile_id: profileId,
+        status,
+        is_entry: entry,
+        source_ref: c.ref,
+      });
+      if (!error) out.created++;
+    }
+  }
+
+  const since = new Date(Date.now() - 60 * 86_400_000).toISOString();
+  const { data: claims } = await db
+    .from("task_claims")
+    .select("id, task_id, task_title, status, is_entry, fit_score, claimed_at, source_ref, talent_profiles(full_name, email, phone, whatsapp)")
+    .gte("claimed_at", since)
+    .order("claimed_at", { ascending: true })
+    .limit(2000);
+  return {
+    ...out,
+    claims: (claims ?? []).map((c: Record<string, unknown> & { talent_profiles?: { full_name?: string; email?: string; phone?: string; whatsapp?: string } }) => ({
+      claimId: c.id,
+      ref: c.source_ref,
+      claimedAt: c.claimed_at,
+      talent: c.talent_profiles?.full_name ?? "",
+      contact: c.talent_profiles?.email || c.talent_profiles?.whatsapp || c.talent_profiles?.phone || "",
+      taskId: c.task_id,
+      taskTitle: c.task_title,
+      status: c.status,
+      entry: c.is_entry,
+      fit: c.fit_score,
+    })),
+  };
+}

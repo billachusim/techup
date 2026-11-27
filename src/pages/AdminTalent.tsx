@@ -21,6 +21,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { useIsStaff } from "@/hooks/useIsStaff";
+import AdminEarnings from "@/pages/AdminEarnings";
 import {
   MATCH_STATUS_LABEL,
   APPLICATION_STATUS_LABEL,
@@ -558,18 +559,14 @@ const AdminTalent = () => {
           <div className="mb-6"><AdminNav /></div>
           <h1 className="text-3xl font-bold">Talent admin</h1>
           <p className="mt-1 text-muted-foreground">
-            Add roles, review talent, approve matches and read business briefs.{" "}
-            {isAdmin && (
-              <Link to="/admin/earnings" className="font-medium text-link hover:underline">
-                See talent earnings
-              </Link>
-            )}
+            Add roles, review talent, approve matches and read business briefs.
+
           </p>
 
           {loading ? (
             <Loader2 className="mx-auto mt-12 animate-spin text-muted-foreground" />
           ) : (
-            <Tabs defaultValue="roles" className="mt-8">
+            <Tabs defaultValue={typeof window !== "undefined" && new URLSearchParams(window.location.search).get("tab") === "earnings" ? "earnings" : "roles"} className="mt-8">
               <TabsList className="flex-wrap">
                 <TabsTrigger value="roles">Roles ({roles.length})</TabsTrigger>
                 <TabsTrigger value="talent">Talent ({talents.length})</TabsTrigger>
@@ -579,6 +576,7 @@ const AdminTalent = () => {
                 <TabsTrigger value="interest">Interest ({interests.filter((i) => i.status === "new").length})</TabsTrigger>
                 <TabsTrigger value="logs">Trial work ({trials.length})</TabsTrigger>
                 <TabsTrigger value="hr">HR automation</TabsTrigger>
+                {isAdmin && <TabsTrigger value="earnings">Earnings</TabsTrigger>}
               </TabsList>
 
               {/* ROLES */}
@@ -1320,6 +1318,11 @@ const AdminTalent = () => {
               <TabsContent value="hr" className="pt-6">
                 <HrAutomationPanel />
               </TabsContent>
+              {isAdmin && (
+                <TabsContent value="earnings" className="pt-6">
+                  <AdminEarnings />
+                </TabsContent>
+              )}
             </Tabs>
           )}
         </div>

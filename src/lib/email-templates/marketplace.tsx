@@ -185,6 +185,9 @@ const TalentSlackInvite = ({ name, email, slackUrl, reminder }: { name?: string;
     <Text style={text}>
       Please join with <b>{email ?? 'the email on your profile'}</b>, the same address you used on Tech Faculty, so we can add you to the talent channel automatically.
     </Text>
+    <Text style={text}>
+      Once you are in, you get a free entry task, sent to you on Slack the same day you join (no rush, do it at your own pace), then paid tasks. You can also see and choose tasks on your dashboard at techfaculty.ng/talent/dashboard.
+    </Text>
     <Text style={muted}>Already joined with another email? Reply to this email and we will link it.</Text>
   </Layout>
 )

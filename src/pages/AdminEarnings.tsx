@@ -3,7 +3,7 @@ import { Loader2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useIsStaff } from "@/hooks/useIsStaff";
 import { supabase } from "@/integrations/supabase/client";
-import { payeeLabel } from "@/lib/talent-payouts";
+import { isPeoplePayRow, payeeLabel } from "@/lib/talent-payouts";
 
 type Row = {
   id: string;
@@ -14,6 +14,7 @@ type Row = {
   amount: number;
   talent_profile_id: string | null;
   payee: string | null;
+  category: string | null;
   talent_profiles: { full_name: string | null; city: string | null } | null;
 };
 const nameOf = (r: Row) => r.talent_profiles?.full_name ?? payeeLabel(r.payee);
@@ -39,10 +40,11 @@ export default function AdminEarnings() {
     (async () => {
       const { data } = await supabase
         .from("talent_payouts")
-        .select("id, payout_date, task, kind, status, amount, talent_profile_id, payee, talent_profiles(full_name, city)")
+        .select("id, payout_date, task, kind, status, amount, talent_profile_id, payee, category, talent_profiles(full_name, city)")
         .order("payout_date", { ascending: false, nullsFirst: true })
         .limit(2000);
-      setRows((data ?? []) as unknown as Row[]);
+      // Pay for work only: reimbursements and refunds are not earnings (also dropped at the next sync).
+      setRows(((data ?? []) as unknown as Row[]).filter((r) => isPeoplePayRow(r.category, r.payee)));
     })();
   }, [isAdmin]);
 
@@ -76,7 +78,7 @@ export default function AdminEarnings() {
   return (
     <div className="space-y-6">
       <p className="text-sm text-muted-foreground">
-        Everyone we pay for work (talent, reps, tutors, staff) from the Finance Master Payment requests tab, synced Wed and Fri evenings. Founder refunds, vendors and subscriptions are left out. Column O links a row to the person's website profile so they see it on their own Earnings page.
+        Everyone we pay for work (talent, reps, tutors, staff) from the Finance Master Payment requests tab, synced Wed and Fri evenings. Reimbursements, founder refunds, vendors and subscriptions are left out. Column O links a row to the person's website profile so they see it on their own Earnings page.
       </p>
             <div className="flex flex-wrap gap-2">
               <select aria-label="Month" value={month} onChange={(e) => setMonth(e.target.value)} className="h-9 rounded-md border border-border bg-background px-2 text-sm">

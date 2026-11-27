@@ -3,7 +3,7 @@ import { CheckCircle2, Circle, ClipboardList, Loader2, MessageCircle, Slack } fr
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-import { CLAIM_STEPS, TASK_FAMILIES, ladderRank, levelPayNote, naira, normaliseStep, payFor, type ClaimStatus } from "@/lib/task-bank";
+import { CLAIM_STEPS, TASK_FAMILIES, ladderRank, levelPayNote, naira, normaliseStep, payFor, taskLabel, type ClaimStatus } from "@/lib/task-bank";
 import { cn } from "@/lib/utils";
 
 // task_bank / task_claims are new and not in the generated types yet.
@@ -130,9 +130,9 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="text-xs font-medium text-muted-foreground">
-                      {c.is_entry ? "Free entry task" : t?.family ?? "Task"} · {c.task_id}
+                      {c.is_entry ? "Free entry task" : t?.family ?? "Task"}
                     </p>
-                    <h3 className="mt-0.5 font-semibold leading-snug">{c.task_title}</h3>
+                    <h3 className="mt-0.5 font-semibold leading-snug">{taskLabel({ id: c.task_id, title: c.task_title })}</h3>
                   </div>
                   <span className="rounded-full bg-primary/15 px-2.5 py-0.5 text-xs font-semibold text-foreground">{STEP_LABEL[c.status]}</span>
                 </div>
@@ -205,8 +205,8 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
               {entryOpen.map((t) => (
                 <article key={t.id} className="flex flex-col justify-between rounded-xl border border-border bg-card p-5">
                   <div>
-                    <p className="text-xs font-medium text-muted-foreground">Free entry task · {t.id}</p>
-                    <h3 className="mt-0.5 font-semibold leading-snug">{t.title}</h3>
+                    <p className="text-xs font-medium text-muted-foreground">Free entry task</p>
+                    <h3 className="mt-0.5 font-semibold leading-snug">{taskLabel(t)}</h3>
                     {t.done_when && <p className="mt-2 text-sm text-muted-foreground">Done when: {t.done_when}</p>}
                   </div>
                   <Button className="mt-4 w-full" disabled={busy !== null} onClick={() => claim(t.id)}>
@@ -237,8 +237,8 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
               {open.map((t) => (
                 <article key={t.id} className="flex flex-col justify-between rounded-xl border border-border bg-card p-5">
                   <div>
-                    <p className="text-xs font-medium text-muted-foreground">{t.id}</p>
-                    <h3 className="mt-0.5 font-semibold leading-snug">{t.title}</h3>
+                    <p className="text-xs font-medium text-muted-foreground">{t.family}</p>
+                    <h3 className="mt-0.5 font-semibold leading-snug">{taskLabel(t)}</h3>
                     {t.done_when && <p className="mt-2 text-sm text-muted-foreground">Done when: {t.done_when}</p>}
                     {payFor(t, step) && <p className="mt-2 text-sm text-foreground/80">{naira(payFor(t, step))}</p>}
                     {ladderRank(t.min_level) > 0 && (

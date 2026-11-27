@@ -2,6 +2,7 @@ import React from 'react'
 import { Body, Button, Container, Head, Heading, Hr, Html, Preview, Text } from '@react-email/components'
 import type { TemplateEntry } from './registry'
 import { SLACK_JOIN_URL } from '@/data/coursePrograms'
+import { taskLabel } from '@/lib/task-bank'
 
 const SITE = 'https://techfaculty.ng'
 const SLACK_JOIN = SLACK_JOIN_URL
@@ -118,7 +119,7 @@ const MatchUpdate = ({ name, roleTitle, company, status, assessmentUrl, intervie
         <>
           <Text style={text}>Everyone starts with a free entry task by Slack DM the same day, then paid tasks. These are the same tasks you see on your dashboard. Pick ONE:</Text>
           {entryTasks.map((t, i) => (
-            <Text key={t.id} style={quote}>{`${i + 1}. ${t.id} ${t.title.replace(/\.\s*$/, '')}.${t.doneWhen ? ` Done when: ${t.doneWhen.replace(/\.\s*$/, '')}.` : ''}`}</Text>
+            <Text key={t.id} style={quote}>{`${i + 1}. ${taskLabel(t)}.${t.doneWhen ? ` Done when: ${t.doneWhen.replace(/\.\s*$/, '')}.` : ''}`}</Text>
           ))}
           <Text style={text}>Send your work in your Slack DM with Tech Faculty NG (a copy on WhatsApp is fine).</Text>
         </>

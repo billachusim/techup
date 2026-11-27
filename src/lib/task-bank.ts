@@ -106,9 +106,21 @@ export function entryTaskMenu(tasks: EntryTaskRow[], family?: string | null, max
   return DEFAULT_ENTRY_TASK_IDS.map((id) => live.find((t) => t.id === id)).filter(Boolean) as EntryTaskRow[];
 }
 
+/**
+ * Task name first, code at the end in brackets (Bill, 27 Nov 2026):
+ * "Engagement crew: follow our 6 pages" -> "Engagement crew (code COM-02): follow our 6 pages".
+ * Same on the dashboard, Slack, email and WhatsApp copies.
+ */
+export function taskLabel(t: { id: string; title: string }): string {
+  const title = t.title.trim().replace(/\.\s*$/, "");
+  const i = title.indexOf(":");
+  if (i > 0 && i <= 60) return `${title.slice(0, i)} (code ${t.id})${title.slice(i)}`;
+  return `${title} (code ${t.id})`;
+}
+
 /** One line per task, exactly as the Task bank words it. */
 export const entryTaskLine = (t: EntryTaskRow, n: number) =>
-  `${n}. ${t.id} ${t.title.replace(/\.\s*$/, "")}.${t.done_when ? ` Done when: ${t.done_when.replace(/\.\s*$/, "")}.` : ""}`;
+  `${n}. ${taskLabel(t)}.${t.done_when ? ` Done when: ${t.done_when.replace(/\.\s*$/, "")}.` : ""}`;
 
 /** The Slack welcome DM (same wording the 27 Nov catch-up DMs used). */
 export function entryWelcomeText(menu: EntryTaskRow[], opts: { firstName?: string | null } = {}): string {

@@ -86,7 +86,7 @@ const emptyRole = {
 };
 
 const AdminTalent = () => {
-  const { loading: roleLoading, isStaff } = useIsStaff();
+  const { loading: roleLoading, isStaff, isAdmin } = useIsStaff();
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
   const [loading, setLoading] = useState(true);
   const [roles, setRoles] = useState<TalentRole[]>([]);
@@ -557,7 +557,14 @@ const AdminTalent = () => {
         <div className="container mx-auto max-w-6xl px-4 py-12">
           <div className="mb-6"><AdminNav /></div>
           <h1 className="text-3xl font-bold">Talent admin</h1>
-          <p className="mt-1 text-muted-foreground">Add roles, review talent, approve matches and read business briefs.</p>
+          <p className="mt-1 text-muted-foreground">
+            Add roles, review talent, approve matches and read business briefs.{" "}
+            {isAdmin && (
+              <Link to="/admin/earnings" className="font-medium text-link hover:underline">
+                See talent earnings
+              </Link>
+            )}
+          </p>
 
           {loading ? (
             <Loader2 className="mx-auto mt-12 animate-spin text-muted-foreground" />

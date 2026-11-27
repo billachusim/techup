@@ -38,6 +38,7 @@ import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminActivityRouteImport } from './routes/admin.activity'
 import { Route as AdminCertificatesRouteImport } from './routes/admin.certificates'
 import { Route as AdminClassVideosRouteImport } from './routes/admin.class-videos'
+import { Route as AdminEarningsRouteImport } from './routes/admin.earnings'
 import { Route as AdminLeadsRouteImport } from './routes/admin.leads'
 import { Route as AdminLookupRouteImport } from './routes/admin.lookup'
 import { Route as AdminReferralsRouteImport } from './routes/admin.referrals'
@@ -260,6 +261,11 @@ const AdminCertificatesRoute = AdminCertificatesRouteImport.update({
 const AdminClassVideosRoute = AdminClassVideosRouteImport.update({
   id: '/admin/class-videos',
   path: '/admin/class-videos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminEarningsRoute = AdminEarningsRouteImport.update({
+  id: '/admin/earnings',
+  path: '/admin/earnings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminLeadsRoute = AdminLeadsRouteImport.update({
@@ -683,6 +689,7 @@ export interface FileRoutesByFullPath {
   '/admin/activity': typeof AdminActivityRoute
   '/admin/certificates': typeof AdminCertificatesRoute
   '/admin/class-videos': typeof AdminClassVideosRoute
+  '/admin/earnings': typeof AdminEarningsRoute
   '/admin/leads': typeof AdminLeadsRoute
   '/admin/lookup': typeof AdminLookupRoute
   '/admin/referrals': typeof AdminReferralsRoute
@@ -791,6 +798,7 @@ export interface FileRoutesByTo {
   '/admin/activity': typeof AdminActivityRoute
   '/admin/certificates': typeof AdminCertificatesRoute
   '/admin/class-videos': typeof AdminClassVideosRoute
+  '/admin/earnings': typeof AdminEarningsRoute
   '/admin/leads': typeof AdminLeadsRoute
   '/admin/lookup': typeof AdminLookupRoute
   '/admin/referrals': typeof AdminReferralsRoute
@@ -900,6 +908,7 @@ export interface FileRoutesById {
   '/admin/activity': typeof AdminActivityRoute
   '/admin/certificates': typeof AdminCertificatesRoute
   '/admin/class-videos': typeof AdminClassVideosRoute
+  '/admin/earnings': typeof AdminEarningsRoute
   '/admin/leads': typeof AdminLeadsRoute
   '/admin/lookup': typeof AdminLookupRoute
   '/admin/referrals': typeof AdminReferralsRoute
@@ -1010,6 +1019,7 @@ export interface FileRouteTypes {
     | '/admin/activity'
     | '/admin/certificates'
     | '/admin/class-videos'
+    | '/admin/earnings'
     | '/admin/leads'
     | '/admin/lookup'
     | '/admin/referrals'
@@ -1118,6 +1128,7 @@ export interface FileRouteTypes {
     | '/admin/activity'
     | '/admin/certificates'
     | '/admin/class-videos'
+    | '/admin/earnings'
     | '/admin/leads'
     | '/admin/lookup'
     | '/admin/referrals'
@@ -1226,6 +1237,7 @@ export interface FileRouteTypes {
     | '/admin/activity'
     | '/admin/certificates'
     | '/admin/class-videos'
+    | '/admin/earnings'
     | '/admin/leads'
     | '/admin/lookup'
     | '/admin/referrals'
@@ -1335,6 +1347,7 @@ export interface RootRouteChildren {
   AdminActivityRoute: typeof AdminActivityRoute
   AdminCertificatesRoute: typeof AdminCertificatesRoute
   AdminClassVideosRoute: typeof AdminClassVideosRoute
+  AdminEarningsRoute: typeof AdminEarningsRoute
   AdminLeadsRoute: typeof AdminLeadsRoute
   AdminLookupRoute: typeof AdminLookupRoute
   AdminReferralsRoute: typeof AdminReferralsRoute
@@ -1613,6 +1626,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/class-videos'
       fullPath: '/admin/class-videos'
       preLoaderRoute: typeof AdminClassVideosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/earnings': {
+      id: '/admin/earnings'
+      path: '/admin/earnings'
+      fullPath: '/admin/earnings'
+      preLoaderRoute: typeof AdminEarningsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/leads': {
@@ -2227,6 +2247,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminActivityRoute: AdminActivityRoute,
   AdminCertificatesRoute: AdminCertificatesRoute,
   AdminClassVideosRoute: AdminClassVideosRoute,
+  AdminEarningsRoute: AdminEarningsRoute,
   AdminLeadsRoute: AdminLeadsRoute,
   AdminLookupRoute: AdminLookupRoute,
   AdminReferralsRoute: AdminReferralsRoute,

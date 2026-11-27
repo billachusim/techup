@@ -36,9 +36,17 @@ const TalentEarnings = () => {
         setRows([]);
         return;
       }
+      // Personal page: always filter to this user's own talent profile. Admins can read every
+      // payout (RLS), so the role must never widen this view (Bill, 27 Nov 2026).
+      const { data: me } = await supabase.from("talent_profiles").select("id").eq("user_id", auth.user.id).maybeSingle();
+      if (!me) {
+        setRows([]);
+        return;
+      }
       const { data } = await supabase
         .from("talent_payouts")
         .select("id, payout_date, task, kind, status, amount, currency")
+        .eq("talent_profile_id", me.id)
         .order("payout_date", { ascending: false, nullsFirst: true });
       setRows((data ?? []) as Payout[]);
     })();

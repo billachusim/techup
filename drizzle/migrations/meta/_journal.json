@@ -484,6 +484,13 @@
       "when": 1795765320384,
       "tag": "0068_one_daily_admin_digest",
       "breakpoints": true
+    },
+    {
+      "idx": 69,
+      "version": "7",
+      "when": 1795765449799,
+      "tag": "0069_morning_digest_daily",
+      "breakpoints": true
     }
   ]
 }

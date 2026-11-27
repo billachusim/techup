@@ -1,5 +1,5 @@
 // Server-only: upserts Finance Master payment rows into talent_payouts.
-import { emailKey, mapKind, mapStatus, parseAmount, phoneKey, type SheetPayoutRow } from "@/lib/talent-payouts";
+import { emailKey, isPeoplePayRow, mapKind, mapStatus, parseAmount, phoneKey, type SheetPayoutRow } from "@/lib/talent-payouts";
 
 export async function syncTalentPayouts(rows: SheetPayoutRow[]) {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -24,7 +24,7 @@ export async function syncTalentPayouts(rows: SheetPayoutRow[]) {
     const status = mapStatus(String(r.status ?? ""));
     const amount = parseAmount(r.amount);
     if (!ref || amount == null || !String(r.task ?? "").trim()) { skipped.push(ref || "(no ref)"); continue; }
-    if (!status) { removed.push(ref); continue; }
+    if (!status || !isPeoplePayRow(r.category, r.payee)) { if (ref) removed.push(ref); continue; }
     const contact = String(r.contact ?? "");
     const profileId = byEmail.get(emailKey(contact)) ?? byPhone.get(phoneKey(contact)) ?? null;
     if (!profileId) unmatched.push(ref);
@@ -38,6 +38,8 @@ export async function syncTalentPayouts(rows: SheetPayoutRow[]) {
       status,
       amount,
       currency: "NGN",
+      payee: r.payee ? String(r.payee).trim().slice(0, 160) : null,
+      category: r.category ? String(r.category).trim().slice(0, 120) : null,
       synced_at: new Date().toISOString(),
     });
   }

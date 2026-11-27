@@ -3,6 +3,7 @@ import { Loader2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useIsStaff } from "@/hooks/useIsStaff";
 import { supabase } from "@/integrations/supabase/client";
+import { payeeLabel } from "@/lib/talent-payouts";
 
 type Row = {
   id: string;
@@ -12,8 +13,10 @@ type Row = {
   status: "pending" | "approved" | "paid";
   amount: number;
   talent_profile_id: string | null;
+  payee: string | null;
   talent_profiles: { full_name: string | null; city: string | null } | null;
 };
+const nameOf = (r: Row) => r.talent_profiles?.full_name ?? payeeLabel(r.payee);
 
 const naira = (n: number) => `₦${Math.round(n).toLocaleString("en-NG")}`;
 const day = (iso: string | null) =>
@@ -36,7 +39,7 @@ export default function AdminEarnings() {
     (async () => {
       const { data } = await supabase
         .from("talent_payouts")
-        .select("id, payout_date, task, kind, status, amount, talent_profile_id, talent_profiles(full_name, city)")
+        .select("id, payout_date, task, kind, status, amount, talent_profile_id, payee, talent_profiles(full_name, city)")
         .order("payout_date", { ascending: false, nullsFirst: true })
         .limit(2000);
       setRows((data ?? []) as unknown as Row[]);
@@ -53,10 +56,10 @@ export default function AdminEarnings() {
   const approved = inMonth.filter((r) => r.status === "approved");
   const pending = inMonth.filter((r) => r.status === "pending");
   const people = useMemo(() => {
-    const m = new Map<string, { name: string; city: string; paid: number; approved: number; pending: number; tasks: number }>();
+    const m = new Map<string, { name: string; city: string; linked: boolean; paid: number; approved: number; pending: number; tasks: number }>();
     for (const r of inMonth) {
-      const key = r.talent_profile_id ?? "unknown";
-      const p = m.get(key) ?? { name: r.talent_profiles?.full_name ?? "Not matched to a profile", city: r.talent_profiles?.city ?? "", paid: 0, approved: 0, pending: 0, tasks: 0 };
+      const key = r.talent_profile_id ?? `payee:${payeeLabel(r.payee).toLowerCase()}`;
+      const p = m.get(key) ?? { name: nameOf(r), city: r.talent_profiles?.city ?? "", linked: Boolean(r.talent_profile_id), paid: 0, approved: 0, pending: 0, tasks: 0 };
       p[r.status] += Number(r.amount);
       if (r.kind === "task") p.tasks++;
       m.set(key, p);
@@ -73,7 +76,7 @@ export default function AdminEarnings() {
   return (
     <div className="space-y-6">
       <p className="text-sm text-muted-foreground">
-        Everyone&apos;s task pay from the Finance Master (Payment requests rows with a talent email or phone in column O), synced Wed and Fri evenings.
+        Everyone we pay for work (talent, reps, tutors, staff) from the Finance Master Payment requests tab, synced Wed and Fri evenings. Founder refunds, vendors and subscriptions are left out. Column O links a row to the person's website profile so they see it on their own Earnings page.
       </p>
             <div className="flex flex-wrap gap-2">
               <select aria-label="Month" value={month} onChange={(e) => setMonth(e.target.value)} className="h-9 rounded-md border border-border bg-background px-2 text-sm">
@@ -124,6 +127,7 @@ export default function AdminEarnings() {
                       <td className="px-4 py-3">
                         <span className="font-medium">{p.name}</span>
                         {p.city && <span className="text-muted-foreground"> · {p.city}</span>}
+                        {!p.linked && <span className="ml-1.5 text-xs text-muted-foreground">(no website profile linked)</span>}
                       </td>
                       <td className="px-4 py-3 text-right">{p.tasks}</td>
                       <td className="px-4 py-3 text-right font-semibold">{naira(p.paid)}</td>
@@ -157,7 +161,7 @@ export default function AdminEarnings() {
                     {shown.map((r) => (
                       <tr key={r.id}>
                         <td className="whitespace-nowrap px-4 py-3">{day(r.payout_date)}</td>
-                        <td className="px-4 py-3">{r.talent_profiles?.full_name ?? "Not matched"}</td>
+                        <td className="px-4 py-3">{nameOf(r)}</td>
                         <td className="px-4 py-3 text-muted-foreground">{r.task}</td>
                         <td className="px-4 py-3">
                           <Badge variant="outline" className={STATUS[r.status]?.className}>{STATUS[r.status]?.label ?? r.status}</Badge>

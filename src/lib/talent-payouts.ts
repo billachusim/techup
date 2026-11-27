@@ -22,14 +22,15 @@ export type SheetPayoutRow = {
 
 /**
  * Talent pay only (Bill, 27 Nov 2026): pay-per-task work, bonuses and commissions for talent,
- * side hustlers and reps. Staff salaries, tutor/manager packages, reimbursements, founder
+ * side hustlers and our field reps. TIC centre partners, staff salaries, tutor/manager packages, reimbursements, founder
  * refunds, vendors, ads, domains, subscriptions and money coming in stay in the Finance Master.
  */
 export function isPeoplePayRow(category: string | null | undefined, payee: string | null | undefined): boolean {
   const c = (category ?? "").toLowerCase();
   const p = (payee ?? "").trim();
-  if (/salary|location manager|tutor pay|special package|founder|reimburse|ads\b|^ads|domain|subscription|refund received|money in|bill owes/.test(c)) return false;
+  if (/\btic\b|location visit|salary|location manager|tutor pay|special package|founder|reimburse|ads\b|^ads|domain|subscription|refund received|money in|bill owes/.test(c)) return false;
   if (/^(bill \(|hq \(|truehost|meta\b|nairaland|apple\b|fannabe)/i.test(p)) return false;
+  if (/\btic\b/i.test(p)) return false; // TIC centre partners are paid via the TIC campaign, not talent tasks
   return true;
 }
 

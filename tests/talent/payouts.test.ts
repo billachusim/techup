@@ -40,6 +40,9 @@ describe("people pay rows", () => {
     expect(isPeoplePayRow("Tutor pay (final)", "Paschal")).toBe(false);
     expect(isPeoplePayRow("Location manager (special package)", "Dave")).toBe(false);
     expect(isPeoplePayRow("Content creator (trial)", "Irene Okeke")).toBe(true);
+    expect(isPeoplePayRow("Location visits (pay per task)", "Marius Onuorah (TIC trips / location visitor)")).toBe(false);
+    expect(isPeoplePayRow("Rep pay (TIC visit, pay per task)", "Phillip Udo Okon (TIC Uyo visit rep)")).toBe(false);
+    expect(isPeoplePayRow("Rep pay", "Oluwafemi (TIC rep)")).toBe(false);
     expect(isPeoplePayRow("Side hustle paid task (business track)", "Cleopatra")).toBe(true);
     expect(isPeoplePayRow("Founder reimbursement", "Bill (personal Moniepoint)")).toBe(false);
     expect(isPeoplePayRow("Ads", "Nairaland banner ads")).toBe(false);

@@ -16,7 +16,24 @@ export type SheetPayoutRow = {
   category?: string | null;
   status: string;
   amount: number | string;
+  /** Payee column, e.g. "Olisa (OLISA01, Aboutbot field rep, Nnewi)". */
+  payee?: string | null;
 };
+
+/**
+ * People pay only (talent, reps, tutors, staff). Founder refunds, vendors, ads, domains,
+ * subscriptions and money coming in are not earnings and never sync.
+ */
+export function isPeoplePayRow(category: string | null | undefined, payee: string | null | undefined): boolean {
+  const c = (category ?? "").toLowerCase();
+  const p = (payee ?? "").trim();
+  if (/founder|ads\b|^ads|domain|subscription|refund received|money in|bill owes/.test(c)) return false;
+  if (/^(bill \(|hq \(|truehost|meta\b|nairaland|apple\b|fannabe)/i.test(p)) return false;
+  return true;
+}
+
+/** Short display name from the Payee column: text before the first bracket or slash. */
+export const payeeLabel = (payee: string | null | undefined) => (payee ?? "").split(/\s*[(/]/)[0].trim() || "Unknown";
 
 export const phoneKey = (v: string | null | undefined) => (v ?? "").replace(/\D/g, "").slice(-10);
 export const emailKey = (v: string | null | undefined) => {

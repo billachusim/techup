@@ -31,3 +31,20 @@ describe("talent payouts", () => {
     expect(byMonth(rows)).toEqual([{ month: "2026-10", total: 2000 }, { month: "2026-11", total: 5000 }]);
   });
 });
+
+import { isPeoplePayRow, payeeLabel } from "@/lib/talent-payouts";
+describe("people pay rows", () => {
+  it("keeps talent, reps, tutors and staff; drops refunds, vendors and subscriptions", () => {
+    expect(isPeoplePayRow("Rep pay (pay per task)", "Olisa (OLISA01, Aboutbot field rep, Nnewi)")).toBe(true);
+    expect(isPeoplePayRow("Staff salary", "MTech / Emtech (EmTech Hub, staff)")).toBe(true);
+    expect(isPeoplePayRow("Founder reimbursement", "Bill (personal Moniepoint)")).toBe(false);
+    expect(isPeoplePayRow("Ads", "Nairaland banner ads")).toBe(false);
+    expect(isPeoplePayRow("Domain renewal", "Truehost Nigeria")).toBe(false);
+    expect(isPeoplePayRow("Refund received (money in)", "Fannabe")).toBe(false);
+  });
+  it("shortens payee names", () => {
+    expect(payeeLabel("Olisa (OLISA01, Aboutbot field rep, Nnewi)")).toBe("Olisa");
+    expect(payeeLabel("Jennifer / Nwaonyeoma Kosiso")).toBe("Jennifer");
+    expect(payeeLabel("Irene Okeke")).toBe("Irene Okeke");
+  });
+});

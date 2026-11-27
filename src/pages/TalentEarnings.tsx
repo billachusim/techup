@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import JoinSlackCard from "@/components/talent/JoinSlackCard";
 import { Link } from "@/lib/router-compat";
 import { CalendarClock, CheckCircle2, Clock3, Loader2, Wallet } from "lucide-react";
 import Header from "@/components/Header";
@@ -121,6 +122,8 @@ const TalentEarnings = () => {
                 See the Talent leaderboard
               </Link>
             </div>
+
+            {signedIn && <JoinSlackCard reason="pay" />}
 
             {rows === null && <Loader2 className="animate-spin" />}
 

@@ -17,6 +17,7 @@ import { applyWhatsAppMessage, closeWhatsAppTab, prepareWhatsAppTab, sendToWhats
 import { asCertifications, asEducation, asExperiences, type Certification, type Education, type Experience } from "@/lib/cv";
 import { parseCv } from "@/lib/cv.functions";
 import { notifyMarketplaceEvent } from "@/lib/marketplace-emails.functions";
+import JoinSlackCard from "@/components/talent/JoinSlackCard";
 import { triggerAutoMatch } from "@/lib/automatch.functions";
 
 type FormState = {
@@ -350,6 +351,10 @@ const TalentProfile = () => {
             Only your name, city and skills are shown to hiring teams we match you with. Your CV and contact details stay private
             until you are shortlisted.
           </p>
+
+          <div className="mt-6">
+            <JoinSlackCard />
+          </div>
 
           <div className="mt-6 rounded-lg border border-border bg-card p-5">
             <div className="mb-2 flex items-center justify-between text-sm">

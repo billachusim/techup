@@ -1,4 +1,5 @@
-// Daily talent-pool sync (pg_cron -> /api/talent-slack-sync, 07:00 Lagos).
+// Talent-pool sync (pg_cron -> /api/talent-slack-sync, every 2 hours 06:17-22:17 Lagos since 27 Nov 2026).
+// Small batches with a time budget, so the host never cuts a run off mid-way (it used to fail 4 days in 7).
 // Every talent who is open to work goes into the general Slack channel as soon as
 // they have a Slack account with their profile email, whether or not they have a
 // role match yet. Talent without a Slack account get a short "join Slack with this
@@ -17,7 +18,8 @@ export type TalentPoolResult = {
   failed: number;
 };
 
-export async function syncTalentPool(limit = 300): Promise<TalentPoolResult> {
+export async function syncTalentPool(limit = 60, budgetMs = 40_000): Promise<TalentPoolResult> {
+  const startedAt = Date.now();
   const { supabaseAdmin } =
     await import("@/integrations/supabase/client.server");
   const {
@@ -53,6 +55,8 @@ export async function syncTalentPool(limit = 300): Promise<TalentPoolResult> {
   const now = Date.now();
 
   for (const p of data ?? []) {
+    // Stop well before the host's time limit; the next run (2 hours later) picks up the rest.
+    if (Date.now() - startedAt > budgetMs) break;
     result.checked++;
     if (isOffLimits({ name: p.full_name, slackUserId: p.slack_user_id })) continue;
     try {

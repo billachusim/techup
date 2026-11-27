@@ -19,7 +19,12 @@ export async function sendSlackWelcome(
   const { sendDirectMessage, slackGet } = await import("@/lib/slack.server");
   const db = supabaseAdmin as Db;
 
-  const { data: done } = await db.from("slack_welcome_dms").select("slack_user_id").eq("slack_user_id", slackUserId).maybeSingle();
+  // Fail closed: if we cannot read the record (e.g. table missing), send nothing, so nobody is DM'd twice.
+  const { data: done, error: readError } = await db.from("slack_welcome_dms").select("slack_user_id").eq("slack_user_id", slackUserId).maybeSingle();
+  if (readError) {
+    console.error("slack_welcome_dms unreadable, welcome DM skipped", readError.message);
+    return "failed";
+  }
   if (done) return "already_sent";
 
   let email = opts.email ?? null;
@@ -51,13 +56,16 @@ export async function sendSlackWelcome(
   if (!menu.length) return "no_tasks";
 
   const firstName = (profile?.full_name ?? name ?? "").trim().split(/\s+/)[0] || null;
-  const ok = await sendDirectMessage(slackUserId, entryWelcomeText(menu, { firstName }));
-  if (!ok) return "failed";
-
-  await db.from("slack_welcome_dms").upsert(
+  // Claim the row first (a second, overlapping run then sees it and skips), then send.
+  const { error: claimError } = await db.from("slack_welcome_dms").insert(
     { slack_user_id: slackUserId, talent_profile_id: profile?.id ?? null, task_ids: menu.map((t) => t.id), source: opts.source ?? "auto", sent_at: new Date().toISOString() },
-    { onConflict: "slack_user_id" },
   );
+  if (claimError) return claimError.code === "23505" ? "already_sent" : "failed";
+  const ok = await sendDirectMessage(slackUserId, entryWelcomeText(menu, { firstName }));
+  if (!ok) {
+    await db.from("slack_welcome_dms").delete().eq("slack_user_id", slackUserId);
+    return "failed";
+  }
   if (profile) {
     await db.from("talent_profiles").update({ slack_user_id: slackUserId }).eq("id", profile.id).is("slack_user_id", null);
   }

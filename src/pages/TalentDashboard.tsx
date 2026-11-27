@@ -28,6 +28,7 @@ import { applyWhatsAppMessage, talentWhatsAppUrl, displayRoleTitle,
 import SocialTasks from "@/components/SocialTasks";
 import TalentTasks from "@/components/talent/TalentTasks";
 import JoinSlackCard from "@/components/talent/JoinSlackCard";
+import StartChecklist from "@/components/talent/StartChecklist";
 import ProjectWorkspace from "@/components/talent/ProjectWorkspace";
 
 const MATCHED_STATUSES = ["approved", "accepted", "trial", "assessment", "interview", "hired"];
@@ -276,6 +277,8 @@ const TalentDashboard = () => {
                   </Link>
                 ))}
               </div>
+
+              <StartChecklist />
 
               <JoinSlackCard />
 

@@ -17,7 +17,7 @@ import { applyWhatsAppMessage, closeWhatsAppTab, prepareWhatsAppTab, sendToWhats
 import { asCertifications, asEducation, asExperiences, type Certification, type Education, type Experience } from "@/lib/cv";
 import { parseCv } from "@/lib/cv.functions";
 import { notifyMarketplaceEvent } from "@/lib/marketplace-emails.functions";
-import JoinSlackCard from "@/components/talent/JoinSlackCard";
+import StartChecklist from "@/components/talent/StartChecklist";
 import { triggerAutoMatch } from "@/lib/automatch.functions";
 
 type FormState = {
@@ -353,7 +353,7 @@ const TalentProfile = () => {
           </p>
 
           <div className="mt-6">
-            <JoinSlackCard />
+            <StartChecklist />
           </div>
 
           <div className="mt-6 rounded-lg border border-border bg-card p-5">

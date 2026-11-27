@@ -41,7 +41,15 @@ export async function syncTalentPool(limit = 60, budgetMs = 40_000): Promise<Tal
     .is("slack_general_joined_at", null)
     .neq("availability", "unavailable")
     .not("email", "is", null)
-    .order("created_at", { ascending: true })
+    // Only people who can be acted on now: already linked to Slack, or due an invite
+    // (fewer than 3 sent and none in the last 7 days). Never-invited first, so new
+    // sign-ups are no longer stuck behind the same oldest 60 every run (27 Nov 2026).
+    .or(
+      `slack_user_id.not.is.null,slack_invite_sent_at.is.null,slack_invite_sent_at.lt.${new Date(Date.now() - REMINDER_GAP_MS).toISOString()}`,
+    )
+    .or(`slack_user_id.not.is.null,slack_invite_count.is.null,slack_invite_count.lt.${MAX_REMINDERS}`)
+    .order("slack_invite_sent_at", { ascending: true, nullsFirst: true })
+    .order("created_at", { ascending: false })
     .limit(limit);
   if (error) throw new Error(error.message);
 
@@ -120,8 +128,15 @@ export async function syncTalentPool(limit = 60, budgetMs = 40_000): Promise<Tal
         .eq("id", p.id);
       result.reminded++;
     } catch (e) {
+      const message = (e as Error).message;
+      // Slack's email lookup allows roughly 50 a minute. When it says slow down, stop this
+      // run cleanly; the next run carries on where this one stopped.
+      if (message.includes("ratelimited")) {
+        result.checked--;
+        break;
+      }
       result.failed++;
-      console.error("talent pool sync failed", p.id, (e as Error).message);
+      console.error("talent pool sync failed", p.id, message);
     }
   }
   return result;

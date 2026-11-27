@@ -56,6 +56,7 @@ const organizationSchema = {
   "@type": ["Organization", "EducationalOrganization", "LocalBusiness"],
   name: "Tech Faculty NG",
   alternateName: "Tech Faculty",
+  legalName: "Tech Faculty Hub Concepts",
   url: "https://techfaculty.ng",
   logo: LOGO_URL,
   description:

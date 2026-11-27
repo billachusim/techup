@@ -24,7 +24,7 @@ export const SERVICE_FAQS = [
 
 export const HUSTLE_STEPS = [
   "Open this side hustle's role page and tap Apply (free). If you have no talent profile yet, you build it once, then the application is sent.",
-  "Pass a short skills check or sample task.",
+  "Do your free entry task, which comes by Slack DM the same day. Then paid tasks open up.",
   "Pick up tasks as businesses order them. Take as many or as few as you can handle.",
-  "Get paid weekly, every Friday, for every approved task.",
+  "Get paid weekly, every Friday, for every approved task. Joining is free: we never charge talent a fee.",
 ];

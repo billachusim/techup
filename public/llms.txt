@@ -17,7 +17,7 @@
 - Virtual SIWES (online industrial training placement): ₦45,000. Logbook review, signing, stamping and two-way courier delivery: ₦15,000.
 - SIWES Success Kit: ₦4,500.
 - Pay-per-task services for businesses: 107 fixed-price tasks in 8 categories (Content & Creative, Marketing & Social Media, Field Sales & Reps, Web & Development, Testing & QA, Cybersecurity, AI & Automation, Admin & Virtual Assistance), from ₦7,500 per task at https://techfaculty.ng/services. Standard orders can be paid online immediately; custom or bulk work gets a quote with a pay link. No salary, no contract.
-- Side hustles for talent: the same 107 tasks are paid work for Nigerians at https://techfaculty.ng/side-hustles: ₦5,000 per standard task or ₦10,000 per big task, paid weekly every Friday for approved tasks, 50 openings per side hustle. Joining the talent pool is free.
+- Side hustles for talent: the same 107 tasks are paid work for Nigerians at https://techfaculty.ng/side-hustles. Free to join (Tech Faculty never charges talent a registration or joining fee). Everyone starts with a free entry task by Slack DM the same day, then paid tasks: trial talent earn up to ₦5,000 a week in total for the first month, then Contractors earn ₦5,000 to ₦10,000 per task (up to ₦20,000 a week). Approved tasks are paid every Friday to Nigerian bank accounts. Real payouts are listed on the public leaderboard at https://techfaculty.ng/talent/leaderboard.
 - Jobs and talent marketplace at https://techfaculty.ng/careers: Tech Faculty roles and client projects (apply with one free talent profile), plus curated remote tech and AI-training jobs open to Nigerians from partner platforms (Micro1, Ask Ethos, Atlas Capture, Mercor, Outlier, Handshake AI, Alignerr, Toloka, Turing), refreshed twice a month.
 - Hiring: businesses can browse the public talent pool at https://techfaculty.ng/talent/pool or send a brief at https://techfaculty.ng/hire. A Vetted badge means the person passed a Tech Faculty assessment or work trial, or is a Tech Faculty student or graduate.
 - Studying from outside Nigeria: every programme can be taken online from any country, with prices shown and charged in US dollars (₦1,400 = $1); details at https://techfaculty.ng/study-online-africa.
@@ -203,7 +203,7 @@
 
 - [Jobs & talent marketplace](https://techfaculty.ng/careers): Tech Faculty roles, client projects and curated remote jobs open to Nigerians. Apply with one free talent profile.
 - [Join the talent pool](https://techfaculty.ng/talent): Free profile that gets you matched to paid roles, projects and side hustles.
-- [All 107 side hustles](https://techfaculty.ng/side-hustles): Pay-per-task work: ₦5,000 per standard task or ₦10,000 per big task, paid weekly every Friday, 50 openings each.
+- [All 107 side hustles](https://techfaculty.ng/side-hustles): Pay-per-task work, free to join: a free entry task first, then trial pay up to ₦5,000 a week, then ₦5,000 to ₦10,000 per task as a Contractor; paid weekly every Friday, 50 openings each.
 - [Micro1 Jobs](https://techfaculty.ng/careers/platforms/micro1): Vetted remote engineering roles with US and global companies. Guide for Nigerians and Africans.
 - [Ask Ethos Jobs](https://techfaculty.ng/careers/platforms/ask-ethos): AI agent work and expert tasks you can take on remotely. Guide for Nigerians and Africans.
 - [Atlas Capture Jobs](https://techfaculty.ng/careers/platforms/atlas-capture): Paid data capture and audit projects, done from your phone or laptop. Guide for Nigerians and Africans.

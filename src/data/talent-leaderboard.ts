@@ -4,7 +4,8 @@
  * Source of truth is the Finance Master "Tasker leaderboard" tab, NOT the
  * website database (Lovable doesn't hold payment data). The SEO desk refreshes
  * this file every Wednesday after payment verification.
- * Privacy: first names and city only. Never add surnames, phone numbers or
+ * Paid work only: people and tasks appear once the payment is made (approved-but-unpaid
+ * work waits until it is paid). Privacy: first names and city only. Never add surnames, phone numbers or
  * individual pay. Staff and TIC centre people are left out.
  */
 export type LadderStep = "Trial" | "Contractor" | "Pro" | "Expert" | "Specialist";
@@ -42,13 +43,9 @@ export const LEADERBOARD_STATS = {
 
 export const LEADERBOARD: LeaderboardEntry[] = [
   { firstName: "Olisa", city: "Nnewi", step: "Trial", revenueRank: 0, tasks: 26, monthTasks: 26, track: "Field sales", lastActive: "2026-11-16", activeWeeks: ["2026-11-02", "2026-11-09", "2026-11-16"] },
-  { firstName: "Josiah", step: "Trial", revenueRank: 0, tasks: 2, monthTasks: 2, track: "Testing", lastActive: "2026-11-24", activeWeeks: ["2026-11-23"] },
-  { firstName: "Emmanuel", city: "Lagos", step: "Trial", revenueRank: 0, tasks: 2, monthTasks: 2, track: "Video", lastActive: "2026-11-18", activeWeeks: ["2026-11-09", "2026-11-16"] },
+  { firstName: "Josiah", step: "Trial", revenueRank: 0, tasks: 1, monthTasks: 1, track: "Testing", lastActive: "2026-11-24", activeWeeks: ["2026-11-23"] },
   { firstName: "Cleopatra", city: "Awka", step: "Trial", revenueRank: 0, tasks: 1, monthTasks: 1, track: "Field sales", lastActive: "2026-11-26", activeWeeks: ["2026-11-23"] },
   { firstName: "Abdul-Ghaffur", city: "Kano", step: "Trial", revenueRank: 0, tasks: 1, monthTasks: 1, track: "Admin & VA", lastActive: "2026-11-25", activeWeeks: ["2026-11-23"] },
-  { firstName: "Cynthia", step: "Trial", revenueRank: 0, tasks: 1, monthTasks: 1, track: "Other", lastActive: "2026-11-26", activeWeeks: ["2026-11-23"] },
-  { firstName: "Zainab", step: "Trial", revenueRank: 0, tasks: 1, monthTasks: 1, track: "Testing", lastActive: "2026-11-23", activeWeeks: ["2026-11-23"] },
-  { firstName: "Kiama", step: "Trial", revenueRank: 0, tasks: 1, monthTasks: 1, track: "Testing", lastActive: "2026-11-24", activeWeeks: ["2026-11-23"] },
   { firstName: "Irene", step: "Trial", revenueRank: 0, tasks: 1, monthTasks: 1, track: "Video", lastActive: "2026-11-13", activeWeeks: ["2026-11-09"] },
   { firstName: "Christy", step: "Trial", revenueRank: 0, tasks: 1, monthTasks: 1, track: "Video", lastActive: "2026-11-11", activeWeeks: ["2026-11-09"] },
   { firstName: "Jennifer", step: "Trial", revenueRank: 0, tasks: 1, monthTasks: 1, track: "Video", lastActive: "2026-11-10", activeWeeks: ["2026-11-09"] },

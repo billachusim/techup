@@ -18,7 +18,7 @@ const monthLabel = (ym: string) => new Date(`${ym}-15T12:00:00`).toLocaleDateStr
 
 const STATUS: Record<string, { label: string; className: string }> = {
   paid: { label: "Paid", className: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40" },
-  approved: { label: "Approved · paid Friday", className: "bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/40" },
+  approved: { label: "Approved · pays next Friday", className: "bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/40" },
   pending: { label: "In review", className: "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/40" },
 };
 const KIND: Record<string, string> = { task: "Task", bonus: "Bonus", commission: "Commission", referral: "Referral", other: "Other" };
@@ -127,7 +127,7 @@ const TalentEarnings = () => {
               <>
                 <div className="grid gap-3 sm:grid-cols-3">
                   {[
-                    { icon: CalendarClock, label: "Next payout (Friday)", value: naira(s.upcoming), note: "Approved, paid this Friday" },
+                    { icon: CalendarClock, label: "Next payout", value: naira(s.upcoming), note: "Approved, pays next Friday" },
                     { icon: Clock3, label: "In review", value: naira(s.pending), note: "Waiting for HR to verify" },
                     { icon: CheckCircle2, label: "Paid this month", value: naira(s.paidThisMonth), note: `${s.paidThisMonthCount} payout${s.paidThisMonthCount === 1 ? "" : "s"}` },
                   ].map((c) => (

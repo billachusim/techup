@@ -30,20 +30,24 @@ export type LeaderboardEntry = {
 
 export type Track = "Field sales" | "Video" | "Testing" | "Admin & VA" | "Recruiting" | "Posting" | "Other";
 
-export const LEADERBOARD_UPDATED = "2026-11-26";
+export const LEADERBOARD_UPDATED = "2026-11-27";
 
 /** Headline proof numbers for the month (all talent, staff included). */
 export const LEADERBOARD_STATS = {
   month: "Nov 2026",
-  talentsPaid: 9,
-  tasksCompleted: 28,
-  totalPaidNGN: 202_200,
+  talentsPaid: 12,
+  tasksCompleted: 39,
+  totalPaidNGN: 225_400,
 };
 
 export const LEADERBOARD: LeaderboardEntry[] = [
-  { firstName: "Olisa", city: "Nnewi", step: "Trial", revenueRank: 0, tasks: 18, monthTasks: 18, track: "Field sales", lastActive: "2026-11-16", activeWeeks: ["2026-11-02", "2026-11-16"] },
+  { firstName: "Olisa", city: "Nnewi", step: "Trial", revenueRank: 0, tasks: 26, monthTasks: 26, track: "Field sales", lastActive: "2026-11-16", activeWeeks: ["2026-11-02", "2026-11-09", "2026-11-16"] },
+  { firstName: "Josiah", step: "Trial", revenueRank: 0, tasks: 2, monthTasks: 2, track: "Testing", lastActive: "2026-11-24", activeWeeks: ["2026-11-23"] },
+  { firstName: "Emmanuel", city: "Lagos", step: "Trial", revenueRank: 0, tasks: 2, monthTasks: 2, track: "Video", lastActive: "2026-11-18", activeWeeks: ["2026-11-09", "2026-11-16"] },
+  { firstName: "Cleopatra", city: "Awka", step: "Trial", revenueRank: 0, tasks: 1, monthTasks: 1, track: "Field sales", lastActive: "2026-11-26", activeWeeks: ["2026-11-23"] },
   { firstName: "Abdul-Ghaffur", city: "Kano", step: "Trial", revenueRank: 0, tasks: 1, monthTasks: 1, track: "Admin & VA", lastActive: "2026-11-25", activeWeeks: ["2026-11-23"] },
-  { firstName: "Josiah", step: "Trial", revenueRank: 0, tasks: 1, monthTasks: 1, track: "Testing", lastActive: "2026-11-24", activeWeeks: ["2026-11-23"] },
+  { firstName: "Cynthia", step: "Trial", revenueRank: 0, tasks: 1, monthTasks: 1, track: "Other", lastActive: "2026-11-26", activeWeeks: ["2026-11-23"] },
+  { firstName: "Zainab", step: "Trial", revenueRank: 0, tasks: 1, monthTasks: 1, track: "Testing", lastActive: "2026-11-23", activeWeeks: ["2026-11-23"] },
   { firstName: "Kiama", step: "Trial", revenueRank: 0, tasks: 1, monthTasks: 1, track: "Testing", lastActive: "2026-11-24", activeWeeks: ["2026-11-23"] },
   { firstName: "Irene", step: "Trial", revenueRank: 0, tasks: 1, monthTasks: 1, track: "Video", lastActive: "2026-11-13", activeWeeks: ["2026-11-09"] },
   { firstName: "Christy", step: "Trial", revenueRank: 0, tasks: 1, monthTasks: 1, track: "Video", lastActive: "2026-11-11", activeWeeks: ["2026-11-09"] },

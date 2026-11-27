@@ -13,7 +13,7 @@ import { Progress } from "@/components/ui/progress";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-import { SKILL_SUGGESTIONS, parseList, profileStrength } from "@/lib/talent";
+import { applyWhatsAppMessage, closeWhatsAppTab, prepareWhatsAppTab, sendToWhatsApp, SKILL_SUGGESTIONS, parseList, profileStrength } from "@/lib/talent";
 import { asCertifications, asEducation, asExperiences, type Certification, type Education, type Experience } from "@/lib/cv";
 import { parseCv } from "@/lib/cv.functions";
 import { notifyMarketplaceEvent } from "@/lib/marketplace-emails.functions";
@@ -235,6 +235,9 @@ const TalentProfile = () => {
       return;
     }
     setSaving(true);
+    // First-time profiles are applications: open WhatsApp with the apply message after saving.
+    const isNewProfile = !profileId;
+    const waTab = isNewProfile ? prepareWhatsAppTab() : null;
     try {
       const { data: auth } = await supabase.auth.getUser();
       if (!auth.user) throw new Error("Please sign in again.");
@@ -298,8 +301,18 @@ const TalentProfile = () => {
         notifyMarketplaceEvent({ data: { event: "profile_submitted", id: savedId } }).catch(() => {});
         triggerAutoMatch({ data: { talentId: savedId } }).catch(() => {});
       }
+      if (isNewProfile) {
+        const roleSlug = nextPath?.match(/^\/talent\/roles\/([^/?#]+)/)?.[1] ?? null;
+        let roleTitle: string | null = null;
+        if (roleSlug) {
+          const { data: r } = await supabase.from("talent_roles").select("title").eq("slug", roleSlug).maybeSingle();
+          roleTitle = r?.title ?? null;
+        }
+        sendToWhatsApp(waTab, applyWhatsAppMessage({ roleTitle, slug: roleSlug, name: form.full_name }));
+      }
       navigate(nextPath && nextPath.startsWith("/") ? nextPath : "/talent/dashboard");
     } catch (err) {
+      closeWhatsAppTab(waTab);
       toast({
         title: "Could not save your profile",
         description: err instanceof Error ? err.message : "Please try again.",

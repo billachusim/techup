@@ -398,3 +398,49 @@ export const payRank = (role: Pick<TalentRole, "budget_min" | "budget_max" | "bu
   }
   return top * (UNIT_FACTOR[role.budget_unit] ?? 1);
 };
+
+/**
+ * Bill, 27 Nov 2026: every website application also opens WhatsApp with the same apply
+ * message as the "Apply on WhatsApp" buttons, so the applicant messages us first and the
+ * reply sweep can send their free entry task. HR follows up anyone whose message never arrives.
+ */
+export const applyWhatsAppMessage = (opts: { roleTitle?: string | null; slug?: string | null; name?: string | null }) => {
+  const who = opts.name?.trim() ? ` My name is ${opts.name.trim().split(/\s+/)[0]}.` : "";
+  if (opts.slug?.startsWith("side-hustles-") && opts.roleTitle)
+    return `Hello Tech Faculty, I want to apply for the ${displayRoleTitle(opts.roleTitle, opts.slug)} side hustle (pay per task).${who}`;
+  if (opts.roleTitle) return `Hello Tech Faculty, I want to apply for the ${displayRoleTitle(opts.roleTitle, opts.slug)} role.${who}`;
+  return `Hello Tech Faculty, I just built my talent profile and I'm ready for my free entry task.${who}`;
+};
+
+/**
+ * Open a tab during the click (so pop-up blockers allow it), then point it at WhatsApp once
+ * the form has saved. If the browser blocked the tab, fall back to sending the page itself.
+ */
+export const prepareWhatsAppTab = (): Window | null => {
+  try {
+    return typeof window !== "undefined" ? window.open("", "_blank") : null;
+  } catch {
+    return null;
+  }
+};
+
+export const sendToWhatsApp = (tab: Window | null, message: string, { fallbackInPage = false } = {}) => {
+  const url = talentWhatsAppUrl(message);
+  if (tab && !tab.closed) {
+    tab.location.href = url;
+    return true;
+  }
+  if (fallbackInPage && typeof window !== "undefined") {
+    window.location.href = url;
+    return true;
+  }
+  return false;
+};
+
+export const closeWhatsAppTab = (tab: Window | null) => {
+  try {
+    if (tab && !tab.closed) tab.close();
+  } catch {
+    /* ignore */
+  }
+};

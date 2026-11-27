@@ -28,12 +28,30 @@ const Layout = ({ preview, title, children, cta, href }: { preview: string; titl
 
 const hi = (name?: string) => (name ? `Hi ${name.split(' ')[0]},` : 'Hi there,')
 
+// Bill, 27 Nov 2026: welcome emails carry a WhatsApp button with the same apply message,
+// so applicants message us first and never miss their free entry task.
+const WA = 'https://wa.me/2348068597140?text='
+const waApplyHref = (name?: string, roleTitle?: string) =>
+  WA +
+  encodeURIComponent(
+    roleTitle
+      ? `Hello Tech Faculty, I want to apply for the ${roleTitle.replace(/\s*\((?:Women,\s*)?Pay per Task\)|\s*\(Commission\)/gi, '')} role.${name ? ` My name is ${name.split(' ')[0]}.` : ''}`
+      : `Hello Tech Faculty, I just built my talent profile and I'm ready for my free entry task.${name ? ` My name is ${name.split(' ')[0]}.` : ''}`,
+  )
+const WhatsAppLine = ({ href }: { href: string }) => (
+  <Text style={text}>
+    <b>Message us on WhatsApp</b> so you never miss your free entry task, paid tasks or updates:{' '}
+    <a href={href}>tap here and press send</a>.
+  </Text>
+)
+
 // 1. Talent: application received
 const ApplicationReceived = ({ name, roleTitle, company }: { name?: string; roleTitle?: string; company?: string }) => (
   <Layout preview={`We received your application for ${roleTitle ?? 'the role'}`} title="Application received" cta="Track your application" href={`${SITE}/talent/dashboard`}>
     <Text style={text}>{hi(name)}</Text>
     <Text style={text}>Thanks for applying for <b>{roleTitle ?? 'this role'}</b>{company ? ` with ${company}` : ''}. Our team reviews every application and matches talent on skills and profile strength.</Text>
     <Text style={text}>A complete profile and CV improves your chances. You'll hear from us by email or WhatsApp once there's an update.</Text>
+    <WhatsAppLine href={waApplyHref(name, roleTitle)} />
   </Layout>
 )
 
@@ -135,12 +153,13 @@ const ProfileSubmitted = ({ name, strength, facultyId }: { name?: string; streng
     {facultyId ? (
       <Text style={text}>Your Faculty ID is <b>{facultyId}</b>. Keep it for applications and certificates.</Text>
     ) : (
-      <Text style={text}>Add your CV, skills, experience and availability: a fuller profile ranks higher in matches. You earn the Vetted badge by passing an assessment or work trial for your skill. Tech Faculty students and alumni are vetted automatically and get priority matching in their field.</Text>
+      <Text style={text}>Add your CV, skills, experience and availability: a fuller profile ranks higher in matches. You get a free entry task by Slack DM the same day, then paid tasks; doing them well earns the Vetted badge. Tech Faculty students and alumni are vetted automatically and get priority matching in their field.</Text>
     )}
     <Text style={text}>
       Join the Tech Faculty talent Slack with this same email address. It is where we share updates, assessments and new paid tasks:{' '}
       <a href={SLACK_JOIN}>join Slack</a>.
     </Text>
+    <WhatsAppLine href={waApplyHref(name)} />
     <Text style={muted}>Next: browse open roles and apply with your profile.</Text>
   </Layout>
 )

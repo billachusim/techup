@@ -13,7 +13,7 @@ import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { useUser } from "@/contexts/UserContext";
 import TalentNav from "@/components/talent/TalentNav";
-import { displayRoleTitle,
+import { applyWhatsAppMessage, closeWhatsAppTab, prepareWhatsAppTab, sendToWhatsApp, displayRoleTitle,
   EMPLOYMENT_LABEL,
   SENIORITY_LABEL,
   fetchProjectGroupUrl,
@@ -83,15 +83,18 @@ const TalentRoleDetail = () => {
       return;
     }
     setSubmitting(true);
+    // Opened during the click so pop-up blockers allow it; pointed at WhatsApp after saving.
+    const waTab = prepareWhatsAppTab();
     try {
       const { data: auth } = await supabase.auth.getUser();
       if (!auth.user) throw new Error("Please sign in again.");
       const { data: profile } = await supabase
         .from("talent_profiles")
-        .select("id")
+        .select("id, full_name")
         .eq("user_id", auth.user.id)
         .maybeSingle();
       if (!profile) {
+        closeWhatsAppTab(waTab);
         toast({
           title: "Create your profile first",
           description: "We need your skills and CV before we can send your application.",
@@ -106,16 +109,19 @@ const TalentRoleDetail = () => {
       }).select("id").single();
       if (error) {
         if (error.code === "23505" || error.code === "23514" || error.message.includes("duplicate")) {
+          closeWhatsAppTab(waTab);
           toast({ title: "Already applied", description: "You have applied to this role already." });
           return;
         }
         throw error;
       }
       if (inserted?.id) notifyMarketplaceEvent({ data: { event: "application_submitted", id: inserted.id } }).catch(() => {});
-      toast({ title: "Application sent", description: "You can track it on your talent dashboard." });
+      sendToWhatsApp(waTab, applyWhatsAppMessage({ roleTitle: role.title, slug: role.slug, name: profile.full_name }));
+      toast({ title: "Application sent", description: "Now send us the WhatsApp message that opened, so we can send your free entry task." });
       setMessage("");
       navigate("/talent/dashboard");
     } catch (err) {
+      closeWhatsAppTab(waTab);
       toast({
         title: "Could not send your application",
         description: err instanceof Error ? err.message : "Please try again.",

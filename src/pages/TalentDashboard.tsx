@@ -12,7 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Switch } from "@/components/ui/switch";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-import { displayRoleTitle,
+import { applyWhatsAppMessage, talentWhatsAppUrl, displayRoleTitle,
   APPLICATION_STATUS_LABEL,
   ENGAGEMENT_STATUS_LABEL,
   MATCH_STATUS_LABEL,
@@ -274,6 +274,19 @@ const TalentDashboard = () => {
                   </Link>
                 ))}
               </div>
+
+              <a
+                href={talentWhatsAppUrl(applyWhatsAppMessage({ name: profile.full_name }))}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 rounded-lg border border-emerald-500/40 bg-emerald-500/10 p-4 transition-colors hover:bg-emerald-500/15"
+              >
+                <MessageCircle size={20} className="shrink-0 text-emerald-600" />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-semibold">Message us on WhatsApp</span>
+                  <span className="block text-xs text-muted-foreground">So you never miss your free entry task, paid tasks or updates. Tap and press send.</span>
+                </span>
+              </a>
 
               <SocialTasks audience="talent" />
 

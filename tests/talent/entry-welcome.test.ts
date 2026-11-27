@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { entryTaskMenu, entryWelcomeText, type EntryTaskRow } from "@/lib/task-bank";
+import { entryTaskMenu, entryWelcomeText, taskLabel, type EntryTaskRow } from "@/lib/task-bank";
 import { isOffLimits } from "@/lib/off-limits";
 
 const bank: EntryTaskRow[] = [
@@ -23,8 +23,16 @@ describe("uniform entry-task copy", () => {
   it("quotes the Task bank wording exactly", () => {
     const text = entryWelcomeText(entryTaskMenu(bank, null));
     expect(text).toContain("a free entry task by Slack DM the same day, then paid tasks");
-    expect(text).toContain("1. COM-02 Engagement crew. Done when: screenshots of each action.");
+    expect(text).toContain("1. Engagement crew (code COM-02). Done when: screenshots of each action.");
     expect(text).toContain("up to N5,000 a week in total at trial stage");
+  });
+});
+
+describe("task label", () => {
+  it("puts the task name first and the code in brackets", () => {
+    expect(taskLabel({ id: "COM-02", title: "Engagement crew: follow our 6 pages" })).toBe("Engagement crew (code COM-02): follow our 6 pages");
+    expect(taskLabel({ id: "SAL-03", title: "Recruit: 10 real talent sign-ups." })).toBe("Recruit (code SAL-03): 10 real talent sign-ups");
+    expect(taskLabel({ id: "DEV-02", title: "3-day app test" })).toBe("3-day app test (code DEV-02)");
   });
 });
 

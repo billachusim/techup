@@ -688,6 +688,13 @@ const Dashboard = () => {
             {tab === "invite" && <ReferralCard />}
 
             {tab === "profile" && (
+              <SocialTasks
+                audience="student"
+                showReview={coursesData.some((c) => (c.course_progress?.[0]?.classes_completed || 0) >= 2)}
+              />
+            )}
+
+            {tab === "profile" && (
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               {/* Profile Certificate Card */}
               <Card className="bg-gradient-to-br from-card via-background to-card border-2 border-primary/20 shadow-xl">

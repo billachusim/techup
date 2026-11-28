@@ -40,6 +40,7 @@ import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminActivityRouteImport } from './routes/admin.activity'
 import { Route as AdminBusinessesRouteImport } from './routes/admin.businesses'
 import { Route as AdminCertificatesRouteImport } from './routes/admin.certificates'
+import { Route as AdminClassRemindersRouteImport } from './routes/admin.class-reminders'
 import { Route as AdminClassVideosRouteImport } from './routes/admin.class-videos'
 import { Route as AdminEarningsRouteImport } from './routes/admin.earnings'
 import { Route as AdminLeadsRouteImport } from './routes/admin.leads'
@@ -276,6 +277,11 @@ const AdminBusinessesRoute = AdminBusinessesRouteImport.update({
 const AdminCertificatesRoute = AdminCertificatesRouteImport.update({
   id: '/admin/certificates',
   path: '/admin/certificates',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminClassRemindersRoute = AdminClassRemindersRouteImport.update({
+  id: '/admin/class-reminders',
+  path: '/admin/class-reminders',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminClassVideosRoute = AdminClassVideosRouteImport.update({
@@ -722,6 +728,7 @@ export interface FileRoutesByFullPath {
   '/admin/activity': typeof AdminActivityRoute
   '/admin/businesses': typeof AdminBusinessesRoute
   '/admin/certificates': typeof AdminCertificatesRoute
+  '/admin/class-reminders': typeof AdminClassRemindersRoute
   '/admin/class-videos': typeof AdminClassVideosRoute
   '/admin/earnings': typeof AdminEarningsRoute
   '/admin/leads': typeof AdminLeadsRoute
@@ -836,6 +843,7 @@ export interface FileRoutesByTo {
   '/admin/activity': typeof AdminActivityRoute
   '/admin/businesses': typeof AdminBusinessesRoute
   '/admin/certificates': typeof AdminCertificatesRoute
+  '/admin/class-reminders': typeof AdminClassRemindersRoute
   '/admin/class-videos': typeof AdminClassVideosRoute
   '/admin/earnings': typeof AdminEarningsRoute
   '/admin/leads': typeof AdminLeadsRoute
@@ -951,6 +959,7 @@ export interface FileRoutesById {
   '/admin/activity': typeof AdminActivityRoute
   '/admin/businesses': typeof AdminBusinessesRoute
   '/admin/certificates': typeof AdminCertificatesRoute
+  '/admin/class-reminders': typeof AdminClassRemindersRoute
   '/admin/class-videos': typeof AdminClassVideosRoute
   '/admin/earnings': typeof AdminEarningsRoute
   '/admin/leads': typeof AdminLeadsRoute
@@ -1067,6 +1076,7 @@ export interface FileRouteTypes {
     | '/admin/activity'
     | '/admin/businesses'
     | '/admin/certificates'
+    | '/admin/class-reminders'
     | '/admin/class-videos'
     | '/admin/earnings'
     | '/admin/leads'
@@ -1181,6 +1191,7 @@ export interface FileRouteTypes {
     | '/admin/activity'
     | '/admin/businesses'
     | '/admin/certificates'
+    | '/admin/class-reminders'
     | '/admin/class-videos'
     | '/admin/earnings'
     | '/admin/leads'
@@ -1295,6 +1306,7 @@ export interface FileRouteTypes {
     | '/admin/activity'
     | '/admin/businesses'
     | '/admin/certificates'
+    | '/admin/class-reminders'
     | '/admin/class-videos'
     | '/admin/earnings'
     | '/admin/leads'
@@ -1410,6 +1422,7 @@ export interface RootRouteChildren {
   AdminActivityRoute: typeof AdminActivityRoute
   AdminBusinessesRoute: typeof AdminBusinessesRoute
   AdminCertificatesRoute: typeof AdminCertificatesRoute
+  AdminClassRemindersRoute: typeof AdminClassRemindersRoute
   AdminClassVideosRoute: typeof AdminClassVideosRoute
   AdminEarningsRoute: typeof AdminEarningsRoute
   AdminLeadsRoute: typeof AdminLeadsRoute
@@ -1706,6 +1719,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/certificates'
       fullPath: '/admin/certificates'
       preLoaderRoute: typeof AdminCertificatesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/class-reminders': {
+      id: '/admin/class-reminders'
+      path: '/admin/class-reminders'
+      fullPath: '/admin/class-reminders'
+      preLoaderRoute: typeof AdminClassRemindersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/class-videos': {
@@ -2350,6 +2370,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminActivityRoute: AdminActivityRoute,
   AdminBusinessesRoute: AdminBusinessesRoute,
   AdminCertificatesRoute: AdminCertificatesRoute,
+  AdminClassRemindersRoute: AdminClassRemindersRoute,
   AdminClassVideosRoute: AdminClassVideosRoute,
   AdminEarningsRoute: AdminEarningsRoute,
   AdminLeadsRoute: AdminLeadsRoute,

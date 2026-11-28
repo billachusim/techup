@@ -110,7 +110,7 @@ const Business = () => {
                 {[
                   "Free to register, no sign-in needed",
                   "See the services that fit your business, with prices",
-                  "A free check of how your business shows up online",
+                  "Ask us anything on WhatsApp before you pay",
                   "Pay only when you order, per task",
                 ].map((b) => (
                   <li key={b} className="flex gap-2.5">
@@ -130,7 +130,7 @@ const Business = () => {
                   <CheckCircle2 className="text-primary" size={36} />
                   <h2 className="text-xl font-semibold">{form.name} is registered</h2>
                   <p className="text-sm text-muted-foreground">
-                    Here is what we can do for you right away. Pay now to get started right away, or order on WhatsApp. We will also send your free online check on WhatsApp.
+                    Here is what we can do for you right away. Pay now to get started right away, or order on WhatsApp.
                   </p>
                   <ul className="space-y-2">
                     {result.matched.map((svc) => (

@@ -29,3 +29,13 @@ export function classReminderMessage(r: {
     "Miss Claire, Student Admin",
   ].join("\n\n");
 }
+
+/**
+ * WhatsApp reminders are for students who attend classes at a centre
+ * (physical or hybrid; Bill, 28 Nov). Online students get Slack and email.
+ * The mode is the third part of the Faculty ID: TF-WEBDEV-HYB-1126-0001.
+ */
+export function attendsInPerson(facultyId: string) {
+  const mode = facultyId.split("-")[2]?.toUpperCase();
+  return mode === "PHY" || mode === "HYB";
+}

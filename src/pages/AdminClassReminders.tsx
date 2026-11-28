@@ -62,7 +62,7 @@ export default function AdminClassReminders() {
         <AdminNav />
         <h1 className="text-2xl font-bold">Class reminders (WhatsApp)</h1>
         <p className="text-sm text-muted-foreground">
-          Classes starting in the next 24 hours. Send each message from the official Tech Faculty
+          Physical and hybrid students with a class in the next 24 hours (online students get Slack and email, not WhatsApp). Send each message from the official Tech Faculty
           WhatsApp (0806 859 7140) on WhatsApp Web, then press Mark sent. Emails already go out
           automatically at 07:30. Never send between 23:00 and 07:00.
         </p>

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  attendsInPerson,
   classReminderMessage,
   waNumber,
   whatsAppClaimId,
@@ -41,4 +42,11 @@ describe("classReminderMessage", () => {
 
 it("keeps WhatsApp claims apart from email claims", () => {
   expect(whatsAppClaimId("TF-GEN-ONL-1126-0085")).toBe("TF-GEN-ONL-1126-0085#wa");
+});
+
+it("sends WhatsApp reminders only to physical and hybrid students", () => {
+  expect(attendsInPerson("TF-WEBDEV-HYB-1126-0001")).toBe(true);
+  expect(attendsInPerson("TF-WEBDEV-PHY-1126-0002")).toBe(true);
+  expect(attendsInPerson("TF-GEN-ONL-1126-0085")).toBe(false);
+  expect(attendsInPerson("weird")).toBe(false);
 });

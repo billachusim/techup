@@ -25,7 +25,7 @@ const Row = ({ onRemove, index, label, children }: RowProps) => (
         <span className="sr-only">Remove</span>
       </Button>
     </div>
-    <div className="grid gap-3 sm:grid-cols-2">{children}</div>
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{children}</div>
   </div>
 );
 

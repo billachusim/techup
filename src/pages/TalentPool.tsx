@@ -143,7 +143,7 @@ const TalentPool = () => {
               <span className="text-sm text-muted-foreground">{filtered.length} {filtered.length === 1 ? "person" : "people"}</span>
             </div>
 
-            <div className="mb-8 grid gap-3 md:grid-cols-[minmax(0,1fr)_12rem_12rem]">
+            <div className="mb-8 grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,1fr)_12rem_12rem]">
               <div className="relative">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={16} />
                 <Input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search skill, name, tool or city" className="pl-9" aria-label="Search talent" />
@@ -168,11 +168,11 @@ const TalentPool = () => {
             </div>
 
             {isLoading ? (
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {Array.from({ length: 6 }).map((_, index) => <div key={index} className="h-64 animate-pulse rounded-lg border border-border bg-card" />)}
               </div>
             ) : filtered.length ? (
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {filtered.map((person) => (
                   <TalentCard key={person.id} person={person} onRequested={() => refetch()} />
                 ))}

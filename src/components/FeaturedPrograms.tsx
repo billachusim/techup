@@ -261,7 +261,7 @@ const FeaturedPrograms = () => {
           </p>
         </div>
 
-        <ul ref={listRef} className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <ul ref={listRef} className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           <li className={`${stackItemClass} md:col-span-2`} style={{ "--i": 0 } as CSSProperties}>
             <BootcampCard />
           </li>

@@ -124,7 +124,7 @@ const DepartmentCard = ({ dept }: { dept: Department }) => {
             </div>
           )}
         </div>
-        <div className="mt-5 flex items-center gap-2">
+        <div className="mt-5 flex flex-wrap items-center gap-2">
           {dept.planId ? (
             <Button
               className="h-11 flex-1 rounded-full font-semibold"
@@ -306,7 +306,7 @@ const ProgrammesSection = () => {
             <FreeBootcampCard />
           </div>
 
-          <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {cards.map((dept, i) => (
               <li
                 key={dept.slug}

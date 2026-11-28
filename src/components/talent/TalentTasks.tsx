@@ -103,7 +103,7 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
         <div className="rounded-xl border border-border bg-card p-5">
           <p className="font-semibold">Which kind of work fits you best?</p>
           <p className="mt-1 text-sm text-muted-foreground">We show you tasks from this area. You can change it later.</p>
-          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+          <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
             {TASK_FAMILIES.map((f) => (
               <Button key={f} variant="outline" className="justify-start" disabled={busy !== null} onClick={() => pickFamily(f)}>
                 {busy === f ? <Loader2 size={14} className="mr-2 animate-spin" /> : null}
@@ -203,7 +203,7 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
               We also send your free entry task on Slack the same day you join. No rush: do it at your own pace. You can also pick a different area above.
             </p>
           ) : (
-            <div className="grid gap-3 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               {entryOpen.map((t) => (
                 <article key={t.id} className="flex flex-col justify-between rounded-xl border border-border bg-card p-5">
                   <div>
@@ -235,7 +235,7 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
               No open tasks in this area right now. New ones are added every week.
             </p>
           ) : (
-            <div className="grid gap-3 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               {open.map((t) => (
                 <article key={t.id} className="flex flex-col justify-between rounded-xl border border-border bg-card p-5">
                   <div>

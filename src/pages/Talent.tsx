@@ -85,7 +85,7 @@ const Talent = () => {
         <section className="border-y border-border bg-card/40 px-4 py-14">
           <div className="container mx-auto max-w-5xl">
             <h2 className="mb-8 text-center text-2xl font-bold">How it works</h2>
-            <div className="grid gap-6 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
               {steps.map((step, i) => (
                 <div key={step.title} className="rounded-lg border border-border bg-card p-6">
                   <div className="mb-3 flex items-center gap-3">
@@ -115,13 +115,13 @@ const Talent = () => {
             </div>
 
             {isLoading ? (
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {Array.from({ length: 3 }).map((_, i) => (
                   <div key={i} className="h-64 animate-pulse rounded-lg border border-border bg-card" />
                 ))}
               </div>
             ) : roles.length ? (
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {roles.map((role) => <RoleCard key={role.id} role={role} />)}
               </div>
             ) : (

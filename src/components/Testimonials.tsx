@@ -70,7 +70,7 @@ const Testimonials = () => {
         </div>
 
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
-          <Button asChild size="lg">
+          <Button asChild size="lg" className="h-auto min-h-11 max-w-full whitespace-normal py-2.5 text-center">
             <a href={GOOGLE_WRITE_REVIEW_URL} target="_blank" rel="noopener noreferrer">
               Trained with us? Leave a Google review
             </a>

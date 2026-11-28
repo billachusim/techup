@@ -136,7 +136,7 @@ const TalentEarnings = () => {
 
             {rows && signedIn && (
               <>
-                <div className="grid gap-3 sm:grid-cols-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                   {[
                     { icon: CalendarClock, label: "Next payout", value: naira(s.upcoming), note: "Approved, pays next Friday" },
                     { icon: Clock3, label: "In review", value: naira(s.pending), note: "Waiting for HR to verify" },
@@ -177,7 +177,7 @@ const TalentEarnings = () => {
                     )}
 
                     {tasks.length > 0 && (
-                      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                         {tasks.slice(0, 6).map((t) => (
                           <div key={t.task} className="rounded-xl border border-border bg-card p-4">
                             <p className="truncate text-sm font-medium">{t.task}</p>

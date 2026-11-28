@@ -225,7 +225,7 @@ const TalentDashboard = () => {
             </div>
           ) : (
             <>
-              <div className="grid gap-4 sm:grid-cols-3">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <div className="rounded-lg border border-border bg-card p-5">
                   <p className="text-sm font-medium">Profile strength</p>
                   <p className="mt-1 text-2xl font-bold">{profile.profile_strength}%</p>
@@ -261,7 +261,7 @@ const TalentDashboard = () => {
                 </div>
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 {[
                   { to: "/talent/earnings", icon: Wallet, title: "Earnings", text: "Your pay, what is approved for Friday and what is paid" },
                   { to: "/talent/referrals", icon: Gift, title: "Referrals", text: "₦1,000 for every 10 real talent you invite" },

@@ -74,7 +74,7 @@ const TalentReferrals = () => {
 
             {data && signedIn && (
               <>
-                <div className="grid gap-3 sm:grid-cols-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                   <div className="rounded-xl border border-border bg-card p-4">
                     <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><Users size={14} /> People you invited</p>
                     <p className="mt-1 text-2xl font-bold">{total}</p>

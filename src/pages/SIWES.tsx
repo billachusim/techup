@@ -288,7 +288,7 @@ const SIWES = () => {
               </Card>
             </div>
             <div className="text-center mt-8">
-              <Button size="lg" variant="outline" asChild>
+              <Button size="lg" variant="outline" asChild className="h-auto min-h-11 max-w-full whitespace-normal py-2.5 text-center">
                 <Link to="/virtual-siwes">
                   See how Virtual SIWES works <ArrowRight className="ml-2" size={18} />
                 </Link>

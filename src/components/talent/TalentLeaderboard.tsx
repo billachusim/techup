@@ -129,7 +129,7 @@ const TalentLeaderboard = () => {
           ))}
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {[dailyChallenge(today), weeklyChallenge(today)].map((c) => (
             <div
               key={c.id}
@@ -285,7 +285,7 @@ const TalentLeaderboard = () => {
           </p>
         )}
 
-        <ol className="grid gap-3 sm:grid-cols-3" aria-label="Top 3 talent">
+        <ol className="grid grid-cols-1 gap-3 sm:grid-cols-3" aria-label="Top 3 talent">
           {podium.map((t, i) => {
             const Icon = podiumIcon[i];
             const cls = ladderStyle(t.step);
@@ -347,7 +347,7 @@ const TalentLeaderboard = () => {
           </ol>
         )}
 
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           <div className="rounded-xl border border-border bg-background p-4">
             <p className="flex items-center gap-1.5 text-sm font-semibold"><Star size={16} className="text-amber-500" /> Hall of fame</p>
             {HALL_OF_FAME.length ? (
@@ -401,7 +401,7 @@ const TalentLeaderboard = () => {
         <div className="rounded-xl border border-border bg-background p-4">
           <p className="text-sm font-semibold">Milestone rewards</p>
           <p className="mb-2 text-xs text-muted-foreground">Bonuses are paid on top of your weekly task pay.</p>
-          <ul className="grid gap-2 text-sm sm:grid-cols-5">
+          <ul className="grid grid-cols-1 gap-2 text-sm sm:grid-cols-5">
             {MILESTONES.map((m) => (
               <li key={m.at} className="rounded-lg bg-muted/40 p-2">
                 <p className="text-xs font-medium text-link">{m.at}</p>

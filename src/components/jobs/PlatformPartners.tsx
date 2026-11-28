@@ -14,7 +14,7 @@ const PlatformPartners = () => (
       </p>
     </div>
 
-    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {jobPlatforms.map((platform) => (
           <div
             key={platform.name}
@@ -26,7 +26,7 @@ const PlatformPartners = () => (
             </div>
             <div className="mt-auto space-y-3">
               <a href={platform.signupUrl} target="_blank" rel="noopener noreferrer nofollow" className="block">
-                <Button className="w-full" variant="outline" size="sm" aria-label={`Get started with ${platform.name}`}>
+                <Button className="h-auto min-h-9 w-full whitespace-normal py-2" variant="outline" size="sm" aria-label={`Get started with ${platform.name}`}>
                   <UserPlus size={14} className="mr-2" />
                   Get Started with {platform.name}
                 </Button>

@@ -79,7 +79,7 @@ const TalentPublicProfile = () => {
             {person.faculty_id && (
               <p className="font-mono text-xs uppercase tracking-wide text-muted-foreground">Faculty ID {person.faculty_id}</p>
             )}
-            <div className="grid gap-2 pt-2 text-sm text-muted-foreground sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-2 pt-2 text-sm text-muted-foreground sm:grid-cols-2">
               <p className="flex items-center gap-2"><MapPin size={14} /> {location}</p>
               <p>{WORK_MODE_LABEL[person.work_mode] ?? person.work_mode}{person.hours_per_week ? ` · ${person.hours_per_week} hrs/week` : ""}</p>
               <p>{person.years_experience != null ? `${person.years_experience} years experience` : "Experience shared on request"}</p>

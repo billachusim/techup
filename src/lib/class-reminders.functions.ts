@@ -4,6 +4,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { Database } from "@/integrations/supabase/types";
 import {
+  attendsInPerson,
   classReminderMessage,
   waNumber,
   whatsAppClaimId,
@@ -28,7 +29,7 @@ export interface WhatsAppReminder {
   sentAt: string | null;
 }
 
-/** Admin: every class reminder due in the next 24 hours, ready to send on WhatsApp Web. */
+/** Admin: class reminders due in the next 24 hours for physical and hybrid students, ready to send on WhatsApp Web. */
 export const listWhatsAppReminders = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }): Promise<WhatsAppReminder[]> => {
@@ -36,7 +37,7 @@ export const listWhatsAppReminders = createServerFn({ method: "POST" })
     const now = new Date();
     const { dueClassReminders, classTime } = await import("@/lib/class-reminders.server");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const due = await dueClassReminders(now);
+    const due = (await dueClassReminders(now)).filter((d) => attendsInPerson(d.facultyId));
     const lectureIds = [...new Set(due.map((d) => d.lectureId))];
     const sent = new Map<string, string>();
     if (lectureIds.length) {

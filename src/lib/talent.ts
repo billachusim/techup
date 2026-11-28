@@ -405,12 +405,16 @@ export const payRank = (role: Pick<TalentRole, "budget_min" | "budget_max" | "bu
  * message as the "Apply on WhatsApp" buttons, so the applicant messages us first and the
  * reply sweep can send their free entry task. HR follows up anyone whose message never arrives.
  */
-export const applyWhatsAppMessage = (opts: { roleTitle?: string | null; slug?: string | null; name?: string | null }) => {
+export const applyWhatsAppMessage = (opts: { roleTitle?: string | null; slug?: string | null; name?: string | null; role?: string | null; email?: string | null }) => {
   const who = opts.name?.trim() ? ` My name is ${opts.name.trim().split(/\s+/)[0]}.` : "";
   if (opts.slug?.startsWith("side-hustles-") && opts.roleTitle)
     return `Hello Tech Faculty, I want to apply for the ${displayRoleTitle(opts.roleTitle, opts.slug)} side hustle (pay per task).${who}`;
   if (opts.roleTitle) return `Hello Tech Faculty, I want to apply for the ${displayRoleTitle(opts.roleTitle, opts.slug)} role.${who}`;
-  return `Hello Tech Faculty, I just built my talent profile and I'm ready for my free entry task.${who}`;
+  // Profile help (Bill, 29 Nov 2026): carries full name, chosen work type and email so whoever answers
+  // knows who it is. Tasks come from the website and Slack, so this is a question, not a task request.
+  const full = opts.name?.trim();
+  const details = [opts.role?.trim(), opts.email?.trim()].filter(Boolean).join(", ");
+  return `Hello Tech Faculty, ${full ? `my name is ${full}. ` : ""}I just built my talent profile on the website${details ? ` (${details})` : ""}. I have a question:`;
 };
 
 /**

@@ -12,8 +12,11 @@ describe("applyWhatsAppMessage", () => {
       "Hello Tech Faculty, I want to apply for the Community Engagement Associate role.",
     );
   });
-  it("falls back to the profile message", () => {
-    expect(applyWhatsAppMessage({ name: "Chidi" })).toContain("ready for my free entry task. My name is Chidi.");
+  it("profile help message names the person, role and email", () => {
+    const m = applyWhatsAppMessage({ name: "Chidi Okafor", role: "Design & video", email: "chidi@example.com" });
+    expect(m).toContain("my name is Chidi Okafor.");
+    expect(m).toContain("(Design & video, chidi@example.com)");
+    expect(m).not.toContain("ready for my free entry task");
   });
   it("goes to the official number", () => {
     expect(talentWhatsAppUrl("hi")).toBe("https://wa.me/2348068597140?text=hi");

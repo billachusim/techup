@@ -27,6 +27,7 @@ import { applyWhatsAppMessage, talentWhatsAppUrl, displayRoleTitle,
 } from "@/lib/talent";
 import SocialTasks from "@/components/SocialTasks";
 import TalentTasks from "@/components/talent/TalentTasks";
+import { SLACK_JOIN_URL } from "@/data/coursePrograms";
 import JoinSlackCard from "@/components/talent/JoinSlackCard";
 import ProjectWorkspace from "@/components/talent/ProjectWorkspace";
 
@@ -58,6 +59,8 @@ const TalentDashboard = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   const [profile, setProfile] = useState<TalentProfile | null>(null);
+  // ?welcome=1 after a first profile save: next steps (Slack + free entry task) at the top.
+  const welcome = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("welcome") === "1";
   const [matches, setMatches] = useState<MatchRow[]>([]);
   const [applications, setApplications] = useState<ApplicationRow[]>([]);
   const [engagements, setEngagements] = useState<(TalentEngagement & { talent_roles: { title: string } | null })[]>([]);
@@ -171,6 +174,12 @@ const TalentDashboard = () => {
     toast({ title: isPublic ? "Your profile is listed publicly" : "Your profile is hidden from the directory" });
   };
 
+  const waHelp = applyWhatsAppMessage({
+    name: profile?.full_name,
+    role: (profile as { task_family?: string | null } | null)?.task_family ?? profile?.headline ?? null,
+    email: profile?.email ?? null,
+  });
+
   if (loading) {
     return (
       <div className="min-h-screen bg-background">
@@ -213,6 +222,39 @@ const TalentDashboard = () => {
               <Button variant="outline"><Pencil className="mr-2" size={15} /> Edit profile</Button>
             </Link>
           </div>
+
+          {profile && welcome && (
+            <section className="space-y-4 rounded-xl border border-primary/40 bg-primary/5 p-4 sm:p-6" aria-label="Your next steps">
+              <div>
+                <h2 className="text-lg font-semibold">You're in, {profile.full_name.split(" ")[0]}. Two steps to start earning</h2>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  No waiting: your free entry task is right here (no rush, do it at your own pace), then paid tasks.
+                </p>
+              </div>
+              <div className="rounded-lg border border-border bg-card p-4">
+                <p className="text-sm font-semibold">1. Join our Slack</p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Slack is a free work chat app, like WhatsApp for teams. Your tasks come there and you submit your work there.
+                  Tap below, sign up with <span className="font-medium text-foreground">{profile.email ?? "your profile email"}</span>, and we add you automatically.
+                  It works in your browser too, no download needed.
+                </p>
+                <a href={SLACK_JOIN_URL} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block">
+                  <Button size="sm">Join Slack</Button>
+                </a>
+              </div>
+              <div>
+                <p className="mb-2 text-sm font-semibold">2. Pick your free entry task</p>
+                <TalentTasks
+                  profileId={profile.id}
+                  family={(profile as { task_family?: string | null }).task_family ?? null}
+                  step={(profile as { ladder_step?: string | null }).ladder_step ?? "Trial"}
+                />
+              </div>
+              <p className="text-xs text-muted-foreground">
+                Stuck? <a href={talentWhatsAppUrl(waHelp)} target="_blank" rel="noopener noreferrer" className="font-medium text-link hover:underline">Message us on WhatsApp</a> (optional).
+              </p>
+            </section>
+          )}
 
           {!profile ? (
             <div className="rounded-lg border border-border bg-card p-8 text-center">
@@ -281,15 +323,15 @@ const TalentDashboard = () => {
               <JoinSlackCard />
 
               <a
-                href={talentWhatsAppUrl(applyWhatsAppMessage({ name: profile.full_name }))}
+                href={talentWhatsAppUrl(waHelp)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 rounded-lg border border-emerald-500/40 bg-emerald-500/10 p-4 transition-colors hover:bg-emerald-500/15"
+                className="flex items-center gap-3 rounded-lg border border-border bg-card p-4 transition-colors hover:bg-accent"
               >
                 <MessageCircle size={20} className="shrink-0 text-emerald-600" />
                 <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-semibold">Message us on WhatsApp</span>
-                  <span className="block text-xs text-muted-foreground">So you never miss your free entry task, paid tasks or updates. Tap and press send.</span>
+                  <span className="block text-sm font-semibold">Questions? Message us on WhatsApp</span>
+                  <span className="block text-xs text-muted-foreground">Optional. Your tasks come here on the website and on Slack.</span>
                 </span>
               </a>
 
@@ -319,11 +361,13 @@ const TalentDashboard = () => {
 
 
 
-              <TalentTasks
-                profileId={profile.id}
-                family={(profile as { task_family?: string | null }).task_family ?? null}
-                step={(profile as { ladder_step?: string | null }).ladder_step ?? "Trial"}
-              />
+              {!welcome && (
+                <TalentTasks
+                  profileId={profile.id}
+                  family={(profile as { task_family?: string | null }).task_family ?? null}
+                  step={(profile as { ladder_step?: string | null }).ladder_step ?? "Trial"}
+                />
+              )}
 
               {/* Bill, 28 Nov 2026: projects and matches in one section, so an active project shows once. */}
               <section>

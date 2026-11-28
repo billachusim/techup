@@ -238,7 +238,12 @@ const TalentProfile = () => {
     setSaving(true);
     // First-time profiles are applications: open WhatsApp with the apply message after saving.
     const isNewProfile = !profileId;
-    const waTab = isNewProfile ? prepareWhatsAppTab() : null;
+    // Bill, 29 Nov 2026: a plain new profile no longer opens WhatsApp (the message carried no name
+    // or role, so 29 people got stuck there). The dashboard welcome view shows the free entry task
+    // and the Slack step instead. Profiles made while applying for a role still open the role's
+    // apply message (it names the role and the person).
+    const appliesToRole = /^\/talent\/roles\/[^/?#]+/.test(nextPath ?? "");
+    const waTab = isNewProfile && appliesToRole ? prepareWhatsAppTab() : null;
     try {
       const { data: auth } = await supabase.auth.getUser();
       if (!auth.user) throw new Error("Please sign in again.");
@@ -302,7 +307,7 @@ const TalentProfile = () => {
         notifyMarketplaceEvent({ data: { event: "profile_submitted", id: savedId } }).catch(() => {});
         triggerAutoMatch({ data: { talentId: savedId } }).catch(() => {});
       }
-      if (isNewProfile) {
+      if (isNewProfile && appliesToRole) {
         const roleSlug = nextPath?.match(/^\/talent\/roles\/([^/?#]+)/)?.[1] ?? null;
         let roleTitle: string | null = null;
         if (roleSlug) {
@@ -311,7 +316,7 @@ const TalentProfile = () => {
         }
         sendToWhatsApp(waTab, applyWhatsAppMessage({ roleTitle, slug: roleSlug, name: form.full_name }));
       }
-      navigate(nextPath && nextPath.startsWith("/") ? nextPath : "/talent/dashboard");
+      navigate(nextPath && nextPath.startsWith("/") ? nextPath : isNewProfile ? "/talent/dashboard?welcome=1" : "/talent/dashboard");
     } catch (err) {
       closeWhatsAppTab(waTab);
       toast({

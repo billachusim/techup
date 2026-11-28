@@ -37,12 +37,11 @@ const waApplyHref = (name?: string, roleTitle?: string) =>
   encodeURIComponent(
     roleTitle
       ? `Hello Tech Faculty, I want to apply for the ${roleTitle.replace(/\s*\((?:Women,\s*)?Pay per Task\)|\s*\(Commission\)/gi, '')} role.${name ? ` My name is ${name.split(' ')[0]}.` : ''}`
-      : `Hello Tech Faculty, I just built my talent profile and I'm ready for my free entry task.${name ? ` My name is ${name.split(' ')[0]}.` : ''}`,
+      : `Hello Tech Faculty, ${name ? `my name is ${name}. ` : ''}I just built my talent profile on the website. I have a question:`,
   )
 const WhatsAppLine = ({ href }: { href: string }) => (
   <Text style={text}>
-    <b>Message us on WhatsApp</b> so you never miss your free entry task, paid tasks or updates:{' '}
-    <a href={href}>tap here and press send</a>.
+    Questions? <b>Message us on WhatsApp</b> (optional): <a href={href}>tap here</a>. Your tasks come on the website and on Slack.
   </Text>
 )
 

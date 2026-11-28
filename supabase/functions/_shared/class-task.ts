@@ -29,7 +29,7 @@ export function buildTaskPrompt(input: {
   classNumber: number;
   level: CourseLevel;
 }): string {
-  return `Write the task for one online class at Tech Faculty NG, a Nigerian tech school.
+  return `Write the assignment for one online class at Tech Faculty NG, a Nigerian tech school.
 
 COURSE: ${input.courseName}
 CLASS ${input.classNumber}: ${input.classTitle}
@@ -37,12 +37,12 @@ LEVEL: ${input.level} (${PACE[input.level]})
 TIME THE TASK SHOULD TAKE: ${TIME_FOR[input.level]}
 
 Rules:
-- One practical task that uses what this class teaches. The student does it alone, with a phone or laptop and free tools only.
+- One practical assignment that uses what this class teaches. Call it an assignment, never a task. The student does it alone, with a phone or laptop and free tools only.
 - There is no tutor: an AI marks it from a link the student pastes on the dashboard. So the result must be something they can share as a link: a Google Doc or Sheet, a GitHub repo or live page, a Canva or Figma link, or screenshots in a Google Drive file shared with "anyone with the link".
 - Say exactly what to hand in and how it will be judged (2-3 checks).
 - Plain English, short sentences, no markdown headings. 60-140 words. Start with the action, e.g. "Build...", "Write...", "Use ChatGPT to...".
 
-Return only the task text.`;
+Return only the assignment text.`;
 }
 
 /** Tidies the model's reply; null when it is unusable. */

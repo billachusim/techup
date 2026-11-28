@@ -529,7 +529,7 @@ const Dashboard = () => {
               </Card>
             </div>
 
-            {/* Class group (Slack, WhatsApp, live class) + weekly work submission */}
+            {/* Class group (Slack, WhatsApp, live class) + class assignment */}
             <StudentClassroom
               facultyId={facultyId || userData?.faculty_id}
               department={userData?.department}

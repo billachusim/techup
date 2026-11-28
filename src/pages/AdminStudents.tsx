@@ -89,7 +89,7 @@ export default function AdminStudents() {
         <AdminNav />
         <div>
           <h1 className="text-2xl font-bold">Students</h1>
-          <p className="text-sm text-muted-foreground">Find any student, see who is current or past by department, contact them, review their work and follow up payments.</p>
+          <p className="text-sm text-muted-foreground">Find any student, see who is current or past by department, contact them, review their assignments and follow up payments.</p>
         </div>
         {loading ? (
           <Loader2 className="h-5 w-5 animate-spin" />
@@ -99,7 +99,7 @@ export default function AdminStudents() {
           <Tabs defaultValue={isAdmin ? "directory" : "work"} className="space-y-4">
             <TabsList className="flex-wrap h-auto">
               {isAdmin && <TabsTrigger value="directory">All students</TabsTrigger>}
-              <TabsTrigger value="work">Work review</TabsTrigger>
+              <TabsTrigger value="work">Assignment review</TabsTrigger>
               {isAdmin && <TabsTrigger value="payments">Payments & exports</TabsTrigger>}
             </TabsList>
             {isAdmin && (
@@ -115,7 +115,7 @@ export default function AdminStudents() {
               </TabsContent>
             )}
             <TabsContent value="work" className="space-y-4">
-            <p className="text-sm text-muted-foreground">The AI tutor scores each submission as it arrives and emails the student. When it isn't sure, the work waits here with its draft. Each change you save emails the student and, when accepted, posts in their class group on Slack.</p>
+            <p className="text-sm text-muted-foreground">The AI tutor scores each assignment as it arrives and emails the student. When it isn't sure, the assignment waits here with its draft. Each change you save emails the student and, when accepted, posts in their class group on Slack.</p>
             <div className="flex flex-wrap gap-2">
               {FILTERS.map((f) => (
                 <Button key={f.v} size="sm" variant={filter === f.v ? "default" : "outline"} onClick={() => setFilter(f.v)}>{f.label}</Button>
@@ -183,7 +183,7 @@ function AiNote({ r }: { r: { status: string; reviewed_by: string | null; ai_sta
   }
   if (r.status !== "submitted") return null;
   if (r.ai_status === "needs_staff") {
-    return <p className="text-xs"><Badge variant="secondary" className="mr-2">AI unsure</Badge>{r.ai_score != null ? `Its draft is filled in below${sure}; check the work and save.` : "The AI couldn't score this one; please review it."}</p>;
+    return <p className="text-xs"><Badge variant="secondary" className="mr-2">AI unsure</Badge>{r.ai_score != null ? `Its draft is filled in below${sure}; check the assignment and save.` : "The AI couldn't score this one; please review it."}</p>;
   }
   if (r.ai_status === "pending" || r.ai_status === "running" || r.ai_status === "failed") {
     return <p className="text-xs text-muted-foreground">The AI tutor is scoring this. You can review it yourself now if you like.</p>;

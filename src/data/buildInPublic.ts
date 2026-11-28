@@ -19,7 +19,7 @@ export const whyPoints = [
 
 export const routine = [
   { step: "Do the class assignment", body: "Every class on your dashboard has one assignment. Do it properly. Use AI tools to help, but make the result your own." },
-  { step: "Submit it on your dashboard", body: "Put your work in a shareable link (GitHub, live link, Figma, Google Doc) and submit it. The AI tutor gives feedback in minutes." },
+  { step: "Submit it on your dashboard", body: "Put your assignment in a shareable link (GitHub, live link, Figma, Google Doc) and submit it. The AI tutor gives feedback in minutes." },
   { step: "Post about it within 24 hours", body: "Share what you built, one thing you learned and the link. Use a template below. Short and honest beats long and polished." },
   { step: "Save it to your portfolio", body: "Add the link to your GitHub, a simple portfolio page and your Tech Faculty talent profile, so it is all in one place." },
 ];

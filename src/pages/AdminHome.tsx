@@ -30,7 +30,7 @@ const SECTIONS: Section[] = [
   {
     to: "/admin/students",
     title: "Students",
-    description: "Confirm WhatsApp, email and bank payments, and review weekly student work.",
+    description: "Confirm WhatsApp, email and bank payments, and review student assignments.",
     icon: GraduationCap,
   },
   {

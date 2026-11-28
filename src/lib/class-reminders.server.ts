@@ -19,7 +19,6 @@ type Profile = {
   faculty_id: string;
   name: string | null;
   email: string | null;
-  phone?: string | null;
 };
 
 /** "today, Thursday 29 October at 4:00 pm (Lagos time)" */
@@ -48,35 +47,24 @@ export function classTime(at: Date, now: Date) {
   return `${prefix}${date} at ${time} (Lagos time)`;
 }
 
-export type DueReminder = {
-  facultyId: string;
-  name: string | null;
-  email: string | null;
-  phone: string | null;
-  lectureId: string;
-  classTitle: string;
-  courseName: string;
-  scheduledAt: string;
-  durationMinutes: number | null;
-};
-
-/**
- * Every class starting in the next 24 hours, for every student with active
- * access (paid, or on a free plan), from each student's own timetable.
- * Shared by the reminder emails and the staff WhatsApp list.
- */
-export async function dueClassReminders(now = new Date()) {
+export async function runClassReminders(now = new Date()) {
+  // Every student has their own timetable, counted from when they started.
   const { data: enrolled, error } = await supabaseAdmin
     .from("course_enrollments")
     .select("faculty_id")
     .eq("status", "active");
   if (error) throw new Error(`Could not load students: ${error.message}`);
   const ids = [...new Set((enrolled ?? []).map((e) => e.faculty_id))];
-  const due: DueReminder[] = [];
-  if (!ids.length) return due;
+
+  let sent = 0;
+  let skipped = 0;
+  let failed = 0;
+  let lectureCount = 0;
+  const classes: { lecture_id: string; faculty_id: string; title: string }[] = [];
+  if (!ids.length) return { lectures: 0, sent, skipped, failed, classes };
 
   const [{ data: profiles }, { data: enrolments }] = await Promise.all([
-    supabaseAdmin.from("profiles").select("faculty_id, name, email, phone").in("faculty_id", ids),
+    supabaseAdmin.from("profiles").select("faculty_id, name, email").in("faculty_id", ids),
     supabaseAdmin
       .from("enrollments")
       .select("faculty_id, status, plan_name, paid_at, created_at")
@@ -87,76 +75,56 @@ export async function dueClassReminders(now = new Date()) {
 
   for (const profile of (profiles ?? []) as Profile[]) {
     const own = (enrolments ?? []).filter((e) => e.faculty_id === profile.faculty_id);
-    if (!accessEnrollment(own)) continue;
+    // Only students whose payment has gone through (or who are on a free plan).
+    if (!profile.email || !accessEnrollment(own)) {
+      skipped++;
+      continue;
+    }
     const { data: timetable, error: ttError } = await supabaseAdmin.rpc("student_timetable", {
       _faculty_id: profile.faculty_id,
     });
     if (ttError) throw new Error(`Could not load timetable: ${ttError.message}`);
-    for (const t of timetable ?? []) {
+    const due = (timetable ?? []).filter((t) => {
       const at = new Date(t.scheduled_at).getTime();
-      if (at <= now.getTime() || at > end) continue;
-      due.push({
-        facultyId: profile.faculty_id,
-        name: profile.name,
-        email: profile.email,
-        phone: profile.phone ?? null,
-        lectureId: t.lecture_id,
-        classTitle: t.title,
-        courseName: t.course_name,
-        scheduledAt: t.scheduled_at,
-        durationMinutes: t.duration_minutes ?? null,
-      });
-    }
-  }
-  return due;
-}
+      return at > now.getTime() && at <= end;
+    });
 
-export async function runClassReminders(now = new Date()) {
-  let sent = 0;
-  let skipped = 0;
-  let failed = 0;
-  let lectureCount = 0;
-  const classes: { lecture_id: string; faculty_id: string; title: string }[] = [];
-
-  for (const r of await dueClassReminders(now)) {
-    lectureCount++;
-    if (!r.email) {
-      skipped++;
-      continue;
-    }
-    const { error: claimError } = await db
-      .from("class_reminder_sends")
-      .insert({ lecture_id: r.lectureId, faculty_id: r.facultyId, email: r.email });
-    // A duplicate key means an earlier or overlapping run already sent it.
-    if (claimError) {
-      if (!/duplicate key/i.test(claimError.message))
-        throw new Error(`Could not claim reminder: ${claimError.message}`);
-      continue;
-    }
-    try {
-      const result = await sendTemplateEmail("class-reminder", r.email, {
-        templateData: {
-          name: r.name ?? undefined,
-          classTitle: r.classTitle,
-          courseName: r.courseName,
-          when: classTime(new Date(r.scheduledAt), now),
-          durationMinutes: r.durationMinutes ?? undefined,
-        },
-        idempotencyKey: `class-reminder-${r.lectureId}-${r.facultyId}`,
-      });
-      if (result.sent) {
-        sent++;
-        classes.push({ lecture_id: r.lectureId, faculty_id: r.facultyId, title: r.classTitle });
-      } else skipped++;
-    } catch (e) {
-      failed++;
-      console.error("class reminder failed", r.lectureId, (e as Error).message);
-      // Free the claim so the next run can retry.
-      await db
+    for (const lecture of due) {
+      lectureCount++;
+      const { error: claimError } = await db
         .from("class_reminder_sends")
-        .delete()
-        .eq("lecture_id", r.lectureId)
-        .eq("faculty_id", r.facultyId);
+        .insert({ lecture_id: lecture.lecture_id, faculty_id: profile.faculty_id, email: profile.email });
+      // A duplicate key means an earlier or overlapping run already sent it.
+      if (claimError) {
+        if (!/duplicate key/i.test(claimError.message))
+          throw new Error(`Could not claim reminder: ${claimError.message}`);
+        continue;
+      }
+      try {
+        const result = await sendTemplateEmail("class-reminder", profile.email, {
+          templateData: {
+            name: profile.name ?? undefined,
+            classTitle: lecture.title,
+            courseName: lecture.course_name,
+            when: classTime(new Date(lecture.scheduled_at), now),
+            durationMinutes: lecture.duration_minutes ?? undefined,
+          },
+          idempotencyKey: `class-reminder-${lecture.lecture_id}-${profile.faculty_id}`,
+        });
+        if (result.sent) {
+          sent++;
+          classes.push({ lecture_id: lecture.lecture_id, faculty_id: profile.faculty_id, title: lecture.title });
+        } else skipped++;
+      } catch (e) {
+        failed++;
+        console.error("class reminder failed", lecture.lecture_id, (e as Error).message);
+        // Free the claim so the next run can retry.
+        await db
+          .from("class_reminder_sends")
+          .delete()
+          .eq("lecture_id", lecture.lecture_id)
+          .eq("faculty_id", profile.faculty_id);
+      }
     }
   }
 

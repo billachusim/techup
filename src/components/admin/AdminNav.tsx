@@ -10,7 +10,6 @@ const ITEMS = [
   { to: "/admin/slack", label: "Slack", adminOnly: true },
   { to: "/admin/students", label: "Students" },
   { to: "/admin/class-videos", label: "Class videos" },
-  { to: "/admin/class-reminders", label: "Class reminders", adminOnly: true },
   { to: "/admin/talent", label: "Jobs" },
   { to: "/admin/certificates", label: "Certificates", adminOnly: true },
   { to: "/admin/referrals", label: "Referrals", adminOnly: true },

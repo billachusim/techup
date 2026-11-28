@@ -72,7 +72,7 @@ const Talent = () => {
               </Link>
               <Link to="/hire">
                 <Button size="lg" variant="outline">
-                  <Building2 className="mr-2" size={18} /> I want to hire talent
+                  <Building2 className="mr-2" size={18} /> I'm a company hiring
                 </Button>
               </Link>
             </div>

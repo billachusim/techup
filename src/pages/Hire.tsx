@@ -24,6 +24,8 @@ const benefits = [
 ];
 
 const Hire = () => {
+  // Bill, 28 Nov 2026: job-seekers kept sending "hiring briefs". Ask first; only companies see the form.
+  const [who, setWho] = useState<"company" | "work" | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
   const [form, setForm] = useState({
@@ -108,6 +110,7 @@ const Hire = () => {
         <section className="px-4 py-14">
           <div className="container mx-auto grid max-w-6xl gap-10 lg:grid-cols-2">
             <div className="space-y-6">
+              <p className="text-sm font-semibold text-primary">For companies and business owners</p>
               <h1 className="text-3xl font-bold md:text-4xl">
                 Need tech work done? <span className="text-gradient">We have the people.</span>
               </h1>
@@ -148,9 +151,37 @@ const Hire = () => {
                     <Button><MessageCircle className="mr-2" size={18} /> Message us now</Button>
                   </a>
                 </div>
+              ) : who !== "company" ? (
+                <div className="space-y-4">
+                  <h2 className="text-lg font-semibold">First, who are you?</h2>
+                  <p className="text-sm text-muted-foreground">This page is only for companies and business owners who want to hire people.</p>
+                  <div className="grid gap-3">
+                    <button type="button" onClick={() => setWho("company")} className="rounded-lg border border-border p-4 text-left transition-colors hover:bg-accent">
+                      <span className="block text-sm font-semibold">I run or represent a company and want to hire</span>
+                      <span className="block text-xs text-muted-foreground">Tell us the work and we send you a shortlist.</span>
+                    </button>
+                    <button type="button" onClick={() => setWho("work")} className={`rounded-lg border p-4 text-left transition-colors hover:bg-accent ${who === "work" ? "border-primary" : "border-border"}`}>
+                      <span className="block text-sm font-semibold">I'm looking for work or a job</span>
+                      <span className="block text-xs text-muted-foreground">Join as talent instead. This form will not get you hired.</span>
+                    </button>
+                  </div>
+                  {who === "work" && (
+                    <div className="space-y-3 rounded-lg bg-muted/50 p-4">
+                      <p className="text-sm font-medium">Looking for work? Join as talent.</p>
+                      <p className="text-sm text-muted-foreground">
+                        Build your free talent profile and get a free entry task, sent to you on Slack the same day you join (no rush, do it at your own pace), then paid tasks.
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        <Link to="/login?next=/talent/profile"><Button>Join as talent</Button></Link>
+                        <Link to="/careers"><Button variant="outline">See open roles</Button></Link>
+                        <Link to="/side-hustles"><Button variant="ghost">Side hustles</Button></Link>
+                      </div>
+                    </div>
+                  )}
+                </div>
               ) : (
                 <form onSubmit={submit} className="space-y-4">
-                  <h2 className="text-lg font-semibold">Tell us what you need</h2>
+                  <h2 className="text-lg font-semibold">Tell us who you need to hire</h2>
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
                       <Label htmlFor="company">Business name *</Label>

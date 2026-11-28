@@ -50,7 +50,7 @@ const LatestJobs = () => {
 
         <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link to="/careers"><Button className="gap-2">Browse Careers <ArrowRight size={16} /></Button></Link>
-          <Link to="/hire"><Button variant="outline" className="gap-2"><BriefcaseBusiness size={16} /> Hire talent</Button></Link>
+          <Link to="/hire"><Button variant="outline" className="gap-2"><BriefcaseBusiness size={16} /> Companies: hire talent</Button></Link>
         </div>
         <div className="mt-4 text-center">
           <LeaderboardLink />

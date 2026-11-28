@@ -203,7 +203,7 @@ const TalentPublicProfile = () => {
                 onRequested={() => refetch()}
                 trigger={<Button>Request an introduction</Button>}
               />
-              <Link to="/hire"><Button variant="outline">Send a full brief</Button></Link>
+              <Link to="/hire"><Button variant="outline">Hiring? Send a full brief</Button></Link>
             </div>
           </section>
         </article>

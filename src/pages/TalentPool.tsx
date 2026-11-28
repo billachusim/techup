@@ -125,7 +125,7 @@ const TalentPool = () => {
               we make the introduction and handle the paperwork.
             </p>
             <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Link to="/hire"><Button size="lg">Send a hiring brief</Button></Link>
+              <Link to="/hire"><Button size="lg">Companies: send a hiring brief</Button></Link>
               <Link to="/talent/profile"><Button size="lg" variant="outline">Add my profile</Button></Link>
             </div>
             <p className="mt-4 text-sm">

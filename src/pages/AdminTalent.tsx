@@ -367,14 +367,6 @@ const AdminTalent = () => {
     load();
   };
 
-  const issueFacultyId = async (talent: TalentProfile) => {
-    if (!window.confirm(`Give ${talent.full_name} a Faculty ID by hand? Faculty IDs are for Tech Faculty students and alumni.`)) return;
-    const { data, error } = await supabase.rpc("issue_talent_faculty_id", { _talent_id: talent.id });
-    if (error) { toast({ title: "Could not issue a Faculty ID", description: error.message, variant: "destructive" }); return; }
-    toast({ title: "Faculty ID issued", description: String(data ?? "") });
-    load();
-  };
-
   const saveGroupUrl = async (roleId: string) => {
     const value = (groupDrafts[roleId] ?? "").trim();
     const { error } = await supabase.from("talent_roles").update({ whatsapp_group_url: value || null }).eq("id", roleId);
@@ -1017,9 +1009,6 @@ const AdminTalent = () => {
                         )}
                         {!t.approved_at && (
                           <Button size="sm" onClick={() => approveTalent(t)}>Approve</Button>
-                        )}
-                        {!t.faculty_id && (
-                          <Button size="sm" variant="outline" onClick={() => issueFacultyId(t)}>Issue Faculty ID (by hand)</Button>
                         )}
                         <Button size="sm" variant={t.is_vetted ? "ghost" : "default"} onClick={() => toggleVetted(t)}>
                           {t.is_vetted ? "Remove vetted" : "Mark vetted"}

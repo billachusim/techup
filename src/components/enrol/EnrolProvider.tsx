@@ -566,9 +566,10 @@ Please share the payment details so I can complete my enrollment. Thank you!`;
     })();
   }, []);
 
-  // The homepage Free Tech Bootcamp card (and /#free-bootcamp links) start the
-  // free plan: signed-in students are enrolled straight away, everyone else
-  // signs up first and enrolment continues once the account exists.
+  // The homepage Free Tech Bootcamp card starts the free plan when the person
+  // clicks it. A /#free-bootcamp link (QR cards, other pages) only scrolls to
+  // the plans: a Faculty ID and class channel come only from the person
+  // clicking Enrol themselves, never from just opening a link (Bill, 28 Nov 2026).
   useEffect(() => {
     if (!handleFreeBootcamp) return;
     const start = () => {
@@ -576,7 +577,9 @@ Please share the payment details so I can complete my enrollment. Thank you!`;
       open(FREE_PLAN_ID);
     };
     window.addEventListener(START_FREE_BOOTCAMP_EVENT, start);
-    if (window.location.hash === FREE_BOOTCAMP_HASH) start();
+    if (window.location.hash === FREE_BOOTCAMP_HASH) {
+      document.getElementById("pricing")?.scrollIntoView();
+    }
     return () => window.removeEventListener(START_FREE_BOOTCAMP_EVENT, start);
   }, [handleFreeBootcamp, open]);
 

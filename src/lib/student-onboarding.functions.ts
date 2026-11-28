@@ -34,7 +34,14 @@ export const onboardStudent = createServerFn({ method: "POST" })
       return { ok: false as const, notes: ["Your payment hasn't been confirmed yet. Your class group opens once it is."], joinUrl: SLACK_JOIN_URL };
     }
 
-    const program = findProgram(access?.plan_name ?? "Bootcamp Starter");
+    // Class channels are for enrolled students only (Bill, 28 Nov 2026). Someone
+    // with no course enrolment, such as a talent who only built a profile, must
+    // never be added to a course channel or get a class welcome.
+    if (!access) {
+      return { ok: false as const, notes: ["Class groups open once you enrol in a course."], joinUrl: SLACK_JOIN_URL };
+    }
+
+    const program = findProgram(access.plan_name);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
     let slackUserId = profile.slack_user_id ?? null;

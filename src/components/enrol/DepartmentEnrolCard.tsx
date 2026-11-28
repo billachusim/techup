@@ -102,7 +102,7 @@ export const DepartmentEnrolCard = ({ dept }: { dept: Department }) => {
           captureSource={`department:${dept.slug}`}
           captureContext={dept.title}
           variant="ghost"
-          className="mt-2 h-auto px-0 text-sm font-medium text-muted-foreground hover:bg-transparent hover:text-foreground"
+          className="mt-2 h-auto whitespace-normal px-0 text-left text-sm font-medium text-muted-foreground hover:bg-transparent hover:text-foreground"
         >
           <span className="flex items-center gap-2">
             <MessageCircle size={15} /> Questions first? Join the {dept.title}{" "}

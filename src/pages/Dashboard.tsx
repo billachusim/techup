@@ -458,7 +458,7 @@ const Dashboard = () => {
               <>
             <LocationPrompt />
 
-            <div className="grid gap-6 md:grid-cols-2 md:[&>*:only-child]:col-span-2">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:[&>*:only-child]:col-span-2">
               {enrollmentData && <BalanceDue enrollment={enrollmentData} />}
 
               {/* Next Lecture Card */}
@@ -688,7 +688,7 @@ const Dashboard = () => {
             {tab === "invite" && <ReferralCard />}
 
             {tab === "profile" && (
-              <div className="grid gap-6 md:grid-cols-2">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               {/* Profile Certificate Card */}
               <Card className="bg-gradient-to-br from-card via-background to-card border-2 border-primary/20 shadow-xl">
                 <CardContent className="p-8 space-y-6 relative overflow-hidden">
@@ -748,7 +748,7 @@ const Dashboard = () => {
             <Card>
               <CardContent className="p-6">
                 <h3 className="text-xl font-semibold mb-4">Quick Actions</h3>
-                <div className="grid sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <Button variant="outline" onClick={() => {
                     const message = `Hi! I'm ${userData?.name} (Faculty ID: ${userData?.faculty_id}). I need assistance with my account.`;
                     window.open(`https://wa.me/2348068597140?text=${encodeURIComponent(message)}`, "_blank");

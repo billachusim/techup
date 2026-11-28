@@ -21,7 +21,7 @@ const ApplySteps = ({ platform, jobUrl, jobTitle }: Props) => (
           {platform.name} handles the hiring, so you need an account there to apply. Already have one? Move to step 2.
         </p>
         <a href={platform.signupUrl} target="_blank" rel="noopener noreferrer nofollow" className="block">
-          <Button className="w-full sm:w-auto" aria-label={`Get started with ${platform.name}`}>
+          <Button className="h-auto min-h-10 w-full whitespace-normal py-2 sm:w-auto" aria-label={`Get started with ${platform.name}`}>
             <UserPlus size={14} className="mr-2" />
             Get Started with {platform.name}
           </Button>

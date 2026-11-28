@@ -39,7 +39,7 @@ function CopyBlock({ label, text }: { label: string; text: string }) {
 const AgentConnect = () => (
   <section id="ai-agents" className="scroll-mt-24 px-4 pb-16">
     <div className="container mx-auto max-w-6xl rounded-lg border border-border bg-card p-6 md:p-8">
-      <div className="grid gap-8 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-primary">
             <Bot size={22} />

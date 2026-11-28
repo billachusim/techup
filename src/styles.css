@@ -180,6 +180,11 @@
 
   html {
     scroll-behavior: smooth;
+    /* Safety net: nothing may push the page sideways on phones. Set on html only
+       (it applies to the viewport), so sticky elements keep working; "clip" where
+       supported, "hidden" as the fallback for older browsers. */
+    overflow-x: hidden;
+    overflow-x: clip;
   }
 }
 

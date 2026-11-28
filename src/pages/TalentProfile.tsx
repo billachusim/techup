@@ -394,7 +394,7 @@ const TalentProfile = () => {
           <div className="mt-6 space-y-6">
             <section id="basics" className="scroll-mt-36 space-y-4 rounded-xl border border-border bg-card p-5 sm:p-6">
               <h2 className="text-lg font-semibold">Required details</h2>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <Label htmlFor="full_name">Full name *</Label>
                   <Input id="full_name" value={form.full_name} onChange={(e) => set("full_name", e.target.value)} />
@@ -530,7 +530,7 @@ const TalentProfile = () => {
                 <Label htmlFor="bio">Short bio</Label>
                 <Textarea id="bio" rows={4} value={form.bio} onChange={(e) => set("bio", e.target.value)} />
               </div>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <Label htmlFor="linkedin_url">LinkedIn</Label>
                   <Input id="linkedin_url" value={form.linkedin_url} onChange={(e) => set("linkedin_url", e.target.value)} />

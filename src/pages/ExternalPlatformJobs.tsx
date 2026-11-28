@@ -70,7 +70,7 @@ const ExternalPlatformJobs = () => {
               {platform.about} These listings are hosted and managed by {platform.name}, not Tech Faculty.
             </p>
             <a href={platform.signupUrl} target="_blank" rel="noopener noreferrer nofollow" className="inline-block">
-              <Button size="lg"><UserPlus className="mr-2" size={18} /> Create a {platform.name} account <ExternalLink className="ml-2" size={16} /></Button>
+              <Button size="lg" className="h-auto min-h-11 max-w-full whitespace-normal py-2.5 text-center"><UserPlus className="mr-2" size={18} /> Create a {platform.name} account <ExternalLink className="ml-2" size={16} /></Button>
             </a>
           </section>
 

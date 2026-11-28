@@ -38,6 +38,7 @@ import { Route as VirtualSiwesRouteImport } from './routes/virtual-siwes'
 import { Route as Why90OfTechLearnersQuitButYouDontHaveToRouteImport } from './routes/why-90-of-tech-learners-quit-but-you-dont-have-to'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminActivityRouteImport } from './routes/admin.activity'
+import { Route as AdminBusinessesRouteImport } from './routes/admin.businesses'
 import { Route as AdminCertificatesRouteImport } from './routes/admin.certificates'
 import { Route as AdminClassVideosRouteImport } from './routes/admin.class-videos'
 import { Route as AdminEarningsRouteImport } from './routes/admin.earnings'
@@ -264,6 +265,11 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
 const AdminActivityRoute = AdminActivityRouteImport.update({
   id: '/admin/activity',
   path: '/admin/activity',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminBusinessesRoute = AdminBusinessesRouteImport.update({
+  id: '/admin/businesses',
+  path: '/admin/businesses',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminCertificatesRoute = AdminCertificatesRouteImport.update({
@@ -707,6 +713,7 @@ export interface FileRoutesByFullPath {
   '/virtual-siwes': typeof VirtualSiwesRoute
   '/why-90-of-tech-learners-quit-but-you-dont-have-to': typeof Why90OfTechLearnersQuitButYouDontHaveToRoute
   '/admin/activity': typeof AdminActivityRoute
+  '/admin/businesses': typeof AdminBusinessesRoute
   '/admin/certificates': typeof AdminCertificatesRoute
   '/admin/class-videos': typeof AdminClassVideosRoute
   '/admin/earnings': typeof AdminEarningsRoute
@@ -819,6 +826,7 @@ export interface FileRoutesByTo {
   '/virtual-siwes': typeof VirtualSiwesRoute
   '/why-90-of-tech-learners-quit-but-you-dont-have-to': typeof Why90OfTechLearnersQuitButYouDontHaveToRoute
   '/admin/activity': typeof AdminActivityRoute
+  '/admin/businesses': typeof AdminBusinessesRoute
   '/admin/certificates': typeof AdminCertificatesRoute
   '/admin/class-videos': typeof AdminClassVideosRoute
   '/admin/earnings': typeof AdminEarningsRoute
@@ -932,6 +940,7 @@ export interface FileRoutesById {
   '/virtual-siwes': typeof VirtualSiwesRoute
   '/why-90-of-tech-learners-quit-but-you-dont-have-to': typeof Why90OfTechLearnersQuitButYouDontHaveToRoute
   '/admin/activity': typeof AdminActivityRoute
+  '/admin/businesses': typeof AdminBusinessesRoute
   '/admin/certificates': typeof AdminCertificatesRoute
   '/admin/class-videos': typeof AdminClassVideosRoute
   '/admin/earnings': typeof AdminEarningsRoute
@@ -1046,6 +1055,7 @@ export interface FileRouteTypes {
     | '/virtual-siwes'
     | '/why-90-of-tech-learners-quit-but-you-dont-have-to'
     | '/admin/activity'
+    | '/admin/businesses'
     | '/admin/certificates'
     | '/admin/class-videos'
     | '/admin/earnings'
@@ -1158,6 +1168,7 @@ export interface FileRouteTypes {
     | '/virtual-siwes'
     | '/why-90-of-tech-learners-quit-but-you-dont-have-to'
     | '/admin/activity'
+    | '/admin/businesses'
     | '/admin/certificates'
     | '/admin/class-videos'
     | '/admin/earnings'
@@ -1270,6 +1281,7 @@ export interface FileRouteTypes {
     | '/virtual-siwes'
     | '/why-90-of-tech-learners-quit-but-you-dont-have-to'
     | '/admin/activity'
+    | '/admin/businesses'
     | '/admin/certificates'
     | '/admin/class-videos'
     | '/admin/earnings'
@@ -1383,6 +1395,7 @@ export interface RootRouteChildren {
   VirtualSiwesRoute: typeof VirtualSiwesRoute
   Why90OfTechLearnersQuitButYouDontHaveToRoute: typeof Why90OfTechLearnersQuitButYouDontHaveToRoute
   AdminActivityRoute: typeof AdminActivityRoute
+  AdminBusinessesRoute: typeof AdminBusinessesRoute
   AdminCertificatesRoute: typeof AdminCertificatesRoute
   AdminClassVideosRoute: typeof AdminClassVideosRoute
   AdminEarningsRoute: typeof AdminEarningsRoute
@@ -1665,6 +1678,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/activity'
       fullPath: '/admin/activity'
       preLoaderRoute: typeof AdminActivityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/businesses': {
+      id: '/admin/businesses'
+      path: '/admin/businesses'
+      fullPath: '/admin/businesses'
+      preLoaderRoute: typeof AdminBusinessesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/certificates': {
@@ -2307,6 +2327,7 @@ const rootRouteChildren: RootRouteChildren = {
   Why90OfTechLearnersQuitButYouDontHaveToRoute:
     Why90OfTechLearnersQuitButYouDontHaveToRoute,
   AdminActivityRoute: AdminActivityRoute,
+  AdminBusinessesRoute: AdminBusinessesRoute,
   AdminCertificatesRoute: AdminCertificatesRoute,
   AdminClassVideosRoute: AdminClassVideosRoute,
   AdminEarningsRoute: AdminEarningsRoute,

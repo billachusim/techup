@@ -18,6 +18,10 @@ export const Route = createFileRoute("/side-hustles/$slug")({
         ? `Work as a ${loaderData.title} from Nigeria. Start on paid trial tasks, then earn ${loaderData.pay} per task as a Contractor. Paid weekly, 50 openings. Join the Tech Faculty talent pool to start.`
         : "This side hustle is not available.",
       path: `/side-hustles/${params.slug}`,
+      ogTitle: loaderData ? `${loaderData.title}: earn ${loaderData.pay} per task` : undefined,
+      ogSubtitle: loaderData
+        ? "Work from anywhere in Nigeria. Start on paid trial tasks, then earn as a Contractor. Paid weekly, 50 openings."
+        : undefined,
       noindex: !loaderData,
     }),
   component: SideHustles,

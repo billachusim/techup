@@ -8,6 +8,7 @@ export const Route = createFileRoute("/certified/take")({
       title: "Take your Tech Faculty Certified test",
       description: "Your Tech Faculty Certified test.",
       path: "/certified/take",
+      ogSubtitle: "A 20-question online skills test. Pass and get a verifiable Tech Faculty certificate.",
       noindex: true,
     }),
   component: CertifiedTake,

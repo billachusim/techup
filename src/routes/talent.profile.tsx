@@ -9,6 +9,7 @@ export const Route = createFileRoute("/talent/profile")({
       description:
         "Manage your Tech Faculty talent profile, skills and availability.",
       path: "/talent/profile",
+      ogTitle: "Your Tech Faculty talent profile",
       noindex: true,
     }),
   component: TalentProfile,

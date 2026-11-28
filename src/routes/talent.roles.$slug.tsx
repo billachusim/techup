@@ -24,6 +24,7 @@ export const Route = createFileRoute("/talent/roles/$slug")({
         loaderData?.description ??
         "View this open role on the Tech Faculty talent marketplace.",
       path: `/talent/roles/${params.slug}`,
+      ogCategory: "Open role · Apply with your talent profile",
       type: "article",
       noindex: loaderData === null,
     }),

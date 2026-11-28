@@ -38,6 +38,14 @@ const LINKEDIN_PROFILE: Record<"talent" | "student", Item> = {
   },
 };
 
+// Bill, 28 Nov 2026: everyone saves our official WhatsApp number to stay in touch.
+const SAVE_NUMBER: Item = {
+  id: "save-number",
+  label: "Save our WhatsApp number: 0806 859 7140",
+  href: `https://wa.me/2348068597140?text=${encodeURIComponent("Hi, I have saved your number.")}`,
+  note: "Save it as Mr. Bill Achusim (Tech Faculty NG) to stay in touch and get updates on tasks, trainings and jobs.",
+};
+
 const SHARE: Item = {
   id: "status",
   label: "Share techfaculty.ng on your WhatsApp status",
@@ -98,7 +106,7 @@ const SocialTasks = ({ audience, showReview = true }: { audience: "talent" | "st
           note: `Join with ${slack?.email ?? "your profile email"} so we add you automatically. Tasks come there and you submit your work there.`,
         }
       : null;
-  const items = [...(slackItem ? [slackItem] : []), ...FOLLOW, LINKEDIN_PROFILE[audience], SHARE, ...(review ? [review] : [])];
+  const items = [...(slackItem ? [slackItem] : []), SAVE_NUMBER, ...FOLLOW, LINKEDIN_PROFILE[audience], SHARE, ...(review ? [review] : [])];
   const [done, setDone] = useState<Record<string, boolean>>({});
   useEffect(() => {
     setDone(Object.fromEntries(items.map((i) => [i.id, i.id === "slack" ? !!slack?.joined : read(key(audience, i.id))])));

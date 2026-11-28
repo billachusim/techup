@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Check, ExternalLink, Megaphone } from "lucide-react";
+import { BadgeCheck, Check, ExternalLink, Megaphone, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { supabase } from "@/integrations/supabase/client";
 import { reviewLinkFor } from "@/lib/review-location";
@@ -83,37 +83,57 @@ const SocialTasks = ({ audience, showReview = true }: { audience: "talent" | "st
         });
     })();
   }, [audience, showReview]);
-  // Talent: joining Slack with the profile email is part of good standing (Bill, 28 Nov 2026).
-  // It ticks from real data once the sync finds them in Slack, not just from a click.
+  // Joining Slack is part of good standing for talent and students (Bill, 28 Nov 2026).
+  // It ticks from real data: the talent sync, or a Slack account linked to the profile.
   const [slack, setSlack] = useState<{ email: string | null; joined: boolean } | null>(null);
+  // Ticks are kept on the account (auth user metadata) as well as this browser, so a box
+  // ticked on the phone stays ticked on the laptop (Bill saw his reset across devices).
+  const [saved, setSaved] = useState<string[]>([]);
   useEffect(() => {
-    if (audience !== "talent") return;
     (async () => {
       const { data: auth } = await supabase.auth.getUser();
       if (!auth.user) return;
-      const { data } = await supabase
-        .from("talent_profiles")
-        .select("email, slack_general_joined_at")
-        .eq("user_id", auth.user.id)
-        .maybeSingle();
-      setSlack({ email: data?.email ?? null, joined: !!data?.slack_general_joined_at });
+      const meta = (auth.user.user_metadata?.tf_social as string[] | undefined) ?? [];
+      setSaved(meta);
+      const [{ data: t }, { data: p }] = await Promise.all([
+        supabase
+          .from("talent_profiles")
+          .select("email, slack_general_joined_at, slack_user_id")
+          .eq("user_id", auth.user.id)
+          .maybeSingle(),
+        supabase.from("profiles").select("slack_user_id").eq("id", auth.user.id).maybeSingle(),
+      ]);
+      setSlack({
+        email: t?.email ?? auth.user.email ?? null,
+        joined: !!(t?.slack_general_joined_at || t?.slack_user_id || p?.slack_user_id),
+      });
     })();
-  }, [audience]);
-  const slackItem: Item | null =
-    audience === "talent"
-      ? {
-          id: "slack",
-          label: "Join our Slack",
-          href: SLACK_JOIN_URL,
-          note: `Join with ${slack?.email ?? "your profile email"} so we add you automatically. Tasks come there and you submit your work there.`,
-        }
-      : null;
-  const items = [...(slackItem ? [slackItem] : []), SAVE_NUMBER, ...FOLLOW, LINKEDIN_PROFILE[audience], SHARE, ...(review ? [review] : [])];
+  }, []);
+  const slackItem: Item = {
+    id: "slack",
+    label: "Join our Slack",
+    href: SLACK_JOIN_URL,
+    note:
+      audience === "talent"
+        ? `Join with ${slack?.email ?? "your profile email"} so we add you automatically. Tasks come there and you submit your work there.`
+        : `Join with ${slack?.email ?? "your account email"} so we add you to your class channel automatically.`,
+  };
+  const items = [slackItem, SAVE_NUMBER, ...FOLLOW, LINKEDIN_PROFILE[audience], SHARE, ...(review ? [review] : [])];
   const [done, setDone] = useState<Record<string, boolean>>({});
   useEffect(() => {
-    setDone(Object.fromEntries(items.map((i) => [i.id, i.id === "slack" ? !!slack?.joined : read(key(audience, i.id))])));
+    const next = Object.fromEntries(
+      items.map((i) => [i.id, i.id === "slack" ? !!slack?.joined : read(key(audience, i.id)) || saved.includes(i.id)]),
+    );
+    setDone(next);
+    // Copy ticks made in this browser up to the account, so other devices see them too.
+    const local = items.filter((i) => i.id !== "slack" && read(key(audience, i.id)) && !saved.includes(i.id)).map((i) => i.id);
+    if (local.length) {
+      const merged = [...saved, ...local];
+      setSaved(merged);
+      void supabase.auth.updateUser({ data: { tf_social: merged } });
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [audience, review?.id, slack?.joined]);
+  }, [audience, review?.id, slack?.joined, saved.join(",")]);
 
   const mark = (id: string) => {
     if (id === "slack") return;
@@ -123,8 +143,52 @@ const SocialTasks = ({ audience, showReview = true }: { audience: "talent" | "st
       /* storage blocked */
     }
     setDone((d) => ({ ...d, [id]: true }));
+    if (!saved.includes(id)) {
+      const merged = [...saved, id];
+      setSaved(merged);
+      void supabase.auth.updateUser({ data: { tf_social: merged } });
+    }
   };
+  const [cardClosed, setCardClosed] = useState(() => read(key(audience, "good-standing-card-closed")));
   const count = items.filter((i) => done[i.id]).length;
+
+  const allDone = slack !== null && count === items.length;
+  if (allDone) {
+    if (cardClosed) return null;
+    return (
+      <div className="flex items-center gap-3 rounded-xl border border-primary/40 bg-primary/5 p-3 sm:p-4">
+        <BadgeCheck size={22} className="shrink-0 text-primary" />
+        <p className="min-w-0 flex-1 text-sm">
+          <span className="font-semibold">Thank you, you're in good standing with Tech Faculty.</span>{" "}
+          <span className="text-muted-foreground">
+            {audience === "talent" ? (
+              <>
+                Keep it up: join this week's challenge and win up to ₦5,000.{" "}
+                <a href="/talent/leaderboard" className="font-medium text-link hover:underline">See the challenges</a>
+              </>
+            ) : (
+              <>Watch our WhatsApp and Slack for new trainings and job openings, shared there first.</>
+            )}
+          </span>
+        </p>
+        <button
+          type="button"
+          aria-label="Close"
+          onClick={() => {
+            try {
+              localStorage.setItem(key(audience, "good-standing-card-closed"), "1");
+            } catch {
+              /* storage blocked */
+            }
+            setCardClosed(true);
+          }}
+          className="shrink-0 rounded-md p-1 text-muted-foreground hover:bg-accent"
+        >
+          <X size={16} />
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div className="rounded-xl border border-border bg-card p-4 sm:p-5">
@@ -132,7 +196,7 @@ const SocialTasks = ({ audience, showReview = true }: { audience: "talent" | "st
         <div>
           <p className="flex items-center gap-2 font-semibold">
             <Megaphone size={18} className="text-primary" />
-            {audience === "student" ? "Student checklist: follow and support Tech Faculty" : "Talent checklist: join Slack, follow and support Tech Faculty"}
+            {audience === "student" ? "Student checklist: join Slack, follow and support Tech Faculty" : "Talent checklist: join Slack, follow and support Tech Faculty"}
           </p>
           <p className="mt-0.5 text-xs text-muted-foreground">
             {audience === "student"

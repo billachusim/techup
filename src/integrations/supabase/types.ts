@@ -408,6 +408,108 @@ export type Database = {
         }
         Relationships: []
       }
+      businesses: {
+        Row: {
+          brief_id: string | null
+          city: string | null
+          claim_token: string
+          claimed_at: string | null
+          contact_name: string | null
+          country: string
+          created_at: string
+          email: string | null
+          id: string
+          name: string
+          needs: string[]
+          notes: string | null
+          phone: string
+          phone_key: string
+          problems: string | null
+          referred_by: string | null
+          referred_by_text: string | null
+          sector: string | null
+          sells: string | null
+          source: string
+          stage: string
+          state: string | null
+          updated_at: string
+          user_id: string | null
+          verified_at: string | null
+          website: string | null
+        }
+        Insert: {
+          brief_id?: string | null
+          city?: string | null
+          claim_token?: string
+          claimed_at?: string | null
+          contact_name?: string | null
+          country?: string
+          created_at?: string
+          email?: string | null
+          id?: string
+          name: string
+          needs?: string[]
+          notes?: string | null
+          phone: string
+          phone_key: string
+          problems?: string | null
+          referred_by?: string | null
+          referred_by_text?: string | null
+          sector?: string | null
+          sells?: string | null
+          source?: string
+          stage?: string
+          state?: string | null
+          updated_at?: string
+          user_id?: string | null
+          verified_at?: string | null
+          website?: string | null
+        }
+        Update: {
+          brief_id?: string | null
+          city?: string | null
+          claim_token?: string
+          claimed_at?: string | null
+          contact_name?: string | null
+          country?: string
+          created_at?: string
+          email?: string | null
+          id?: string
+          name?: string
+          needs?: string[]
+          notes?: string | null
+          phone?: string
+          phone_key?: string
+          problems?: string | null
+          referred_by?: string | null
+          referred_by_text?: string | null
+          sector?: string | null
+          sells?: string | null
+          source?: string
+          stage?: string
+          state?: string | null
+          updated_at?: string
+          user_id?: string | null
+          verified_at?: string | null
+          website?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "businesses_brief_id_fkey"
+            columns: ["brief_id"]
+            isOneToOne: false
+            referencedRelation: "business_briefs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "businesses_referred_by_fkey"
+            columns: ["referred_by"]
+            isOneToOne: false
+            referencedRelation: "talent_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       certificates: {
         Row: {
           auto_issued: boolean
@@ -3310,6 +3412,7 @@ export type Database = {
         Args: { _slug: string; _visitor_id: string }
         Returns: boolean
       }
+      business_phone_key: { Args: { p: string }; Returns: string }
       check_referral_code: {
         Args: { _code: string; _user_id: string }
         Returns: Json
@@ -3383,6 +3486,7 @@ export type Database = {
         Returns: string
       }
       get_department_code: { Args: { dept: string }; Returns: string }
+      get_my_business_signups: { Args: never; Returns: Json }
       get_my_referral: { Args: never; Returns: Json }
       get_my_talent_invites: { Args: never; Returns: Json }
       get_project_group_url: { Args: { _role_id: string }; Returns: string }

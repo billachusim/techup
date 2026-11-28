@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { sameKey } from "@/lib/hr-api-rules";
 
+const CLASS_REMINDER_EMAILS_OFF = true;
+
 // Called by the class-reminders pg_cron job every morning with the
 // "class-reminders" secret from cron_secrets. Anyone else is refused.
 // Each run is logged to scheduled_job_runs, and a run that emails anyone
@@ -19,6 +21,13 @@ export const Route = createFileRoute("/api/class-reminders")({
           .maybeSingle();
         if (!given || !data?.secret || !sameKey(given, data.secret)) {
           return Response.json({ error: "Not allowed" }, { status: 401 });
+        }
+        // Class-day reminder emails are switched off (Bill, 28 Nov 2026): they
+        // use up email limits, and students are already reached on Slack
+        // (online) and on WhatsApp by Miss Claire (physical). The cron job can
+        // keep calling; nothing is sent.
+        if (CLASS_REMINDER_EMAILS_OFF) {
+          return Response.json({ disabled: true, sent: 0 });
         }
         const { runClassReminders } =
           await import("@/lib/class-reminders.server");

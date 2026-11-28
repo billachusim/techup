@@ -7,7 +7,6 @@ import Footer from "@/components/Footer";
 import PlatformPartners from "@/components/jobs/PlatformPartners";
 import RoleCard from "@/components/talent/RoleCard";
 import TalentNav from "@/components/talent/TalentNav";
-import HiringRequestForm from "@/components/talent/HiringRequestForm";
 import { Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -92,7 +91,6 @@ const Careers = () => {
             </p>
             <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link to={joinHref}><Button size="lg">{isLoggedIn ? "Enter talent portal" : "Join as talent"}</Button></Link>
-              <Link to="/hire"><Button size="lg" variant="outline">Hire talent</Button></Link>
               <Link to="/talent/pool"><Button size="lg" variant="ghost">Browse the talent directory</Button></Link>
             </div>
             {isLoggedIn && (
@@ -186,23 +184,10 @@ const Careers = () => {
           </div>
         </section>
 
-        <section id="hire" className="border-t border-border bg-card/40 px-4 py-16" aria-labelledby="hire-heading">
-          <div className="container mx-auto grid max-w-5xl gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-            <div className="space-y-4">
-              <h2 id="hire-heading" className="text-2xl font-bold md:text-3xl">Hiring instead? Request talent</h2>
-              <p className="text-sm leading-relaxed text-muted-foreground">
-                Tell us what your business needs and we introduce you to matched talent from our pipeline. A Tech Faculty
-                project manager oversees the work, so you get delivery, not just a contact.
-              </p>
-              <p className="text-sm text-muted-foreground">
-                You get an email confirmation immediately, and a shortlist within two working days.
-              </p>
-              <p className="text-sm">
-                <Link to="/talent/pool" className="font-medium text-link hover:underline">Browse the talent directory →</Link>
-              </p>
-            </div>
-            <HiringRequestForm />
-          </div>
+        <section className="border-t border-border px-4 py-6">
+          <p className="text-center text-sm text-muted-foreground">
+            Are you a company hiring? <Link to="/hire" className="font-medium text-link hover:underline">Hire talent for your business</Link>. Job-seekers: you are in the right place, just join as talent above.
+          </p>
         </section>
 
         <section className="border-t border-border px-4 py-16">

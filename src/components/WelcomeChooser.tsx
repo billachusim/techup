@@ -24,8 +24,8 @@ const CHOICES = [
   {
     to: "/hire" as const,
     icon: Users,
-    title: "I want to hire talent",
-    text: "Tell us what you need and we'll match you with people who can do it.",
+    title: "I'm a company hiring",
+    text: "For businesses only: tell us the work and we'll match you with people who can do it.",
   },
 ];
 

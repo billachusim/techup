@@ -20,6 +20,7 @@ type Row = {
   city: string | null;
   needs: string[];
   problems: string | null;
+  offers: string | null;
   stage: string;
   source: string;
   referred_by: string | null;
@@ -102,7 +103,7 @@ export default function AdminBusinesses() {
 
   const shown = useMemo(() => {
     const q = filter.trim().toLowerCase();
-    return (rows ?? []).filter((r) => !q || [r.name, r.city, r.phone, r.stage, r.source, r.talent_profiles?.full_name].some((v) => v?.toLowerCase().includes(q)));
+    return (rows ?? []).filter((r) => !q || [r.name, r.city, r.phone, r.stage, r.source, r.offers, r.talent_profiles?.full_name].some((v) => v?.toLowerCase().includes(q)));
   }, [rows, filter]);
 
   const counts = useMemo(() => {
@@ -157,7 +158,7 @@ export default function AdminBusinesses() {
                 </select>
                 {!r.verified_at ? (
                   <Button size="sm" variant="outline" onClick={() => update(r.id, { verified_at: new Date().toISOString(), stage: r.stage === "signed_up" ? "verified" : r.stage })}>
-                    Verified on WhatsApp
+                    Verified on WhatsApp (HR)
                   </Button>
                 ) : (
                   <Badge>Verified</Badge>
@@ -167,6 +168,7 @@ export default function AdminBusinesses() {
             </div>
             {r.needs.length > 0 && <p className="mt-2 text-xs"><span className="font-medium">Needs:</span> {r.needs.map(needLabel).join(", ")}</p>}
             {r.problems && <p className="mt-1 text-xs text-muted-foreground">{r.problems}</p>}
+            {r.offers && <p className="mt-1 text-xs"><span className="font-medium">Offers:</span> {r.offers}</p>}
             <p className="mt-1 text-xs text-muted-foreground">
               <span className="font-medium text-foreground">Matched:</span> {matchServices(r.sector, r.needs, 4).map((m) => m.name).join(", ")}
             </p>

@@ -24,7 +24,7 @@ const Business = () => {
   const [params] = useSearchParams();
   const by = params.get("by") ?? "";
   const claim = params.get("claim") ?? "";
-  const [form, setForm] = useState({ name: "", phone: "", contactName: "", city: "", problems: "", who: "" });
+  const [form, setForm] = useState({ name: "", phone: "", contactName: "", city: "", problems: "", offers: "", who: "" });
   const [sector, setSector] = useState<string>("");
   const [needs, setNeeds] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
@@ -62,6 +62,7 @@ const Business = () => {
           city: form.city || undefined,
           needs,
           problems: form.problems || undefined,
+          offers: form.offers || undefined,
           by: by || form.who || undefined,
           claim: claim || undefined,
         },
@@ -76,10 +77,7 @@ const Business = () => {
     }
   };
 
-  const orderMessage = (svc?: MatchedService) =>
-    svc
-      ? `Hi, I just registered ${form.name} on Tech Faculty. I'd like ${svc.name} (${naira(svc.price)} ${svc.unit}).`
-      : `Hi, I just registered ${form.name} on Tech Faculty. I'd like to talk about what you can do for my business.`;
+  const orderMessage = () => `Hi, I just registered ${form.name} on Tech Faculty. I'd like to talk about what you can do for my business.`;
 
   return (
     <div className="min-h-screen bg-background">
@@ -122,7 +120,7 @@ const Business = () => {
                   <CheckCircle2 className="text-primary" size={36} />
                   <h2 className="text-xl font-semibold">{form.name} is registered</h2>
                   <p className="text-sm text-muted-foreground">
-                    Here is what we can do for you right away. We will also send your free online check on WhatsApp.
+                    Here is what we can do for you right away. Tap Order to pay online, or talk to us on WhatsApp. We will also send your free online check on WhatsApp.
                   </p>
                   <ul className="space-y-2">
                     {result.matched.map((svc) => (
@@ -133,9 +131,9 @@ const Business = () => {
                             from {naira(svc.price)} {svc.unit}
                           </span>
                         </Link>
-                        <a href={talentWhatsAppUrl(orderMessage(svc))} target="_blank" rel="noopener noreferrer">
+                        <Link to={`/services/${svc.slug}`}>
                           <Button size="sm" variant="outline">Order</Button>
-                        </a>
+                        </Link>
                       </li>
                     ))}
                   </ul>
@@ -212,6 +210,11 @@ const Business = () => {
                   <div>
                     <Label htmlFor="b-problems">Biggest problem in your business right now</Label>
                     <Textarea id="b-problems" rows={3} value={form.problems} onChange={(e) => set("problems", e.target.value)} maxLength={1500} />
+                  </div>
+
+                  <div>
+                    <Label htmlFor="b-offers">What do you sell or offer? (we send customers your way)</Label>
+                    <Input id="b-offers" value={form.offers} onChange={(e) => set("offers", e.target.value)} maxLength={500} placeholder="Braids and lashes, catering, phone repairs…" />
                   </div>
 
                   {!by && !claim && (

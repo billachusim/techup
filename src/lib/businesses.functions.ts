@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { matchServices, phoneKey } from "@/lib/business-match";
+import { businessIdFor, matchServices, phoneKey } from "@/lib/business-match";
 
 // Business sign-up (techfaculty.ng/business), the third account type (Bill, 28 Nov 2026).
 // No sign-in needed: one short form. Rows are de-duplicated by phone number, so the same
@@ -52,7 +52,7 @@ export const registerBusiness = createServerFn({ method: "POST" })
           .update({ ...fields, phone_key: key, needs, claimed_at: new Date().toISOString(), updated_at: new Date().toISOString() })
           .eq("id", row.id);
         if (error && error.code !== "23505") return { ok: false as const, error: "Could not save that. Please try again." };
-        return { ok: true as const, existed: true, matched: matchServices(data.sector, needs) };
+        return { ok: true as const, existed: true, businessId: businessIdFor(row.id), matched: matchServices(data.sector, needs) };
       }
     }
 
@@ -82,22 +82,27 @@ export const registerBusiness = createServerFn({ method: "POST" })
           updated_at: new Date().toISOString(),
         })
         .eq("id", existing.id);
-      return { ok: true as const, existed: true, matched: matchServices(data.sector ?? existing.sector, needs) };
+      return { ok: true as const, existed: true, businessId: businessIdFor(existing.id), matched: matchServices(data.sector ?? existing.sector, needs) };
     }
 
-    const { error } = await db.from("businesses").insert({
+    const { data: inserted, error } = await db.from("businesses").insert({
       ...fields,
       phone_key: key,
       needs: data.needs,
       source: referredBy ? "tasker" : "signup",
       referred_by: referredBy,
       referred_by_text: referredText,
-    });
+    }).select("id").maybeSingle();
     if (error && error.code !== "23505") {
       console.error("business sign-up failed", error.message);
       return { ok: false as const, error: "Could not save that. Please try again." };
     }
-    return { ok: true as const, existed: false, matched: matchServices(data.sector, data.needs) };
+    let newId: string | null = inserted?.id ?? null;
+    if (!newId) {
+      const { data: again } = await db.from("businesses").select("id").eq("phone_key", key).maybeSingle();
+      newId = again?.id ?? null;
+    }
+    return { ok: true as const, existed: false, businessId: newId ? businessIdFor(newId) : null, matched: matchServices(data.sector, data.needs) };
   });
 
 /** Prefill for a claim link: only what we already know publicly (name, sector, city). */

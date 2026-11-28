@@ -58,6 +58,9 @@ export function matchServices(sector: string | null | undefined, needs: string[]
   return out;
 }
 
+/** Business ID (Bill, 29 Nov 2026): BZ + the first 8 characters of the business record id. */
+export const businessIdFor = (id: string) => "BZ" + id.replace(/-/g, "").slice(0, 8).toUpperCase();
+
 /** Same rule as the database's business_phone_key(): digits only, Nigerian numbers as 234... */
 export function phoneKey(phone: string): string {
   const d = phone.replace(/\D/g, "");

@@ -12,7 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Switch } from "@/components/ui/switch";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-import { applyWhatsAppMessage, talentWhatsAppUrl, displayRoleTitle,
+import { applyWhatsAppMessage, talentIdFor, talentWhatsAppUrl, displayRoleTitle,
   APPLICATION_STATUS_LABEL,
   ENGAGEMENT_STATUS_LABEL,
   MATCH_STATUS_LABEL,
@@ -178,6 +178,7 @@ const TalentDashboard = () => {
     name: profile?.full_name,
     role: (profile as { task_family?: string | null } | null)?.task_family ?? profile?.headline ?? null,
     email: profile?.email ?? null,
+    talentId: profile ? talentIdFor(profile.id) : null,
   });
 
   if (loading) {
@@ -212,8 +213,14 @@ const TalentDashboard = () => {
                   Climb the Talent leaderboard and unlock milestone rewards
                 </Link>
               </p>
-              {profile?.faculty_id && (
+              {profile && (
                 <p className="mt-2 text-sm">
+                  Talent ID: <span className="font-mono font-medium">{talentIdFor(profile.id)}</span>
+                  <span className="text-muted-foreground"> · put it in your Slack message when you submit work</span>
+                </p>
+              )}
+              {profile?.faculty_id && (
+                <p className="mt-1 text-sm">
                   Faculty ID: <span className="font-mono font-medium">{profile.faculty_id}</span>
                 </p>
               )}

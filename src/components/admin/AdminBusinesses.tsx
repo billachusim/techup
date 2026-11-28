@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "@/hooks/use-toast";
-import { BUSINESS_NEEDS, BUSINESS_SECTORS, matchServices, phoneKey } from "@/lib/business-match";
+import { BUSINESS_NEEDS, BUSINESS_SECTORS, businessIdFor, matchServices, phoneKey } from "@/lib/business-match";
 
 // businesses is new and not in the generated types yet.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -103,7 +103,7 @@ export default function AdminBusinesses() {
 
   const shown = useMemo(() => {
     const q = filter.trim().toLowerCase();
-    return (rows ?? []).filter((r) => !q || [r.name, r.city, r.phone, r.stage, r.source, r.offers, r.talent_profiles?.full_name].some((v) => v?.toLowerCase().includes(q)));
+    return (rows ?? []).filter((r) => !q || [r.name, r.city, r.phone, r.stage, r.source, r.offers, r.talent_profiles?.full_name, businessIdFor(r.id)].some((v) => v?.toLowerCase().includes(q)));
   }, [rows, filter]);
 
   const counts = useMemo(() => {
@@ -142,7 +142,7 @@ export default function AdminBusinesses() {
           <div key={r.id} className="rounded-lg border border-border bg-card p-4 text-sm">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="font-semibold">{r.name}</p>
+                <p className="font-semibold">{r.name} <span className="font-mono text-xs font-normal text-muted-foreground">{businessIdFor(r.id)}</span></p>
                 <p className="text-xs text-muted-foreground">
                   {[r.contact_name, r.phone, r.city, sectorLabel(r.sector)].filter(Boolean).join(" · ")}
                 </p>

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import JoinSlackCard from "@/components/talent/JoinSlackCard";
+import { talentIdFor } from "@/lib/talent";
 import { Link } from "@/lib/router-compat";
 import { CalendarClock, CheckCircle2, Clock3, Loader2, Wallet } from "lucide-react";
 import Header from "@/components/Header";
@@ -28,6 +29,7 @@ const KIND: Record<string, string> = { task: "Task", bonus: "Bonus", commission:
 const TalentEarnings = () => {
   const [rows, setRows] = useState<Payout[] | null>(null);
   const [signedIn, setSignedIn] = useState(true);
+  const [talentId, setTalentId] = useState<string | null>(null);
 
   useEffect(() => {
     (async () => {
@@ -44,6 +46,7 @@ const TalentEarnings = () => {
         setRows([]);
         return;
       }
+      setTalentId(talentIdFor(me.id));
       const { data } = await supabase
         .from("talent_payouts")
         .select("id, payout_date, task, kind, status, amount, currency")
@@ -117,6 +120,11 @@ const TalentEarnings = () => {
                 <p className={`mt-1 text-sm text-muted-foreground ${signedIn ? "" : "hidden"}`}>
                   Total earned to date <strong className="text-foreground">{naira(s.total)}</strong>
                 </p>
+                {talentId && (
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Talent ID <span className="font-mono font-medium text-foreground">{talentId}</span>: quote it when you ask about a payment.
+                  </p>
+                )}
               </div>
               <Link to="/talent/leaderboard" className="text-sm font-medium text-link hover:underline">
                 See the Talent leaderboard

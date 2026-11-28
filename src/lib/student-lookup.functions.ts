@@ -271,7 +271,7 @@ export const listStudentDirectory = createServerFn({ method: "POST" })
     await assertAdmin(context.supabase, context.userId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const [regs, profiles, enrols, certs] = await Promise.all([
-      supabaseAdmin.from("faculty_ids").select("faculty_id, name, email, phone, department, created_at").neq("status", "withdrawn").order("created_at", { ascending: false }).limit(3000),
+      supabaseAdmin.from("faculty_ids").select("faculty_id, name, email, phone, department, created_at").or("status.in.(active,pending),hear_about_us.neq.talent_marketplace").order("created_at", { ascending: false }).limit(3000),
       supabaseAdmin.from("profiles").select("id, faculty_id, name, email, phone, department, location, learning_mode, created_at").not("faculty_id", "is", null).limit(3000),
       supabaseAdmin.from("enrollments").select("faculty_id, status, plan_name, learning_mode, created_at").order("created_at", { ascending: false }).limit(5000),
       supabaseAdmin.from("certificates").select("faculty_id").limit(5000),

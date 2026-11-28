@@ -45,6 +45,7 @@ const ServiceBriefForm = ({ slug, serviceName, priceFrom, unit }: Props) => {
     task: serviceName ?? "",
     quantity: "1",
     description: "",
+    promo: "",
   });
   const set = (k: keyof typeof form, v: string) =>
     setForm((f) => ({ ...f, [k]: v }));
@@ -57,6 +58,8 @@ const ServiceBriefForm = ({ slug, serviceName, priceFrom, unit }: Props) => {
     // Coming from /business "Pay now": the business details are already known, so prefill them.
     const q = new URLSearchParams(window.location.search);
     const pre = { company: q.get("company"), contact_name: q.get("contact"), phone: q.get("phone"), city: q.get("city") };
+    const code = q.get("code");
+    if (code) setForm((f) => ({ ...f, promo: code.toUpperCase().slice(0, 20) }));
     if (pre.company || pre.phone)
       setForm((f) => ({
         ...f,
@@ -72,7 +75,8 @@ const ServiceBriefForm = ({ slug, serviceName, priceFrom, unit }: Props) => {
     Math.max(1, Math.floor(Number(form.quantity) || 1)),
   );
   const total = priceFrom ? priceFrom * qty : 0;
-  const waMessage = `Hello Tech Faculty, I want to order ${form.task || serviceName || "a pay-per-task service"}${form.company ? ` for ${form.company}` : ""}.`;
+  const first20 = form.promo.trim().toUpperCase() === "FIRST20";
+  const waMessage = `Hello Tech Faculty, I want to order ${form.task || serviceName || "a pay-per-task service"}${form.company ? ` for ${form.company}` : ""}.${first20 ? " I'd like to use code FIRST20 for 20% off my first order." : ""}`;
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -107,7 +111,7 @@ const ServiceBriefForm = ({ slug, serviceName, priceFrom, unit }: Props) => {
         : `Custom request: ${form.task.trim()}`;
       const details = payNow
         ? [
-            `Pay-now order: ${qty} × ${serviceName} (${unit}) = ${naira(total)}`,
+            `Pay-now order: ${qty} × ${serviceName} (${unit}) = ${naira(total)}${first20 ? " (code FIRST20: 20% off if this is the first order)" : ""}`,
             form.description.trim(),
           ]
         : [
@@ -144,7 +148,7 @@ const ServiceBriefForm = ({ slug, serviceName, priceFrom, unit }: Props) => {
       if (payNow) {
         const { data } = await supabase.functions.invoke(
           "create-service-checkout",
-          { body: { briefId, token: notifyToken, slug, quantity: qty } },
+          { body: { briefId, token: notifyToken, slug, quantity: qty, promo: form.promo.trim() || undefined } },
         );
         payUrl = data?.ok && data.payUrl ? String(data.payUrl) : null;
       }
@@ -321,14 +325,31 @@ const ServiceBriefForm = ({ slug, serviceName, priceFrom, unit }: Props) => {
       </div>
       {payNow ? (
         <>
+          <div>
+            <Label htmlFor="sb-promo">Promo code (optional)</Label>
+            <Input
+              id="sb-promo"
+              value={form.promo}
+              onChange={(e) => set("promo", e.target.value.toUpperCase().slice(0, 20))}
+              placeholder="FIRST20"
+            />
+          </div>
           <p className="text-sm text-muted-foreground">
             {qty} × {naira(priceFrom!)} {unit} ={" "}
-            <strong className="text-foreground">{naira(total)}</strong>. Pay by
-            card, bank transfer or USSD.
+            {first20 ? (
+              <>
+                <s>{naira(total)}</s>{" "}
+                <strong className="text-foreground">{naira(Math.round(total * 0.8))}</strong> with FIRST20 (20% off your
+                first order; the checkout confirms it).
+              </>
+            ) : (
+              <strong className="text-foreground">{naira(total)}</strong>
+            )}
+            . Pay by card, bank transfer or USSD.
           </p>
           <Button type="submit" className="w-full" disabled={submitting}>
             <CreditCard className="mr-2" size={18} />
-            {submitting ? "Preparing payment…" : `Pay now ${naira(total)}`}
+            {submitting ? "Preparing payment…" : `Pay now ${naira(first20 ? Math.round(total * 0.8) : total)}`}
           </Button>
         </>
       ) : (

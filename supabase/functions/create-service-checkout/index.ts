@@ -23,11 +23,12 @@ serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
   if (req.method !== "POST") return reply({ error: "Method not allowed" }, 405);
   try {
-    const { briefId, token, slug, quantity } = (await req.json().catch(() => ({}))) as {
+    const { briefId, token, slug, quantity, promo } = (await req.json().catch(() => ({}))) as {
       briefId?: string;
       token?: string;
       slug?: string;
       quantity?: number;
+      promo?: string;
     };
     const isUuid = (v: unknown): v is string =>
       typeof v === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
@@ -55,9 +56,28 @@ serve(async (req) => {
     const secretKey = Deno.env.get("FLUTTERWAVE_SECRET_KEY");
     if (!secretKey) return reply({ error: "Payments are not configured" }, 500);
     const siteUrl = Deno.env.get("SITE_URL") ?? "https://techfaculty.ng";
-    const amount = service.price * qty;
+    let amount = service.price * qty;
     const txRef = `brief-${brief.id.slice(0, 8)}-${Date.now()}`;
-    const what = `${qty} × ${service.name} (${service.unit})`;
+    let what = `${qty} × ${service.name} (${service.unit})`;
+
+    // FIRST20 (28 Nov 2026): 20% off a business's first order, once per business. "First" means
+    // no paid order yet from the same phone number (any format) and no paid business record.
+    if (String(promo ?? "").trim().toUpperCase() === "FIRST20") {
+      const key = (p: string | null | undefined) => {
+        const d = String(p ?? "").replace(/\D/g, "");
+        if (/^0[789][01]\d{8}$/.test(d)) return "234" + d.slice(1);
+        if (/^[789][01]\d{8}$/.test(d)) return "234" + d;
+        return d;
+      };
+      const k = key(brief.phone);
+      const { data: paid } = await admin.from("business_briefs").select("phone").not("paid_at", "is", null).neq("id", brief.id).limit(5000);
+      const { data: biz } = await admin.from("businesses").select("stage").eq("phone_key", k).maybeSingle();
+      const usedBefore = (paid ?? []).some((b: { phone: string | null }) => key(b.phone) === k) || ["paid", "repeat"].includes(biz?.stage ?? "");
+      if (k.length >= 10 && !usedBefore) {
+        amount = Math.round(amount * 0.8);
+        what = `${what}, FIRST20 (20% off first order)`;
+      }
+    }
 
     const res = await fetch("https://api.flutterwave.com/v3/payments", {
       method: "POST",

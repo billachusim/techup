@@ -422,6 +422,7 @@ export type Database = {
           name: string
           needs: string[]
           notes: string | null
+          offers: string | null
           phone: string
           phone_key: string
           problems: string | null
@@ -450,6 +451,7 @@ export type Database = {
           name: string
           needs?: string[]
           notes?: string | null
+          offers?: string | null
           phone: string
           phone_key: string
           problems?: string | null
@@ -478,6 +480,7 @@ export type Database = {
           name?: string
           needs?: string[]
           notes?: string | null
+          offers?: string | null
           phone?: string
           phone_key?: string
           problems?: string | null

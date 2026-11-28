@@ -546,10 +546,6 @@ const Dashboard = () => {
 
 
 
-                <SocialTasks
-                  audience="student"
-                  showReview={coursesData.some((c) => (c.course_progress?.[0]?.classes_completed || 0) >= 2)}
-                />
               </>
             )}
 

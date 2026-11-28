@@ -1,6 +1,6 @@
 import { BUSINESS_NEEDS, BUSINESS_SECTORS, matchServices } from "@/lib/business-match";
 
-// Leads Master "Businesses" tab <-> website (Bill, 28 Nov 2026). HR and the WhatsApp sweep
+// Finance Master "Businesses" tab <-> website (Bill, 28 Nov 2026). HR and the WhatsApp sweep
 // confirm each business on WhatsApp and type "yes" in the sheet's Verified column (never
 // Bill); the CAO pays taskers from verified sign-ups. The sheet can also change Stage and Notes.
 

@@ -54,6 +54,17 @@ const ServiceBriefForm = ({ slug, serviceName, priceFrom, unit }: Props) => {
     if (typeof window === "undefined") return;
     const back = paymentReturnState(window.location.search);
     if (back) setDone(back);
+    // Coming from /business "Pay now": the business details are already known, so prefill them.
+    const q = new URLSearchParams(window.location.search);
+    const pre = { company: q.get("company"), contact_name: q.get("contact"), phone: q.get("phone"), city: q.get("city") };
+    if (pre.company || pre.phone)
+      setForm((f) => ({
+        ...f,
+        company: pre.company ?? f.company,
+        contact_name: pre.contact_name ?? f.contact_name,
+        phone: pre.phone ?? f.phone,
+        city: pre.city ?? f.city,
+      }));
   }, []);
 
   const qty = Math.min(

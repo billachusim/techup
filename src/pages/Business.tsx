@@ -77,7 +77,17 @@ const Business = () => {
     }
   };
 
-  const orderMessage = () => `Hi, I just registered ${form.name} on Tech Faculty. I'd like to talk about what you can do for my business.`;
+  const orderMessage = (svc?: MatchedService) =>
+    svc
+      ? `Hi, I just registered ${form.name} on Tech Faculty. I'd like ${svc.name} (from ${naira(svc.price)} ${svc.unit}).`
+      : `Hi, I just registered ${form.name} on Tech Faculty. I'd like to talk about what you can do for my business.`;
+  // Pay now: the service page's order form, prefilled with what they just told us.
+  const payNowHref = (svc: MatchedService) => {
+    const q = new URLSearchParams({ company: form.name, phone: form.phone });
+    if (form.contactName) q.set("contact", form.contactName);
+    if (form.city) q.set("city", form.city);
+    return `/services/${svc.slug}?${q.toString()}#brief`;
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -120,20 +130,25 @@ const Business = () => {
                   <CheckCircle2 className="text-primary" size={36} />
                   <h2 className="text-xl font-semibold">{form.name} is registered</h2>
                   <p className="text-sm text-muted-foreground">
-                    Here is what we can do for you right away. Tap Order to pay online, or talk to us on WhatsApp. We will also send your free online check on WhatsApp.
+                    Here is what we can do for you right away. Pay now to get started right away, or order on WhatsApp. We will also send your free online check on WhatsApp.
                   </p>
                   <ul className="space-y-2">
                     {result.matched.map((svc) => (
-                      <li key={svc.slug} className="flex items-center justify-between gap-3 rounded-md bg-muted/40 p-3">
+                      <li key={svc.slug} className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-muted/40 p-3">
                         <Link to={`/services/${svc.slug}`} className="min-w-0 text-sm font-medium hover:underline">
                           {svc.name}
                           <span className="block text-xs font-normal text-muted-foreground">
                             from {naira(svc.price)} {svc.unit}
                           </span>
                         </Link>
-                        <Link to={`/services/${svc.slug}`}>
-                          <Button size="sm" variant="outline">Order</Button>
-                        </Link>
+                        <div className="flex shrink-0 gap-1.5">
+                          <a href={payNowHref(svc)}>
+                            <Button size="sm">Pay now</Button>
+                          </a>
+                          <a href={talentWhatsAppUrl(orderMessage(svc))} target="_blank" rel="noopener noreferrer">
+                            <Button size="sm" variant="outline"><MessageCircle className="mr-1" size={14} /> Order on WhatsApp</Button>
+                          </a>
+                        </div>
                       </li>
                     ))}
                   </ul>

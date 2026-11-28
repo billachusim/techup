@@ -79,11 +79,11 @@ const Business = () => {
 
   const orderMessage = (svc?: MatchedService) =>
     svc
-      ? `Hi, I just registered ${form.name} on Tech Faculty. I'd like ${svc.name} (from ${naira(svc.price)} ${svc.unit}).`
-      : `Hi, I just registered ${form.name} on Tech Faculty. I'd like to talk about what you can do for my business.`;
+      ? `Hi, I just registered ${form.name} on Tech Faculty. I'd like ${svc.name} (from ${naira(svc.price)} ${svc.unit}), with code FIRST20 for 20% off my first order.`
+      : `Hi, I just registered ${form.name} on Tech Faculty. I'd like to talk about what you can do for my business. I'll use code FIRST20 for 20% off my first order.`;
   // Pay now: the service page's order form, prefilled with what they just told us.
   const payNowHref = (svc: MatchedService) => {
-    const q = new URLSearchParams({ company: form.name, phone: form.phone });
+    const q = new URLSearchParams({ company: form.name, phone: form.phone, code: "FIRST20" });
     if (form.contactName) q.set("contact", form.contactName);
     if (form.city) q.set("city", form.city);
     return `/services/${svc.slug}?${q.toString()}#brief`;
@@ -130,7 +130,7 @@ const Business = () => {
                   <CheckCircle2 className="text-primary" size={36} />
                   <h2 className="text-xl font-semibold">{form.name} is registered</h2>
                   <p className="text-sm text-muted-foreground">
-                    Here is what we can do for you right away. Pay now to get started right away, or order on WhatsApp.
+                    Here is what we can do for you right away. Pay now to get started right away, or order on WhatsApp. Your first order is 20% off with code FIRST20.
                   </p>
                   <ul className="space-y-2">
                     {result.matched.map((svc) => (

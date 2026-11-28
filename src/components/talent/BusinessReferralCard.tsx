@@ -31,7 +31,7 @@ export default function BusinessReferralCard() {
   }, []);
 
   if (!link) return null;
-  const message = `Do you run a business? Register it free on Tech Faculty in 2 minutes and see affordable services for it: flyers, videos, Google listing, website, WhatsApp replies and more.\n\n${link}`;
+  const message = `Do you run a business? Register it free on Tech Faculty in 2 minutes and see affordable services for it: flyers, videos, Google listing, website, WhatsApp replies and more. Use code FIRST20 for 20% off your first order.\n\n${link}`;
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(message);

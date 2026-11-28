@@ -22,3 +22,10 @@ describe("applyWhatsAppMessage", () => {
     expect(talentWhatsAppUrl("hi")).toBe("https://wa.me/2348068597140?text=hi");
   });
 });
+
+import { talentIdFor } from "@/lib/talent";
+import { businessIdFor } from "@/lib/business-match";
+it("Talent ID and Business ID come from the record ids", () => {
+  expect(talentIdFor("ab12cd34-0000-4000-8000-000000000000")).toBe("TFAB12CD34");
+  expect(businessIdFor("ef56aa78-0000-4000-8000-000000000000")).toBe("BZEF56AA78");
+});

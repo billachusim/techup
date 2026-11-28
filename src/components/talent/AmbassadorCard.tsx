@@ -47,7 +47,7 @@ export default function AmbassadorCard() {
         <Smartphone size={18} className="text-primary" /> App Ambassador: Dear Claire
       </p>
       <p className="mt-1 text-sm text-muted-foreground">
-        Share your own link. Installs through it are counted for you (your code: <span className="font-mono font-medium text-foreground">{stats.code}</span>).
+        Share your own link. Installs through it are counted for you (your Talent ID: <span className="font-mono font-medium text-foreground">{stats.code}</span>).
         Only installs that are kept and used count, from real phones of people you know.
       </p>
       <div className="mt-3 grid grid-cols-3 gap-2 text-center">

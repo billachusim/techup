@@ -46,6 +46,7 @@ const ServiceBriefForm = ({ slug, serviceName, priceFrom, unit }: Props) => {
     quantity: "1",
     description: "",
     promo: "",
+    biz: "",
   });
   const set = (k: keyof typeof form, v: string) =>
     setForm((f) => ({ ...f, [k]: v }));
@@ -59,6 +60,8 @@ const ServiceBriefForm = ({ slug, serviceName, priceFrom, unit }: Props) => {
     const q = new URLSearchParams(window.location.search);
     const pre = { company: q.get("company"), contact_name: q.get("contact"), phone: q.get("phone"), city: q.get("city") };
     const code = q.get("code");
+    const biz = q.get("biz");
+    if (biz && /^BZ[0-9A-F]{8}$/.test(biz)) setForm((f) => ({ ...f, biz }));
     if (code) setForm((f) => ({ ...f, promo: code.toUpperCase().slice(0, 20) }));
     if (pre.company || pre.phone)
       setForm((f) => ({
@@ -112,6 +115,7 @@ const ServiceBriefForm = ({ slug, serviceName, priceFrom, unit }: Props) => {
       const details = payNow
         ? [
             `Pay-now order: ${qty} × ${serviceName} (${unit}) = ${naira(total)}${first20 ? " (code FIRST20: 20% off if this is the first order)" : ""}`,
+            form.biz && `Business ID: ${form.biz}`,
             form.description.trim(),
           ]
         : [

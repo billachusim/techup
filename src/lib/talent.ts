@@ -10,6 +10,10 @@ export type BusinessBrief = Database["public"]["Tables"]["business_briefs"]["Row
 
 export const TALENT_WHATSAPP_NUMBER = "2348068597140";
 
+/** Talent ID (Bill, 29 Nov 2026): TF + the first 8 characters of the talent profile id. Same as the
+ * App Ambassador code and the database's talent_ambassador_code(). Faculty IDs stay for students. */
+export const talentIdFor = (id: string) => "TF" + id.replace(/-/g, "").slice(0, 8).toUpperCase();
+
 export const talentWhatsAppUrl = (message: string) =>
   `https://wa.me/${TALENT_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
@@ -405,7 +409,7 @@ export const payRank = (role: Pick<TalentRole, "budget_min" | "budget_max" | "bu
  * message as the "Apply on WhatsApp" buttons, so the applicant messages us first and the
  * reply sweep can send their free entry task. HR follows up anyone whose message never arrives.
  */
-export const applyWhatsAppMessage = (opts: { roleTitle?: string | null; slug?: string | null; name?: string | null; role?: string | null; email?: string | null }) => {
+export const applyWhatsAppMessage = (opts: { roleTitle?: string | null; slug?: string | null; name?: string | null; role?: string | null; email?: string | null; talentId?: string | null }) => {
   const who = opts.name?.trim() ? ` My name is ${opts.name.trim().split(/\s+/)[0]}.` : "";
   if (opts.slug?.startsWith("side-hustles-") && opts.roleTitle)
     return `Hello Tech Faculty, I want to apply for the ${displayRoleTitle(opts.roleTitle, opts.slug)} side hustle (pay per task).${who}`;
@@ -413,8 +417,8 @@ export const applyWhatsAppMessage = (opts: { roleTitle?: string | null; slug?: s
   // Profile help (Bill, 29 Nov 2026): carries full name, chosen work type and email so whoever answers
   // knows who it is. Tasks come from the website and Slack, so this is a question, not a task request.
   const full = opts.name?.trim();
-  const details = [opts.role?.trim(), opts.email?.trim()].filter(Boolean).join(", ");
-  return `Hello Tech Faculty, ${full ? `my name is ${full}. ` : ""}I just built my talent profile on the website${details ? ` (${details})` : ""}. I have a question:`;
+  const details = [opts.role?.trim(), opts.talentId ? `Talent ID ${opts.talentId}` : "", opts.email?.trim()].filter(Boolean).join(", ");
+  return `Hello Tech Faculty, ${full ? `my name is ${full}. ` : ""}I have created my talent profile and seen my free entry task${details ? ` (${details})` : ""}.`;
 };
 
 /**

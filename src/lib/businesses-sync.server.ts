@@ -1,4 +1,4 @@
-import { BUSINESS_NEEDS, BUSINESS_SECTORS, matchServices } from "@/lib/business-match";
+import { BUSINESS_NEEDS, BUSINESS_SECTORS, businessIdFor, matchServices } from "@/lib/business-match";
 
 // Finance Master "Businesses" tab <-> website (Bill, 28 Nov 2026). HR and the WhatsApp sweep
 // confirm each business on WhatsApp and type "yes" in the sheet's Verified column (never
@@ -53,6 +53,7 @@ export async function syncBusinesses(updates: SheetBusinessUpdate[] = []) {
     applied,
     businesses: (rows ?? []).map((r: Record<string, any>) => ({
       id: r.id,
+      businessId: businessIdFor(r.id),
       createdAt: r.created_at,
       name: r.name,
       contact: r.contact_name ?? "",

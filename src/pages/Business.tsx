@@ -29,7 +29,7 @@ const Business = () => {
   const [needs, setNeeds] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [result, setResult] = useState<{ matched: MatchedService[] } | null>(null);
+  const [result, setResult] = useState<{ matched: MatchedService[]; businessId: string | null } | null>(null);
 
   useEffect(() => {
     if (!claim) return;
@@ -69,7 +69,7 @@ const Business = () => {
       });
       if (!r.ok) return setError(r.error);
       trackLead("business_signup");
-      setResult({ matched: r.matched });
+      setResult({ matched: r.matched, businessId: r.businessId ?? null });
     } catch {
       setError("Could not save that. Please try again, or message us on WhatsApp.");
     } finally {
@@ -79,11 +79,12 @@ const Business = () => {
 
   const orderMessage = (svc?: MatchedService) =>
     svc
-      ? `Hi, I just registered ${form.name} on Tech Faculty. I'd like ${svc.name} (from ${naira(svc.price)} ${svc.unit}), with code FIRST20 for 20% off my first order.`
-      : `Hi, I just registered ${form.name} on Tech Faculty. I'd like to talk about what you can do for my business. I'll use code FIRST20 for 20% off my first order.`;
+      ? `Hi, I just registered ${form.name} on Tech Faculty${result?.businessId ? ` (Business ID ${result.businessId})` : ""}. I'd like ${svc.name} (from ${naira(svc.price)} ${svc.unit}), with code FIRST20 for 20% off my first order.`
+      : `Hi, I just registered ${form.name} on Tech Faculty${result?.businessId ? ` (Business ID ${result.businessId})` : ""}. I'd like to talk about what you can do for my business. I'll use code FIRST20 for 20% off my first order.`;
   // Pay now: the service page's order form, prefilled with what they just told us.
   const payNowHref = (svc: MatchedService) => {
     const q = new URLSearchParams({ company: form.name, phone: form.phone, code: "FIRST20" });
+    if (result?.businessId) q.set("biz", result.businessId);
     if (form.contactName) q.set("contact", form.contactName);
     if (form.city) q.set("city", form.city);
     return `/services/${svc.slug}?${q.toString()}#brief`;
@@ -129,6 +130,11 @@ const Business = () => {
                 <div className="space-y-4">
                   <CheckCircle2 className="text-primary" size={36} />
                   <h2 className="text-xl font-semibold">{form.name} is registered</h2>
+                  {result.businessId && (
+                    <p className="text-sm">
+                      Your Business ID: <span className="font-mono font-medium">{result.businessId}</span>. Mention it when you order or message us.
+                    </p>
+                  )}
                   <p className="text-sm text-muted-foreground">
                     Here is what we can do for you right away. Pay now to get started right away, or order on WhatsApp. Your first order is 20% off with code FIRST20.
                   </p>

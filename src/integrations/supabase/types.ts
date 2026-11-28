@@ -181,6 +181,36 @@ export type Database = {
           },
         ]
       }
+      ambassador_installs: {
+        Row: {
+          active_4_of_7: number
+          app: string
+          code: string
+          installs: number
+          kept_3_days: number
+          updated_at: string
+          week_start: string
+        }
+        Insert: {
+          active_4_of_7?: number
+          app?: string
+          code: string
+          installs?: number
+          kept_3_days?: number
+          updated_at?: string
+          week_start: string
+        }
+        Update: {
+          active_4_of_7?: number
+          app?: string
+          code?: string
+          installs?: number
+          kept_3_days?: number
+          updated_at?: string
+          week_start?: string
+        }
+        Relationships: []
+      }
       applications_digest_sends: {
         Row: {
           covered_from: string
@@ -3489,6 +3519,7 @@ export type Database = {
         Returns: string
       }
       get_department_code: { Args: { dept: string }; Returns: string }
+      get_my_ambassador_stats: { Args: never; Returns: Json }
       get_my_business_signups: { Args: never; Returns: Json }
       get_my_referral: { Args: never; Returns: Json }
       get_my_talent_invites: { Args: never; Returns: Json }
@@ -3661,6 +3692,7 @@ export type Database = {
           title: string
         }[]
       }
+      talent_ambassador_code: { Args: { p_id: string }; Returns: string }
       verify_certificate: {
         Args: { cert_number: string }
         Returns: {

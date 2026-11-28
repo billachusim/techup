@@ -547,6 +547,13 @@
       "when": 1795858805650,
       "tag": "0077_businesses_offers",
       "breakpoints": true
+    },
+    {
+      "idx": 78,
+      "version": "7",
+      "when": 1795876093801,
+      "tag": "0078_ambassador_installs",
+      "breakpoints": true
     }
   ]
 }

@@ -1,5 +1,8 @@
 /** WhatsApp Business: sending, template admin, and webhook processing. Server-only. */
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { normalizePhone } from "@/lib/whatsapp-phone";
+
+export { normalizePhone };
 
 const GATEWAY_URL = "https://connector-gateway.lovable.dev/whatsapp";
 const RANK: Record<string, number> = { accepted: 0, sent: 1, delivered: 2, read: 3, failed: 4 };
@@ -25,11 +28,6 @@ export async function gateway(path: string, init: { method?: string; body?: unkn
   return json as any;
 }
 
-export function normalizePhone(raw: string): string {
-  let d = raw.replace(/\D/g, "");
-  if (d.startsWith("0") && d.length === 11) d = "234" + d.slice(1); // Nigerian local format
-  return d;
-}
 
 async function admin(): Promise<SupabaseClient> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");

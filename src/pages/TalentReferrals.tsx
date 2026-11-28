@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import BusinessReferralCard from "@/components/talent/BusinessReferralCard";
+import AmbassadorCard from "@/components/talent/AmbassadorCard";
 import { Link } from "@/lib/router-compat";
 import { Check, Copy, Loader2, MessageCircle, Users } from "lucide-react";
 import Header from "@/components/Header";
@@ -128,6 +129,8 @@ const TalentReferrals = () => {
                 </div>
 
                 <BusinessReferralCard />
+
+                <AmbassadorCard />
               </>
             )}
           </div>

@@ -53,6 +53,7 @@ import { Route as AdminWhatsappRouteImport } from './routes/admin.whatsapp'
 import { Route as ApiAdminDigestRouteImport } from './routes/api.admin-digest'
 import { Route as ApiAdminWeeklyReportRouteImport } from './routes/api.admin-weekly-report'
 import { Route as ApiAiWorkReviewRouteImport } from './routes/api.ai-work-review'
+import { Route as ApiAmbassadorInstallsSyncRouteImport } from './routes/api.ambassador-installs-sync'
 import { Route as ApiApplicationsDigestRouteImport } from './routes/api.applications-digest'
 import { Route as ApiBriefFollowupsRouteImport } from './routes/api.brief-followups'
 import { Route as ApiBusinessesSyncRouteImport } from './routes/api.businesses-sync'
@@ -342,6 +343,12 @@ const ApiAiWorkReviewRoute = ApiAiWorkReviewRouteImport.update({
   path: '/api/ai-work-review',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAmbassadorInstallsSyncRoute =
+  ApiAmbassadorInstallsSyncRouteImport.update({
+    id: '/api/ambassador-installs-sync',
+    path: '/api/ambassador-installs-sync',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiApplicationsDigestRoute = ApiApplicationsDigestRouteImport.update({
   id: '/api/applications-digest',
   path: '/api/applications-digest',
@@ -728,6 +735,7 @@ export interface FileRoutesByFullPath {
   '/api/admin-digest': typeof ApiAdminDigestRoute
   '/api/admin-weekly-report': typeof ApiAdminWeeklyReportRoute
   '/api/ai-work-review': typeof ApiAiWorkReviewRoute
+  '/api/ambassador-installs-sync': typeof ApiAmbassadorInstallsSyncRoute
   '/api/applications-digest': typeof ApiApplicationsDigestRoute
   '/api/brief-followups': typeof ApiBriefFollowupsRoute
   '/api/businesses-sync': typeof ApiBusinessesSyncRoute
@@ -841,6 +849,7 @@ export interface FileRoutesByTo {
   '/api/admin-digest': typeof ApiAdminDigestRoute
   '/api/admin-weekly-report': typeof ApiAdminWeeklyReportRoute
   '/api/ai-work-review': typeof ApiAiWorkReviewRoute
+  '/api/ambassador-installs-sync': typeof ApiAmbassadorInstallsSyncRoute
   '/api/applications-digest': typeof ApiApplicationsDigestRoute
   '/api/brief-followups': typeof ApiBriefFollowupsRoute
   '/api/businesses-sync': typeof ApiBusinessesSyncRoute
@@ -955,6 +964,7 @@ export interface FileRoutesById {
   '/api/admin-digest': typeof ApiAdminDigestRoute
   '/api/admin-weekly-report': typeof ApiAdminWeeklyReportRoute
   '/api/ai-work-review': typeof ApiAiWorkReviewRoute
+  '/api/ambassador-installs-sync': typeof ApiAmbassadorInstallsSyncRoute
   '/api/applications-digest': typeof ApiApplicationsDigestRoute
   '/api/brief-followups': typeof ApiBriefFollowupsRoute
   '/api/businesses-sync': typeof ApiBusinessesSyncRoute
@@ -1070,6 +1080,7 @@ export interface FileRouteTypes {
     | '/api/admin-digest'
     | '/api/admin-weekly-report'
     | '/api/ai-work-review'
+    | '/api/ambassador-installs-sync'
     | '/api/applications-digest'
     | '/api/brief-followups'
     | '/api/businesses-sync'
@@ -1183,6 +1194,7 @@ export interface FileRouteTypes {
     | '/api/admin-digest'
     | '/api/admin-weekly-report'
     | '/api/ai-work-review'
+    | '/api/ambassador-installs-sync'
     | '/api/applications-digest'
     | '/api/brief-followups'
     | '/api/businesses-sync'
@@ -1296,6 +1308,7 @@ export interface FileRouteTypes {
     | '/api/admin-digest'
     | '/api/admin-weekly-report'
     | '/api/ai-work-review'
+    | '/api/ambassador-installs-sync'
     | '/api/applications-digest'
     | '/api/brief-followups'
     | '/api/businesses-sync'
@@ -1410,6 +1423,7 @@ export interface RootRouteChildren {
   ApiAdminDigestRoute: typeof ApiAdminDigestRoute
   ApiAdminWeeklyReportRoute: typeof ApiAdminWeeklyReportRoute
   ApiAiWorkReviewRoute: typeof ApiAiWorkReviewRoute
+  ApiAmbassadorInstallsSyncRoute: typeof ApiAmbassadorInstallsSyncRoute
   ApiApplicationsDigestRoute: typeof ApiApplicationsDigestRoute
   ApiBriefFollowupsRoute: typeof ApiBriefFollowupsRoute
   ApiBusinessesSyncRoute: typeof ApiBusinessesSyncRoute
@@ -1783,6 +1797,13 @@ declare module '@tanstack/react-router' {
       path: '/api/ai-work-review'
       fullPath: '/api/ai-work-review'
       preLoaderRoute: typeof ApiAiWorkReviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/ambassador-installs-sync': {
+      id: '/api/ambassador-installs-sync'
+      path: '/api/ambassador-installs-sync'
+      fullPath: '/api/ambassador-installs-sync'
+      preLoaderRoute: typeof ApiAmbassadorInstallsSyncRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/applications-digest': {
@@ -2342,6 +2363,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAdminDigestRoute: ApiAdminDigestRoute,
   ApiAdminWeeklyReportRoute: ApiAdminWeeklyReportRoute,
   ApiAiWorkReviewRoute: ApiAiWorkReviewRoute,
+  ApiAmbassadorInstallsSyncRoute: ApiAmbassadorInstallsSyncRoute,
   ApiApplicationsDigestRoute: ApiApplicationsDigestRoute,
   ApiBriefFollowupsRoute: ApiBriefFollowupsRoute,
   ApiBusinessesSyncRoute: ApiBusinessesSyncRoute,

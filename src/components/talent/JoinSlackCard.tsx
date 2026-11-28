@@ -47,7 +47,7 @@ export default function JoinSlackCard({ reason = "tasks" }: { reason?: "tasks" |
         <span className="block text-xs text-muted-foreground">
           {reason === "pay"
             ? "You need to be on Slack before you get paid, and it's where you submit your work."
-            : "Your free entry task and paid tasks come here, and it's where you submit your work. No rush: do your task at your own pace."}{" "}
+            : "Slack is a free work chat app, like WhatsApp for teams. Your free entry task and paid tasks come there, and it's where you submit your work."}{" "}
           Join with {state.email ? <span className="font-medium">{state.email}</span> : "the email on your profile"} so we can add you automatically.
         </span>
       </span>

@@ -117,7 +117,7 @@ const TalentRoleDetail = () => {
       }
       if (inserted?.id) notifyMarketplaceEvent({ data: { event: "application_submitted", id: inserted.id } }).catch(() => {});
       sendToWhatsApp(waTab, applyWhatsAppMessage({ roleTitle: role.title, slug: role.slug, name: profile.full_name }));
-      toast({ title: "Application sent", description: "Now send us the WhatsApp message that opened, so we can send your free entry task." });
+      toast({ title: "Application sent", description: "Your free entry task is on your dashboard and comes to you on Slack. The WhatsApp message is optional, for questions." });
       setMessage("");
       navigate("/talent/dashboard");
     } catch (err) {

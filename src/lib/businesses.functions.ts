@@ -15,6 +15,7 @@ const input = z.object({
   city: z.string().trim().max(80).optional(),
   needs: z.array(z.string().max(80)).max(12).default([]),
   problems: z.string().trim().max(1500).optional(),
+  offers: z.string().trim().max(500).optional(),
   by: z.string().trim().max(120).optional(),
   claim: z.string().uuid().optional(),
 });
@@ -38,6 +39,7 @@ export const registerBusiness = createServerFn({ method: "POST" })
       sector: data.sector || null,
       city: data.city || null,
       problems: data.problems || null,
+      offers: data.offers || null,
     };
 
     // A business we pre-created: the claim link fills in and claims that row.
@@ -64,7 +66,7 @@ export const registerBusiness = createServerFn({ method: "POST" })
       referredText = data.by;
     }
 
-    const { data: existing } = await db.from("businesses").select("id, needs, name, sector, city, contact_name, problems").eq("phone_key", key).maybeSingle();
+    const { data: existing } = await db.from("businesses").select("id, needs, name, sector, city, contact_name, problems, offers").eq("phone_key", key).maybeSingle();
     if (existing) {
       // Already known: add the new needs and fill blanks, but never move the credit to a new tasker.
       const needs = Array.from(new Set([...(existing.needs ?? []), ...data.needs]));
@@ -76,6 +78,7 @@ export const registerBusiness = createServerFn({ method: "POST" })
           city: existing.city ?? fields.city,
           contact_name: existing.contact_name ?? fields.contact_name,
           problems: existing.problems ?? fields.problems,
+          offers: existing.offers ?? fields.offers,
           updated_at: new Date().toISOString(),
         })
         .eq("id", existing.id);

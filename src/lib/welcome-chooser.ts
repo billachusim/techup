@@ -5,7 +5,7 @@
 export const WELCOME_WINDOW_DAYS = 3;
 
 const QUIET_PREFIXES = [
-  "/login", "/admin", "/talent", "/hire", "/careers", "/payment-success", "/order-complete",
+  "/login", "/admin", "/talent", "/hire", "/business", "/careers", "/payment-success", "/order-complete",
   "/pay-balance", "/lovable", "/.lovable", "/verify", "/r/", "/virtual-siwes", "/siwes-success-kit",
 ];
 

@@ -49,6 +49,7 @@ const Footer = () => {
               <Link to="/hubs" className="hover:text-link transition-colors">Tech Hubs Directory</Link>
               <Link to="/talent" className="hover:text-link transition-colors">Talent Pool</Link>
               <Link to="/hire" className="hover:text-link transition-colors">Hire Talent (for companies)</Link>
+              <Link to="/business" className="hover:text-link transition-colors">Register Your Business (free)</Link>
               <Link to="/#pricing" className="hover:text-link transition-colors">Pricing</Link>
               <Link to="/#get-started" className="hover:text-link transition-colors">Get Started</Link>
 

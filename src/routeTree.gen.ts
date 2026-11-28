@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as BuildInPublicRouteImport } from './routes/build-in-public'
+import { Route as BusinessRouteImport } from './routes/business'
 import { Route as BusinessPartnershipsRouteImport } from './routes/business-partnerships'
 import { Route as CertifiedRouteImport } from './routes/certified'
 import { Route as DashboardRouteImport } from './routes/dashboard'
@@ -131,6 +132,11 @@ const AboutRoute = AboutRouteImport.update({
 const BuildInPublicRoute = BuildInPublicRouteImport.update({
   id: '/build-in-public',
   path: '/build-in-public',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BusinessRoute = BusinessRouteImport.update({
+  id: '/business',
+  path: '/business',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BusinessPartnershipsRoute = BusinessPartnershipsRouteImport.update({
@@ -670,6 +676,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/build-in-public': typeof BuildInPublicRoute
+  '/business': typeof BusinessRoute
   '/business-partnerships': typeof BusinessPartnershipsRoute
   '/certified': typeof CertifiedRouteWithChildren
   '/dashboard': typeof DashboardRoute
@@ -780,6 +787,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/build-in-public': typeof BuildInPublicRoute
+  '/business': typeof BusinessRoute
   '/business-partnerships': typeof BusinessPartnershipsRoute
   '/certified': typeof CertifiedRouteWithChildren
   '/dashboard': typeof DashboardRoute
@@ -891,6 +899,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/build-in-public': typeof BuildInPublicRoute
+  '/business': typeof BusinessRoute
   '/business-partnerships': typeof BusinessPartnershipsRoute
   '/certified': typeof CertifiedRouteWithChildren
   '/dashboard': typeof DashboardRoute
@@ -1003,6 +1012,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/build-in-public'
+    | '/business'
     | '/business-partnerships'
     | '/certified'
     | '/dashboard'
@@ -1113,6 +1123,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/build-in-public'
+    | '/business'
     | '/business-partnerships'
     | '/certified'
     | '/dashboard'
@@ -1223,6 +1234,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/build-in-public'
+    | '/business'
     | '/business-partnerships'
     | '/certified'
     | '/dashboard'
@@ -1334,6 +1346,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   BuildInPublicRoute: typeof BuildInPublicRoute
+  BusinessRoute: typeof BusinessRoute
   BusinessPartnershipsRoute: typeof BusinessPartnershipsRoute
   CertifiedRoute: typeof CertifiedRouteWithChildren
   DashboardRoute: typeof DashboardRoute
@@ -1457,6 +1470,13 @@ declare module '@tanstack/react-router' {
       path: '/build-in-public'
       fullPath: '/build-in-public'
       preLoaderRoute: typeof BuildInPublicRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/business': {
+      id: '/business'
+      path: '/business'
+      fullPath: '/business'
+      preLoaderRoute: typeof BusinessRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/business-partnerships': {
@@ -2241,6 +2261,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   BuildInPublicRoute: BuildInPublicRoute,
+  BusinessRoute: BusinessRoute,
   BusinessPartnershipsRoute: BusinessPartnershipsRoute,
   CertifiedRoute: CertifiedRouteWithChildren,
   DashboardRoute: DashboardRoute,

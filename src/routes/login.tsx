@@ -9,6 +9,7 @@ export const Route = createFileRoute("/login")({
       description:
         "Sign in to your Tech Faculty account to access your dashboard, courses and certificates.",
       path: "/login",
+      ogTitle: "Sign in to Tech Faculty NG",
       noindex: true,
     }),
   component: Login,

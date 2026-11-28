@@ -9,6 +9,7 @@ export const Route = createFileRoute("/talent/pool/")({
       description:
         "Browse the Tech Faculty talent pool: developers, designers, analysts, marketers and project managers across Nigeria and Africa, ready for remote and on-site work.",
       path: "/talent/pool",
+      ogCategory: "Hire tech talent",
     }),
   component: TalentPool,
 });

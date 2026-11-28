@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { SITE_URL } from "./seo";
+import { cardOgImage } from "./seo";
 
 export const OG_CACHE_CONTROL = "public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400";
 export const ogInputSchema = z.object({
@@ -12,13 +12,7 @@ export type OgInput = z.infer<typeof ogInputSchema>;
 
 /** One deterministic URL shared by article metadata and BlogPosting schema. */
 export function articleOgImage(post: { title: string; description: string; tags: string[] }) {
-  const query = new URLSearchParams({
-    title: post.title.slice(0, 240),
-    category: (post.tags[0] || "Career guide").slice(0, 64),
-    subtitle: post.description.slice(0, 320),
-    v: "1",
-  });
-  return `${SITE_URL}/api/public/og?${query}`;
+  return cardOgImage({ title: post.title, category: post.tags[0] || "Career guide", subtitle: post.description });
 }
 
 export function parseOgInput(url: URL) {

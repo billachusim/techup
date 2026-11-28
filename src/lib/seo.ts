@@ -5,6 +5,54 @@ export const ogImage = (file: string) => `${SITE_URL}/og/${file}`;
 
 export const DEFAULT_OG_IMAGE = ogImage("default.jpg");
 
+/**
+ * A branded 1200x630 card drawn on demand by /api/public/og (see
+ * src/lib/og-svg.ts), so any page gets a share image with its own title
+ * without anyone designing or committing one. Keep the parameter order: the
+ * URL is the cache key on the CDN and in WhatsApp/Facebook preview caches.
+ */
+export function cardOgImage(card: { title: string; category: string; subtitle: string }) {
+  const query = new URLSearchParams({
+    title: card.title.slice(0, 240),
+    category: card.category.slice(0, 64),
+    subtitle: card.subtitle.slice(0, 320),
+    v: "1",
+  });
+  return `${SITE_URL}/api/public/og?${query}`;
+}
+
+/** Card label by the first path segment; anything else gets the licence line. */
+const OG_CATEGORIES: Record<string, string> = {
+  blog: "Tech career blog",
+  hubs: "Tech hubs in Nigeria",
+  locations: "Campuses",
+  departments: "Departments",
+  events: "Tech events",
+  careers: "Tech jobs",
+  talent: "Talent pool · Paid tech work",
+  "side-hustles": "Side hustles · Paid weekly",
+  services: "Services for businesses",
+  products: "Software products",
+  hire: "Hire tech talent",
+  "tech-store": "Tech store",
+  certified: "Tech Faculty Certified",
+  verify: "Certificate check",
+  siwes: "SIWES & industrial training",
+  "virtual-siwes": "Virtual SIWES",
+  "siwes-success-kit": "SIWES Success Kit",
+  dashboard: "Students",
+  login: "Students",
+  about: "About Tech Faculty NG",
+  team: "Our team",
+  outcomes: "Student outcomes",
+  reports: "Research",
+  "study-online-africa": "Study online",
+  "school-collaborations": "Schools & universities",
+  "business-partnerships": "Staff training",
+  "build-in-public": "Student guide",
+};
+const DEFAULT_OG_CATEGORY = "Licensed by FMSTI through NBTI";
+
 export const LOGO_URL = `${SITE_URL}/logo.png`;
 
 export const TITLE_SUFFIX = " | Tech Faculty NG";
@@ -41,7 +89,17 @@ export interface PageHeadOptions {
   description: string;
   /** Path starting with "/" — used for canonical + og:url. */
   path: string;
+  /**
+   * Share image. Leave it out and the page gets a branded card with its own
+   * title (see cardOgImage); missing pages fall back to DEFAULT_OG_IMAGE.
+   */
   image?: string | undefined;
+  /** Headline on the generated card when it should differ from `title`. */
+  ogTitle?: string | undefined;
+  /** Small label above the card headline; defaults by path section. */
+  ogCategory?: string | undefined;
+  /** Line under the card headline; defaults to `description`. */
+  ogSubtitle?: string | undefined;
   /** "website" (default) or "article" etc. */
   type?: string;
   noindex?: boolean;
@@ -59,8 +117,8 @@ export interface PageHeadOptions {
  */
 export function pageHead(opts: PageHeadOptions) {
   const url = `${SITE_URL}${opts.path}`;
-  const image = opts.image ?? DEFAULT_OG_IMAGE;
   const title = brandTitle(opts.title);
+  const image = opts.image ?? pageCardImage(opts);
   return {
     meta: [
       { title },
@@ -91,4 +149,18 @@ export function pageHead(opts: PageHeadOptions) {
     ],
     links: [{ rel: "canonical", href: url }],
   };
+}
+
+const MISSING_PAGE = /not found|not available/i;
+
+function pageCardImage(opts: PageHeadOptions) {
+  if (opts.noindex && (MISSING_PAGE.test(opts.title) || MISSING_PAGE.test(opts.description))) {
+    return DEFAULT_OG_IMAGE;
+  }
+  const section = opts.path.split("/")[1] ?? "";
+  return cardOgImage({
+    title: (opts.ogTitle ?? opts.title).replace(TITLE_SUFFIX, "").trim(),
+    category: opts.ogCategory ?? OG_CATEGORIES[section] ?? DEFAULT_OG_CATEGORY,
+    subtitle: opts.ogSubtitle ?? opts.description,
+  });
 }

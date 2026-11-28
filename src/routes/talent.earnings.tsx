@@ -8,6 +8,7 @@ export const Route = createFileRoute("/talent/earnings")({
       title: "My Earnings",
       description: "See what you have earned on Tech Faculty tasks, what is approved for Friday and what has been paid.",
       path: "/talent/earnings",
+      ogTitle: "Your Tech Faculty earnings",
       noindex: true,
     }),
   component: TalentEarnings,

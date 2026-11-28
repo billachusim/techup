@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import SiwesCourseDetail from "@/pages/SiwesCourseDetail";
-import { ogImage, pageHead } from "@/lib/seo";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/siwes/courses/$slug")({
   // Looked up in the loader so the course data loads with this route,
@@ -18,7 +18,6 @@ export const Route = createFileRoute("/siwes/courses/$slug")({
       description:
         loaderData?.description ?? "This SIWES course page is not available.",
       path: `/siwes/courses/${params.slug}`,
-      image: loaderData ? ogImage("siwes.jpg") : undefined,
       noindex: !loaderData,
     }),
   component: SiwesCourseDetail,

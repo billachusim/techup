@@ -76,9 +76,13 @@ export async function listChannels(): Promise<SlackChannel[]> {
  * Finds a channel by name, creating it if it does not exist yet.
  * Used for rolling student course cohort channels (#course-ai-web-dev etc).
  */
-export async function ensureChannel(name: string, topic?: string): Promise<SlackChannel> {
+export async function ensureChannel(name: string, topic?: string, formerNames: string[] = []): Promise<SlackChannel> {
   const clean = name.replace(/^#/, "").toLowerCase();
-  const existing = (await listChannels()).find((c) => c.name === clean);
+  const channels = await listChannels();
+  // A channel that was renamed in Slack is still found under its old name, so
+  // a rename never creates a second, empty channel.
+  const names = [clean, ...formerNames.map((n) => n.replace(/^#/, "").toLowerCase())];
+  const existing = names.map((n) => channels.find((c) => c.name === n)).find(Boolean);
   if (existing) return existing;
 
   const created = await slackPost("conversations.create", { name: clean, is_private: false });

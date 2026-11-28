@@ -247,7 +247,7 @@ const Dashboard = () => {
           setIsLoadingAiContent(true);
           try {
             const enrollmentForCourse = courseEnrollments.find((ce) => ce.course_id === nextLectureToShow.course_id);
-            const courseName = enrollmentForCourse?.courses?.name || nextLectureToShow.courses?.name || 'General Tech Course';
+            const courseName = enrollmentForCourse?.courses?.name || nextLectureToShow.courses?.name || 'Free AI Course';
             const { data: aiContent, error: aiError } = await supabase.functions.invoke('generate-class-content', {
               body: { classTitle: nextLectureToShow.title, courseName, classNumber: calculatedNextClassNumber, courseId: nextLectureToShow.course_id, forceRefresh: false }
             });
@@ -392,7 +392,7 @@ const Dashboard = () => {
     if (!nextLecture?.course_id || !facultyId) return;
     setIsRefreshingContent(true);
     try {
-      const courseName = nextLecture?.courses?.name || 'General Tech Course';
+      const courseName = nextLecture?.courses?.name || 'Free AI Course';
       const { data: aiContent, error: aiError } = await supabase.functions.invoke('generate-class-content', {
         body: { classTitle: nextLecture.title, courseName, classNumber: nextClassNumber, courseId: nextLecture.course_id, forceRefresh: true }
       });

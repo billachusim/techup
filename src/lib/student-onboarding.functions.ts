@@ -53,7 +53,7 @@ export const onboardStudent = createServerFn({ method: "POST" })
       const { ensureChannel, findSlackUserByEmail, inviteToChannel, postChannelMessage, SLACK_GENERAL_CHANNEL_ID } =
         await import("@/lib/slack.server");
 
-      const channel = await ensureChannel(program.channel, program.channelTopic);
+      const channel = await ensureChannel(program.channel, program.channelTopic, program.formerChannels);
       channelId = channel.id;
       channelName = channel.name;
 

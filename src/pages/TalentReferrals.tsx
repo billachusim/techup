@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import BusinessReferralCard from "@/components/talent/BusinessReferralCard";
 import { Link } from "@/lib/router-compat";
 import { Check, Copy, Loader2, MessageCircle, Users } from "lucide-react";
 import Header from "@/components/Header";
@@ -125,6 +126,8 @@ const TalentReferrals = () => {
                     <li>Every 10 real signups earns ₦1,000, paid with your weekly task pay.</li>
                   </ol>
                 </div>
+
+                <BusinessReferralCard />
               </>
             )}
           </div>

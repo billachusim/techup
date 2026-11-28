@@ -22,6 +22,7 @@ import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { useIsStaff } from "@/hooks/useIsStaff";
 import AdminEarnings from "@/pages/AdminEarnings";
+import AdminBusinesses from "@/components/admin/AdminBusinesses";
 import {
   MATCH_STATUS_LABEL,
   APPLICATION_STATUS_LABEL,
@@ -564,6 +565,7 @@ const AdminTalent = () => {
                 <TabsTrigger value="talent">Talent ({talents.length})</TabsTrigger>
                 <TabsTrigger value="matches">Matches ({suggested.length})</TabsTrigger>
                 <TabsTrigger value="applications">Applications ({applications.length})</TabsTrigger>
+                {isAdmin && <TabsTrigger value="businesses">Businesses</TabsTrigger>}
                 <TabsTrigger value="briefs">Briefs ({briefs.filter((b) => b.status === "new").length})</TabsTrigger>
                 <TabsTrigger value="interest">Interest ({interests.filter((i) => i.status === "new").length})</TabsTrigger>
                 <TabsTrigger value="logs">Trial work ({trials.length})</TabsTrigger>
@@ -1307,6 +1309,11 @@ const AdminTalent = () => {
               <TabsContent value="hr" className="pt-6">
                 <HrAutomationPanel />
               </TabsContent>
+              {isAdmin && (
+                <TabsContent value="businesses" className="pt-6">
+                  <AdminBusinesses />
+                </TabsContent>
+              )}
               {isAdmin && (
                 <TabsContent value="earnings" className="pt-6">
                   <AdminEarnings />

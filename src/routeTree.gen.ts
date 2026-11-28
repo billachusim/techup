@@ -26,6 +26,7 @@ import { Route as OutcomesRouteImport } from './routes/outcomes'
 import { Route as PayBalanceRouteImport } from './routes/pay-balance'
 import { Route as PaymentSuccessRouteImport } from './routes/payment-success'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
+import { Route as SaveContactRouteImport } from './routes/save-contact'
 import { Route as SchoolCollaborationsRouteImport } from './routes/school-collaborations'
 import { Route as SiwesSuccessKitRouteImport } from './routes/siwes-success-kit'
 import { Route as StudyOnlineAfricaRouteImport } from './routes/study-online-africa'
@@ -200,6 +201,11 @@ const PaymentSuccessRoute = PaymentSuccessRouteImport.update({
 const RssDotxmlRoute = RssDotxmlRouteImport.update({
   id: '/rss.xml',
   path: '/rss.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SaveContactRoute = SaveContactRouteImport.update({
+  id: '/save-contact',
+  path: '/save-contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SchoolCollaborationsRoute = SchoolCollaborationsRouteImport.update({
@@ -678,6 +684,7 @@ export interface FileRoutesByFullPath {
   '/pay-balance': typeof PayBalanceRoute
   '/payment-success': typeof PaymentSuccessRoute
   '/rss.xml': typeof RssDotxmlRoute
+  '/save-contact': typeof SaveContactRoute
   '/school-collaborations': typeof SchoolCollaborationsRoute
   '/siwes-success-kit': typeof SiwesSuccessKitRoute
   '/study-online-africa': typeof StudyOnlineAfricaRoute
@@ -787,6 +794,7 @@ export interface FileRoutesByTo {
   '/pay-balance': typeof PayBalanceRoute
   '/payment-success': typeof PaymentSuccessRoute
   '/rss.xml': typeof RssDotxmlRoute
+  '/save-contact': typeof SaveContactRoute
   '/school-collaborations': typeof SchoolCollaborationsRoute
   '/siwes-success-kit': typeof SiwesSuccessKitRoute
   '/study-online-africa': typeof StudyOnlineAfricaRoute
@@ -897,6 +905,7 @@ export interface FileRoutesById {
   '/pay-balance': typeof PayBalanceRoute
   '/payment-success': typeof PaymentSuccessRoute
   '/rss.xml': typeof RssDotxmlRoute
+  '/save-contact': typeof SaveContactRoute
   '/school-collaborations': typeof SchoolCollaborationsRoute
   '/siwes-success-kit': typeof SiwesSuccessKitRoute
   '/study-online-africa': typeof StudyOnlineAfricaRoute
@@ -1008,6 +1017,7 @@ export interface FileRouteTypes {
     | '/pay-balance'
     | '/payment-success'
     | '/rss.xml'
+    | '/save-contact'
     | '/school-collaborations'
     | '/siwes-success-kit'
     | '/study-online-africa'
@@ -1117,6 +1127,7 @@ export interface FileRouteTypes {
     | '/pay-balance'
     | '/payment-success'
     | '/rss.xml'
+    | '/save-contact'
     | '/school-collaborations'
     | '/siwes-success-kit'
     | '/study-online-africa'
@@ -1226,6 +1237,7 @@ export interface FileRouteTypes {
     | '/pay-balance'
     | '/payment-success'
     | '/rss.xml'
+    | '/save-contact'
     | '/school-collaborations'
     | '/siwes-success-kit'
     | '/study-online-africa'
@@ -1336,6 +1348,7 @@ export interface RootRouteChildren {
   PayBalanceRoute: typeof PayBalanceRoute
   PaymentSuccessRoute: typeof PaymentSuccessRoute
   RssDotxmlRoute: typeof RssDotxmlRoute
+  SaveContactRoute: typeof SaveContactRoute
   SchoolCollaborationsRoute: typeof SchoolCollaborationsRoute
   SiwesSuccessKitRoute: typeof SiwesSuccessKitRoute
   StudyOnlineAfricaRoute: typeof StudyOnlineAfricaRoute
@@ -1542,6 +1555,13 @@ declare module '@tanstack/react-router' {
       path: '/rss.xml'
       fullPath: '/rss.xml'
       preLoaderRoute: typeof RssDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/save-contact': {
+      id: '/save-contact'
+      path: '/save-contact'
+      fullPath: '/save-contact'
+      preLoaderRoute: typeof SaveContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/school-collaborations': {
@@ -2235,6 +2255,7 @@ const rootRouteChildren: RootRouteChildren = {
   PayBalanceRoute: PayBalanceRoute,
   PaymentSuccessRoute: PaymentSuccessRoute,
   RssDotxmlRoute: RssDotxmlRoute,
+  SaveContactRoute: SaveContactRoute,
   SchoolCollaborationsRoute: SchoolCollaborationsRoute,
   SiwesSuccessKitRoute: SiwesSuccessKitRoute,
   StudyOnlineAfricaRoute: StudyOnlineAfricaRoute,

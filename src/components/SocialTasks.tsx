@@ -12,7 +12,7 @@ import { SLACK_JOIN_URL } from "@/data/coursePrograms";
  * honest ask (never paid, never "5 stars only") so our Google profiles stay safe.
  * Students: following is a standing requirement; the review appears midway through the programme.
  */
-type Item = { id: string; label: string; href: string; note?: string };
+type Item = { id: string; label: string; href: string; note?: string; alt?: { label: string; href: string } };
 
 const FOLLOW: Item[] = [
   { id: "fb", label: "Follow and like Tech Faculty on Facebook", href: "https://facebook.com/TechFacultyNG" },
@@ -42,8 +42,10 @@ const LINKEDIN_PROFILE: Record<"talent" | "student", Item> = {
 const SAVE_NUMBER: Item = {
   id: "save-number",
   label: "Save our WhatsApp number: 0806 859 7140",
-  href: `https://wa.me/2348068597140?text=${encodeURIComponent("Hi, I have saved your number.")}`,
-  note: "Save it as Mr. Bill Achusim (Tech Faculty NG) to stay in touch and get updates on tasks, trainings and jobs.",
+  // Opens the phone's Add contact card (vCard served by src/routes/save-contact.ts).
+  href: "/save-contact",
+  note: "Tap to add it to your contacts as Mr. Bill Achusim (Tech Faculty NG), to stay in touch and get updates on tasks, trainings and jobs.",
+  alt: { label: "Or open it in WhatsApp", href: `https://wa.me/2348068597140?text=${encodeURIComponent("Hi, I have saved your number.")}` },
 };
 
 const SHARE: Item = {
@@ -169,6 +171,17 @@ const SocialTasks = ({ audience, showReview = true }: { audience: "talent" | "st
               </span>
               <ExternalLink size={14} className="shrink-0 text-muted-foreground" />
             </a>
+            {i.alt && (
+              <a
+                href={i.alt.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => mark(i.id)}
+                className="ml-11 mt-1 inline-block text-xs font-medium text-link hover:underline"
+              >
+                {i.alt.label}
+              </a>
+            )}
           </li>
         ))}
       </ul>

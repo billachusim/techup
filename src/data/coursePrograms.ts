@@ -19,6 +19,8 @@ export interface CourseProgram {
   channel: string;
   /** Channel purpose/topic set when the bot creates it */
   channelTopic: string;
+  /** Earlier names of the channel, so a rename keeps using the same channel */
+  formerChannels?: string[];
 }
 
 export const COURSE_PROGRAMS: CourseProgram[] = [
@@ -27,8 +29,10 @@ export const COURSE_PROGRAMS: CourseProgram[] = [
     planName: "Bootcamp Starter",
     title: "Everyday AI & Digital Productivity",
     department: "General Tech",
-    channel: "course-general-tech",
-    channelTopic: "Everyday AI & Digital Productivity — free foundation cohort",
+    // The Free AI Course channel (Bill, 28 Nov 2026: one name everywhere).
+    channel: "course-free-ai-course",
+    formerChannels: ["course-general-tech"],
+    channelTopic: "Free AI Course: Everyday AI & Digital Productivity",
   },
   {
     planId: "developer-pro",
@@ -99,7 +103,8 @@ export const COURSE_PROGRAMS: CourseProgram[] = [
     planName: "Custom Program",
     title: "AI-Powered Custom Programme",
     department: "General Tech",
-    channel: "course-general-tech",
+    channel: "course-free-ai-course",
+    formerChannels: ["course-general-tech"],
     channelTopic: "Custom AI-powered learning paths",
   },
 ];

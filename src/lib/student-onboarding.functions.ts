@@ -131,7 +131,7 @@ export const onboardStudent = createServerFn({ method: "POST" })
 
 const WorkInput = z.object({ deliverableId: z.string().uuid() });
 
-/** Posts a student's submitted assignment into their course cohort channel. */
+/** Posts a student's submitted assignment into their course class channel. */
 export const notifyStudentWork = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d) => WorkInput.parse(d))
@@ -155,7 +155,7 @@ export const notifyStudentWork = createServerFn({ method: "POST" })
       const who = profile.slack_user_id ? `<@${profile.slack_user_id}>` : (profile.name ?? "A student");
       await postChannelMessage(
         profile.slack_channel_id,
-        `${who} submitted ${row.class_number ? `class ${row.class_number} ` : ""}work: *${row.title}*${row.proof_url ? `\n${row.proof_url}` : ""}`,
+        `${who} submitted ${row.class_number ? `their Class ${row.class_number} assignment` : "an assignment"}: *${row.title}*${row.proof_url ? `\n${row.proof_url}` : ""}`,
       );
       return { ok: true as const };
     } catch {

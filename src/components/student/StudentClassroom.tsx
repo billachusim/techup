@@ -240,7 +240,7 @@ export const StudentClassroom = ({ facultyId, department, courseName, classNumbe
             <div className="rounded-lg border bg-muted/40 p-3 text-sm whitespace-pre-line">{classTask}</div>
           )}
           <p className="text-xs text-muted-foreground">
-            Do the assignment, put your work in a shareable link and submit it below. The AI tutor marks it in a few minutes. A pass (50% or more) finishes this class and unlocks the next one; otherwise you get feedback and can submit again. Then share it to grow your portfolio:{" "}
+            Do the assignment, put it in a shareable link and submit it below. The AI tutor marks it in a few minutes. A pass (50% or more) finishes this class and unlocks the next one; otherwise you get feedback and can submit again. Then share it to grow your portfolio:{" "}
             <a href="/build-in-public" className="text-link underline">build-in-public guide</a>.
           </p>
           <div className="grid gap-3">
@@ -249,7 +249,7 @@ export const StudentClassroom = ({ facultyId, department, courseName, classNumbe
               <Input id="work-title" value={title} onChange={(e) => setTitle(e.target.value)} placeholder={classNumber ? `e.g. Class ${classNumber} assignment: my portfolio page` : "e.g. My portfolio page"} maxLength={160} />
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="work-link">Link to your work</Label>
+              <Label htmlFor="work-link">Link to your assignment</Label>
               <Input id="work-link" value={proofUrl} onChange={(e) => setProofUrl(e.target.value)} placeholder="GitHub, live link, Figma or Google Doc" maxLength={500} />
             </div>
             <div className="space-y-1.5">

@@ -68,16 +68,16 @@ export function pageText(body: string, contentType: string, max = 6000): string 
 }
 
 export function buildReviewPrompt(work: WorkForReview, page: { text: string; status: string } | null): string {
-  return `You are a tutor at Tech Faculty NG, a Nigerian tech school. Review one piece of weekly student work and score it.
+  return `You are a tutor at Tech Faculty NG, a Nigerian tech school. Review one student assignment and score it. Call it an assignment in your feedback, never a task or work.
 
 PROGRAMME: ${work.course_name ?? "unknown"}
 CLASS: ${work.class_number ?? "not given"}
-${work.task?.trim() ? `TASK SET FOR THIS CLASS: ${work.task.trim()}\n` : ""}TITLE: ${work.title}
+${work.task?.trim() ? `ASSIGNMENT SET FOR THIS CLASS: ${work.task.trim()}\n` : ""}TITLE: ${work.title}
 STUDENT'S SUMMARY: ${work.summary?.trim() || "(none)"}
 PROOF LINK: ${work.proof_url ?? "(none)"}
 ${page ? `WHAT THE LINK SHOWED (${page.status}, text only, may be cut short):\n${page.text || "(empty page)"}` : "The link was not opened."}
 
-Score 0-100 on: ${work.task?.trim() ? "does it do the task set for this class, " : ""}does it do what the title and summary say, is it relevant to the programme, quality and effort for a learner at this stage, and is there real proof of the work.
+Score 0-100 on: ${work.task?.trim() ? "does it do the assignment set for this class, " : ""}does it do what the title and summary say, is it relevant to the programme, quality and effort for a learner at this stage, and is there real proof of the work.
 - "reviewed" means accepted. "needs_changes" means the student should improve and resubmit. Anything under ${PASS_MARK} is needs_changes.
 - No proof link and a vague summary: needs_changes, and ask for a link to the work (GitHub, live site, Figma, shared Drive file with link access, etc).
 - If the link needed a sign-in, was empty, or you can't tell what the work is, say so and set confidence below ${MIN_CONFIDENCE}.

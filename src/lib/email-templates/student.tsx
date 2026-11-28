@@ -34,7 +34,7 @@ const StudentWelcome = ({ name, facultyId, programme, channel, slackUrl, learnin
     <Text style={text}>{hi(name)}</Text>
     <Text style={text}>You are enrolled in <b>{programme ?? 'your programme'}</b>{learningMode ? ` (${learningMode})` : ''}.</Text>
     {facultyId && <Text style={text}>Your Faculty ID is <b>{facultyId}</b>. Keep it — you need it for classes, assignments and your certificate.</Text>}
-    <Text style={text}>Your dashboard shows your next class, the topics to study, your class notes and where to submit each week&apos;s work.</Text>
+    <Text style={text}>Your dashboard shows your next class, the topics to study, your class notes and where to submit each class&apos;s assignment.</Text>
     {channel && (
       <Text style={text}>
         Your class group on Slack is <b>#{channel}</b>. That is where class briefings, notes and questions live.
@@ -50,18 +50,18 @@ const ClassUnlocked = ({ name, classTitle, programme, classNumber, date }: { nam
   <Layout preview={`Next class: ${classTitle ?? 'your next topic'}`} title="Your next class is ready" cta="Open your class" href={`${SITE}/dashboard`}>
     <Text style={text}>{hi(name)}</Text>
     <Text style={text}>{classNumber ? `Class ${classNumber}` : 'Your next class'} of <b>{programme ?? 'your programme'}</b>: <b>{classTitle ?? 'your next topic'}</b>{date ? ` · ${date}` : ''}.</Text>
-    <Text style={text}>Your notes, reading list and the assignment for this class are on your dashboard. Submit your work there when you are done so it counts toward your certificate.</Text>
+    <Text style={text}>Your notes, reading list and the assignment for this class are on your dashboard. Submit your assignment there when you are done so it counts toward your certificate.</Text>
   </Layout>
 )
 
-// 3. Student: work reviewed
+// 3. Student: assignment reviewed
 const StudentWorkReviewed = ({ name, title, status, note, score, byAi }: { name?: string; title?: string; status?: string; note?: string; score?: number; byAi?: boolean }) => (
   <Layout preview={status === 'needs_changes' ? 'Changes requested on your assignment' : 'Your assignment was reviewed'} title={status === 'needs_changes' ? 'Changes requested' : 'Assignment reviewed'} cta="See your progress" href={`${SITE}/dashboard`}>
     <Text style={text}>{hi(name)}</Text>
-    <Text style={text}>Your submission <b>{title ?? ''}</b> was {status === 'needs_changes' ? 'returned for changes' : 'reviewed and accepted'}{typeof score === 'number' ? ` with a score of ${score}%` : ''}.</Text>
+    <Text style={text}>Your assignment <b>{title ?? ''}</b> was {status === 'needs_changes' ? 'returned for changes' : 'reviewed and accepted'}{typeof score === 'number' ? ` with a score of ${score}%` : ''}.</Text>
     {note && <Text style={quote}>{note}</Text>}
     {byAi && <Text style={muted}>This first review was written by the Tech Faculty AI tutor. Your tutor can still adjust it; if they do, you&apos;ll get another email.</Text>}
-    <Text style={muted}>Every accepted submission moves you closer to your assessment and certificate.</Text>
+    <Text style={muted}>Every accepted assignment moves you closer to your assessment and certificate.</Text>
   </Layout>
 )
 
@@ -120,7 +120,7 @@ export const studentWorkReviewed = {
   component: StudentWorkReviewed,
   subject: (d) => (d.status === 'needs_changes' ? 'Changes requested on your assignment' : 'Your assignment was reviewed'),
   displayName: 'Student assignment reviewed',
-  previewData: { name: 'Ada Obi', title: 'Week 3 project', status: 'reviewed', note: 'Clean work — add tests next time.', score: 82 },
+  previewData: { name: 'Ada Obi', title: 'Class 3 assignment', status: 'reviewed', note: 'Clean assignment — add tests next time.', score: 82 },
 } satisfies TemplateEntry
 
 export const classReminder = {

@@ -559,7 +559,7 @@ const AdminTalent = () => {
           {loading ? (
             <Loader2 className="mx-auto mt-12 animate-spin text-muted-foreground" />
           ) : (
-            <Tabs defaultValue={typeof window !== "undefined" && new URLSearchParams(window.location.search).get("tab") === "earnings" ? "earnings" : "roles"} className="mt-8">
+            <Tabs defaultValue={(typeof window !== "undefined" && new URLSearchParams(window.location.search).get("tab")) || "roles"} className="mt-8">
               <TabsList className="flex-wrap">
                 <TabsTrigger value="roles">Roles ({roles.length})</TabsTrigger>
                 <TabsTrigger value="talent">Talent ({talents.length})</TabsTrigger>

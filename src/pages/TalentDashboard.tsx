@@ -127,6 +127,7 @@ const TalentDashboard = () => {
   const matchedRoleIds = new Set(matches.map((m) => m.role_id));
   const otherApplications = applications.filter((a) => !matchedRoleIds.has(a.role_id));
   const activeProjects = matches.filter((m) => ["accepted", "trial", "assessment", "interview", "hired"].includes(m.status));
+  const otherMatches = matches.filter((m) => !activeProjects.includes(m));
 
   const respond = async (matchId: string, status: "accepted" | "declined", hasTrial = false) => {
     // On a work-trial role the database turns "accepted" into "trial" (see migration 20261109090000).
@@ -142,7 +143,7 @@ const TalentDashboard = () => {
         status === "declined"
           ? "We will keep matching you to other roles."
           : hasTrial
-            ? "Read the trial brief under Your projects and submit your work there."
+            ? "Read the trial brief under Your roles and submit your work there."
             : "Our team will follow up with next steps.",
     });
     load();
@@ -196,7 +197,7 @@ const TalentDashboard = () => {
               <h1 className="text-2xl font-bold sm:text-3xl">
                 {profile ? `Welcome, ${profile.full_name.split(" ")[0]}` : "Your talent dashboard"}
               </h1>
-              <p className="mt-1 text-muted-foreground">Your matches, applications and availability in one place.</p>
+              <p className="mt-1 text-muted-foreground">Your roles, applications and availability in one place.</p>
               <p className="mt-1 text-sm">
                 <Link to="/talent/leaderboard" className="font-medium text-link hover:underline">
                   Climb the Talent leaderboard and unlock milestone rewards
@@ -324,16 +325,18 @@ const TalentDashboard = () => {
                 step={(profile as { ladder_step?: string | null }).ladder_step ?? "Trial"}
               />
 
-              {activeProjects.length > 0 && (
-                <section>
-                  <h2 className="mb-4 flex items-center gap-2 text-xl font-bold">
-                    <Users2 size={18} className="text-primary" /> Your projects
-                  </h2>
-                  <div className="space-y-4">
+              {/* Bill, 28 Nov 2026: projects and matches in one section, so an active project shows once. */}
+              <section>
+                <h2 className="mb-4 flex items-center gap-2 text-xl font-bold">
+                  <Sparkles size={18} className="text-primary" /> Your roles
+                </h2>
+                {activeProjects.length > 0 && (
+                  <div className="mb-4">
+                    <div className="space-y-4">
                     {activeProjects.map((match) => (
-                      <ProjectWorkspace
-                        key={match.id}
-                        roleId={match.role_id}
+                      <div key={match.id} className="space-y-2">
+                        <ProjectWorkspace
+                          roleId={match.role_id}
                         roleTitle={match.talent_roles?.title ?? "Project"}
                         company={match.talent_roles?.company ?? "Tech Faculty"}
                         profileId={profile.id}
@@ -342,19 +345,28 @@ const TalentDashboard = () => {
                         trialDueAt={match.trial_due_at}
                         trialBrief={match.talent_roles?.trial_brief}
                       />
+                        <div className="flex flex-wrap gap-3 text-xs">
+                          {match.talent_roles && (
+                            <Link to={`/talent/roles/${match.talent_roles.slug}`} className="font-medium text-link hover:underline">View role</Link>
+                          )}
+                          <a
+                            href={projectManagerUrl(match.talent_roles?.title ?? "a Tech Faculty role", profile.full_name)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-medium text-link hover:underline"
+                          >
+                            Reach out to the project manager
+                          </a>
+                        </div>
+                      </div>
                     ))}
                   </div>
-                </section>
-              )}
-
-
-              <section>
-                <h2 className="mb-4 flex items-center gap-2 text-xl font-bold">
-                  <Sparkles size={18} className="text-primary" /> Your matches
-                </h2>
-                {matches.length ? (
+                  </div>
+                )}
+                {otherMatches.length ? (
                   <div className="space-y-4">
-                    {matches.map((match) => (
+                    {activeProjects.length > 0 && <h3 className="text-sm font-semibold text-muted-foreground">New matches</h3>}
+                    {otherMatches.map((match) => (
                       <div key={match.id} className="rounded-lg border border-border bg-card p-5">
                         <div className="flex flex-wrap items-start justify-between gap-3">
                           <div>
@@ -421,7 +433,7 @@ const TalentDashboard = () => {
                       </div>
                     ))}
                   </div>
-                ) : (
+                ) : activeProjects.length ? null : (
                   <div className="rounded-lg border border-border bg-card p-8 text-center text-sm text-muted-foreground">
                     No matches yet. Every new role is scored against your profile, so keep it complete and current.
                   </div>
@@ -448,7 +460,7 @@ const TalentDashboard = () => {
                   </div>
                 ) : (
                   <div className="rounded-lg border border-border bg-card p-8 text-center text-sm text-muted-foreground">
-                    {applications.length ? "Every role you applied to is shown under Your matches above." : "You have not applied to anything yet."}{" "}
+                    {applications.length ? "Every role you applied to is shown under Your roles above." : "You have not applied to anything yet."}{" "}
                     <Link to="/talent" className="text-link hover:underline">Browse open roles</Link>.
                   </div>
                 )}

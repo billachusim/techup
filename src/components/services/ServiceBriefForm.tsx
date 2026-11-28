@@ -343,9 +343,11 @@ const ServiceBriefForm = ({ slug, serviceName, priceFrom, unit }: Props) => {
                 first order; the checkout confirms it).
               </>
             ) : (
-              <strong className="text-foreground">{naira(total)}</strong>
-            )}
-            . Pay by card, bank transfer or USSD.
+              <>
+                <strong className="text-foreground">{naira(total)}</strong>.
+              </>
+            )}{" "}
+            Pay by card, bank transfer or USSD.
           </p>
           <Button type="submit" className="w-full" disabled={submitting}>
             <CreditCard className="mr-2" size={18} />

@@ -93,8 +93,8 @@
 
 :root {
   /* Style 1 automated social preview palette; separate from page theme. */
-  --og-background: #1A1A1A;
-  --og-grid: #2A2A2A;
+  --og-background: #141414;
+  --og-grid: #232323;
   --og-accent: #00FFA2;
   --og-foreground: #FFFFFF;
   --og-muted: #CFCFCF;

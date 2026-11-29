@@ -1,6 +1,7 @@
 import { Resvg } from "@cf-wasm/resvg";
 import fontData from "@/assets/og/brand-bold.ttf?inline";
-import logoData from "../../public/logo.png?inline";
+// Logo cut out of its white square with a thin white halo, so it sits on the dark tile.
+import logoData from "@/assets/og/logo-on-dark.png?inline";
 import styles from "../styles.css?raw";
 import { renderOgSvg, type OgPalette } from "./og-svg";
 import type { OgInput } from "./og-image";

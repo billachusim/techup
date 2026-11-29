@@ -34,25 +34,26 @@ function wrap(text: string, size: number, width: number, maxLines: number): stri
 export function renderOgSvg(input: OgInput, palette: OgPalette, logoData: string) {
   const p = Object.fromEntries(Object.entries(palette).map(([key, value]) => [key, escapeXml(value)]));
   let size = 64;
-  while (size > 42 && wrap(input.title, size, 1056, 20).length > 3) size -= 2;
-  const title = wrap(input.title, size, 1056, 3);
-  const subtitleY = 242 + title.length * (size + 8) + 24;
-  const textLines = (lines: string[], y: number, fontSize: number, color: string) => lines.map((line, i) => `<text x="72" y="${y + i * (fontSize + 8)}" fill="${color}" font-size="${fontSize}">${escapeXml(line)}</text>`).join("");
+  while (size > 40 && wrap(input.title, size, 1040, 20).length > 3) size -= 2;
+  const title = wrap(input.title, size, 1040, 3);
+  const lineGap = Math.round(size * 0.22);
+  const subtitleY = 246 + title.length * (size + lineGap) + 34;
+  const textLines = (lines: string[], y: number, fontSize: number, color: string, gap = 8) => lines.map((line, i) => `<text x="72" y="${y + i * (fontSize + gap)}" fill="${color}" font-size="${fontSize}">${escapeXml(line)}</text>`).join("");
   const category = wrap(input.category.toUpperCase(), 19, 820, 1)[0] ?? "TECH SKILLS";
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
     <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="${p.grid}" stroke-width="1"/></pattern><clipPath id="body"><rect x="64" y="170" width="1080" height="370"/></clipPath></defs>
     <rect width="1200" height="630" fill="${p.background}"/><rect width="1200" height="630" fill="url(#grid)"/>
     <rect width="12" height="630" fill="${p.accent}"/>
     <g font-family="Work Sans" font-weight="700">
-    <rect x="72" y="48" width="88" height="88" rx="8" fill="${p.foreground}"/>
-    <image x="80" y="56" width="72" height="72" xlink:href="${escapeXml(logoData)}"/>
+    <rect x="72.75" y="48.75" width="86.5" height="86.5" rx="18" fill="${p.surface}" stroke="${p.accent}" stroke-width="1.5"/>
+    <image x="82" y="58" width="68" height="68" preserveAspectRatio="xMidYMid meet" xlink:href="${escapeXml(logoData)}"/>
     <text x="184" y="85" fill="${p.foreground}" font-size="32">Tech Faculty NG</text>
     <text x="184" y="121" fill="${p.muted}" font-size="21">Licensed Technology Training Institute</text>
     <g clip-path="url(#body)">
     <rect x="72" y="174" width="${Math.min(1040, category.length * 15 + 36)}" height="36" rx="6" fill="${p.surface}"/>
     <text x="90" y="199" fill="${p.accent}" font-size="19">${escapeXml(category)}</text>
-    ${textLines(title, 274, size, p.foreground)}
-    ${textLines(wrap(input.subtitle, 25, 1056, 2), subtitleY, 25, p.muted)}
+    ${textLines(title, 280, size, p.foreground, lineGap)}
+    ${textLines(wrap(input.subtitle, 24, 1000, 2), subtitleY, 24, p.muted, 12)}
     </g>
     <rect x="12" y="558" width="1188" height="72" fill="${p.background}"/>
     <path d="M72 558H1128" stroke="${p.grid}"/>

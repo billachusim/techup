@@ -3,7 +3,12 @@ export const SITE_URL = "https://techfaculty.ng";
 /** Social preview images live in public/og (see scripts/generate-og-images.py). */
 export const ogImage = (file: string) => `${SITE_URL}/og/${file}`;
 
-export const DEFAULT_OG_IMAGE = ogImage("default.jpg");
+/** Sitewide/fallback share image: the same dark og-card as every page (29 Nov 2026). */
+export const DEFAULT_OG_IMAGE = cardOgImage({
+  title: "Train, certify and get employed in tech",
+  category: "Licensed tech training",
+  subtitle: "Online and campus tech courses across Nigeria, with certificates and job support.",
+});
 
 /**
  * A branded 1200x630 card drawn on demand by /api/public/og (see
@@ -19,7 +24,7 @@ export function cardOgImage(card: { title: string; category: string; subtitle: s
 
 /** base64url of the card text, so the share image URL is a plain path. Decoded by /og-card/$file. */
 export function encodeOgKey(card: { title: string; category: string; subtitle: string }) {
-  const json = JSON.stringify({ v: 3, t: card.title.slice(0, 240), c: card.category.slice(0, 64), s: card.subtitle.slice(0, 320) });
+  const json = JSON.stringify({ v: 4, t: card.title.slice(0, 240), c: card.category.slice(0, 64), s: card.subtitle.slice(0, 320) });
   const bytes = new TextEncoder().encode(json);
   let bin = "";
   bytes.forEach((b) => (bin += String.fromCharCode(b)));

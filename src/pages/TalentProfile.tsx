@@ -1,3 +1,4 @@
+import { DashboardSkeleton } from "@/components/PageSkeletons";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "@/lib/router-compat";
 import { Loader2, Upload, FileCheck2, ArrowLeft, Sparkles } from "lucide-react";
@@ -334,7 +335,7 @@ const TalentProfile = () => {
       <div className="min-h-screen bg-background">
         <Header />
         <main className="container mx-auto max-w-3xl px-4 pt-28">
-          <Loader2 className="mx-auto animate-spin text-muted-foreground" />
+          <DashboardSkeleton cards={4} />
         </main>
       </div>
     );

@@ -1,8 +1,9 @@
+import { ListSkeleton } from "@/components/PageSkeletons";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import JoinSlackCard from "@/components/talent/JoinSlackCard";
 import { talentIdFor } from "@/lib/talent";
 import { Link } from "@/lib/router-compat";
-import { CalendarClock, CheckCircle2, Clock3, Loader2, Wallet } from "lucide-react";
+import { CalendarClock, CheckCircle2, Clock3, Wallet } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import TalentNav from "@/components/talent/TalentNav";
@@ -135,7 +136,7 @@ const TalentEarnings = () => {
 
             {signedIn && <JoinSlackCard reason="pay" />}
 
-            {rows === null && <Loader2 className="animate-spin" />}
+            {rows === null && <ListSkeleton />}
 
             {!signedIn && (
               <div className="rounded-2xl border border-border bg-card p-8 text-center">

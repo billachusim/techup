@@ -1,3 +1,4 @@
+import { Skeleton } from "@/components/ui/skeleton";
 import { lazy, Suspense, useState, useEffect } from "react";
 import JoinWhatsAppButton from "@/components/JoinWhatsAppButton";
 import { COMMUNITY_WHATSAPP_URL } from "@/lib/whatsapp";
@@ -483,7 +484,7 @@ const Dashboard = () => {
                         </div>
                         <p className="text-sm text-muted-foreground">{nextLecture.courses?.name}</p>
                         {isLoadingAiContent ? (
-                          <p className="text-sm text-muted-foreground mt-2 italic">Loading class summary...</p>
+                          <div role="status" className="mt-2 space-y-1.5"><span className="sr-only">Loading class summary...</span><Skeleton className="h-3.5 w-full" /><Skeleton className="h-3.5 w-4/5" /></div>
                         ) : aiGeneratedContent?.summary ? (
                           <p className="text-sm text-muted-foreground mt-2">{aiGeneratedContent.summary}</p>
                         ) : aiGeneratedContent?.description ? (

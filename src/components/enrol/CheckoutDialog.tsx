@@ -49,7 +49,7 @@ export const CheckoutDialog = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="w-[calc(100vw-2rem)] rounded-2xl sm:max-w-md">
         <DialogHeader>
           <DialogTitle>Complete Your Enrollment</DialogTitle>
           <DialogDescription>
@@ -58,9 +58,9 @@ export const CheckoutDialog = ({
         </DialogHeader>
 
         <div className="space-y-4 py-4">
-          <div className="p-4 bg-primary/10 rounded-lg border border-primary/20">
+          <div className="rounded-xl border border-border bg-muted/50 p-4 text-center">
             <p className="text-sm text-muted-foreground">Total Amount</p>
-            <p className="text-2xl font-bold text-primary">
+            <p className="text-3xl font-bold tracking-tight text-foreground">
               {formatPrice(totalAmount)}
             </p>
             {splitting && instalment && (
@@ -82,14 +82,14 @@ export const CheckoutDialog = ({
             >
               <Label
                 htmlFor="pay-full"
-                className="flex items-center gap-2 p-3 border border-border rounded-lg cursor-pointer"
+                className="flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-border p-3 has-[[data-state=checked]]:border-link has-[[data-state=checked]]:bg-muted/50"
               >
                 <RadioGroupItem value="full" id="pay-full" />
                 <span className="text-sm">Pay in full</span>
               </Label>
               <Label
                 htmlFor="pay-instalments"
-                className="flex items-center gap-2 p-3 border border-border rounded-lg cursor-pointer"
+                className="flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-border p-3 has-[[data-state=checked]]:border-link has-[[data-state=checked]]:bg-muted/50"
               >
                 <RadioGroupItem value="instalments" id="pay-instalments" />
                 <span className="text-sm">Pay in 2 instalments</span>
@@ -103,13 +103,13 @@ export const CheckoutDialog = ({
               setDeliveryMethod(value as "card" | "whatsapp" | "email")
             }
           >
-            <div className="flex items-center space-x-3 p-3 border border-border rounded-lg hover:border-primary/50 transition-colors cursor-pointer">
+            <div className="flex min-h-14 cursor-pointer items-center space-x-3 rounded-xl border border-border p-3 transition-colors hover:border-primary/50 has-[[data-state=checked]]:border-link has-[[data-state=checked]]:bg-muted/50">
               <RadioGroupItem value="card" id="card" />
               <Label
                 htmlFor="card"
                 className="flex items-center space-x-2 cursor-pointer flex-1"
               >
-                <CreditCard className="h-5 w-5 text-primary" />
+                <CreditCard aria-hidden="true" className="h-5 w-5 shrink-0 text-link" />
                 <div>
                   <p className="font-medium text-foreground">Pay with Card</p>
                   <p className="text-xs text-muted-foreground">
@@ -119,13 +119,13 @@ export const CheckoutDialog = ({
               </Label>
             </div>
 
-            <div className="flex items-center space-x-3 p-3 border border-border rounded-lg hover:border-primary/50 transition-colors cursor-pointer">
+            <div className="flex min-h-14 cursor-pointer items-center space-x-3 rounded-xl border border-border p-3 transition-colors hover:border-primary/50 has-[[data-state=checked]]:border-link has-[[data-state=checked]]:bg-muted/50">
               <RadioGroupItem value="whatsapp" id="whatsapp" />
               <Label
                 htmlFor="whatsapp"
                 className="flex items-center space-x-2 cursor-pointer flex-1"
               >
-                <MessageCircle className="h-5 w-5 text-green-600" />
+                <MessageCircle aria-hidden="true" className="h-5 w-5 shrink-0 text-green-700" />
                 <div>
                   <p className="font-medium text-foreground">
                     Enroll via WhatsApp
@@ -137,13 +137,13 @@ export const CheckoutDialog = ({
               </Label>
             </div>
 
-            <div className="flex items-center space-x-3 p-3 border border-border rounded-lg hover:border-primary/50 transition-colors cursor-pointer">
+            <div className="flex min-h-14 cursor-pointer items-center space-x-3 rounded-xl border border-border p-3 transition-colors hover:border-primary/50 has-[[data-state=checked]]:border-link has-[[data-state=checked]]:bg-muted/50">
               <RadioGroupItem value="email" id="email" />
               <Label
                 htmlFor="email"
                 className="flex items-center space-x-2 cursor-pointer flex-1"
               >
-                <Mail className="h-5 w-5 text-primary" />
+                <Mail aria-hidden="true" className="h-5 w-5 shrink-0 text-link" />
                 <div>
                   <p className="font-medium text-foreground">
                     Enroll via Email
@@ -157,18 +157,18 @@ export const CheckoutDialog = ({
           </RadioGroup>
         </div>
 
-        <div className="flex gap-3">
+        <div className="grid grid-cols-2 gap-3">
           <Button
             variant="outline"
             onClick={() => onOpenChange(false)}
-            className="flex-1"
+            className="h-11"
             disabled={isLoading}
           >
             Cancel
           </Button>
           <Button
             onClick={handleSubmit}
-            className="flex-1"
+            className="h-11"
             disabled={isLoading}
           >
             {isLoading

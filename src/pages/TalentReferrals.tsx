@@ -1,9 +1,10 @@
+import { ListSkeleton } from "@/components/PageSkeletons";
 import { lazy, Suspense, useEffect, useState } from "react";
 
 const BusinessReferralCard = lazy(() => import("@/components/talent/BusinessReferralCard"));
 const AmbassadorCard = lazy(() => import("@/components/talent/AmbassadorCard"));
 import { Link } from "@/lib/router-compat";
-import { Check, Copy, Loader2, MessageCircle, Users } from "lucide-react";
+import { Check, Copy, MessageCircle, Users } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import TalentNav from "@/components/talent/TalentNav";
@@ -66,7 +67,7 @@ const TalentReferrals = () => {
               </p>
             </div>
 
-            {data === null && <Loader2 className="animate-spin" />}
+            {data === null && <ListSkeleton rows={2} />}
 
             {!signedIn && (
               <div className="rounded-2xl border border-border bg-card p-8 text-center">

@@ -91,8 +91,9 @@ export const SignupForm = ({ onSuccess }: SignupFormProps) => {
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <Label htmlFor="signup-name">Full name</Label>
+          <Label htmlFor="signup-name" className="mb-1.5 block">Full name</Label>
           <Input
+            className="h-11"
             id="signup-name"
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -103,8 +104,9 @@ export const SignupForm = ({ onSuccess }: SignupFormProps) => {
         </div>
 
         <div>
-          <Label htmlFor="signup-location">City / State <span className="text-muted-foreground">(optional)</span></Label>
+          <Label htmlFor="signup-location" className="mb-1.5 block">City / State <span className="text-muted-foreground">(optional)</span></Label>
           <Input
+            className="h-11"
             id="signup-location"
             value={formData.location}
             onChange={(e) => setFormData({ ...formData, location: e.target.value })}
@@ -117,8 +119,9 @@ export const SignupForm = ({ onSuccess }: SignupFormProps) => {
 
 
         <div>
-          <Label htmlFor="signup-email">Email</Label>
+          <Label htmlFor="signup-email" className="mb-1.5 block">Email</Label>
           <Input
+            className="h-11"
             id="signup-email"
             type="email"
             value={formData.email}
@@ -130,8 +133,9 @@ export const SignupForm = ({ onSuccess }: SignupFormProps) => {
         </div>
 
         <div>
-          <Label htmlFor="signup-password">Password</Label>
+          <Label htmlFor="signup-password" className="mb-1.5 block">Password</Label>
           <Input
+            className="h-11"
             id="signup-password"
             type="password"
             value={formData.password}
@@ -142,7 +146,7 @@ export const SignupForm = ({ onSuccess }: SignupFormProps) => {
           />
         </div>
 
-        <Button type="submit" className="w-full" disabled={isLoading}>
+        <Button type="submit" className="h-11 w-full text-base" disabled={isLoading} aria-busy={isLoading}>
           {isLoading ? "Creating account..." : "Create account"}
         </Button>
 

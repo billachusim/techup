@@ -67,31 +67,31 @@ export default function WelcomeChooser({ userId, createdAt, firstName, hasFacult
 
   return (
     <Dialog open={open} onOpenChange={(o) => (o ? setOpen(true) : close())}>
-      <DialogContent className="max-w-md">
-        <DialogHeader>
+      <DialogContent className="w-[calc(100vw-2rem)] max-w-md rounded-2xl p-6">
+        <DialogHeader className="text-center sm:text-center">
           <DialogTitle>Welcome to Tech Faculty{firstName ? `, ${firstName}` : ""}!</DialogTitle>
           <DialogDescription>What brings you here? Pick one to get started.</DialogDescription>
         </DialogHeader>
-        <div className="space-y-2">
+        <div className="grid gap-3">
           {CHOICES.map(({ to, icon: Icon, title, text }) => (
             <Link
               key={to}
               to={to}
               onClick={close}
-              className="flex items-center gap-3 rounded-lg border border-border bg-card p-3 text-left transition-colors hover:border-primary hover:bg-muted/50"
+              className="flex min-h-16 items-center gap-3 rounded-xl border border-border bg-card p-4 text-left transition-colors hover:border-primary hover:bg-muted/50"
             >
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                <Icon size={20} />
+                <Icon size={20} aria-hidden="true" />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block font-medium text-foreground">{title}</span>
                 <span className="block text-sm text-muted-foreground">{text}</span>
               </span>
-              <ChevronRight size={18} className="shrink-0 text-muted-foreground" />
+              <ChevronRight size={18} aria-hidden="true" className="shrink-0 text-muted-foreground" />
             </Link>
           ))}
         </div>
-        <Button variant="ghost" className="w-full" onClick={close}>
+        <Button variant="ghost" className="h-11 w-full" onClick={close}>
           Just looking around
         </Button>
       </DialogContent>

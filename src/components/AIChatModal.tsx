@@ -179,6 +179,7 @@ export const AIChatModal = ({ open, onOpenChange }: AIChatModalProps) => {
               disabled={!input.trim() || isLoading || needsSignIn || signedIn === null}
               size="icon"
               className="h-[60px] w-[60px] shrink-0"
+              aria-label="Send message"
             >
               <Send className="h-5 w-5" />
             </Button>

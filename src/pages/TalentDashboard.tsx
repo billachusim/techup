@@ -1,7 +1,8 @@
+import { DashboardSkeleton } from "@/components/PageSkeletons";
 import { notifyMarketplaceEvent } from "@/lib/marketplace-emails.functions";
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { Link, useNavigate } from "@/lib/router-compat";
-import { Loader2, Sparkles, Briefcase, Pencil, ShieldCheck, Users2, MessageCircle, Wallet, Eye, ArrowLeft, Gift } from "lucide-react";
+import { Sparkles, Briefcase, Pencil, ShieldCheck, Users2, MessageCircle, Wallet, Eye, ArrowLeft, Gift } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import TalentNav from "@/components/talent/TalentNav";
@@ -184,7 +185,7 @@ const TalentDashboard = () => {
       <div className="min-h-screen bg-background">
         <Header />
         <main className="container mx-auto max-w-4xl px-4 pt-28">
-          <Loader2 className="mx-auto animate-spin text-muted-foreground" />
+          <DashboardSkeleton />
         </main>
       </div>
     );

@@ -1,4 +1,5 @@
 import type { QueryClient } from "@tanstack/react-query";
+import { HelpfulLinks } from "@/components/HelpfulLinks";
 import { QueryClientProvider } from "@tanstack/react-query";
 import {
   HeadContent,
@@ -234,30 +235,32 @@ function RootErrorComponent({ error, reset }: ErrorComponentProps) {
   }, [error]);
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-background px-6 text-center text-foreground">
+    <div className="flex min-h-dvh flex-col items-center justify-center gap-6 bg-muted/40 px-4 py-16 text-center text-foreground">
+      <p className="text-sm font-semibold uppercase tracking-widest text-link">Tech Faculty</p>
       <h1 className="text-3xl font-bold">This page didn't load</h1>
       <p className="max-w-md text-muted-foreground">
         Something went wrong while loading this page. You can try again or head
         back home.
       </p>
-      <div className="flex gap-4">
+      <div className="flex flex-wrap justify-center gap-3">
         <button
           type="button"
           onClick={() => {
             router.invalidate();
             reset();
           }}
-          className="rounded-md bg-primary px-6 py-3 font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+          className="min-h-11 rounded-md bg-primary px-6 py-3 font-semibold text-primary-foreground transition-opacity hover:opacity-90"
         >
           Try again
         </button>
         <a
           href="/"
-          className="rounded-md border border-border px-6 py-3 font-semibold transition-colors hover:bg-muted"
+          className="min-h-11 rounded-md border border-border px-6 py-3 font-semibold transition-colors hover:bg-muted"
         >
           Go home
         </a>
       </div>
+      <HelpfulLinks />
     </div>
   );
 }

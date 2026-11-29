@@ -80,15 +80,15 @@ const OrderComplete = () => {
       <Header />
       <main className="pt-24 pb-16 px-4">
         <div className="container mx-auto max-w-lg">
-          <Card className="border-2 border-primary/30">
-            <CardContent className="p-8 text-center space-y-6">
+          <Card className="rounded-2xl border border-border shadow-sm">
+            <CardContent className="space-y-6 p-6 text-center sm:p-8">
               <div className="flex justify-center">
                 <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center">
-                  <StatusIcon className={`w-10 h-10 text-primary ${state === "checking" ? "animate-spin" : ""}`} />
+                  <StatusIcon aria-hidden="true" className={`w-10 h-10 text-link ${state === "checking" ? "animate-spin" : ""}`} />
                 </div>
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-2" role="status" aria-live="polite">
                 <h1 className="text-2xl md:text-3xl font-bold">{heading}</h1>
                 <p className="text-muted-foreground">{subheading}</p>
               </div>
@@ -105,7 +105,7 @@ const OrderComplete = () => {
               )}
 
               {state === "paid" && items.includes("success_kit") && (
-                <Button asChild className="w-full">
+                <Button asChild className="h-11 w-full">
                   <a href={successKitDownloadPath(txRef)} download>
                     <FileDown size={18} className="mr-2" /> Download the SIWES Success Kit
                   </a>
@@ -113,7 +113,7 @@ const OrderComplete = () => {
               )}
 
               {state === "paid" && items.includes("certified_exam") && (
-                <Button asChild className="w-full">
+                <Button asChild className="h-11 w-full">
                   <Link to={certifiedTestPath(txRef)}>Start your certification test</Link>
                 </Button>
               )}
@@ -121,12 +121,12 @@ const OrderComplete = () => {
               {txRef && <p className="text-xs text-muted-foreground break-all">Payment reference: {txRef}</p>}
 
               <div className="flex flex-col sm:flex-row gap-3">
-                <Button variant={state === "paid" ? "outline" : "default"} className="flex-1" asChild>
+                <Button variant={state === "paid" ? "outline" : "default"} className="h-11 flex-1" asChild>
                   <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
                     <MessageCircle size={18} className="mr-2" /> WhatsApp us
                   </a>
                 </Button>
-                <Button variant="outline" className="flex-1" asChild>
+                <Button variant="outline" className="h-11 flex-1" asChild>
                   <Link to="/virtual-siwes">Back to Virtual SIWES</Link>
                 </Button>
               </div>

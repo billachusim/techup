@@ -68,28 +68,28 @@ const PaymentSuccess = () => {
       <Header />
       <main className="pt-24 pb-16 px-4">
         <div className="container mx-auto max-w-lg">
-          <Card className="border-2 border-primary/30">
-            <CardContent className="p-8 text-center space-y-6">
+          <Card className="rounded-2xl border border-border shadow-sm">
+            <CardContent className="space-y-6 p-6 text-center sm:p-8">
               <div className="flex justify-center">
                 <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center">
-                  <StatusIcon className={`w-10 h-10 text-primary ${state === "checking" ? "animate-spin" : ""}`} />
+                  <StatusIcon aria-hidden="true" className={`w-10 h-10 text-link ${state === "checking" ? "animate-spin" : ""}`} />
                 </div>
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-2" role="status" aria-live="polite">
                 <h1 className="text-2xl md:text-3xl font-bold">{heading}</h1>
                 <p className="text-muted-foreground">{subheading}</p>
               </div>
 
               {facultyId && (
-                <div className="p-4 bg-muted rounded-lg">
+                <div className="rounded-xl border border-border bg-muted/50 p-4">
                   <p className="text-sm text-muted-foreground">Your Faculty ID</p>
-                  <p className="text-xl font-bold text-primary">{facultyId}</p>
+                  <p className="text-xl font-bold text-link">{facultyId}</p>
                 </div>
               )}
 
               {plan && (
-                <div className="p-4 bg-primary/5 rounded-lg">
+                <div className="rounded-xl border border-border bg-muted/50 p-4">
                   <p className="text-sm text-muted-foreground">Enrolled Plan</p>
                   <p className="text-lg font-semibold">{plan}</p>
                 </div>
@@ -103,7 +103,7 @@ const PaymentSuccess = () => {
               <div className="space-y-3 text-left text-sm text-muted-foreground bg-muted/50 rounded-lg p-4">
                 <p className="font-semibold text-foreground">What's Next?</p>
                 <ul className="space-y-2">
-                  <li>✅ Your enrollment is now <span className="font-semibold text-primary">active</span></li>
+                  <li>✅ Your enrollment is now <span className="font-semibold text-link">active</span></li>
                   <li>📧 You'll receive a confirmation email shortly</li>
                   <li>💬 Join your cohort's WhatsApp group from your dashboard</li>
                   <li>📚 Start accessing your courses immediately</li>
@@ -114,17 +114,17 @@ const PaymentSuccess = () => {
               {state === "active" && <SocialTasks audience="student" showReview={false} />}
 
               <div className="flex flex-col sm:flex-row gap-3">
-                <Link to="/dashboard" className="flex-1">
-                  <Button className="w-full gap-2">
-                    <LayoutDashboard size={18} />
+                <Button asChild className="h-11 flex-1 gap-2">
+                  <Link to="/dashboard">
+                    <LayoutDashboard size={18} aria-hidden="true" />
                     Go to Dashboard
-                  </Button>
-                </Link>
-                <Link to="/" className="flex-1">
-                  <Button variant="outline" className="w-full gap-2">
-                    Home <ArrowRight size={18} />
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" className="h-11 flex-1 gap-2">
+                  <Link to="/">
+                    Home <ArrowRight size={18} aria-hidden="true" />
+                  </Link>
+                </Button>
               </div>
             </CardContent>
           </Card>

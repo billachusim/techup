@@ -21,8 +21,7 @@ import {
   getServiceCategory,
   servicesInCategory,
   sideHustleRolePath,
-  talentPay,
-} from "@/data/services";
+  talentPay, PUBLIC_SERVICE_COUNT } from "@/data/services";
 
 /** Date the side hustles were first listed; used for JobPosting.datePosted. */
 const LISTED_ON = "2026-11-15";
@@ -161,7 +160,7 @@ const HustleIndex = () => (
         </h1>
         <VisitorStateLine>{(st) => `Open to talent in ${st}: remote tasks plus field work in your area`}</VisitorStateLine>
         <p className="text-lg leading-relaxed text-muted-foreground">
-          {SERVICES.length} ways to earn from small tasks for real businesses:
+          {PUBLIC_SERVICE_COUNT} ways to earn from small tasks for real businesses:
           video editing, social media, flyer distribution, app testing, data
           entry, cybersecurity and more. Start with small paid tasks, up to{" "}
           {naira(5_000)} a week, then move up to {naira(5_000)} to{" "}

@@ -78,7 +78,7 @@ const Hero = () => {
 
           {/* CTAs: earn first, learn second */}
           <div className="mx-auto mt-8 grid max-w-xl grid-cols-2 gap-3">
-            <Button asChild size="lg" className="h-auto min-h-20 w-full justify-start gap-3 px-3 py-3 text-left sm:px-5">
+            <Button asChild size="lg" className="h-auto min-h-20 w-full justify-start gap-3 px-3 py-3 text-left transition-opacity hover:opacity-90 sm:px-5" style={{ backgroundImage: "var(--gradient-green)" }}>
               <Link to={earnHref} className="group">
                 <Wallet className="shrink-0" size={26} />
                 <span className="min-w-0 flex-1">

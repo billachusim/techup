@@ -8,7 +8,7 @@
   "mcp": {
     "server": {
       "name": "tech-faculty-ng",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "title": "Tech Faculty NG"
     },
     "tools": [
@@ -368,6 +368,72 @@
           },
           "required": [
             "query"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_gadgets",
+        "title": "List gadget prices in Nigeria",
+        "description": "List phones, laptops, power banks or accessories with today's price range in Nigeria (NGN) and the date each price was checked at Computer Village or a trusted online store, from techfaculty.ng/gadgets. Only real, dated checks are returned.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "category": {
+              "type": "string",
+              "enum": [
+                "phones",
+                "laptops",
+                "power-banks",
+                "accessories"
+              ],
+              "description": "Category slug."
+            },
+            "brand": {
+              "type": "string",
+              "maxLength": 40,
+              "description": "Brand, e.g. samsung, iphone, tecno."
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "description": "Max models (default 50)."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_gadget_price",
+        "title": "Get a gadget's price in Nigeria today",
+        "description": "Today's price in Nigeria (NGN) for one phone, laptop or power bank model, by condition (new, UK-used, Nigerian-used) and storage, with the source and the date each price was checked, from techfaculty.ng/gadgets.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "model": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 80,
+              "description": "Model name, e.g. 'Galaxy A15', 'iPhone 13' or 'Spark 20'."
+            }
+          },
+          "required": [
+            "model"
           ],
           "additionalProperties": false,
           "$schema": "http://json-schema.org/draft-07/schema#"

@@ -9,8 +9,9 @@ const db = supabase as any;
 
 /**
  * Referrals > Businesses (Bill, 28 Nov 2026): the tasker's own business sign-up link.
- * Every business that registers through it is tagged to them (task SAL-06): ₦1,000 per 10
- * verified businesses plus 10% of their first order. Numbers already in our list never count.
+ * Every business that registers through it is tagged to them (task SAL-06): ₦300 per verified
+ * business plus a one-time bonus when it buys (Bill, 29 Nov 2026: flat pay, no commission).
+ * Numbers already in our list never count.
  */
 export default function BusinessReferralCard() {
   const [link, setLink] = useState<string | null>(null);
@@ -48,7 +49,7 @@ export default function BusinessReferralCard() {
         <Store size={18} className="text-primary" /> Sign up businesses
       </p>
       <p className="mt-1 text-sm text-muted-foreground">
-        Earn <strong className="text-foreground">₦1,000 for every 10 verified businesses</strong> that register through your link, plus 10% of their first order.
+        Earn <strong className="text-foreground">₦300 for every verified business</strong> that registers through your link, plus a one-time bonus of up to ₦10,000 when it buys a service.
       </p>
       {stats && (
         <p className="mt-2 text-sm">

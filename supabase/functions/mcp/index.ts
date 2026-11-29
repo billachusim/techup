@@ -42,7 +42,7 @@ var services = [
 var list_services_default = defineTool2({
   name: "list_services",
   title: "List services",
-  description: "List Tech Faculty service areas beyond courses: business partnerships, school collaborations, events and SIWES. For the 108 pay-per-task business services use list_business_services.",
+  description: "List Tech Faculty service areas beyond courses: business partnerships, school collaborations, events and SIWES. For the 107 pay-per-task business services use list_business_services.",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: () => ({
@@ -1028,6 +1028,7 @@ var PRICE_TIERS = {
   big: { businessFrom: 15e3, talentPay: 1e4 }
 };
 var OPENINGS_PER_SERVICE = 50;
+var PUBLIC_SERVICE_COUNT = 107;
 var SERVICE_CATEGORIES = [
   {
     slug: "content-creative",
@@ -3661,10 +3662,10 @@ var sideHustlePost = () => {
   }).join("\n\n");
   return {
     slug: "pay-per-task-side-hustles-nigeria",
-    title: `${SERVICES.length} Pay-per-Task Side Hustles in Nigeria That Pay Weekly`,
+    title: `${PUBLIC_SERVICE_COUNT} Pay-per-Task Side Hustles in Nigeria That Pay Weekly`,
     seoTitle: "Pay-per-Task Side Hustles in Nigeria, Paid Weekly",
     description: `Earn ${naira(PRICE_TIERS.small.talentPay)} to ${naira(PRICE_TIERS.big.talentPay)} per task doing small jobs for real Nigerian businesses: video editing, flyers, app testing, data entry and more. Paid weekly.`,
-    content: `# ${SERVICES.length} Pay-per-Task Side Hustles in Nigeria That Pay Weekly
+    content: `# ${PUBLIC_SERVICE_COUNT} Pay-per-Task Side Hustles in Nigeria That Pay Weekly
 
 *By Bill Achusim \xB7 Published Nov 15, 2026*
 
@@ -8451,7 +8452,7 @@ var mcp_default = defineMcp({
   name: "tech-faculty-ng",
   title: "Tech Faculty NG",
   version: "0.3.0",
-  instructions: "Public, read-only tools for Tech Faculty NG (techfaculty.ng), a licensed Nigerian tech training institute, jobs marketplace and pay-per-task services provider. No sign-in needed. list_departments and list_campuses: programmes, fees and campuses. list_business_services: 108 fixed-price tasks businesses can order. list_side_hustles: the matching 107 paid side hustles (\u20A65,000 or \u20A610,000 per task, paid weekly). list_open_roles: Tech Faculty roles and client projects; show these first to job seekers. search_jobs: curated remote and AI-training jobs. list_job_platforms: partner platform guides. search_talent_pool: a few matching talent for a skill (first names, top skills and profile links only; introductions go through Tech Faculty). list_services, list_blog_categories, list_blog_posts, get_blog_post, search_blog: services overview and guides. Students manage courses, classes and certificates on the website dashboard.",
+  instructions: "Public, read-only tools for Tech Faculty NG (techfaculty.ng), a licensed Nigerian tech training institute, jobs marketplace and pay-per-task services provider. No sign-in needed. list_departments and list_campuses: programmes, fees and campuses. list_business_services: 107 fixed-price tasks businesses can order. list_side_hustles: the matching 107 paid side hustles (\u20A65,000 or \u20A610,000 per task, paid weekly). list_open_roles: Tech Faculty roles and client projects; show these first to job seekers. search_jobs: curated remote and AI-training jobs. list_job_platforms: partner platform guides. search_talent_pool: a few matching talent for a skill (first names, top skills and profile links only; introductions go through Tech Faculty). list_services, list_blog_categories, list_blog_posts, get_blog_post, search_blog: services overview and guides. Students manage courses, classes and certificates on the website dashboard.",
   tools: [
     list_departments_default,
     list_services_default,

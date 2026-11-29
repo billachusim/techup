@@ -22,11 +22,37 @@ export const sendWhatsAppMessage = createServerFn({ method: "POST" })
   .inputValidator((d) => SendInput.parse(d))
   .handler(async ({ data, context }) => {
     await assertStaff(context);
-    const { sendWhatsApp } = await import("@/lib/whatsapp.server");
+    const { sendWhatsApp, normalizePhone } = await import("@/lib/whatsapp.server");
+    // Security (29 Nov 2026): staff can only message people we already talk to.
+    // Free text needs an inbound message from that number in the last 24 hours (also
+    // WhatsApp's own rule); a template needs a number we already know, unless an admin sends it.
+    const to = normalizePhone(data.to);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const db = supabaseAdmin as any;
+    if (data.text) {
+      const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+      const { data: inbound } = await db
+        .from("whatsapp_messages")
+        .select("id")
+        .eq("contact_phone", to)
+        .eq("direction", "inbound")
+        .gte("created_at", since)
+        .limit(1);
+      if (!inbound?.length) {
+        return { ok: false as const, error: "Free text can only go to someone who messaged us in the last 24 hours. Use an approved template." };
+      }
+    } else {
+      const { data: known } = await db.from("whatsapp_messages").select("id").eq("contact_phone", to).limit(1);
+      if (!known?.length) {
+        const { data: isAdmin } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
+        if (!isAdmin) return { ok: false as const, error: "Only an admin can start a WhatsApp conversation with a new number." };
+      }
+    }
     try {
       const r = data.template
-        ? await sendWhatsApp({ to: data.to, template: data.template, sentBy: context.userId })
-        : await sendWhatsApp({ to: data.to, text: data.text!, sentBy: context.userId });
+        ? await sendWhatsApp({ to, template: data.template, sentBy: context.userId })
+        : await sendWhatsApp({ to, text: data.text!, sentBy: context.userId });
       return { ok: true as const, id: r.id };
     } catch (e) {
       return { ok: false as const, error: (e as Error).message };

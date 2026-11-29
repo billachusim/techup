@@ -78,7 +78,7 @@ const GetStarted = () => {
               Head to your dashboard to track progress, view upcoming classes, and access your certificates.
             </p>
             <Link to="/dashboard">
-              <Button size="lg" className="h-12 w-full gap-2 sm:w-auto">
+              <Button size="lg" className="h-12 w-full gap-2 bg-gradient-green sm:w-auto hover:opacity-90">
                 <LayoutDashboard size={20} />
                 Go to Dashboard
               </Button>
@@ -145,7 +145,7 @@ const GetStarted = () => {
               </div>
               <Button
                 onClick={handleForgotPasswordSubmit}
-                className="w-full bg-gradient-to-r from-primary to-[hsl(180,100%,45%)] text-background hover:opacity-90"
+                className="w-full bg-gradient-green text-background hover:opacity-90"
                 size="lg"
                 disabled={isResettingPassword}
               >

@@ -93,7 +93,7 @@ const HowItWorks = () => {
           <Button
             size="lg"
             onClick={() => document.getElementById("get-started")?.scrollIntoView({ behavior: "smooth" })}
-            className="bg-gradient-to-r from-primary to-accent hover:opacity-90 shadow-lg font-semibold text-primary-foreground h-auto min-h-11 max-w-full whitespace-normal py-2.5 text-center"
+            className="bg-gradient-green hover:opacity-90 shadow-lg font-semibold text-primary-foreground h-auto min-h-11 max-w-full whitespace-normal py-2.5 text-center"
           >
             Start my 3-month glow-up
             <ArrowRight className="ml-2" size={20} />

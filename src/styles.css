@@ -193,6 +193,12 @@
   }
 }
 
+/* The brand mint→teal gradient as a fill (buttons, cards) — same stops as
+   the text-gradient utility used on "Course" and "Every course included". */
+@utility bg-gradient-green {
+  background-image: var(--gradient-green);
+}
+
 @utility text-gradient {
   background: linear-gradient(135deg, hsl(158 100% 50%), hsl(180 100% 45%));
   -webkit-background-clip: text;

@@ -39,7 +39,7 @@ const UpcomingEvents = () => {
 
         <div className="text-center">
           <Link to="/events">
-            <Button className="h-12 gap-2">
+            <Button className="h-12 gap-2 bg-gradient-green hover:opacity-90">
               See all tech events <ArrowRight size={16} />
             </Button>
           </Link>

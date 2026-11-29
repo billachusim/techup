@@ -127,14 +127,14 @@ const DepartmentCard = ({ dept }: { dept: Department }) => {
         <div className="mt-5 flex flex-wrap items-center gap-2">
           {dept.planId ? (
             <Button
-              className="h-11 flex-1 rounded-full font-semibold"
+              className="h-11 flex-1 rounded-full font-semibold bg-gradient-green hover:opacity-90"
               onClick={() => open(dept.planId!)}
               aria-label={`Enrol in ${dept.title}`}
             >
               Enrol
             </Button>
           ) : (
-            <Button asChild className="h-11 flex-1 rounded-full font-semibold">
+            <Button asChild className="h-11 flex-1 rounded-full font-semibold bg-gradient-green hover:opacity-90">
               <a
                 href={WHATSAPP_QUOTE_URL(dept.title)}
                 target="_blank"
@@ -189,7 +189,7 @@ const FreeBootcampCard = () => {
           <Button
             size="lg"
             onClick={() => open(FREE_PLAN_ID)}
-            className="h-12 rounded-full px-6 font-semibold"
+            className="h-12 rounded-full px-6 font-semibold bg-gradient-green hover:opacity-90"
           >
             Join free
           </Button>

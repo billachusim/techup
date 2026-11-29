@@ -177,7 +177,7 @@ const BootcampCard = () => (
       <Button
         size="lg"
         onClick={startFreeBootcamp}
-        className="group/cta h-12 rounded-full bg-primary px-6 text-base font-semibold text-primary-foreground hover:bg-primary/90"
+        className="group/cta h-12 rounded-full bg-gradient-green px-6 text-base font-semibold text-primary-foreground hover:opacity-90"
       >
         Start the free AI course
         <ArrowUpRight className="ml-1 transition-transform duration-300 group-hover/cta:-translate-y-0.5 group-hover/cta:translate-x-0.5" />

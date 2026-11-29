@@ -113,7 +113,7 @@ const Clarity = () => {
                     size="lg"
                     variant={btnIndex === 0 ? "default" : "outline"}
                     onClick={() => handleButtonClick(button.action)}
-                    className={btnIndex === 0 ? "h-12 w-full" : "h-12 w-full bg-background"}
+                    className={btnIndex === 0 ? "h-12 w-full bg-gradient-green hover:opacity-90" : "h-12 w-full bg-background"}
                   >
                     <button.icon className="mr-2" size={20} />
                     {button.label}
@@ -173,7 +173,7 @@ const Clarity = () => {
             <Button
               size="lg"
               onClick={() => window.open("https://calendly.com/techfaculty", "_blank")}
-              className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
+              className="w-full bg-gradient-green text-primary-foreground hover:opacity-90"
             >
               <Calendar className="mr-2" size={20} />
               Open Calendly

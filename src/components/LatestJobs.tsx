@@ -49,7 +49,7 @@ const LatestJobs = () => {
         )}
 
         <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Button asChild className="h-12 w-full gap-2 sm:w-auto"><Link to="/careers">Browse Careers <ArrowRight size={16} /></Link></Button>
+          <Button asChild className="h-12 w-full gap-2 bg-gradient-green hover:opacity-90 sm:w-auto"><Link to="/careers">Browse Careers <ArrowRight size={16} /></Link></Button>
           <Button asChild variant="outline" className="h-12 w-full gap-2 bg-background sm:w-auto"><Link to="/hire"><BriefcaseBusiness size={16} /> Companies: hire talent</Link></Button>
         </div>
         <div className="mt-4 text-center">

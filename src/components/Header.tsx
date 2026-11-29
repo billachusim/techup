@@ -11,7 +11,6 @@ import {
 import {
   ArrowRight,
   BookOpen,
-  BriefcaseBusiness,
   ChevronDown,
   Compass,
   LayoutDashboard,
@@ -87,21 +86,15 @@ const navGroups = [
     ],
   },
   {
+    // Explore + Resources merged (Bill, 29 Nov 2026) so the header fits beside the logo.
     label: "Explore",
     icon: Compass,
     items: [
+      { label: "Blog", href: "/blog" },
       { label: "Events", href: "/events" },
       { label: "Tech hubs directory", href: "/hubs" },
-    ],
-  },
-  {
-    label: "Resources",
-    icon: BriefcaseBusiness,
-    items: [
-      { label: "Blog", href: "/blog" },
       { label: "Products", href: "/products" },
       { label: "Tech Store", href: "/tech-store" },
-      { label: "Services for businesses", href: "/services" },
       { label: "Business partnerships", href: "/business-partnerships" },
       { label: "School collaborations", href: "/school-collaborations" },
       { label: "About us", href: "/about" },
@@ -220,7 +213,7 @@ const Header = () => {
             />
             <div className="min-w-0">
               <div className="truncate text-sm font-bold leading-tight sm:text-base">
-                Tech Faculty
+                Tech Faculty NG
               </div>
               <div className="truncate text-[9px] leading-tight text-muted-foreground sm:text-[10px]">
                 Train, Certify and Employ
@@ -230,7 +223,7 @@ const Header = () => {
 
           {/* Desktop Nav */}
           <nav
-            className="hidden min-w-0 flex-1 items-center justify-end gap-1 min-[1200px]:flex"
+            className="hidden min-w-0 flex-1 items-center justify-end gap-1 min-[1320px]:flex"
             aria-label="Main navigation"
           >
             {navGroups.map((group) => (
@@ -326,7 +319,7 @@ const Header = () => {
                     className="gap-1"
                     aria-label="Log out"
                   >
-                    <span className="hidden xl:inline">Log Out</span>{" "}
+                    <span className="sr-only">Log Out</span>
                     <LogOut size={14} />
                   </Button>
                 </>
@@ -343,7 +336,7 @@ const Header = () => {
           </nav>
 
           {/* Mobile Menu */}
-          <div className="flex items-center gap-2 min-[1200px]:hidden">
+          <div className="flex items-center gap-2 min-[1320px]:hidden">
             <CurrencyToggle />
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger asChild>

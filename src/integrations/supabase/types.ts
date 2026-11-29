@@ -1321,6 +1321,72 @@ export type Database = {
         }
         Relationships: []
       }
+      gadget_prices: {
+        Row: {
+          active: boolean
+          brand: string
+          brand_slug: string
+          category: string
+          checked_at: string
+          checked_by: string | null
+          condition: string
+          created_at: string
+          currency: string
+          id: string
+          model: string
+          notes: string | null
+          price_high: number
+          price_low: number
+          slug: string
+          source: string
+          specs: string[]
+          updated_at: string
+          variant: string | null
+        }
+        Insert: {
+          active?: boolean
+          brand: string
+          brand_slug: string
+          category: string
+          checked_at: string
+          checked_by?: string | null
+          condition: string
+          created_at?: string
+          currency?: string
+          id?: string
+          model: string
+          notes?: string | null
+          price_high: number
+          price_low: number
+          slug: string
+          source: string
+          specs?: string[]
+          updated_at?: string
+          variant?: string | null
+        }
+        Update: {
+          active?: boolean
+          brand?: string
+          brand_slug?: string
+          category?: string
+          checked_at?: string
+          checked_by?: string | null
+          condition?: string
+          created_at?: string
+          currency?: string
+          id?: string
+          model?: string
+          notes?: string | null
+          price_high?: number
+          price_low?: number
+          slug?: string
+          source?: string
+          specs?: string[]
+          updated_at?: string
+          variant?: string | null
+        }
+        Relationships: []
+      }
       graduate_review_requests: {
         Row: {
           certificate_number: string | null

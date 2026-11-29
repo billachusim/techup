@@ -1,5 +1,11 @@
 # Roadmap
 
+## Gadget operations and premium pages (29 Nov 2026)
+- [x] Apply PR #256 gadget prices migration exactly; verify table, policies and grants.
+- [x] Redeploy repository sitemap and mcp functions unchanged.
+- [x] Polish gadget pages only: hero/search, category cards, tables, model summary and verified-buy/FAQ.
+- [x] Verify both deployed functions return 200; check real empty catalogue/search at 360px, 801px and 1440px, and browser-only model fixtures for table scrolling/sticky headers and FAQ; MCP tests pass. No stored prices were added.
+
 ## Premium page batch 4 (29 Nov 2026)
 - [x] Align the shared header, mobile menu, and footer without changing links or labels.
 - [x] Apply the established premium public-page system to careers, role details, blog, locations, departments, hubs, events, products, store, outcomes, and team.

@@ -131,7 +131,7 @@ const Hero = () => {
             )}
           </p>
 
-          <div className="mt-8 border-t border-border pt-6">
+          <div className="mt-8">
             {/* Animated taglines */}
             <p className="flex min-h-[32px] items-center justify-center text-lg font-semibold text-muted-foreground sm:min-h-[40px] sm:text-2xl">
               <span key={currentTagline} className="animate-fade-in">

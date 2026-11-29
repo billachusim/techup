@@ -112,6 +112,11 @@ export const SERVICE_PRICES: Record<string, ServicePrice> = {
   "cv-linkedin-writing": { name: "CV & Cover Letter Writing", price: 7500, unit: "per CV" },
   "proposal-grant-writing": { name: "Proposal & Grant Writing", price: 30000, unit: "per proposal" },
   "translation": { name: "Translation (Igbo, Yoruba, Hausa, Pidgin)", price: 7500, unit: "per 500 words" },
+  "salon-starter-pack": { name: "Salon & Beauty Starter Pack", price: 30000, unit: "per pack" },
+  "shop-starter-pack": { name: "Shop & Online Seller Starter Pack", price: 30000, unit: "per pack" },
+  "restaurant-starter-pack": { name: "Restaurant & Food Starter Pack", price: 30000, unit: "per pack" },
+  "school-starter-pack": { name: "School Starter Pack", price: 37500, unit: "per pack" },
+  "clinic-pharmacy-starter-pack": { name: "Clinic & Pharmacy Starter Pack", price: 45000, unit: "per pack" },
 };
 
 /** Most units one pay-now order can buy; bigger orders go through a custom brief. */

@@ -8447,12 +8447,93 @@ var search_talent_pool_default = defineTool13({
   }
 });
 
+// src/lib/mcp/tools/list_gadgets.ts
+import { defineTool as defineTool14 } from "npm:@lovable.dev/mcp-js@0.22.2";
+import { z as z9 } from "npm:zod@^3.25.76";
+var list_gadgets_default = defineTool14({
+  name: "list_gadgets",
+  title: "List gadget prices in Nigeria",
+  description: "List phones, laptops, power banks or accessories with today's price range in Nigeria (NGN) and the date each price was checked at Computer Village or a trusted online store, from techfaculty.ng/gadgets. Only real, dated checks are returned.",
+  inputSchema: {
+    category: z9.enum(["phones", "laptops", "power-banks", "accessories"]).optional().describe("Category slug."),
+    brand: z9.string().max(40).optional().describe("Brand, e.g. samsung, iphone, tecno."),
+    limit: z9.number().int().min(1).max(200).optional().describe("Max models (default 50).")
+  },
+  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  handler: async ({ category, brand, limit }) => {
+    const db = publicClient();
+    if (!db) throw new Error("Gadget prices are not available right now.");
+    let q = db.from("gadget_prices").select("category, brand, brand_slug, model, slug, price_low, price_high, checked_at").eq("active", true);
+    if (category) q = q.eq("category", category);
+    if (brand) q = q.eq("brand_slug", brand.toLowerCase().replace(/[^a-z0-9]+/g, "-"));
+    const { data, error } = await q.order("checked_at", { ascending: false }).limit(2e3);
+    if (error) throw new Error(error.message);
+    const byModel = /* @__PURE__ */ new Map();
+    for (const r of data ?? []) {
+      const key = `${r.category}/${r.brand_slug}/${r.slug}`;
+      const m = byModel.get(key);
+      if (!m) byModel.set(key, { brand: r.brand, model: r.model, category: r.category, lowNGN: r.price_low, highNGN: r.price_high, lastChecked: r.checked_at, url: `${SITE}/gadgets/${key}` });
+      else {
+        m.lowNGN = Math.min(m.lowNGN, r.price_low);
+        m.highNGN = Math.max(m.highNGN, r.price_high);
+        if (r.checked_at > m.lastChecked) m.lastChecked = r.checked_at;
+      }
+    }
+    const models = [...byModel.values()].slice(0, limit ?? 50);
+    const result = {
+      returned: models.length,
+      buyVerified: `${SITE}/gadgets/buy-verified`,
+      note: "Prices change often in Nigeria; each range shows the date it was checked.",
+      models
+    };
+    return { content: [{ type: "text", text: JSON.stringify(result, null, 2) }], structuredContent: result };
+  }
+});
+
+// src/lib/mcp/tools/get_gadget_price.ts
+import { defineTool as defineTool15 } from "npm:@lovable.dev/mcp-js@0.22.2";
+import { z as z10 } from "npm:zod@^3.25.76";
+var CONDITION = { new: "new", uk_used: "UK-used", ng_used: "Nigerian-used" };
+var get_gadget_price_default = defineTool15({
+  name: "get_gadget_price",
+  title: "Get a gadget's price in Nigeria today",
+  description: "Today's price in Nigeria (NGN) for one phone, laptop or power bank model, by condition (new, UK-used, Nigerian-used) and storage, with the source and the date each price was checked, from techfaculty.ng/gadgets.",
+  inputSchema: {
+    model: z10.string().min(2).max(80).describe("Model name, e.g. 'Galaxy A15', 'iPhone 13' or 'Spark 20'.")
+  },
+  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
+  handler: async ({ model }) => {
+    const db = publicClient();
+    if (!db) throw new Error("Gadget prices are not available right now.");
+    const words = model.trim().replace(/[%_,()]/g, " ").split(/\s+/).filter(Boolean).slice(0, 4);
+    let q = db.from("gadget_prices").select("category, brand, brand_slug, model, slug, variant, condition, price_low, price_high, checked_at, source").eq("active", true);
+    for (const w of words) q = q.ilike("model", `%${w}%`);
+    const { data, error } = await q.order("checked_at", { ascending: false }).limit(50);
+    if (error) throw new Error(error.message);
+    const rows = data ?? [];
+    if (!rows.length) {
+      const result2 = { found: false, message: `No checked price for "${model}" yet.`, browse: `${SITE}/gadgets` };
+      return { content: [{ type: "text", text: JSON.stringify(result2, null, 2) }], structuredContent: result2 };
+    }
+    const first = rows[0];
+    const result = {
+      found: true,
+      brand: first.brand,
+      model: first.model,
+      url: `${SITE}/gadgets/${first.category}/${first.brand_slug}/${first.slug}`,
+      prices: rows.filter((r) => r.slug === first.slug).map((r) => ({ condition: CONDITION[r.condition] ?? r.condition, variant: r.variant, lowNGN: r.price_low, highNGN: r.price_high, checked: r.checked_at, source: r.source })),
+      buyVerified: `${SITE}/gadgets/buy-verified`
+    };
+    return { content: [{ type: "text", text: JSON.stringify(result, null, 2) }], structuredContent: result };
+  }
+});
+
 // src/lib/mcp/index.ts
 var mcp_default = defineMcp({
   name: "tech-faculty-ng",
   title: "Tech Faculty NG",
-  version: "0.3.0",
-  instructions: "Public, read-only tools for Tech Faculty NG (techfaculty.ng), a licensed Nigerian tech training institute, jobs marketplace and pay-per-task services provider. No sign-in needed. list_departments and list_campuses: programmes, fees and campuses. list_business_services: 107 fixed-price tasks businesses can order. list_side_hustles: the matching 107 paid side hustles (\u20A65,000 or \u20A610,000 per task, paid weekly). list_open_roles: Tech Faculty roles and client projects; show these first to job seekers. search_jobs: curated remote and AI-training jobs. list_job_platforms: partner platform guides. search_talent_pool: a few matching talent for a skill (first names, top skills and profile links only; introductions go through Tech Faculty). list_services, list_blog_categories, list_blog_posts, get_blog_post, search_blog: services overview and guides. Students manage courses, classes and certificates on the website dashboard.",
+  version: "0.4.0",
+  instructions: "Public, read-only tools for Tech Faculty NG (techfaculty.ng), a licensed Nigerian tech training institute, jobs marketplace and pay-per-task services provider. No sign-in needed. list_departments and list_campuses: programmes, fees and campuses. list_business_services: 107 fixed-price tasks businesses can order. list_side_hustles: the matching 107 paid side hustles (\u20A65,000 or \u20A610,000 per task, paid weekly). list_open_roles: Tech Faculty roles and client projects; show these first to job seekers. search_jobs: curated remote and AI-training jobs. list_job_platforms: partner platform guides. search_talent_pool: a few matching talent for a skill (first names, top skills and profile links only; introductions go through Tech Faculty). list_gadgets and get_gadget_price: today's checked gadget prices in Nigeria (phones, laptops, power banks) with dates and sources. list_services, list_blog_categories, list_blog_posts, get_blog_post, search_blog: services overview and guides. Students manage courses, classes and certificates on the website dashboard.",
   tools: [
     list_departments_default,
     list_services_default,
@@ -8466,7 +8547,9 @@ var mcp_default = defineMcp({
     list_open_roles_default,
     search_jobs_default,
     list_job_platforms_default,
-    search_talent_pool_default
+    search_talent_pool_default,
+    list_gadgets_default,
+    get_gadget_price_default
   ]
 });
 

@@ -222,6 +222,7 @@ const llms = [
   "",
   `- [All ${PUBLIC_SERVICE_COUNT} services](${url("/services")}): Fixed-price tasks done by vetted Tech Faculty talent, from ${naira(minBusinessPrice)} per task. Pay now for standard orders or get a quote for custom work.`,
   `- [Business starter packs](${url("/services/bundles")}): Pay-to-start packs by business type (salon, shop, restaurant, school, clinic): three services each, one price, pay online.`,
+  `- [Gadget prices in Nigeria](${url("/gadgets")}): Real, dated prices for phones, laptops, power banks and accessories, checked at Computer Village (Lagos) and trusted online stores; each model page shows new and UK-used ranges, the source and the check date. [Buy verified](${url("/gadgets/buy-verified")}): we buy from Computer Village for you after a live video check (IMEI, locks, battery), fee ₦5,000 under ₦300,000 and ₦10,000 up to ₦1,000,000. [How we check](${url("/gadgets/how-we-check")}).`,
   ...SERVICE_CATEGORIES.map((c) => `- [${c.name}](${url(`/services/category/${c.slug}`)}): ${oneLine(c.tagline)} ${inCategory(c.slug).length} services from ${fromPrice(inCategory(c.slug))}.`),
   ...SERVICES.map((x) => `- [${x.name}](${url(`/services/${x.slug}`)}): ${categoryName(x.category)}. From ${naira(businessPrice(x))} ${x.unit}, ${x.turnaround}. ${oneLine(x.summary)}`),
   "",

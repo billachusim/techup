@@ -84,6 +84,7 @@
 
 - [All 107 services](https://techfaculty.ng/services): Fixed-price tasks done by vetted Tech Faculty talent, from ₦7,500 per task. Pay now for standard orders or get a quote for custom work.
 - [Business starter packs](https://techfaculty.ng/services/bundles): Pay-to-start packs by business type (salon, shop, restaurant, school, clinic): three services each, one price, pay online.
+- [Gadget prices in Nigeria](https://techfaculty.ng/gadgets): Real, dated prices for phones, laptops, power banks and accessories, checked at Computer Village (Lagos) and trusted online stores; each model page shows new and UK-used ranges, the source and the check date. [Buy verified](https://techfaculty.ng/gadgets/buy-verified): we buy from Computer Village for you after a live video check (IMEI, locks, battery), fee ₦5,000 under ₦300,000 and ₦10,000 up to ₦1,000,000. [How we check](https://techfaculty.ng/gadgets/how-we-check).
 - [Content & Creative](https://techfaculty.ng/services/category/content-creative): Videos, designs and photos for your business, paid per piece. 19 services from ₦7,500.
 - [Marketing & Social Media](https://techfaculty.ng/services/category/marketing-social-media): Social media, SEO articles and WhatsApp marketing, paid per task. 19 services from ₦7,500.
 - [Field Sales & Reps](https://techfaculty.ng/services/category/field-sales): Door-to-door marketing, flyers, leads and surveys on the ground. 12 services from ₦7,500.
@@ -362,11 +363,12 @@
 - [Student Outcomes](https://techfaculty.ng/outcomes): How Tech Faculty NG counts its 6,000+ students trained and 75% employed within six months, with live Talent Pool numbers, Google reviews and certificate checks.
 - [Nigerian Tech Salaries 2026: Sourced Pay by Role](https://techfaculty.ng/reports/nigeria-tech-salaries): Sourced 2026 report on Nigerian tech pay: monthly naira ranges for 65 roles, the minimum wage gap, what startups pay senior hires, a free CSV and how to cite it.
 - [University Bootcamps & School Partnerships](https://techfaculty.ng/school-collaborations): Bring tech bootcamps to your campus. Tech Faculty NG partners with universities for Python, AI, Data Science training and student certification programs. Licensed by FMSTI via NBTI.
+- [Business Starter Packs in Nigeria](https://techfaculty.ng/services/bundles): Pay-to-start packs for Nigerian businesses: three services your business needs first (Google listing, WhatsApp, flyers, videos), one price, done by vetted Tech Faculty talent.
 - [SIWES & IT Placement in Nigeria](https://techfaculty.ng/siwes): Do your SIWES/IT placement at Tech Faculty NG, with no separate placement fee on site. Learn & Pay for mentored real-world experience or Tutor & Earn to teach and get paid.
 - [Study Tech Online from Anywhere in Africa](https://techfaculty.ng/study-online-africa): Learn web development, data, AI, cybersecurity and design online with Tech Faculty NG from any African country: prices, certificate and how to pay in USD.
 - [Talent Leaderboard: Who Is Earning on Tech Faculty](https://techfaculty.ng/talent/leaderboard): See the top Tech Faculty talent this month, the ladder from Trial to Specialist, and the bonuses for 10, 25 and 50 tasks.
 - [Bill Achusim](https://techfaculty.ng/team/bill-achusim): Nnamdi Bill Achusim founded Tech Faculty NG in Nnewi, Anambra State, and the Nnewi Tech Meetup. He holds an MSc in Systems Engineering from the University of Lagos. His background, links and articles.
-- [Tech Store: Power Banks & Laptops](https://techfaculty.ng/tech-store): Buy affordable tech in Nigeria: locally assembled Battery Bank power banks, student laptops, laptop accessories, custom phone cases and robotics kits. Order on WhatsApp — nationwide delivery, pay on delivery.
+- [Tech Store: Power Banks & Laptops](https://techfaculty.ng/tech-store): Buy affordable tech in Nigeria: locally assembled 20,000mAh power banks, student laptops, laptop accessories, custom phone cases and robotics kits. Order on WhatsApp — nationwide delivery, pay on delivery.
 - [Tiny People AI in Africa, with Natura Inc](https://techfaculty.ng/tinypeople): Tech Faculty has partnered with Natura Inc to bring Tiny People AI — a powerful personal AI agent on WhatsApp, Telegram and iMessage — to Africa.
 
 ## Guides

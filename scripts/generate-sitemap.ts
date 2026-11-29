@@ -158,6 +158,33 @@ const DYNAMIC: Record<string, Resolver | null> = {
     const lastmod = gitDate(pageFiles(file));
     return SERVICES.map((x) => ({ path: `/services/${x.slug}`, lastmod }));
   },
+  "/gadgets/$category": () =>
+    ["phones", "laptops", "power-banks", "accessories"].map((c) => ({ path: `/gadgets/${c}` })),
+  // Brand and model pages exist only once a real, dated price is in gadget_prices.
+  "/gadgets/$category/$brand": async () => {
+    const rows = await fetchRows<{ category: string; brand_slug: string; checked_at: string }>(
+      "gadget_prices",
+      "select=category,brand_slug,checked_at&active=eq.true&order=checked_at.desc",
+    );
+    const seen = new Map<string, string>();
+    rows.forEach((r) => {
+      const k = `/gadgets/${r.category}/${r.brand_slug}`;
+      if (!seen.has(k)) seen.set(k, r.checked_at);
+    });
+    return [...seen].map(([path, lastmod]) => ({ path, lastmod }));
+  },
+  "/gadgets/$category/$brand/$model": async () => {
+    const rows = await fetchRows<{ category: string; brand_slug: string; slug: string; checked_at: string }>(
+      "gadget_prices",
+      "select=category,brand_slug,slug,checked_at&active=eq.true&order=checked_at.desc",
+    );
+    const seen = new Map<string, string>();
+    rows.forEach((r) => {
+      const k = `/gadgets/${r.category}/${r.brand_slug}/${r.slug}`;
+      if (!seen.has(k)) seen.set(k, r.checked_at);
+    });
+    return [...seen].map(([path, lastmod]) => ({ path, lastmod }));
+  },
   "/services/bundles/$slug": (file) => {
     const lastmod = gitDate(pageFiles(file));
     return BUNDLES.map((b) => ({ path: `/services/bundles/${b.slug}`, lastmod }));

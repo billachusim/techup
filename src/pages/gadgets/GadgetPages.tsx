@@ -1,0 +1,280 @@
+import { useMemo, useState } from "react";
+import { Link } from "@/lib/router-compat";
+import { Gift, Search, Zap } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import GadgetShell from "./GadgetShell";
+import PriceTable from "./PriceTable";
+import BuyVerifiedCard from "./BuyVerifiedCard";
+import {
+  CONDITION_LABEL,
+  GADGET_CATEGORIES,
+  VERIFIED_FEES,
+  addDays,
+  categoryLabel,
+  naira,
+  niceDate,
+  summarise,
+  verifiedWhatsAppUrl,
+  type GadgetRow,
+  type GadgetSummary,
+} from "@/lib/gadgets";
+import { SITE_URL } from "@/lib/seo";
+
+const card = "rounded-xl border border-border bg-card p-5";
+
+/** /gadgets */
+export function GadgetsHome({ summaries }: { summaries: GadgetSummary[] }) {
+  const initial = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("q") ?? "" : "";
+  const [q, setQ] = useState(initial);
+  const found = useMemo(() => {
+    const t = q.trim().toLowerCase();
+    return t ? summaries.filter((s) => `${s.brand} ${s.model}`.toLowerCase().includes(t)) : [];
+  }, [q, summaries]);
+  const recent = [...summaries].sort((a, b) => b.checkedAt.localeCompare(a.checkedAt)).slice(0, 12);
+  const websiteLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Tech Faculty gadget prices",
+    url: `${SITE_URL}/gadgets`,
+    potentialAction: { "@type": "SearchAction", target: `${SITE_URL}/gadgets?q={search_term_string}`, "query-input": "required name=search_term_string" },
+  };
+  return (
+    <GadgetShell crumbs={[]} jsonLd={[websiteLd]}>
+      <h1 className="text-3xl font-bold md:text-4xl">Gadget prices in Nigeria today</h1>
+      <p className="mt-2 max-w-2xl text-muted-foreground">
+        Real prices for phones, laptops, power banks and accessories, checked at Computer Village and trusted online stores. Every price shows when we last checked it.
+      </p>
+      <div className="relative mt-6 max-w-xl">
+        <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+        <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search a model, e.g. Galaxy A15 or iPhone 13" aria-label="Search gadget prices" className="pl-9" />
+      </div>
+      {q.trim() && (
+        <div className="mt-4">
+          <PriceTable rows={found} />
+        </div>
+      )}
+      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {GADGET_CATEGORIES.map((c) => (
+          <Link key={c.slug} to={`/gadgets/${c.slug}`} className={`${card} transition-colors hover:bg-accent`}>
+            <p className="font-semibold">{c.label}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{summaries.filter((s) => s.category === c.slug).length} models priced</p>
+          </Link>
+        ))}
+      </div>
+      <h2 className="mt-10 text-xl font-bold">Checked recently</h2>
+      <div className="mt-3">
+        <PriceTable rows={recent} />
+      </div>
+      <div className="mt-10 grid gap-4 lg:grid-cols-3">
+        <BuyVerifiedCard />
+        <Link to="/tech-store" className={`${card} transition-colors hover:bg-accent`}>
+          <p className="flex items-center gap-2 font-semibold"><Zap size={18} className="text-link" /> Our own power bank</p>
+          <p className="mt-1 text-sm text-muted-foreground">20,000mAh with replaceable batteries, made in Nigeria. ₦20,000 with free delivery.</p>
+        </Link>
+        <Link to="/tech-store#christmas-boxes" className={`${card} transition-colors hover:bg-accent`}>
+          <p className="flex items-center gap-2 font-semibold"><Gift size={18} className="text-link" /> Christmas gift boxes</p>
+          <p className="mt-1 text-sm text-muted-foreground">Power and family boxes from ₦25,000. Pre-order before 20 December.</p>
+        </Link>
+      </div>
+      <p className="mt-8 text-sm text-muted-foreground">
+        <Link to="/gadgets/how-we-check" className="font-medium text-link hover:underline">How we check prices</Link>
+      </p>
+    </GadgetShell>
+  );
+}
+
+/** /gadgets/$category */
+export function GadgetCategory({ category, summaries }: { category: string; summaries: GadgetSummary[] }) {
+  const brands = [...new Map(summaries.map((s) => [s.brandSlug, s.brand])).entries()];
+  return (
+    <GadgetShell crumbs={[{ name: categoryLabel(category), path: `/gadgets/${category}` }]}>
+      <h1 className="text-3xl font-bold">{categoryLabel(category)} prices in Nigeria today</h1>
+      <p className="mt-2 text-muted-foreground">Price ranges by model, with the date we last checked each one.</p>
+      {brands.length > 1 && (
+        <div className="mt-5 flex flex-wrap gap-2">
+          {brands.map(([slug, name]) => (
+            <Link key={slug} to={`/gadgets/${category}/${slug}`} className="rounded-full border border-border px-3 py-1.5 text-sm hover:bg-accent">{name}</Link>
+          ))}
+        </div>
+      )}
+      <div className="mt-6"><PriceTable rows={summaries} /></div>
+      <div className="mt-8"><BuyVerifiedCard /></div>
+    </GadgetShell>
+  );
+}
+
+/** /gadgets/$category/$brand */
+export function GadgetBrand({ category, brandSlug, summaries }: { category: string; brandSlug: string; summaries: GadgetSummary[] }) {
+  const brand = summaries[0]?.brand ?? brandSlug;
+  return (
+    <GadgetShell crumbs={[{ name: categoryLabel(category), path: `/gadgets/${category}` }, { name: brand, path: `/gadgets/${category}/${brandSlug}` }]}>
+      <h1 className="text-3xl font-bold">{brand} {categoryLabel(category).toLowerCase()} prices in Nigeria today</h1>
+      <div className="mt-6"><PriceTable rows={summaries} showBrand={false} /></div>
+      <div className="mt-8"><BuyVerifiedCard /></div>
+    </GadgetShell>
+  );
+}
+
+/** /gadgets/$category/$brand/$model */
+export function GadgetModel({ rows, related }: { rows: GadgetRow[]; related: GadgetSummary[] }) {
+  const s = summarise(rows)[0];
+  const first = rows[0];
+  const latest = s.checkedAt;
+  const faqs = [
+    {
+      q: `How much is the ${s.brand} ${s.model} in Nigeria today?`,
+      a: `As of ${niceDate(latest)}, the ${s.model} sells for ${naira(s.low)} to ${naira(s.high)} depending on condition and storage. New, UK-used and Nigerian-used prices are listed above with the date each was checked.`,
+    },
+    {
+      q: `Where can I buy a genuine ${s.model} in Lagos?`,
+      a: `Computer Village in Ikeja has the widest choice. To avoid fakes and "used as new" units, you can buy it verified through Tech Faculty: our runner checks the exact unit with you on video (IMEI, locks, battery, seal) before we pay the shop, then we deliver anywhere in Nigeria.`,
+    },
+    {
+      q: `Is a UK-used ${s.model} a good idea?`,
+      a: `A UK-used unit is cheaper and often in good condition, but check battery health, the IMEI against the box and that iCloud or Google lock is off before you pay. Our verified-buy service does these checks for you.`,
+    },
+    {
+      q: "How do you check these prices?",
+      a: "A Tech Faculty runner checks shops at Computer Village and our team checks trusted online stores. Each price shows its source and the date it was checked. We do not take paid placements.",
+    },
+  ];
+  const productLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: `${s.brand} ${s.model}`,
+    brand: { "@type": "Brand", name: s.brand },
+    category: categoryLabel(s.category),
+    offers: {
+      "@type": "AggregateOffer",
+      priceCurrency: "NGN",
+      lowPrice: s.low,
+      highPrice: s.high,
+      offerCount: rows.length,
+      priceValidUntil: addDays(latest, 7),
+      itemCondition: rows.some((r) => r.condition === "new") ? "https://schema.org/NewCondition" : "https://schema.org/UsedCondition",
+      url: `${SITE_URL}${s.path}`,
+    },
+  };
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
+  return (
+    <GadgetShell
+      crumbs={[
+        { name: categoryLabel(s.category), path: `/gadgets/${s.category}` },
+        { name: s.brand, path: `/gadgets/${s.category}/${s.brandSlug}` },
+        { name: s.model, path: s.path },
+      ]}
+      jsonLd={[productLd, faqLd]}
+    >
+      <h1 className="text-3xl font-bold md:text-4xl">{s.brand} {s.model} price in Nigeria today</h1>
+      <p className="mt-2 text-muted-foreground">
+        {naira(s.low)} – {naira(s.high)} · last checked {niceDate(latest)}
+      </p>
+      <div className="mt-6 overflow-x-auto rounded-xl border border-border">
+        <table className="w-full min-w-[520px] text-sm">
+          <thead className="bg-muted/50 text-left text-xs uppercase tracking-wide text-muted-foreground">
+            <tr>
+              <th className="px-4 py-3">Condition</th>
+              <th className="px-4 py-3">Variant</th>
+              <th className="px-4 py-3">Price</th>
+              <th className="px-4 py-3">Checked</th>
+              <th className="px-4 py-3">Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.id} className="border-t border-border">
+                <td className="px-4 py-3">{CONDITION_LABEL[r.condition] ?? r.condition}</td>
+                <td className="px-4 py-3">{r.variant ?? "—"}</td>
+                <td className="px-4 py-3 whitespace-nowrap font-medium">{r.price_low === r.price_high ? naira(r.price_low) : `${naira(r.price_low)} – ${naira(r.price_high)}`}</td>
+                <td className="px-4 py-3 whitespace-nowrap text-muted-foreground">{niceDate(r.checked_at)}</td>
+                <td className="px-4 py-3 text-muted-foreground">{r.source.replace(/^online:/, "Online: ").replace("computer_village", "Computer Village")}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+        {first.specs?.length > 0 && (
+          <div className={card}>
+            <h2 className="font-semibold">Key specs</h2>
+            <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">
+              {first.specs.slice(0, 5).map((x) => <li key={x}>• {x}</li>)}
+            </ul>
+          </div>
+        )}
+        <BuyVerifiedCard item={`${s.brand} ${s.model}`} />
+      </div>
+      <h2 className="mt-10 text-xl font-bold">Questions</h2>
+      <div className="mt-3 space-y-3">
+        {faqs.map((f) => (
+          <details key={f.q} className={card}>
+            <summary className="cursor-pointer font-medium">{f.q}</summary>
+            <p className="mt-2 text-sm text-muted-foreground">{f.a}</p>
+          </details>
+        ))}
+      </div>
+      {related.length > 0 && (
+        <>
+          <h2 className="mt-10 text-xl font-bold">Related models</h2>
+          <div className="mt-3"><PriceTable rows={related} /></div>
+        </>
+      )}
+    </GadgetShell>
+  );
+}
+
+/** /gadgets/buy-verified */
+export function BuyVerified() {
+  const steps = [
+    ["Tell us what you want", "Model, storage, new or UK-used, and your budget. We confirm the price and send an order ID."],
+    ["Pay the item + service fee", "You pay Tech Faculty, not a stranger. Delivery is at cost."],
+    ["Live video check", "Our runner checks the exact unit with you on video: IMEI against the box, iCloud/Google lock, battery health, seal and condition."],
+    ["We pay the shop and deliver", "Only after you approve. If you reject the unit, we refund the item money within 24 hours (a ₦2,000 check fee applies)."],
+  ];
+  return (
+    <GadgetShell crumbs={[{ name: "Buy verified", path: "/gadgets/buy-verified" }]}>
+      <h1 className="text-3xl font-bold md:text-4xl">Buy a phone or laptop from Computer Village, verified</h1>
+      <p className="mt-2 max-w-2xl text-muted-foreground">Get Computer Village prices without the risk of fakes or "used as new" units. We check it with you before anyone gets paid.</p>
+      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {steps.map(([t, d], i) => (
+          <div key={t} className={card}>
+            <p className="text-xs font-semibold text-link">Step {i + 1}</p>
+            <p className="mt-1 font-semibold">{t}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{d}</p>
+          </div>
+        ))}
+      </div>
+      <h2 className="mt-10 text-xl font-bold">Service fee</h2>
+      <div className="mt-3 grid gap-4 sm:grid-cols-2">
+        {VERIFIED_FEES.map((f) => (
+          <div key={f.label} className={card}>
+            <p className="text-sm text-muted-foreground">{f.label}</p>
+            <p className="mt-1 text-2xl font-bold">{naira(f.fee)}</p>
+          </div>
+        ))}
+      </div>
+      <p className="mt-3 text-sm text-muted-foreground">Delivery anywhere in Nigeria at cost. Items above ₦1,000,000: ask us on WhatsApp.</p>
+      <a href={verifiedWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex h-11 items-center rounded-md bg-primary px-6 font-semibold text-primary-foreground">
+        Order on WhatsApp
+      </a>
+    </GadgetShell>
+  );
+}
+
+/** /gadgets/how-we-check */
+export function HowWeCheck() {
+  return (
+    <GadgetShell crumbs={[{ name: "How we check prices", path: "/gadgets/how-we-check" }]}>
+      <h1 className="text-3xl font-bold md:text-4xl">How we check gadget prices</h1>
+      <div className="mt-6 max-w-2xl space-y-4 text-muted-foreground">
+        <p>A Tech Faculty runner visits shops at Computer Village, Ikeja and records the asking price for each model, storage and condition (new, UK-used, Nigerian-used).</p>
+        <p>Our team also checks trusted online stores such as Jumia, Slot and others. Every price on this site shows its source and the date it was checked.</p>
+        <p>We only list a model after at least one real check, and we never take payment to show or rank a product. Prices change often in Nigeria, so always confirm before you pay, or buy verified through us.</p>
+      </div>
+    </GadgetShell>
+  );
+}

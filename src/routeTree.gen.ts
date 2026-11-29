@@ -43,6 +43,7 @@ import { Route as AdminBusinessesRouteImport } from './routes/admin.businesses'
 import { Route as AdminCertificatesRouteImport } from './routes/admin.certificates'
 import { Route as AdminClassVideosRouteImport } from './routes/admin.class-videos'
 import { Route as AdminEarningsRouteImport } from './routes/admin.earnings'
+import { Route as AdminGadgetsRouteImport } from './routes/admin.gadgets'
 import { Route as AdminLeadsRouteImport } from './routes/admin.leads'
 import { Route as AdminLookupRouteImport } from './routes/admin.lookup'
 import { Route as AdminReferralsRouteImport } from './routes/admin.referrals'
@@ -78,6 +79,9 @@ import { Route as DepartmentsIndexRouteImport } from './routes/departments.index
 import { Route as DepartmentsSlugRouteImport } from './routes/departments.$slug'
 import { Route as EventsIndexRouteImport } from './routes/events.index'
 import { Route as EventsSlugRouteImport } from './routes/events.$slug'
+import { Route as GadgetsIndexRouteImport } from './routes/gadgets.index'
+import { Route as GadgetsBuyVerifiedRouteImport } from './routes/gadgets.buy-verified'
+import { Route as GadgetsHowWeCheckRouteImport } from './routes/gadgets.how-we-check'
 import { Route as HubsIndexRouteImport } from './routes/hubs.index'
 import { Route as HubsSlugRouteImport } from './routes/hubs.$slug'
 import { Route as LocationsIndexRouteImport } from './routes/locations.index'
@@ -108,6 +112,7 @@ import { Route as ApiPublicOgRouteImport } from './routes/api/public/og'
 import { Route as BlogCategorySlugRouteImport } from './routes/blog.category.$slug'
 import { Route as CareersJobsSlugRouteImport } from './routes/careers.jobs.$slug'
 import { Route as CareersPlatformsPlatformSlugRouteImport } from './routes/careers.platforms.$platformSlug'
+import { Route as GadgetsCategoryIndexRouteImport } from './routes/gadgets.$category.index'
 import { Route as ServicesBundlesIndexRouteImport } from './routes/services.bundles.index'
 import { Route as ServicesBundlesSlugRouteImport } from './routes/services.bundles.$slug'
 import { Route as ServicesCategorySlugRouteImport } from './routes/services.category.$slug'
@@ -121,6 +126,8 @@ import { Route as ApiPublicJobsAutoMatchRouteImport } from './routes/api.public.
 import { Route as ApiPublicSlackEventsRouteImport } from './routes/api/public/slack/events'
 import { Route as ApiPublicWhatsappLeadFollowupsRouteImport } from './routes/api.public.whatsapp.lead-followups'
 import { Route as ApiPublicWhatsappWebhookRouteImport } from './routes/api/public/whatsapp/webhook'
+import { Route as GadgetsCategoryBrandIndexRouteImport } from './routes/gadgets.$category.$brand.index'
+import { Route as GadgetsCategoryBrandModelRouteImport } from './routes/gadgets.$category.$brand.$model'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
@@ -295,6 +302,11 @@ const AdminClassVideosRoute = AdminClassVideosRouteImport.update({
 const AdminEarningsRoute = AdminEarningsRouteImport.update({
   id: '/admin/earnings',
   path: '/admin/earnings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminGadgetsRoute = AdminGadgetsRouteImport.update({
+  id: '/admin/gadgets',
+  path: '/admin/gadgets',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminLeadsRoute = AdminLeadsRouteImport.update({
@@ -473,6 +485,21 @@ const EventsSlugRoute = EventsSlugRouteImport.update({
   path: '/events/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GadgetsIndexRoute = GadgetsIndexRouteImport.update({
+  id: '/gadgets/',
+  path: '/gadgets/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GadgetsBuyVerifiedRoute = GadgetsBuyVerifiedRouteImport.update({
+  id: '/gadgets/buy-verified',
+  path: '/gadgets/buy-verified',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GadgetsHowWeCheckRoute = GadgetsHowWeCheckRouteImport.update({
+  id: '/gadgets/how-we-check',
+  path: '/gadgets/how-we-check',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HubsIndexRoute = HubsIndexRouteImport.update({
   id: '/hubs/',
   path: '/hubs/',
@@ -625,6 +652,11 @@ const CareersPlatformsPlatformSlugRoute =
     path: '/careers/platforms/$platformSlug',
     getParentRoute: () => rootRouteImport,
   } as any)
+const GadgetsCategoryIndexRoute = GadgetsCategoryIndexRouteImport.update({
+  id: '/gadgets/$category/',
+  path: '/gadgets/$category/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesBundlesIndexRoute = ServicesBundlesIndexRouteImport.update({
   id: '/services/bundles/',
   path: '/services/bundles/',
@@ -692,6 +724,18 @@ const ApiPublicWhatsappWebhookRoute =
     path: '/api/public/whatsapp/webhook',
     getParentRoute: () => rootRouteImport,
   } as any)
+const GadgetsCategoryBrandIndexRoute =
+  GadgetsCategoryBrandIndexRouteImport.update({
+    id: '/gadgets/$category/$brand/',
+    path: '/gadgets/$category/$brand/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const GadgetsCategoryBrandModelRoute =
+  GadgetsCategoryBrandModelRouteImport.update({
+    id: '/gadgets/$category/$brand/$model',
+    path: '/gadgets/$category/$brand/$model',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
   id: '/email/auth/preview',
   path: '/email/auth/preview',
@@ -749,6 +793,7 @@ export interface FileRoutesByFullPath {
   '/admin/certificates': typeof AdminCertificatesRoute
   '/admin/class-videos': typeof AdminClassVideosRoute
   '/admin/earnings': typeof AdminEarningsRoute
+  '/admin/gadgets': typeof AdminGadgetsRoute
   '/admin/leads': typeof AdminLeadsRoute
   '/admin/lookup': typeof AdminLookupRoute
   '/admin/referrals': typeof AdminReferralsRoute
@@ -780,6 +825,8 @@ export interface FileRoutesByFullPath {
   '/certified/take': typeof CertifiedTakeRoute
   '/departments/$slug': typeof DepartmentsSlugRoute
   '/events/$slug': typeof EventsSlugRoute
+  '/gadgets/buy-verified': typeof GadgetsBuyVerifiedRoute
+  '/gadgets/how-we-check': typeof GadgetsHowWeCheckRoute
   '/hubs/$slug': typeof HubsSlugRoute
   '/locations/$slug': typeof LocationsSlugRoute
   '/og-card/$file': typeof OgCardFileRoute
@@ -801,6 +848,7 @@ export interface FileRoutesByFullPath {
   '/careers/': typeof CareersIndexRoute
   '/departments/': typeof DepartmentsIndexRoute
   '/events/': typeof EventsIndexRoute
+  '/gadgets/': typeof GadgetsIndexRoute
   '/hubs/': typeof HubsIndexRoute
   '/locations/': typeof LocationsIndexRoute
   '/products/': typeof ProductsIndexRoute
@@ -820,6 +868,7 @@ export interface FileRoutesByFullPath {
   '/siwes/courses/$slug': typeof SiwesCoursesSlugRoute
   '/talent/pool/$id': typeof TalentPoolIdRoute
   '/talent/roles/$slug': typeof TalentRolesSlugRoute
+  '/gadgets/$category/': typeof GadgetsCategoryIndexRoute
   '/services/bundles/': typeof ServicesBundlesIndexRoute
   '/siwes/courses/': typeof SiwesCoursesIndexRoute
   '/talent/pool/': typeof TalentPoolIndexRoute
@@ -828,9 +877,11 @@ export interface FileRoutesByFullPath {
   '/api/public/slack/events': typeof ApiPublicSlackEventsRoute
   '/api/public/whatsapp/lead-followups': typeof ApiPublicWhatsappLeadFollowupsRoute
   '/api/public/whatsapp/webhook': typeof ApiPublicWhatsappWebhookRoute
+  '/gadgets/$category/$brand/$model': typeof GadgetsCategoryBrandModelRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
+  '/gadgets/$category/$brand/': typeof GadgetsCategoryBrandIndexRoute
   '/api/public/mcp/.well-known/glama.json': typeof ApiPublicMcpDotwellKnownGlamaDotjsonRoute
 }
 export interface FileRoutesByTo {
@@ -867,6 +918,7 @@ export interface FileRoutesByTo {
   '/admin/certificates': typeof AdminCertificatesRoute
   '/admin/class-videos': typeof AdminClassVideosRoute
   '/admin/earnings': typeof AdminEarningsRoute
+  '/admin/gadgets': typeof AdminGadgetsRoute
   '/admin/leads': typeof AdminLeadsRoute
   '/admin/lookup': typeof AdminLookupRoute
   '/admin/referrals': typeof AdminReferralsRoute
@@ -898,6 +950,8 @@ export interface FileRoutesByTo {
   '/certified/take': typeof CertifiedTakeRoute
   '/departments/$slug': typeof DepartmentsSlugRoute
   '/events/$slug': typeof EventsSlugRoute
+  '/gadgets/buy-verified': typeof GadgetsBuyVerifiedRoute
+  '/gadgets/how-we-check': typeof GadgetsHowWeCheckRoute
   '/hubs/$slug': typeof HubsSlugRoute
   '/locations/$slug': typeof LocationsSlugRoute
   '/og-card/$file': typeof OgCardFileRoute
@@ -919,6 +973,7 @@ export interface FileRoutesByTo {
   '/careers': typeof CareersIndexRoute
   '/departments': typeof DepartmentsIndexRoute
   '/events': typeof EventsIndexRoute
+  '/gadgets': typeof GadgetsIndexRoute
   '/hubs': typeof HubsIndexRoute
   '/locations': typeof LocationsIndexRoute
   '/products': typeof ProductsIndexRoute
@@ -938,6 +993,7 @@ export interface FileRoutesByTo {
   '/siwes/courses/$slug': typeof SiwesCoursesSlugRoute
   '/talent/pool/$id': typeof TalentPoolIdRoute
   '/talent/roles/$slug': typeof TalentRolesSlugRoute
+  '/gadgets/$category': typeof GadgetsCategoryIndexRoute
   '/services/bundles': typeof ServicesBundlesIndexRoute
   '/siwes/courses': typeof SiwesCoursesIndexRoute
   '/talent/pool': typeof TalentPoolIndexRoute
@@ -946,9 +1002,11 @@ export interface FileRoutesByTo {
   '/api/public/slack/events': typeof ApiPublicSlackEventsRoute
   '/api/public/whatsapp/lead-followups': typeof ApiPublicWhatsappLeadFollowupsRoute
   '/api/public/whatsapp/webhook': typeof ApiPublicWhatsappWebhookRoute
+  '/gadgets/$category/$brand/$model': typeof GadgetsCategoryBrandModelRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
+  '/gadgets/$category/$brand': typeof GadgetsCategoryBrandIndexRoute
   '/api/public/mcp/.well-known/glama.json': typeof ApiPublicMcpDotwellKnownGlamaDotjsonRoute
 }
 export interface FileRoutesById {
@@ -986,6 +1044,7 @@ export interface FileRoutesById {
   '/admin/certificates': typeof AdminCertificatesRoute
   '/admin/class-videos': typeof AdminClassVideosRoute
   '/admin/earnings': typeof AdminEarningsRoute
+  '/admin/gadgets': typeof AdminGadgetsRoute
   '/admin/leads': typeof AdminLeadsRoute
   '/admin/lookup': typeof AdminLookupRoute
   '/admin/referrals': typeof AdminReferralsRoute
@@ -1017,6 +1076,8 @@ export interface FileRoutesById {
   '/certified/take': typeof CertifiedTakeRoute
   '/departments/$slug': typeof DepartmentsSlugRoute
   '/events/$slug': typeof EventsSlugRoute
+  '/gadgets/buy-verified': typeof GadgetsBuyVerifiedRoute
+  '/gadgets/how-we-check': typeof GadgetsHowWeCheckRoute
   '/hubs/$slug': typeof HubsSlugRoute
   '/locations/$slug': typeof LocationsSlugRoute
   '/og-card/$file': typeof OgCardFileRoute
@@ -1038,6 +1099,7 @@ export interface FileRoutesById {
   '/careers/': typeof CareersIndexRoute
   '/departments/': typeof DepartmentsIndexRoute
   '/events/': typeof EventsIndexRoute
+  '/gadgets/': typeof GadgetsIndexRoute
   '/hubs/': typeof HubsIndexRoute
   '/locations/': typeof LocationsIndexRoute
   '/products/': typeof ProductsIndexRoute
@@ -1057,6 +1119,7 @@ export interface FileRoutesById {
   '/siwes/courses/$slug': typeof SiwesCoursesSlugRoute
   '/talent/pool/$id': typeof TalentPoolIdRoute
   '/talent/roles/$slug': typeof TalentRolesSlugRoute
+  '/gadgets/$category/': typeof GadgetsCategoryIndexRoute
   '/services/bundles/': typeof ServicesBundlesIndexRoute
   '/siwes/courses/': typeof SiwesCoursesIndexRoute
   '/talent/pool/': typeof TalentPoolIndexRoute
@@ -1065,9 +1128,11 @@ export interface FileRoutesById {
   '/api/public/slack/events': typeof ApiPublicSlackEventsRoute
   '/api/public/whatsapp/lead-followups': typeof ApiPublicWhatsappLeadFollowupsRoute
   '/api/public/whatsapp/webhook': typeof ApiPublicWhatsappWebhookRoute
+  '/gadgets/$category/$brand/$model': typeof GadgetsCategoryBrandModelRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
+  '/gadgets/$category/$brand/': typeof GadgetsCategoryBrandIndexRoute
   '/api/public/mcp/.well-known/glama.json': typeof ApiPublicMcpDotwellKnownGlamaDotjsonRoute
 }
 export interface FileRouteTypes {
@@ -1106,6 +1171,7 @@ export interface FileRouteTypes {
     | '/admin/certificates'
     | '/admin/class-videos'
     | '/admin/earnings'
+    | '/admin/gadgets'
     | '/admin/leads'
     | '/admin/lookup'
     | '/admin/referrals'
@@ -1137,6 +1203,8 @@ export interface FileRouteTypes {
     | '/certified/take'
     | '/departments/$slug'
     | '/events/$slug'
+    | '/gadgets/buy-verified'
+    | '/gadgets/how-we-check'
     | '/hubs/$slug'
     | '/locations/$slug'
     | '/og-card/$file'
@@ -1158,6 +1226,7 @@ export interface FileRouteTypes {
     | '/careers/'
     | '/departments/'
     | '/events/'
+    | '/gadgets/'
     | '/hubs/'
     | '/locations/'
     | '/products/'
@@ -1177,6 +1246,7 @@ export interface FileRouteTypes {
     | '/siwes/courses/$slug'
     | '/talent/pool/$id'
     | '/talent/roles/$slug'
+    | '/gadgets/$category/'
     | '/services/bundles/'
     | '/siwes/courses/'
     | '/talent/pool/'
@@ -1185,9 +1255,11 @@ export interface FileRouteTypes {
     | '/api/public/slack/events'
     | '/api/public/whatsapp/lead-followups'
     | '/api/public/whatsapp/webhook'
+    | '/gadgets/$category/$brand/$model'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
+    | '/gadgets/$category/$brand/'
     | '/api/public/mcp/.well-known/glama.json'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -1224,6 +1296,7 @@ export interface FileRouteTypes {
     | '/admin/certificates'
     | '/admin/class-videos'
     | '/admin/earnings'
+    | '/admin/gadgets'
     | '/admin/leads'
     | '/admin/lookup'
     | '/admin/referrals'
@@ -1255,6 +1328,8 @@ export interface FileRouteTypes {
     | '/certified/take'
     | '/departments/$slug'
     | '/events/$slug'
+    | '/gadgets/buy-verified'
+    | '/gadgets/how-we-check'
     | '/hubs/$slug'
     | '/locations/$slug'
     | '/og-card/$file'
@@ -1276,6 +1351,7 @@ export interface FileRouteTypes {
     | '/careers'
     | '/departments'
     | '/events'
+    | '/gadgets'
     | '/hubs'
     | '/locations'
     | '/products'
@@ -1295,6 +1371,7 @@ export interface FileRouteTypes {
     | '/siwes/courses/$slug'
     | '/talent/pool/$id'
     | '/talent/roles/$slug'
+    | '/gadgets/$category'
     | '/services/bundles'
     | '/siwes/courses'
     | '/talent/pool'
@@ -1303,9 +1380,11 @@ export interface FileRouteTypes {
     | '/api/public/slack/events'
     | '/api/public/whatsapp/lead-followups'
     | '/api/public/whatsapp/webhook'
+    | '/gadgets/$category/$brand/$model'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
+    | '/gadgets/$category/$brand'
     | '/api/public/mcp/.well-known/glama.json'
   id:
     | '__root__'
@@ -1342,6 +1421,7 @@ export interface FileRouteTypes {
     | '/admin/certificates'
     | '/admin/class-videos'
     | '/admin/earnings'
+    | '/admin/gadgets'
     | '/admin/leads'
     | '/admin/lookup'
     | '/admin/referrals'
@@ -1373,6 +1453,8 @@ export interface FileRouteTypes {
     | '/certified/take'
     | '/departments/$slug'
     | '/events/$slug'
+    | '/gadgets/buy-verified'
+    | '/gadgets/how-we-check'
     | '/hubs/$slug'
     | '/locations/$slug'
     | '/og-card/$file'
@@ -1394,6 +1476,7 @@ export interface FileRouteTypes {
     | '/careers/'
     | '/departments/'
     | '/events/'
+    | '/gadgets/'
     | '/hubs/'
     | '/locations/'
     | '/products/'
@@ -1413,6 +1496,7 @@ export interface FileRouteTypes {
     | '/siwes/courses/$slug'
     | '/talent/pool/$id'
     | '/talent/roles/$slug'
+    | '/gadgets/$category/'
     | '/services/bundles/'
     | '/siwes/courses/'
     | '/talent/pool/'
@@ -1421,9 +1505,11 @@ export interface FileRouteTypes {
     | '/api/public/slack/events'
     | '/api/public/whatsapp/lead-followups'
     | '/api/public/whatsapp/webhook'
+    | '/gadgets/$category/$brand/$model'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
     | '/lovable/email/transactional/preview'
+    | '/gadgets/$category/$brand/'
     | '/api/public/mcp/.well-known/glama.json'
   fileRoutesById: FileRoutesById
 }
@@ -1461,6 +1547,7 @@ export interface RootRouteChildren {
   AdminCertificatesRoute: typeof AdminCertificatesRoute
   AdminClassVideosRoute: typeof AdminClassVideosRoute
   AdminEarningsRoute: typeof AdminEarningsRoute
+  AdminGadgetsRoute: typeof AdminGadgetsRoute
   AdminLeadsRoute: typeof AdminLeadsRoute
   AdminLookupRoute: typeof AdminLookupRoute
   AdminReferralsRoute: typeof AdminReferralsRoute
@@ -1491,6 +1578,8 @@ export interface RootRouteChildren {
   CategorySplatRoute: typeof CategorySplatRoute
   DepartmentsSlugRoute: typeof DepartmentsSlugRoute
   EventsSlugRoute: typeof EventsSlugRoute
+  GadgetsBuyVerifiedRoute: typeof GadgetsBuyVerifiedRoute
+  GadgetsHowWeCheckRoute: typeof GadgetsHowWeCheckRoute
   HubsSlugRoute: typeof HubsSlugRoute
   LocationsSlugRoute: typeof LocationsSlugRoute
   OgCardFileRoute: typeof OgCardFileRoute
@@ -1512,6 +1601,7 @@ export interface RootRouteChildren {
   CareersIndexRoute: typeof CareersIndexRoute
   DepartmentsIndexRoute: typeof DepartmentsIndexRoute
   EventsIndexRoute: typeof EventsIndexRoute
+  GadgetsIndexRoute: typeof GadgetsIndexRoute
   HubsIndexRoute: typeof HubsIndexRoute
   LocationsIndexRoute: typeof LocationsIndexRoute
   ProductsIndexRoute: typeof ProductsIndexRoute
@@ -1531,6 +1621,7 @@ export interface RootRouteChildren {
   SiwesCoursesSlugRoute: typeof SiwesCoursesSlugRoute
   TalentPoolIdRoute: typeof TalentPoolIdRoute
   TalentRolesSlugRoute: typeof TalentRolesSlugRoute
+  GadgetsCategoryIndexRoute: typeof GadgetsCategoryIndexRoute
   ServicesBundlesIndexRoute: typeof ServicesBundlesIndexRoute
   SiwesCoursesIndexRoute: typeof SiwesCoursesIndexRoute
   TalentPoolIndexRoute: typeof TalentPoolIndexRoute
@@ -1539,6 +1630,8 @@ export interface RootRouteChildren {
   ApiPublicSlackEventsRoute: typeof ApiPublicSlackEventsRoute
   ApiPublicWhatsappLeadFollowupsRoute: typeof ApiPublicWhatsappLeadFollowupsRoute
   ApiPublicWhatsappWebhookRoute: typeof ApiPublicWhatsappWebhookRoute
+  GadgetsCategoryBrandModelRoute: typeof GadgetsCategoryBrandModelRoute
+  GadgetsCategoryBrandIndexRoute: typeof GadgetsCategoryBrandIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1779,6 +1872,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/earnings'
       fullPath: '/admin/earnings'
       preLoaderRoute: typeof AdminEarningsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/gadgets': {
+      id: '/admin/gadgets'
+      path: '/admin/gadgets'
+      fullPath: '/admin/gadgets'
+      preLoaderRoute: typeof AdminGadgetsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/leads': {
@@ -2026,6 +2126,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gadgets/': {
+      id: '/gadgets/'
+      path: '/gadgets'
+      fullPath: '/gadgets/'
+      preLoaderRoute: typeof GadgetsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gadgets/buy-verified': {
+      id: '/gadgets/buy-verified'
+      path: '/gadgets/buy-verified'
+      fullPath: '/gadgets/buy-verified'
+      preLoaderRoute: typeof GadgetsBuyVerifiedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gadgets/how-we-check': {
+      id: '/gadgets/how-we-check'
+      path: '/gadgets/how-we-check'
+      fullPath: '/gadgets/how-we-check'
+      preLoaderRoute: typeof GadgetsHowWeCheckRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/hubs/': {
       id: '/hubs/'
       path: '/hubs'
@@ -2236,6 +2357,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CareersPlatformsPlatformSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gadgets/$category/': {
+      id: '/gadgets/$category/'
+      path: '/gadgets/$category'
+      fullPath: '/gadgets/$category/'
+      preLoaderRoute: typeof GadgetsCategoryIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/bundles/': {
       id: '/services/bundles/'
       path: '/services/bundles'
@@ -2325,6 +2453,20 @@ declare module '@tanstack/react-router' {
       path: '/api/public/whatsapp/webhook'
       fullPath: '/api/public/whatsapp/webhook'
       preLoaderRoute: typeof ApiPublicWhatsappWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gadgets/$category/$brand/': {
+      id: '/gadgets/$category/$brand/'
+      path: '/gadgets/$category/$brand'
+      fullPath: '/gadgets/$category/$brand/'
+      preLoaderRoute: typeof GadgetsCategoryBrandIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gadgets/$category/$brand/$model': {
+      id: '/gadgets/$category/$brand/$model'
+      path: '/gadgets/$category/$brand/$model'
+      fullPath: '/gadgets/$category/$brand/$model'
+      preLoaderRoute: typeof GadgetsCategoryBrandModelRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lovable/email/auth/preview': {
@@ -2433,6 +2575,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminCertificatesRoute: AdminCertificatesRoute,
   AdminClassVideosRoute: AdminClassVideosRoute,
   AdminEarningsRoute: AdminEarningsRoute,
+  AdminGadgetsRoute: AdminGadgetsRoute,
   AdminLeadsRoute: AdminLeadsRoute,
   AdminLookupRoute: AdminLookupRoute,
   AdminReferralsRoute: AdminReferralsRoute,
@@ -2463,6 +2606,8 @@ const rootRouteChildren: RootRouteChildren = {
   CategorySplatRoute: CategorySplatRoute,
   DepartmentsSlugRoute: DepartmentsSlugRoute,
   EventsSlugRoute: EventsSlugRoute,
+  GadgetsBuyVerifiedRoute: GadgetsBuyVerifiedRoute,
+  GadgetsHowWeCheckRoute: GadgetsHowWeCheckRoute,
   HubsSlugRoute: HubsSlugRoute,
   LocationsSlugRoute: LocationsSlugRoute,
   OgCardFileRoute: OgCardFileRoute,
@@ -2484,6 +2629,7 @@ const rootRouteChildren: RootRouteChildren = {
   CareersIndexRoute: CareersIndexRoute,
   DepartmentsIndexRoute: DepartmentsIndexRoute,
   EventsIndexRoute: EventsIndexRoute,
+  GadgetsIndexRoute: GadgetsIndexRoute,
   HubsIndexRoute: HubsIndexRoute,
   LocationsIndexRoute: LocationsIndexRoute,
   ProductsIndexRoute: ProductsIndexRoute,
@@ -2503,6 +2649,7 @@ const rootRouteChildren: RootRouteChildren = {
   SiwesCoursesSlugRoute: SiwesCoursesSlugRoute,
   TalentPoolIdRoute: TalentPoolIdRoute,
   TalentRolesSlugRoute: TalentRolesSlugRoute,
+  GadgetsCategoryIndexRoute: GadgetsCategoryIndexRoute,
   ServicesBundlesIndexRoute: ServicesBundlesIndexRoute,
   SiwesCoursesIndexRoute: SiwesCoursesIndexRoute,
   TalentPoolIndexRoute: TalentPoolIndexRoute,
@@ -2511,6 +2658,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicSlackEventsRoute: ApiPublicSlackEventsRoute,
   ApiPublicWhatsappLeadFollowupsRoute: ApiPublicWhatsappLeadFollowupsRoute,
   ApiPublicWhatsappWebhookRoute: ApiPublicWhatsappWebhookRoute,
+  GadgetsCategoryBrandModelRoute: GadgetsCategoryBrandModelRoute,
+  GadgetsCategoryBrandIndexRoute: GadgetsCategoryBrandIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

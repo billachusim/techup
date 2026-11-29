@@ -267,6 +267,13 @@ const TechStore = () => {
 
         <ChristmasBoxes />
 
+        <section className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+          <Link to="/gadgets" className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card p-4 text-sm transition-colors hover:bg-accent">
+            <span><span className="font-semibold">Gadget prices in Nigeria today</span> <span className="text-muted-foreground">· phones, laptops and power banks, checked at Computer Village</span></span>
+            <span className="font-semibold text-link">See prices →</span>
+          </Link>
+        </section>
+
         {/* Search & filter */}
         <section
           className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8"

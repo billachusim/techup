@@ -107,6 +107,8 @@ import { Route as ApiPublicOgRouteImport } from './routes/api/public/og'
 import { Route as BlogCategorySlugRouteImport } from './routes/blog.category.$slug'
 import { Route as CareersJobsSlugRouteImport } from './routes/careers.jobs.$slug'
 import { Route as CareersPlatformsPlatformSlugRouteImport } from './routes/careers.platforms.$platformSlug'
+import { Route as ServicesBundlesIndexRouteImport } from './routes/services.bundles.index'
+import { Route as ServicesBundlesSlugRouteImport } from './routes/services.bundles.$slug'
 import { Route as ServicesCategorySlugRouteImport } from './routes/services.category.$slug'
 import { Route as SiwesCoursesIndexRouteImport } from './routes/siwes.courses.index'
 import { Route as SiwesCoursesSlugRouteImport } from './routes/siwes.courses.$slug'
@@ -617,6 +619,16 @@ const CareersPlatformsPlatformSlugRoute =
     path: '/careers/platforms/$platformSlug',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ServicesBundlesIndexRoute = ServicesBundlesIndexRouteImport.update({
+  id: '/services/bundles/',
+  path: '/services/bundles/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesBundlesSlugRoute = ServicesBundlesSlugRouteImport.update({
+  id: '/services/bundles/$slug',
+  path: '/services/bundles/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesCategorySlugRoute = ServicesCategorySlugRouteImport.update({
   id: '/services/category/$slug',
   path: '/services/category/$slug',
@@ -796,10 +808,12 @@ export interface FileRoutesByFullPath {
   '/blog/category/$slug': typeof BlogCategorySlugRoute
   '/careers/jobs/$slug': typeof CareersJobsSlugRoute
   '/careers/platforms/$platformSlug': typeof CareersPlatformsPlatformSlugRoute
+  '/services/bundles/$slug': typeof ServicesBundlesSlugRoute
   '/services/category/$slug': typeof ServicesCategorySlugRoute
   '/siwes/courses/$slug': typeof SiwesCoursesSlugRoute
   '/talent/pool/$id': typeof TalentPoolIdRoute
   '/talent/roles/$slug': typeof TalentRolesSlugRoute
+  '/services/bundles/': typeof ServicesBundlesIndexRoute
   '/siwes/courses/': typeof SiwesCoursesIndexRoute
   '/talent/pool/': typeof TalentPoolIndexRoute
   '/api/public/hr-api/$': typeof ApiPublicHrApiSplatRoute
@@ -911,10 +925,12 @@ export interface FileRoutesByTo {
   '/blog/category/$slug': typeof BlogCategorySlugRoute
   '/careers/jobs/$slug': typeof CareersJobsSlugRoute
   '/careers/platforms/$platformSlug': typeof CareersPlatformsPlatformSlugRoute
+  '/services/bundles/$slug': typeof ServicesBundlesSlugRoute
   '/services/category/$slug': typeof ServicesCategorySlugRoute
   '/siwes/courses/$slug': typeof SiwesCoursesSlugRoute
   '/talent/pool/$id': typeof TalentPoolIdRoute
   '/talent/roles/$slug': typeof TalentRolesSlugRoute
+  '/services/bundles': typeof ServicesBundlesIndexRoute
   '/siwes/courses': typeof SiwesCoursesIndexRoute
   '/talent/pool': typeof TalentPoolIndexRoute
   '/api/public/hr-api/$': typeof ApiPublicHrApiSplatRoute
@@ -1027,10 +1043,12 @@ export interface FileRoutesById {
   '/blog/category/$slug': typeof BlogCategorySlugRoute
   '/careers/jobs/$slug': typeof CareersJobsSlugRoute
   '/careers/platforms/$platformSlug': typeof CareersPlatformsPlatformSlugRoute
+  '/services/bundles/$slug': typeof ServicesBundlesSlugRoute
   '/services/category/$slug': typeof ServicesCategorySlugRoute
   '/siwes/courses/$slug': typeof SiwesCoursesSlugRoute
   '/talent/pool/$id': typeof TalentPoolIdRoute
   '/talent/roles/$slug': typeof TalentRolesSlugRoute
+  '/services/bundles/': typeof ServicesBundlesIndexRoute
   '/siwes/courses/': typeof SiwesCoursesIndexRoute
   '/talent/pool/': typeof TalentPoolIndexRoute
   '/api/public/hr-api/$': typeof ApiPublicHrApiSplatRoute
@@ -1144,10 +1162,12 @@ export interface FileRouteTypes {
     | '/blog/category/$slug'
     | '/careers/jobs/$slug'
     | '/careers/platforms/$platformSlug'
+    | '/services/bundles/$slug'
     | '/services/category/$slug'
     | '/siwes/courses/$slug'
     | '/talent/pool/$id'
     | '/talent/roles/$slug'
+    | '/services/bundles/'
     | '/siwes/courses/'
     | '/talent/pool/'
     | '/api/public/hr-api/$'
@@ -1259,10 +1279,12 @@ export interface FileRouteTypes {
     | '/blog/category/$slug'
     | '/careers/jobs/$slug'
     | '/careers/platforms/$platformSlug'
+    | '/services/bundles/$slug'
     | '/services/category/$slug'
     | '/siwes/courses/$slug'
     | '/talent/pool/$id'
     | '/talent/roles/$slug'
+    | '/services/bundles'
     | '/siwes/courses'
     | '/talent/pool'
     | '/api/public/hr-api/$'
@@ -1374,10 +1396,12 @@ export interface FileRouteTypes {
     | '/blog/category/$slug'
     | '/careers/jobs/$slug'
     | '/careers/platforms/$platformSlug'
+    | '/services/bundles/$slug'
     | '/services/category/$slug'
     | '/siwes/courses/$slug'
     | '/talent/pool/$id'
     | '/talent/roles/$slug'
+    | '/services/bundles/'
     | '/siwes/courses/'
     | '/talent/pool/'
     | '/api/public/hr-api/$'
@@ -1489,10 +1513,12 @@ export interface RootRouteChildren {
   BlogCategorySlugRoute: typeof BlogCategorySlugRoute
   CareersJobsSlugRoute: typeof CareersJobsSlugRoute
   CareersPlatformsPlatformSlugRoute: typeof CareersPlatformsPlatformSlugRoute
+  ServicesBundlesSlugRoute: typeof ServicesBundlesSlugRoute
   ServicesCategorySlugRoute: typeof ServicesCategorySlugRoute
   SiwesCoursesSlugRoute: typeof SiwesCoursesSlugRoute
   TalentPoolIdRoute: typeof TalentPoolIdRoute
   TalentRolesSlugRoute: typeof TalentRolesSlugRoute
+  ServicesBundlesIndexRoute: typeof ServicesBundlesIndexRoute
   SiwesCoursesIndexRoute: typeof SiwesCoursesIndexRoute
   TalentPoolIndexRoute: typeof TalentPoolIndexRoute
   ApiPublicHrApiSplatRoute: typeof ApiPublicHrApiSplatRoute
@@ -2190,6 +2216,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CareersPlatformsPlatformSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/bundles/': {
+      id: '/services/bundles/'
+      path: '/services/bundles'
+      fullPath: '/services/bundles/'
+      preLoaderRoute: typeof ServicesBundlesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/bundles/$slug': {
+      id: '/services/bundles/$slug'
+      path: '/services/bundles/$slug'
+      fullPath: '/services/bundles/$slug'
+      preLoaderRoute: typeof ServicesBundlesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/category/$slug': {
       id: '/services/category/$slug'
       path: '/services/category/$slug'
@@ -2437,10 +2477,12 @@ const rootRouteChildren: RootRouteChildren = {
   BlogCategorySlugRoute: BlogCategorySlugRoute,
   CareersJobsSlugRoute: CareersJobsSlugRoute,
   CareersPlatformsPlatformSlugRoute: CareersPlatformsPlatformSlugRoute,
+  ServicesBundlesSlugRoute: ServicesBundlesSlugRoute,
   ServicesCategorySlugRoute: ServicesCategorySlugRoute,
   SiwesCoursesSlugRoute: SiwesCoursesSlugRoute,
   TalentPoolIdRoute: TalentPoolIdRoute,
   TalentRolesSlugRoute: TalentRolesSlugRoute,
+  ServicesBundlesIndexRoute: ServicesBundlesIndexRoute,
   SiwesCoursesIndexRoute: SiwesCoursesIndexRoute,
   TalentPoolIndexRoute: TalentPoolIndexRoute,
   ApiPublicHrApiSplatRoute: ApiPublicHrApiSplatRoute,

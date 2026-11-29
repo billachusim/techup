@@ -83,6 +83,7 @@
 ## Pay-per-task services for businesses
 
 - [All 107 services](https://techfaculty.ng/services): Fixed-price tasks done by vetted Tech Faculty talent, from ₦7,500 per task. Pay now for standard orders or get a quote for custom work.
+- [Business starter packs](https://techfaculty.ng/services/bundles): Pay-to-start packs by business type (salon, shop, restaurant, school, clinic): three services each, one price, pay online.
 - [Content & Creative](https://techfaculty.ng/services/category/content-creative): Videos, designs and photos for your business, paid per piece. 19 services from ₦7,500.
 - [Marketing & Social Media](https://techfaculty.ng/services/category/marketing-social-media): Social media, SEO articles and WhatsApp marketing, paid per task. 19 services from ₦7,500.
 - [Field Sales & Reps](https://techfaculty.ng/services/category/field-sales): Door-to-door marketing, flyers, leads and surveys on the ground. 12 services from ₦7,500.

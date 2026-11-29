@@ -86,7 +86,7 @@ serve(async (req) => {
         tx_ref: txRef,
         amount,
         currency: "NGN",
-        redirect_url: `${siteUrl}/services/${slug}?paid=1`,
+        redirect_url: `${siteUrl}${slug.endsWith("-starter-pack") ? `/services/bundles/${slug}` : `/services/${slug}`}?paid=1`,
         meta: { brief_id: brief.id, source: "service-pay-now", slug, quantity: qty },
         customer: { email: brief.email || "payments@techfaculty.ng", name: brief.contact_name, phonenumber: brief.phone },
         customizations: { title: "Tech Faculty NG", description: what.slice(0, 200), logo: "https://techfaculty.ng/favicon.png" },

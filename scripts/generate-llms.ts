@@ -7,6 +7,7 @@
 // - Programme prices from supabase/functions/_shared/pricing.ts (what checkout charges).
 // - Other pages from the title/description in each route's pageHead(), limited to the URLs
 //   in public/sitemap.xml so private and noindexed pages stay out.
+import { BUNDLES } from "../src/data/bundles";
 import { readFileSync, readdirSync, statSync, writeFileSync } from "fs";
 import { join, resolve } from "path";
 import blogPosts from "../src/data/blogPosts";
@@ -220,6 +221,7 @@ const llms = [
   "## Pay-per-task services for businesses",
   "",
   `- [All ${PUBLIC_SERVICE_COUNT} services](${url("/services")}): Fixed-price tasks done by vetted Tech Faculty talent, from ${naira(minBusinessPrice)} per task. Pay now for standard orders or get a quote for custom work.`,
+  `- [Business starter packs](${url("/services/bundles")}): Pay-to-start packs by business type (salon, shop, restaurant, school, clinic): three services each, one price, pay online.`,
   ...SERVICE_CATEGORIES.map((c) => `- [${c.name}](${url(`/services/category/${c.slug}`)}): ${oneLine(c.tagline)} ${inCategory(c.slug).length} services from ${fromPrice(inCategory(c.slug))}.`),
   ...SERVICES.map((x) => `- [${x.name}](${url(`/services/${x.slug}`)}): ${categoryName(x.category)}. From ${naira(businessPrice(x))} ${x.unit}, ${x.turnaround}. ${oneLine(x.summary)}`),
   "",

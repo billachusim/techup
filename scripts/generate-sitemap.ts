@@ -21,6 +21,7 @@ import { siwesCourses } from "../src/data/siwesCourses";
 import { techHubs } from "../src/data/techHubs";
 import { apps } from "../src/data/apps";
 import { SERVICES, SERVICE_CATEGORIES } from "../src/data/services";
+import { BUNDLES } from "../src/data/bundles";
 
 const BASE_URL = "https://techfaculty.ng";
 const ROUTES_DIR = resolve("src/routes");
@@ -156,6 +157,10 @@ const DYNAMIC: Record<string, Resolver | null> = {
   "/services/$slug": (file) => {
     const lastmod = gitDate(pageFiles(file));
     return SERVICES.map((x) => ({ path: `/services/${x.slug}`, lastmod }));
+  },
+  "/services/bundles/$slug": (file) => {
+    const lastmod = gitDate(pageFiles(file));
+    return BUNDLES.map((b) => ({ path: `/services/bundles/${b.slug}`, lastmod }));
   },
   "/services/category/$slug": (file) => {
     const lastmod = gitDate(pageFiles(file));

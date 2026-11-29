@@ -49,10 +49,10 @@ const HowItWorks = () => {
         <div className="mx-auto mb-8 max-w-3xl text-center sm:mb-10">
           <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
             From L
-            <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">earn</span>
+            <span className="bg-gradient-to-r from-link to-link-hover bg-clip-text text-transparent">earn</span>
             er to{" "}
-            <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Earn</span>
-            er; <span className="text-primary">3</span> Steps in <span className="text-primary">3</span> Months.
+            <span className="bg-gradient-to-r from-link to-link-hover bg-clip-text text-transparent">Earn</span>
+            er; <span className="text-link">3</span> Steps in <span className="text-link">3</span> Months.
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">
             <Link to="/outcomes" className="underline hover:text-link">Over 6,000 students</Link> trained.
@@ -74,8 +74,8 @@ const HowItWorks = () => {
               className={cardClass}
             >
               <div className="flex items-start justify-between mb-6">
-                <div className="relative w-14 h-14 rounded-2xl bg-gradient-to-br from-primary/20 to-accent/10 border border-primary/20 flex items-center justify-center bg-card">
-                  <f.icon className="w-7 h-7 text-primary" />
+                <div className="relative w-14 h-14 rounded-2xl bg-gradient-to-br from-link/12 to-link/4 border border-link/20 flex items-center justify-center bg-card">
+                  <f.icon className="w-7 h-7 text-link" />
                 </div>
                 <span className="text-sm font-mono text-muted-foreground">{f.step}</span>
               </div>

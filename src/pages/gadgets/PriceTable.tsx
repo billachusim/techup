@@ -22,7 +22,7 @@ export default function PriceTable({
   }
   return (
     <div
-      className="max-w-full overflow-auto rounded-2xl border border-border bg-card shadow-sm lg:max-h-[560px]"
+      className="relative max-w-full overflow-auto rounded-2xl border border-border bg-card shadow-sm lg:max-h-[560px]"
       tabIndex={0}
       aria-label="Gadget price ranges"
     >

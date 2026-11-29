@@ -317,7 +317,7 @@ export function GadgetModel({
         </div>
       </div>
       <div
-        className="mt-8 max-w-full overflow-auto rounded-2xl border border-border bg-card shadow-sm lg:max-h-[560px]"
+        className="relative mt-8 max-w-full overflow-auto rounded-2xl border border-border bg-card shadow-sm lg:max-h-[560px]"
         tabIndex={0}
         aria-label={`${s.model} prices`}
       >

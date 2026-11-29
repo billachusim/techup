@@ -1,5 +1,10 @@
 # Roadmap
 
+## Mobile sideways-scroll fix (29 Nov 2026)
+- [x] Reproduce the 375px gadget overflow (729px), contain table labels and add global scroll-wrapper/body safeguards.
+- [x] Record the viewport-width and relative scroll-container rules in src/AGENTS.md.
+- [x] Verify all requested pages plus every discovered gadget table/service/side-hustle page: 305 pages, 610 checks; scrollWidth equals 360px/375px respectively. Signed-in leaderboards and horizontal model-table scrolling verified; seven existing gadget tests pass.
+
 ## Founder’s final Talent board refinements (29 Nov 2026)
 - [x] Display the stored Contractor tier as Contract talent, without changing stored levels or existing payout rules.
 - [x] Keep the strip short: first name, real level plus talent when available, then earnings; omit the repeated Tech Faculty phrase.

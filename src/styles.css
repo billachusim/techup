@@ -181,13 +181,19 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-feature-settings: "rlig" 1, "calt" 1;
+    overflow-x: clip;
+  }
+
+  /* Keep absolute accessibility labels inside their own scroll box.
+     Explicit positioning utilities still override this base-layer default. */
+  :where(.overflow-auto, .overflow-x-auto, [class*="\:overflow-auto"], [class*="\:overflow-x-auto"]) {
+    position: relative;
   }
 
   html {
     scroll-behavior: smooth;
-    /* Safety net: nothing may push the page sideways on phones. Set on html only
-       (it applies to the viewport), so sticky elements keep working; "clip" where
-       supported, "hidden" as the fallback for older browsers. */
+    /* Viewport safety net; clip preserves sticky positioning, with hidden
+       as the fallback for older browsers. The body also clips as a backstop. */
     overflow-x: hidden;
     overflow-x: clip;
   }

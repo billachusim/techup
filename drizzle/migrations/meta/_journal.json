@@ -554,6 +554,13 @@
       "when": 1795876093801,
       "tag": "0078_ambassador_installs",
       "breakpoints": true
+    },
+    {
+      "idx": 79,
+      "version": "7",
+      "when": 1795947402787,
+      "tag": "0079_workspace_after_selection",
+      "breakpoints": true
     }
   ]
 }

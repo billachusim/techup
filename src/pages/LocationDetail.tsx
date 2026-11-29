@@ -8,7 +8,17 @@ import { COMMUNITY_WHATSAPP_URL } from "@/lib/whatsapp";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, ArrowRight, Building2, CheckCircle2, MapPin, MessageCircle, Navigation, Phone, Star } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Building2,
+  CheckCircle2,
+  MapPin,
+  MessageCircle,
+  Navigation,
+  Phone,
+  Star,
+} from "lucide-react";
 import {
   CAMPUS_PHONE,
   campuses,
@@ -25,6 +35,12 @@ import {
   campusProgrammes,
 } from "@/data/campusContent";
 import { getCityGuidesForCampus, getHubsForCampus } from "@/data/internalLinks";
+import {
+  Breadcrumbs,
+  PUBLIC_CARD,
+  PUBLIC_CONTAINER,
+  PublicHero,
+} from "@/components/public/PublicLayout";
 
 const LocationDetail = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -39,7 +55,9 @@ const LocationDetail = () => {
   const programmes = campusProgrammes(campus);
   const cityGuides = getCityGuidesForCampus(campus.slug);
   const hubs = getHubsForCampus(campus);
-  const nearby = campuses.filter((c) => c.zone === campus.zone && c.slug !== campus.slug).slice(0, 4);
+  const nearby = campuses
+    .filter((c) => c.zone === campus.zone && c.slug !== campus.slug)
+    .slice(0, 4);
 
   const mapsUrl = googleMapsUrl(campus);
   const reviewUrl = googleReviewUrl(campus);
@@ -53,7 +71,11 @@ const LocationDetail = () => {
     telephone: CAMPUS_PHONE,
     description: campusMetaDescription(campus),
     url,
-    parentOrganization: { "@type": "EducationalOrganization", name: "Tech Faculty NG", url: "https://techfaculty.ng/" },
+    parentOrganization: {
+      "@type": "EducationalOrganization",
+      name: "Tech Faculty NG",
+      url: "https://techfaculty.ng/",
+    },
     address: {
       "@type": "PostalAddress",
       streetAddress: campus.address,
@@ -61,8 +83,15 @@ const LocationDetail = () => {
       addressRegion: campus.state,
       addressCountry: "NG",
     },
-    geo: { "@type": "GeoCoordinates", latitude: campus.lat, longitude: campus.lng },
-    areaServed: { "@type": "AdministrativeArea", name: `${campus.state} State, Nigeria` },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: campus.lat,
+      longitude: campus.lng,
+    },
+    areaServed: {
+      "@type": "AdministrativeArea",
+      name: `${campus.state} State, Nigeria`,
+    },
     keywords: campusKeywords(campus).join(", "),
     ...(mapsUrl ? { hasMap: mapsUrl } : {}),
     ...(sameAs.length ? { sameAs } : {}),
@@ -82,9 +111,24 @@ const LocationDetail = () => {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://techfaculty.ng/" },
-      { "@type": "ListItem", position: 2, name: "Locations", item: "https://techfaculty.ng/locations" },
-      { "@type": "ListItem", position: 3, name: `${campus.city} campus`, item: url },
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://techfaculty.ng/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Locations",
+        item: "https://techfaculty.ng/locations",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: `${campus.city} campus`,
+        item: url,
+      },
     ],
   };
 
@@ -93,81 +137,110 @@ const LocationDetail = () => {
       <>
         <script type="application/ld+json">{JSON.stringify(orgSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
+        <script type="application/ld+json">
+          {JSON.stringify(breadcrumbSchema)}
+        </script>
       </>
 
       <Header />
 
-      <main className="pt-24 pb-16">
-        <section className="container mx-auto px-4">
-          <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground mb-4">
-            <Link to="/" className="hover:text-link">Home</Link>
-            <span className="mx-2">/</span>
-            <Link to="/locations" className="hover:text-link">Locations</Link>
-            <span className="mx-2">/</span>
-            <span className="text-foreground">{campus.city}</span>
-          </nav>
-          <Link to="/locations">
-            <Button variant="ghost" size="sm" className="-ml-2 mb-4">
-              <ArrowLeft size={16} className="mr-1" /> All campuses
+      <main className="pb-16 pt-20">
+        <section className={`${PUBLIC_CONTAINER} pt-6 sm:pt-10`}>
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Locations", href: "/locations" },
+              { label: campus.city },
+            ]}
+          />
+          <Link to="/locations" className="mb-4 inline-flex">
+            <Button variant="ghost" className="min-h-11">
+              <ArrowLeft size={16} /> All campuses
             </Button>
           </Link>
-
-          <div className="flex flex-wrap items-center gap-2 mb-4">
-            {campus.isHeadquarters && <Badge>Headquarters</Badge>}
-            <Badge variant="secondary">{campus.zone}</Badge>
-            <Badge variant="outline">{campus.state} State</Badge>
-          </div>
-
-          <h1 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">
-            Tech Faculty {campus.city} — Tech Training at {campus.shortVenue}
-          </h1>
-          <p className="text-muted-foreground text-base md:text-lg leading-relaxed max-w-3xl">
-            {campus.intro}
-          </p>
-
-          <div className="flex flex-wrap gap-3 mt-6">
-            <JoinWhatsAppButton url={COMMUNITY_WHATSAPP_URL} groupName="the Tech Faculty WhatsApp community" captureSource={`location:${campus.slug}`} captureContext={`${campus.city} campus`}>
-              <span className="flex items-center justify-center gap-2">
-                Join the {campus.city} community <MessageCircle size={14} />
-              </span>
-            </JoinWhatsAppButton>
-            <Button asChild variant="outline">
-              <a href={directionsUrl(campus)} target="_blank" rel="noopener noreferrer">
-                <Navigation className="w-4 h-4 mr-1" /> Get directions to {campus.city}
-              </a>
-            </Button>
-          </div>
+          <PublicHero
+            eyebrow={
+              <>
+                {campus.isHeadquarters && <Badge>Headquarters</Badge>}
+                <Badge variant="secondary">{campus.zone}</Badge>
+                <Badge variant="outline">{campus.state} State</Badge>
+              </>
+            }
+            title={`Tech Faculty ${campus.city} — Tech Training at ${campus.shortVenue}`}
+            description={campus.intro}
+          >
+            <div className="mx-auto mt-8 grid max-w-xl gap-3 sm:grid-cols-2">
+              <JoinWhatsAppButton
+                url={COMMUNITY_WHATSAPP_URL}
+                groupName="the Tech Faculty WhatsApp community"
+                captureSource={`location:${campus.slug}`}
+                captureContext={`${campus.city} campus`}
+              >
+                <span className="flex min-h-12 items-center justify-center gap-2">
+                  Join the {campus.city} community <MessageCircle size={16} />
+                </span>
+              </JoinWhatsAppButton>
+              <Button
+                asChild
+                variant="outline"
+                className="h-12 rounded-xl bg-background"
+              >
+                <a
+                  href={directionsUrl(campus)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Navigation className="h-4 w-4" /> Get directions to{" "}
+                  {campus.city}
+                </a>
+              </Button>
+            </div>
+          </PublicHero>
         </section>
 
         {/* Address + map */}
-        <section className="container mx-auto px-4 mt-12">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">Where to find us in {campus.city}</h2>
+        <section className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 mt-12">
+          <h2 className="text-2xl md:text-3xl font-bold mb-4">
+            Where to find us in {campus.city}
+          </h2>
           <div className="grid lg:grid-cols-[1fr,1.2fr] gap-6 items-start">
-            <Card>
+            <Card className={PUBLIC_CARD}>
               <CardContent className="p-6 space-y-4">
                 <div className="flex items-start gap-3">
                   <MapPin className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                   <div>
                     <p className="font-semibold">{campus.name}</p>
-                    <p className="text-sm text-muted-foreground">{campus.address}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {campus.address}
+                    </p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <Phone className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                  <a href={`tel:${CAMPUS_PHONE.replace(/-/g, "")}`} className="text-sm text-muted-foreground hover:text-link">
+                  <a
+                    href={`tel:${CAMPUS_PHONE.replace(/-/g, "")}`}
+                    className="text-sm text-muted-foreground hover:text-link"
+                  >
                     {CAMPUS_PHONE.replace(/-/g, " ")}
                   </a>
                 </div>
                 {mapsUrl && reviewUrl && (
                   <div className="flex flex-wrap gap-2">
                     <Button asChild size="sm" variant="outline">
-                      <a href={mapsUrl} target="_blank" rel="noopener noreferrer">
+                      <a
+                        href={mapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
                         <MapPin className="w-4 h-4 mr-1" /> View on Google Maps
                       </a>
                     </Button>
                     <Button asChild size="sm" variant="outline">
-                      <a href={reviewUrl} target="_blank" rel="noopener noreferrer">
+                      <a
+                        href={reviewUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
                         <Star className="w-4 h-4 mr-1" /> Review us on Google
                       </a>
                     </Button>
@@ -182,10 +255,18 @@ const LocationDetail = () => {
                   </p>
                 </div>
                 <div>
-                  <p className="text-sm font-semibold mb-2">Sectors our {campus.city} graduates work in</p>
+                  <p className="text-sm font-semibold mb-2">
+                    Sectors our {campus.city} graduates work in
+                  </p>
                   <div className="flex flex-wrap gap-2">
                     {campus.sectors.map((s) => (
-                      <Badge key={s} variant="secondary" className="text-xs capitalize">{s}</Badge>
+                      <Badge
+                        key={s}
+                        variant="secondary"
+                        className="text-xs capitalize"
+                      >
+                        {s}
+                      </Badge>
                     ))}
                   </div>
                 </div>
@@ -203,20 +284,23 @@ const LocationDetail = () => {
         </section>
 
         {/* Courses and programmes */}
-        <section className="container mx-auto px-4 mt-14">
+        <section className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 mt-14">
           <h2 className="text-2xl md:text-3xl font-bold mb-2">
             Courses and programmes available in {campus.city}
           </h2>
           <p className="text-muted-foreground mb-6 max-w-3xl">
-            Every Tech Faculty department is open to {campus.city} students — in person at the centre, hybrid, or fully
-            online. Graduates receive a certificate anyone can confirm on our public verification portal.
+            Every Tech Faculty department is open to {campus.city} students — in
+            person at the centre, hybrid, or fully online. Graduates receive a
+            certificate anyone can confirm on our public verification portal.
           </p>
-          <div className="grid md:grid-cols-2 gap-4">
+          <div className="grid auto-rows-fr gap-4 md:grid-cols-2">
             {programmes.map((p) => (
-              <Card key={p.title} className="h-full">
+              <Card key={p.title} className={`${PUBLIC_CARD} h-full`}>
                 <CardContent className="p-6 flex flex-col h-full">
                   <h3 className="font-bold mb-2">{p.title}</h3>
-                  <p className="text-sm text-muted-foreground flex-1">{p.body}</p>
+                  <p className="text-sm text-muted-foreground flex-1">
+                    {p.body}
+                  </p>
                   <Link
                     to={p.href}
                     className="text-sm font-semibold text-link hover:underline inline-flex items-center gap-1 mt-4"
@@ -229,36 +313,52 @@ const LocationDetail = () => {
           </div>
           <div className="mt-6">
             <Link to="/departments">
-              <Button variant="outline">Browse all ten departments <ArrowRight size={16} className="ml-2" /></Button>
+              <Button variant="outline">
+                Browse all ten departments{" "}
+                <ArrowRight size={16} className="ml-2" />
+              </Button>
             </Link>
           </div>
         </section>
 
         {/* SIWES */}
-        <section id="siwes" className="container mx-auto px-4 mt-14 scroll-mt-24">
+        <section
+          id="siwes"
+          className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 mt-14 scroll-mt-24"
+        >
           <h2 className="text-2xl md:text-3xl font-bold mb-4">
             SIWES and industrial training in {campus.city}
           </h2>
           <div className="grid md:grid-cols-2 gap-6">
             <div className="space-y-3 text-sm text-muted-foreground">
               <p>
-                We accept SIWES and industrial training students at {campus.shortVenue} every session, on two tracks:
-                <strong className="text-foreground"> Learn & Pay</strong>, where you train while completing your
-                attachment, and <strong className="text-foreground"> Tutor & Earn</strong>, where stronger students
-                assist in delivery and earn while they train. There is no separate placement fee on site.
+                We accept SIWES and industrial training students at{" "}
+                {campus.shortVenue} every session, on two tracks:
+                <strong className="text-foreground"> Learn & Pay</strong>, where
+                you train while completing your attachment, and{" "}
+                <strong className="text-foreground"> Tutor & Earn</strong>,
+                where stronger students assist in delivery and earn while they
+                train. There is no separate placement fee on site.
               </p>
               <p>
-                Placement includes supervised project work, weekly reviews, logbook guidance and documentation your
-                institution accepts. Students leave with a portfolio, not photocopies.
+                Placement includes supervised project work, weekly reviews,
+                logbook guidance and documentation your institution accepts.
+                Students leave with a portfolio, not photocopies.
               </p>
-              <Link to="/siwes" className="text-link font-semibold hover:underline inline-flex items-center gap-1">
+              <Link
+                to="/siwes"
+                className="text-link font-semibold hover:underline inline-flex items-center gap-1"
+              >
                 Read the full SIWES programme details <ArrowRight size={14} />
               </Link>
-              <Link to="/siwes/courses" className="text-link font-semibold hover:underline inline-flex items-center gap-1">
+              <Link
+                to="/siwes/courses"
+                className="text-link font-semibold hover:underline inline-flex items-center gap-1"
+              >
                 See what you would do for your course <ArrowRight size={14} />
               </Link>
             </div>
-            <Card>
+            <Card className={PUBLIC_CARD}>
               <CardContent className="p-6">
                 <p className="text-sm font-semibold mb-3">
                   Institutions we commonly host from in and around {campus.city}
@@ -272,8 +372,9 @@ const LocationDetail = () => {
                   ))}
                 </ul>
                 <p className="text-xs text-muted-foreground mt-4">
-                  Students from any accredited institution are welcome — this list reflects where most of our
-                  {" "}{campus.city} placements come from.
+                  Students from any accredited institution are welcome — this
+                  list reflects where most of our {campus.city} placements come
+                  from.
                 </p>
               </CardContent>
             </Card>
@@ -281,28 +382,33 @@ const LocationDetail = () => {
         </section>
 
         {/* Teens + free AI course */}
-        <section className="container mx-auto px-4 mt-14">
+        <section className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 mt-14">
           <h2 className="text-2xl md:text-3xl font-bold mb-4">
             Holiday tech bootcamps for kids and teenagers in {campus.city}
           </h2>
-          <div className="grid md:grid-cols-2 gap-4">
-            <Card>
+          <div className="grid auto-rows-fr gap-4 md:grid-cols-2">
+            <Card className={PUBLIC_CARD}>
               <CardContent className="p-6">
                 <h3 className="font-bold mb-2">Teen holiday tracks</h3>
                 <p className="text-sm text-muted-foreground">
-                  During every school holiday we run supervised, project-based tracks for JSS and SSS students in
-                  {" "}{campus.city}: Digital Creation, Coding, Artificial Intelligence and Cybersecurity. Each student
-                  presents something they built at the end of the session, and parents receive a progress summary.
+                  During every school holiday we run supervised, project-based
+                  tracks for JSS and SSS students in {campus.city}: Digital
+                  Creation, Coding, Artificial Intelligence and Cybersecurity.
+                  Each student presents something they built at the end of the
+                  session, and parents receive a progress summary.
                 </p>
               </CardContent>
             </Card>
-            <Card>
+            <Card className={PUBLIC_CARD}>
               <CardContent className="p-6">
                 <h3 className="font-bold mb-2">Free AI Course</h3>
                 <p className="text-sm text-muted-foreground">
-                  Our no-fee starter programme is open to everyone in {campus.city} — students, traders, teachers,
-                  civil servants and career switchers. It covers computer confidence, internet safety and practical AI
-                  tools, comes with a free Certificate of Completion, and it is the entry point to every paid department.
+                  Our no-fee starter programme is open to everyone in{" "}
+                  {campus.city} — students, traders, teachers, civil servants
+                  and career switchers. It covers computer confidence, internet
+                  safety and practical AI tools, comes with a free Certificate
+                  of Completion, and it is the entry point to every paid
+                  department.
                 </p>
               </CardContent>
             </Card>
@@ -310,8 +416,10 @@ const LocationDetail = () => {
         </section>
 
         {/* City guides and hubs */}
-        <section className="container mx-auto px-4 mt-14">
-          <h2 className="text-2xl md:text-3xl font-bold mb-3">Tech hubs and local guides for {campus.city}</h2>
+        <section className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 mt-14">
+          <h2 className="text-2xl md:text-3xl font-bold mb-3">
+            Tech hubs and local guides for {campus.city}
+          </h2>
           <div className="max-w-3xl space-y-3 text-muted-foreground">
             {cityGuides.length > 0 ? (
               <p>
@@ -319,12 +427,16 @@ const LocationDetail = () => {
                 {cityGuides.map((g, i) => (
                   <span key={g.slug}>
                     {i > 0 && (i === cityGuides.length - 1 ? " and " : ", ")}
-                    <Link to={`/blog/${g.slug}`} className="text-link hover:underline">
+                    <Link
+                      to={`/blog/${g.slug}`}
+                      className="text-link hover:underline"
+                    >
                       our guide to the {g.city} tech scene
                     </Link>
                   </span>
                 ))}
-                , which covers the courses, hubs and first projects that suit the area.
+                , which covers the courses, hubs and first projects that suit
+                the area.
               </p>
             ) : (
               <p>
@@ -344,7 +456,10 @@ const LocationDetail = () => {
                   <li key={h.slug} className="flex items-start gap-2 text-sm">
                     <CheckCircle2 className="w-4 h-4 text-primary mt-0.5 shrink-0" />
                     <span>
-                      <Link to={`/hubs/${h.slug}`} className="text-foreground font-medium hover:text-link hover:underline">
+                      <Link
+                        to={`/hubs/${h.slug}`}
+                        className="text-foreground font-medium hover:text-link hover:underline"
+                      >
                         {h.name}
                       </Link>{" "}
                       — {h.focus}
@@ -364,28 +479,37 @@ const LocationDetail = () => {
         </section>
 
         {/* Events */}
-        <section className="container mx-auto px-4 mt-14">
-          <h2 className="text-2xl md:text-3xl font-bold mb-3">Events and community in {campus.city}</h2>
+        <section className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 mt-14">
+          <h2 className="text-2xl md:text-3xl font-bold mb-3">
+            Events and community in {campus.city}
+          </h2>
           <p className="text-muted-foreground max-w-3xl mb-4">
-            Learning does not stop at the classroom. Our {campus.city} learners join workshops, hackathons, career
-            clinics and the Nnewi Tech Meetup series, and the WhatsApp community is where cohort announcements, job
-            alerts and study groups happen daily.
+            Learning does not stop at the classroom. Our {campus.city} learners
+            join workshops, hackathons, career clinics and the Nnewi Tech Meetup
+            series, and the WhatsApp community is where cohort announcements,
+            job alerts and study groups happen daily.
           </p>
           <div className="flex flex-wrap gap-3">
-            <Link to="/events"><Button variant="outline">See upcoming events</Button></Link>
-            <Link to="/careers"><Button variant="outline">Browse live tech jobs</Button></Link>
-            <Link to="/verify"><Button variant="outline">Verify a certificate</Button></Link>
+            <Link to="/events">
+              <Button variant="outline">See upcoming events</Button>
+            </Link>
+            <Link to="/careers">
+              <Button variant="outline">Browse live tech jobs</Button>
+            </Link>
+            <Link to="/verify">
+              <Button variant="outline">Verify a certificate</Button>
+            </Link>
           </div>
         </section>
 
         {/* FAQ */}
-        <section className="container mx-auto px-4 mt-14">
+        <section className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 mt-14">
           <h2 className="text-2xl md:text-3xl font-bold mb-4">
             Tech Faculty {campus.city} — frequently asked questions
           </h2>
           <div className="space-y-4 max-w-3xl">
             {faqs.map((f) => (
-              <Card key={f.q}>
+              <Card key={f.q} className={PUBLIC_CARD}>
                 <CardContent className="p-5">
                   <h3 className="font-semibold mb-2">{f.q}</h3>
                   <p className="text-sm text-muted-foreground">{f.a}</p>
@@ -397,17 +521,21 @@ const LocationDetail = () => {
 
         {/* Nearby */}
         {nearby.length > 0 && (
-          <section className="container mx-auto px-4 mt-14">
+          <section className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 mt-14">
             <h2 className="text-2xl md:text-3xl font-bold mb-4">
               Other Tech Faculty campuses in the {campus.zone}
             </h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {nearby.map((c) => (
                 <Link key={c.slug} to={`/locations/${c.slug}`}>
-                  <Card className="h-full hover:border-primary/50 transition-colors">
+                  <Card className="h-full rounded-2xl shadow-sm transition-colors hover:border-link">
                     <CardContent className="p-5">
-                      <p className="font-semibold mb-1">Tech Faculty {c.city}</p>
-                      <p className="text-xs text-muted-foreground">{c.tagline}</p>
+                      <p className="font-semibold mb-1">
+                        Tech Faculty {c.city}
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        {c.tagline}
+                      </p>
                     </CardContent>
                   </Card>
                 </Link>

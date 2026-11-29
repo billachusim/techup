@@ -2,7 +2,12 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "@/lib/router-compat";
 import logo from "@/assets/tech-faculty-logo.png";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import {
   ArrowRight,
   BookOpen,
@@ -33,9 +38,21 @@ const navGroups = [
     label: "Earn",
     icon: Wallet,
     items: [
-      { label: "Paid tasks (side hustles)", description: "Small tasks, paid every week", href: "/side-hustles" },
-      { label: "Jobs and open roles", description: "Remote, hybrid and on-site work", href: "/careers" },
-      { label: "Earning dashboard", description: "Your tasks, matches and projects", href: "/talent/dashboard" },
+      {
+        label: "Paid tasks (side hustles)",
+        description: "Small tasks, paid every week",
+        href: "/side-hustles",
+      },
+      {
+        label: "Jobs and open roles",
+        description: "Remote, hybrid and on-site work",
+        href: "/careers",
+      },
+      {
+        label: "Earning dashboard",
+        description: "Your tasks, matches and projects",
+        href: "/talent/dashboard",
+      },
       { label: "My earnings", href: "/talent/earnings" },
       { label: "Leaderboard", href: "/talent/leaderboard" },
     ],
@@ -44,7 +61,11 @@ const navGroups = [
     label: "Programmes",
     icon: BookOpen,
     items: [
-      { label: "Departments", description: "Explore our training courses", href: "/departments" },
+      {
+        label: "Departments",
+        description: "Explore our training courses",
+        href: "/departments",
+      },
       { label: "SIWES / IT placements", href: "/siwes" },
       { label: "Virtual SIWES (online IT)", href: "/virtual-siwes" },
       { label: "SIWES Success Kit", href: "/siwes-success-kit" },
@@ -75,8 +96,18 @@ const navGroups = [
 ];
 
 const dashboardLinks = [
-  { label: "Earning dashboard", description: "Paid tasks, matches and earnings", href: "/talent/dashboard", icon: Wallet },
-  { label: "Learning dashboard", description: "Your courses and classes", href: "/dashboard", icon: GraduationCap },
+  {
+    label: "Earning dashboard",
+    description: "Paid tasks, matches and earnings",
+    href: "/talent/dashboard",
+    icon: Wallet,
+  },
+  {
+    label: "Learning dashboard",
+    description: "Your courses and classes",
+    href: "/dashboard",
+    icon: GraduationCap,
+  },
 ];
 
 const directLinks = [
@@ -143,10 +174,13 @@ const Header = () => {
   const isActive = (href: string) => {
     if (href === "/") return location.pathname === "/";
     if (href.startsWith("/#")) return false;
-    return location.pathname === href || location.pathname.startsWith(`${href}/`);
+    return (
+      location.pathname === href || location.pathname.startsWith(`${href}/`)
+    );
   };
 
-  const isGroupActive = (items: Array<{ href: string }>) => items.some((item) => isActive(item.href));
+  const isGroupActive = (items: Array<{ href: string }>) =>
+    items.some((item) => isActive(item.href));
 
   return (
     <header
@@ -154,20 +188,37 @@ const Header = () => {
         isVisible ? "translate-y-0" : "-translate-y-full"
       }`}
     >
-      <div className="container mx-auto px-4">
-        <div className="flex h-16 items-center justify-between gap-4">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between gap-3">
           {/* Logo */}
-          <Link to="/" className="flex shrink-0 items-center gap-2 sm:gap-2.5" aria-label="Tech Faculty home">
-            <img src={logo} alt="" width={36} height={36} decoding="async" className="h-8 w-8 shrink-0 sm:h-9 sm:w-9" />
+          <Link
+            to="/"
+            className="flex shrink-0 items-center gap-2 sm:gap-2.5"
+            aria-label="Tech Faculty home"
+          >
+            <img
+              src={logo}
+              alt=""
+              width={36}
+              height={36}
+              decoding="async"
+              className="h-8 w-8 shrink-0 sm:h-9 sm:w-9"
+            />
             <div className="min-w-0">
-              <div className="truncate text-sm font-bold leading-tight sm:text-base">Tech Faculty</div>
-              <div className="truncate text-[9px] leading-tight text-muted-foreground sm:text-[10px]">Train, Certify and Employ</div>
+              <div className="truncate text-sm font-bold leading-tight sm:text-base">
+                Tech Faculty
+              </div>
+              <div className="truncate text-[9px] leading-tight text-muted-foreground sm:text-[10px]">
+                Train, Certify and Employ
+              </div>
             </div>
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden min-w-0 flex-1 items-center justify-end gap-0.5 lg:flex" aria-label="Main navigation">
-
+          <nav
+            className="hidden min-w-0 flex-1 items-center justify-end gap-1 lg:flex"
+            aria-label="Main navigation"
+          >
             {navGroups.map((group) => (
               <DropdownMenu key={group.label}>
                 <DropdownMenuTrigger asChild>
@@ -188,7 +239,9 @@ const Header = () => {
                       >
                         <span>{item.label}</span>
                         {"description" in item && item.description ? (
-                          <span className="text-xs font-normal text-muted-foreground">{item.description}</span>
+                          <span className="text-xs font-normal text-muted-foreground">
+                            {item.description}
+                          </span>
                         ) : null}
                       </Link>
                     </DropdownMenuItem>
@@ -197,60 +250,81 @@ const Header = () => {
               </DropdownMenu>
             ))}
 
-            <Button asChild variant="ghost" size="sm" className={`gap-1.5 ${isActive("/locations") ? "bg-muted font-semibold text-foreground" : "text-muted-foreground"}`}>
-              <Link to="/locations"><MapPin className="h-3.5 w-3.5" /> Locations</Link>
+            <Button
+              asChild
+              variant="ghost"
+              size="sm"
+              className={`gap-1.5 ${isActive("/locations") ? "bg-muted font-semibold text-foreground" : "text-muted-foreground"}`}
+            >
+              <Link to="/locations">
+                <MapPin className="h-3.5 w-3.5" /> Locations
+              </Link>
             </Button>
 
             <div className="ml-2 flex items-center gap-1 border-l border-border pl-3">
               <CurrencyToggle />
-            {isLoggedIn ? (
-              <>
-                {isStaff && (
-                  <Button asChild size="sm" variant="ghost" className={`gap-1 ${isActive("/admin") ? "bg-muted font-semibold" : ""}`}>
-                    <Link to="/admin">
-                      <ShieldCheck size={14} /> Admin
-                    </Link>
-                  </Button>
-                )}
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button size="sm" variant="ghost" className="gap-1">
-                      <LayoutDashboard size={14} /> Dashboard <ChevronDown className="h-3.5 w-3.5" />
+              {isLoggedIn ? (
+                <>
+                  {isStaff && (
+                    <Button
+                      asChild
+                      size="sm"
+                      variant="ghost"
+                      className={`gap-1 ${isActive("/admin") ? "bg-muted font-semibold" : ""}`}
+                    >
+                      <Link to="/admin">
+                        <ShieldCheck size={14} /> Admin
+                      </Link>
                     </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="w-60 p-1.5">
-                    {dashboardLinks.map((d) => (
-                      <DropdownMenuItem key={d.href} asChild className="p-0">
-                        <Link to={d.href} className="flex w-full items-start gap-2.5 rounded-sm px-3 py-2.5">
-                          <d.icon className="mt-0.5 h-4 w-4 text-primary" />
-                          <span>
-                            <span className="block font-medium">{d.label}</span>
-                            <span className="block text-xs text-muted-foreground">{d.description}</span>
-                          </span>
-                        </Link>
-                      </DropdownMenuItem>
-                    ))}
-                  </DropdownMenuContent>
-                </DropdownMenu>
+                  )}
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button size="sm" variant="ghost" className="gap-1">
+                        <LayoutDashboard size={14} /> Dashboard{" "}
+                        <ChevronDown className="h-3.5 w-3.5" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="w-60 p-1.5">
+                      {dashboardLinks.map((d) => (
+                        <DropdownMenuItem key={d.href} asChild className="p-0">
+                          <Link
+                            to={d.href}
+                            className="flex w-full items-start gap-2.5 rounded-sm px-3 py-2.5"
+                          >
+                            <d.icon className="mt-0.5 h-4 w-4 text-primary" />
+                            <span>
+                              <span className="block font-medium">
+                                {d.label}
+                              </span>
+                              <span className="block text-xs text-muted-foreground">
+                                {d.description}
+                              </span>
+                            </span>
+                          </Link>
+                        </DropdownMenuItem>
+                      ))}
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={logout}
+                    className="gap-1"
+                    aria-label="Log out"
+                  >
+                    <span className="hidden xl:inline">Log Out</span>{" "}
+                    <LogOut size={14} />
+                  </Button>
+                </>
+              ) : (
                 <Button
                   size="sm"
-                  variant="outline"
-                  onClick={logout}
-                  className="gap-1"
-                  aria-label="Log out"
+                  onClick={handleSignUpClick}
+                  className="ml-1 h-10 gap-1 rounded-xl px-5"
                 >
-                  <span className="hidden xl:inline">Log Out</span> <LogOut size={14} />
+                  Sign Up Free <ArrowRight size={14} />
                 </Button>
-              </>
-            ) : (
-              <Button
-                size="sm"
-                onClick={handleSignUpClick}
-                className="ml-1 gap-1"
-              >
-                Sign Up Free <ArrowRight size={14} />
-              </Button>
-            )}
+              )}
             </div>
           </nav>
 
@@ -259,26 +333,43 @@ const Header = () => {
             <CurrencyToggle />
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" aria-label="Open navigation menu">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Open navigation menu"
+                >
                   <Menu size={22} />
                   <span className="sr-only">Open navigation menu</span>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-[min(22rem,88vw)] overflow-y-auto px-4 pt-12">
-                <div className="mb-5 border-b border-border pb-4">
-                  <SheetTitle className="text-base font-bold">Menu</SheetTitle>
-                  <p className="text-xs text-muted-foreground">Learn, explore and connect</p>
+              <SheetContent
+                side="right"
+                className="w-[min(23rem,92vw)] gap-0 overflow-y-auto p-0"
+              >
+                <div className="border-b border-border px-5 pb-5 pt-14">
+                  <SheetTitle className="text-lg font-bold tracking-tight">
+                    Menu
+                  </SheetTitle>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    Learn, explore and connect
+                  </p>
                 </div>
-                <nav className="flex flex-col gap-5 pb-8" aria-label="Mobile navigation">
+                <nav
+                  className="flex flex-col gap-4 px-4 py-5 pb-8"
+                  aria-label="Mobile navigation"
+                >
                   <div className="grid grid-cols-2 gap-2">
                     {directLinks.map((link) => (
                       <Button
                         key={link.href}
                         asChild
                         variant={isActive(link.href) ? "secondary" : "outline"}
-                        className="h-11 justify-start gap-2"
+                        className="h-11 justify-start gap-2 rounded-xl"
                       >
-                        <Link to={link.href} onClick={() => handleNavClick(link.href)}>
+                        <Link
+                          to={link.href}
+                          onClick={() => handleNavClick(link.href)}
+                        >
                           {link.icon ? <link.icon className="h-4 w-4" /> : null}
                           {link.label}
                         </Link>
@@ -287,8 +378,11 @@ const Header = () => {
                   </div>
 
                   {navGroups.map((group) => (
-                    <div key={group.label}>
-                      <div className="mb-1.5 flex items-center gap-2 px-2 text-xs font-semibold uppercase text-muted-foreground">
+                    <div
+                      key={group.label}
+                      className="rounded-2xl border border-border bg-card p-2 shadow-sm"
+                    >
+                      <div className="mb-1.5 flex items-center gap-2 px-2 pt-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                         <group.icon className="h-3.5 w-3.5" />
                         <span>{group.label}</span>
                       </div>
@@ -298,10 +392,15 @@ const Header = () => {
                             key={item.href}
                             asChild
                             variant="ghost"
-                            className={`h-10 w-full justify-start px-3 ${isActive(item.href) ? "bg-muted font-semibold text-foreground" : "text-foreground"}`}
+                            className={`h-11 w-full justify-start rounded-xl px-3 ${isActive(item.href) ? "bg-muted font-semibold text-foreground" : "text-foreground"}`}
                           >
-                            <Link to={item.href} onClick={() => setMobileOpen(false)}>
-                              {item.label === "Tech Store" ? <ShoppingBag className="h-4 w-4" /> : null}
+                            <Link
+                              to={item.href}
+                              onClick={() => setMobileOpen(false)}
+                            >
+                              {item.label === "Tech Store" ? (
+                                <ShoppingBag className="h-4 w-4" />
+                              ) : null}
                               {item.label}
                             </Link>
                           </Button>
@@ -313,22 +412,40 @@ const Header = () => {
                   {isLoggedIn ? (
                     <div className="space-y-2 border-t border-border pt-4">
                       {isStaff && (
-                        <Button asChild variant="outline" className="w-full justify-start gap-2">
-                          <Link to="/admin" onClick={() => setMobileOpen(false)}>
+                        <Button
+                          asChild
+                          variant="outline"
+                          className="w-full justify-start gap-2"
+                        >
+                          <Link
+                            to="/admin"
+                            onClick={() => setMobileOpen(false)}
+                          >
                             <ShieldCheck size={16} /> Admin
                           </Link>
                         </Button>
                       )}
                       {dashboardLinks.map((d) => (
-                        <Button key={d.href} asChild variant="outline" className="w-full justify-start gap-2">
-                          <Link to={d.href} onClick={() => setMobileOpen(false)}>
+                        <Button
+                          key={d.href}
+                          asChild
+                          variant="outline"
+                          className="w-full justify-start gap-2"
+                        >
+                          <Link
+                            to={d.href}
+                            onClick={() => setMobileOpen(false)}
+                          >
                             <d.icon size={16} /> {d.label}
                           </Link>
                         </Button>
                       ))}
                       <Button
                         variant="outline"
-                        onClick={() => { setMobileOpen(false); logout(); }}
+                        onClick={() => {
+                          setMobileOpen(false);
+                          logout();
+                        }}
                         className="w-full gap-1"
                       >
                         Log Out <LogOut size={14} />
@@ -337,9 +454,9 @@ const Header = () => {
                   ) : (
                     <Button
                       onClick={handleSignUpClick}
-                      className="h-11 w-full gap-1"
+                      className="h-12 w-full gap-1 rounded-xl text-base"
                     >
-                      Sign Up Free <ArrowRight size={14} />
+                      Sign Up Free <ArrowRight size={16} />
                     </Button>
                   )}
                 </nav>

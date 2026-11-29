@@ -16,6 +16,11 @@ import { Badge } from "@/components/ui/badge";
 import { HUSTLE_STEPS } from "@/components/services/serviceCopy";
 import ProofStrip from "@/components/ProofStrip";
 import TrustFacts, { talentFaqJsonLd } from "@/components/TrustFacts";
+import {
+  Breadcrumbs,
+  PublicSectionHeading,
+  RelatedLinks,
+} from "@/components/public/PublicLayout";
 import { SITE_URL } from "@/lib/seo";
 import { naira } from "@/lib/fees";
 import { talentWhatsAppUrl } from "@/lib/talent";
@@ -74,6 +79,9 @@ const HustleDetail = ({ slug }: { slug: string }) => {
   const cat = getServiceCategory(svc.category)!;
   const pay = talentPay(svc);
   const price = businessPrice(svc);
+  const related = servicesInCategory(svc.category)
+    .filter((item) => item.slug !== svc.slug)
+    .slice(0, 6);
   const waMessage = `Hello Tech Faculty, I want to apply for the ${svc.hustleTitle} side hustle (pay per task).`;
 
   const jsonLd = {
@@ -359,6 +367,24 @@ const HustleDetail = ({ slug }: { slug: string }) => {
           </div>
         </div>
       </section>
+
+      <section className="py-16 sm:py-20">
+        <div className={PAGE_CONTAINER}>
+          <PublicSectionHeading
+            eyebrow="Explore more"
+            title={`More ${cat.name.toLowerCase()} side hustles`}
+            align="left"
+          />
+          <RelatedLinks
+            title={`More ${cat.name.toLowerCase()} side hustles`}
+            links={related.map((item) => ({
+              href: `/side-hustles/${item.slug}`,
+              title: item.hustleTitle,
+              meta: `Contractor ${naira(talentPay(item))}/task`,
+            }))}
+          />
+        </div>
+      </section>
     </>
   );
 };
@@ -368,7 +394,10 @@ const HustleIndex = () => (
     <script type="application/ld+json">
       {JSON.stringify(talentFaqJsonLd())}
     </script>
-    <section className={`${PAGE_CONTAINER} pb-16 pt-10 sm:pb-20`}>
+    <section className={`${PAGE_CONTAINER} pb-16 pt-6 sm:pb-20 sm:pt-10`}>
+      <Breadcrumbs
+        items={[{ label: "Home", href: "/" }, { label: "Side hustles" }]}
+      />
       <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
         <div className="px-4 py-10 text-center sm:px-10 sm:py-14 lg:px-16">
           <Badge

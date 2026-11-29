@@ -5,7 +5,12 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import ProductCard from "@/components/store/ProductCard";
 import ProductDialog from "@/components/store/ProductDialog";
 import {
@@ -16,7 +21,20 @@ import {
   type StoreProduct,
   type StoreCategory,
 } from "@/data/storeProducts";
-import { MessageCircle, Truck, MapPin, Banknote, Search, ShieldCheck } from "lucide-react";
+import {
+  MessageCircle,
+  Truck,
+  MapPin,
+  Banknote,
+  Search,
+  ShieldCheck,
+} from "lucide-react";
+import {
+  Breadcrumbs,
+  PUBLIC_CARD,
+  PUBLIC_CONTAINER,
+  PublicHero,
+} from "@/components/public/PublicLayout";
 
 const CANONICAL = "https://techfaculty.ng/tech-store";
 
@@ -70,7 +88,8 @@ const TechStore = () => {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return storeProducts.filter((product) => {
-      const matchesCategory = category === "All" || product.category === category;
+      const matchesCategory =
+        category === "All" || product.category === category;
       const matchesQuery =
         !q ||
         product.name.toLowerCase().includes(q) ||
@@ -97,7 +116,9 @@ const TechStore = () => {
         category: product.category,
         brand: { "@type": "Brand", name: "Tech Faculty NG" },
         image: product.images.map((image) =>
-          image.src.startsWith("http") ? image.src : `https://techfaculty.ng${image.src}`,
+          image.src.startsWith("http")
+            ? image.src
+            : `https://techfaculty.ng${image.src}`,
         ),
         offers: {
           "@type": "Offer",
@@ -108,7 +129,11 @@ const TechStore = () => {
             : "https://schema.org/OutOfStock",
           url: CANONICAL,
           areaServed: { "@type": "Country", name: "Nigeria" },
-          seller: { "@type": "Organization", name: "Tech Faculty NG", url: "https://techfaculty.ng" },
+          seller: {
+            "@type": "Organization",
+            name: "Tech Faculty NG",
+            url: "https://techfaculty.ng",
+          },
         },
       },
     })),
@@ -127,14 +152,19 @@ const TechStore = () => {
     priceRange: `${formatNaira(cheapest)}+`,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Technology Incubation Centre, NBTI South-East Zonal Office",
+      streetAddress:
+        "Technology Incubation Centre, NBTI South-East Zonal Office",
       addressLocality: "Nnewi",
       addressRegion: "Anambra",
       postalCode: "435101",
       addressCountry: "NG",
     },
     areaServed: { "@type": "Country", name: "Nigeria" },
-    parentOrganization: { "@type": "Organization", name: "Tech Faculty NG", url: "https://techfaculty.ng" },
+    parentOrganization: {
+      "@type": "Organization",
+      name: "Tech Faculty NG",
+      url: "https://techfaculty.ng",
+    },
   };
 
   const faqSchema = {
@@ -151,7 +181,12 @@ const TechStore = () => {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://techfaculty.ng" },
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://techfaculty.ng",
+      },
       { "@type": "ListItem", position: 2, name: "Tech Store", item: CANONICAL },
     ],
   };
@@ -159,56 +194,54 @@ const TechStore = () => {
   return (
     <div className="min-h-screen bg-background">
       <>
-        <script type="application/ld+json">{JSON.stringify(storeSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(itemListSchema)}</script>
+        <script type="application/ld+json">
+          {JSON.stringify(storeSchema)}
+        </script>
+        <script type="application/ld+json">
+          {JSON.stringify(itemListSchema)}
+        </script>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
+        <script type="application/ld+json">
+          {JSON.stringify(breadcrumbSchema)}
+        </script>
       </>
 
       <Header />
 
-      <main className="pt-24 pb-20">
+      <main className="pb-20 pt-20">
         {/* Hero */}
-        <section className="container mx-auto px-4 py-10">
-          <nav aria-label="Breadcrumb" className="mb-4 text-sm text-muted-foreground">
-            <Link to="/" className="hover:text-foreground">
-              Home
-            </Link>
-            <span className="mx-2">/</span>
-            <span className="text-foreground">Tech Store</span>
-          </nav>
-
-          <div className="max-w-3xl">
-            <Badge variant="secondary" className="mb-4">
-              Prices in Naira · Order on WhatsApp
-            </Badge>
-            <h1 className="text-3xl font-bold leading-tight md:text-5xl">
-              Tech Store — Affordable Tech Gear in Nigeria
-            </h1>
-            <p className="mt-4 text-lg text-muted-foreground">
-              The everyday tech Nigerians actually search for: our locally assembled Battery Bank power bank,
-              tested student laptops, laptop accessories, custom phone cases printed in Nigeria, and robotics
-              kits from our Hardware &amp; Robotics department. Pick what you need, message us on WhatsApp, and
-              we deliver.
-            </p>
-
-            <div className="mt-6 flex flex-wrap gap-4 text-sm text-muted-foreground">
+        <section className={`${PUBLIC_CONTAINER} pb-16 pt-6 sm:pt-10`}>
+          <Breadcrumbs
+            items={[{ label: "Home", href: "/" }, { label: "Tech Store" }]}
+          />
+          <PublicHero
+            eyebrow={
+              <Badge variant="secondary" className="px-3 py-1">
+                Prices in Naira · Order on WhatsApp
+              </Badge>
+            }
+            title="Tech Store — Affordable Tech Gear in Nigeria"
+            description="The everyday tech Nigerians actually search for: our locally assembled Battery Bank power bank, tested student laptops, laptop accessories, custom phone cases printed in Nigeria, and robotics kits from our Hardware & Robotics department. Pick what you need, message us on WhatsApp, and we deliver."
+          >
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 border-t border-border pt-6 text-xs text-muted-foreground sm:text-sm">
               <span className="flex items-center gap-2">
-                <Truck size={16} className="text-primary" /> Nationwide delivery
+                <Truck size={16} className="text-link" /> Nationwide delivery
               </span>
               <span className="flex items-center gap-2">
-                <Banknote size={16} className="text-primary" /> Pay on delivery available
+                <Banknote size={16} className="text-link" /> Pay on delivery
+                available
               </span>
               <span className="flex items-center gap-2">
-                <MapPin size={16} className="text-primary" /> Pickup at Technology Incubation Centres
+                <MapPin size={16} className="text-link" /> Pickup at Technology
+                Incubation Centres
               </span>
               <span className="flex items-center gap-2">
-                <ShieldCheck size={16} className="text-primary" /> Tested before dispatch
+                <ShieldCheck size={16} className="text-link" /> Tested before
+                dispatch
               </span>
             </div>
-
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Button asChild size="lg">
+            <div className="mx-auto mt-8 grid max-w-xl gap-3 sm:grid-cols-2">
+              <Button asChild size="lg" className="h-12 rounded-xl">
                 <a
                   href={storeWhatsAppUrl(
                     "Hello Tech Faculty, I want to buy from your tech store. Please send me what is currently available and prices.",
@@ -216,21 +249,32 @@ const TechStore = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <MessageCircle className="mr-2" size={18} /> Chat with a sales rep
+                  <MessageCircle size={18} /> Chat with a sales rep
                 </a>
               </Button>
-              <Button asChild size="lg" variant="outline">
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="h-12 rounded-xl bg-background"
+              >
                 <Link to="/locations">Find a pickup centre</Link>
               </Button>
             </div>
-          </div>
+          </PublicHero>
         </section>
 
         {/* Search & filter */}
-        <section className="container mx-auto px-4" aria-label="Search and filter products">
-          <div className="rounded-xl border border-border/70 bg-card p-4">
+        <section
+          className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8"
+          aria-label="Search and filter products"
+        >
+          <div className={`${PUBLIC_CARD} p-4 sm:p-5`}>
             <div className="relative">
-              <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+              <Search
+                size={16}
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+              />
               <Input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
@@ -255,16 +299,22 @@ const TechStore = () => {
         </section>
 
         {/* Products */}
-        <section className="container mx-auto px-4 py-10" aria-label="Products">
+        <section
+          className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-10"
+          aria-label="Products"
+        >
           <h2 className="mb-6 text-2xl font-bold">
             {category === "All" ? "All products" : category}{" "}
-            <span className="text-base font-normal text-muted-foreground">({filtered.length})</span>
+            <span className="text-base font-normal text-muted-foreground">
+              ({filtered.length})
+            </span>
           </h2>
 
           {filtered.length === 0 ? (
             <div className="rounded-xl border border-dashed border-border p-10 text-center">
               <p className="text-muted-foreground">
-                Nothing matches that search. Tell us what you need on WhatsApp and we will source it for you.
+                Nothing matches that search. Tell us what you need on WhatsApp
+                and we will source it for you.
               </p>
               <Button asChild className="mt-4">
                 <a
@@ -274,23 +324,31 @@ const TechStore = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <MessageCircle className="mr-2" size={18} /> Request it on WhatsApp
+                  <MessageCircle className="mr-2" size={18} /> Request it on
+                  WhatsApp
                 </a>
               </Button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {filtered.map((product) => (
-                <ProductCard key={product.slug} product={product} onOpenDetails={setActive} />
+                <ProductCard
+                  key={product.slug}
+                  product={product}
+                  onOpenDetails={setActive}
+                />
               ))}
             </div>
           )}
         </section>
 
         {/* How ordering works */}
-        <section className="container mx-auto px-4 py-10" aria-label="How ordering works">
+        <section
+          className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-10"
+          aria-label="How ordering works"
+        >
           <h2 className="text-2xl font-bold">How ordering works</h2>
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
+          <div className="mt-6 grid auto-rows-fr gap-4 md:grid-cols-3">
             {[
               {
                 step: "1",
@@ -308,47 +366,60 @@ const TechStore = () => {
                 body: "We dispatch nationwide within 1–4 working days, or you collect free at any Technology Incubation Centre near you.",
               },
             ].map((item) => (
-              <div key={item.step} className="rounded-xl border border-border/70 bg-card p-6">
+              <div key={item.step} className={`${PUBLIC_CARD} h-full p-6`}>
                 <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 font-bold text-primary">
                   {item.step}
                 </div>
                 <h3 className="font-semibold">{item.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{item.body}</p>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {item.body}
+                </p>
               </div>
             ))}
           </div>
         </section>
 
         {/* Delivery & pickup */}
-        <section className="container mx-auto px-4 py-10" aria-label="Delivery, payment and pickup">
-          <div className="rounded-xl border border-border/70 bg-secondary/30 p-6 md:p-8">
-            <h2 className="text-2xl font-bold">Delivery, payment &amp; pickup</h2>
+        <section
+          className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-10"
+          aria-label="Delivery, payment and pickup"
+        >
+          <div className="rounded-2xl border border-border bg-muted/30 p-5 shadow-sm sm:p-8">
+            <h2 className="text-2xl font-bold">
+              Delivery, payment &amp; pickup
+            </h2>
             <div className="mt-5 grid gap-6 md:grid-cols-3">
               <div>
                 <h3 className="flex items-center gap-2 font-semibold">
-                  <Truck size={18} className="text-primary" /> Nationwide delivery
+                  <Truck size={18} className="text-primary" /> Nationwide
+                  delivery
                 </h3>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  We ship to all 36 states and the FCT. 1–2 working days across the South East and Lagos, 2–4
-                  working days elsewhere. You get the exact delivery fee before you pay anything.
+                  We ship to all 36 states and the FCT. 1–2 working days across
+                  the South East and Lagos, 2–4 working days elsewhere. You get
+                  the exact delivery fee before you pay anything.
                 </p>
               </div>
               <div>
                 <h3 className="flex items-center gap-2 font-semibold">
-                  <Banknote size={18} className="text-primary" /> Pay on delivery
+                  <Banknote size={18} className="text-primary" /> Pay on
+                  delivery
                 </h3>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  Pay on delivery is available for most locations and items. For high-value items like laptops we
-                  may take a part payment for logistics, and you settle the balance on arrival.
+                  Pay on delivery is available for most locations and items. For
+                  high-value items like laptops we may take a part payment for
+                  logistics, and you settle the balance on arrival.
                 </p>
               </div>
               <div>
                 <h3 className="flex items-center gap-2 font-semibold">
-                  <MapPin size={18} className="text-primary" /> Free centre pickup
+                  <MapPin size={18} className="text-primary" /> Free centre
+                  pickup
                 </h3>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  Collect free from our Nnewi headquarters or any Technology Incubation Centre we operate from —
-                  Onitsha, Awka, Enugu, Owerri, Aba, Abakaliki, Abuja, Lagos and more.{" "}
+                  Collect free from our Nnewi headquarters or any Technology
+                  Incubation Centre we operate from — Onitsha, Awka, Enugu,
+                  Owerri, Aba, Abakaliki, Abuja, Lagos and more.{" "}
                   <Link to="/locations" className="text-link underline">
                     See all centres
                   </Link>
@@ -357,32 +428,44 @@ const TechStore = () => {
               </div>
             </div>
             <p className="mt-6 text-sm text-muted-foreground">
-              Studying with us? Send your Faculty ID in the chat to get the current student price on accessories
-              and learning kits.
+              Studying with us? Send your Faculty ID in the chat to get the
+              current student price on accessories and learning kits.
             </p>
           </div>
         </section>
 
         {/* FAQ */}
-        <section className="container mx-auto px-4 py-10" aria-label="Frequently asked questions">
+        <section
+          className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-10"
+          aria-label="Frequently asked questions"
+        >
           <h2 className="text-2xl font-bold">Frequently asked questions</h2>
-          <Accordion type="single" collapsible className="mt-4">
+          <Accordion
+            type="single"
+            collapsible
+            className={`${PUBLIC_CARD} mt-6 px-5 sm:px-6`}
+          >
             {faqs.map((faq, index) => (
               <AccordionItem key={faq.q} value={`faq-${index}`}>
-                <AccordionTrigger className="text-left">{faq.q}</AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">{faq.a}</AccordionContent>
+                <AccordionTrigger className="text-left">
+                  {faq.q}
+                </AccordionTrigger>
+                <AccordionContent className="text-muted-foreground">
+                  {faq.a}
+                </AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
         </section>
 
         {/* Final CTA */}
-        <section className="container mx-auto px-4 py-10">
-          <div className="rounded-2xl border border-border/70 bg-card p-8 text-center">
+        <section className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-10">
+          <div className={`${PUBLIC_CARD} rounded-3xl p-6 text-center sm:p-10`}>
             <h2 className="text-2xl font-bold md:text-3xl">Ready to order?</h2>
             <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
-              Send one message and we handle the rest — availability, delivery to your address or free pickup, and
-              payment on delivery where available.
+              Send one message and we handle the rest — availability, delivery
+              to your address or free pickup, and payment on delivery where
+              available.
             </p>
             <Button asChild size="lg" className="mt-6">
               <a
@@ -399,7 +482,10 @@ const TechStore = () => {
         </section>
       </main>
 
-      <ProductDialog product={active} onOpenChange={(open) => !open && setActive(null)} />
+      <ProductDialog
+        product={active}
+        onOpenChange={(open) => !open && setActive(null)}
+      />
       <Footer />
     </div>
   );

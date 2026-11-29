@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { HOW_IT_WORKS } from "@/components/services/serviceCopy";
 import { SITE_URL } from "@/lib/seo";
 import { naira } from "@/lib/fees";
+import { Breadcrumbs } from "@/components/public/PublicLayout";
 import {
   SERVICES,
   SERVICE_CATEGORIES,
@@ -98,18 +99,17 @@ const Services = () => {
       <Header />
       <main className="pt-20">
         <section className={`${PAGE_CONTAINER} pb-16 pt-6 sm:pb-20 sm:pt-10`}>
-          {cat && (
-            <nav
-              aria-label="Breadcrumb"
-              className="mb-6 flex items-center gap-2 text-sm text-muted-foreground"
-            >
-              <Link to="/services" className="hover:text-link">
-                Services
-              </Link>
-              <span aria-hidden="true">/</span>
-              <span>{cat.name}</span>
-            </nav>
-          )}
+          <Breadcrumbs
+            items={
+              cat
+                ? [
+                    { label: "Home", href: "/" },
+                    { label: "Services", href: "/services" },
+                    { label: cat.name },
+                  ]
+                : [{ label: "Home", href: "/" }, { label: "Services" }]
+            }
+          />
 
           <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
             <div className="px-4 py-10 text-center sm:px-10 sm:py-14 lg:px-16">

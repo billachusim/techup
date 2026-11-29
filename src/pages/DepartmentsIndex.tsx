@@ -1,14 +1,17 @@
 import { Link } from "@/lib/router-compat";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ArrowRight, Clock, Users } from "lucide-react";
 import { departments } from "@/data/departments";
+import {
+  Breadcrumbs,
+  PUBLIC_CONTAINER,
+  PUBLIC_SECTION,
+  PublicHero,
+} from "@/components/public/PublicLayout";
 
 const url = "https://techfaculty.ng/departments";
-const description =
-  "Explore Tech Faculty departments in Nigeria: AI, web and mobile development, data analytics, cybersecurity, cloud, design, digital marketing, robotics and digital literacy.";
 
 const DepartmentsIndex = () => {
   const itemListSchema = {
@@ -23,12 +26,16 @@ const DepartmentsIndex = () => {
       url: `${url}/${d.slug}`,
     })),
   };
-
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://techfaculty.ng/" },
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: "https://techfaculty.ng/",
+      },
       { "@type": "ListItem", position: 2, name: "Departments", item: url },
     ],
   };
@@ -36,53 +43,57 @@ const DepartmentsIndex = () => {
   return (
     <div className="min-h-screen bg-background">
       <>
-        <script type="application/ld+json">{JSON.stringify(itemListSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
+        <script type="application/ld+json">
+          {JSON.stringify(itemListSchema)}
+        </script>
+        <script type="application/ld+json">
+          {JSON.stringify(breadcrumbSchema)}
+        </script>
       </>
       <Header />
       <main className="pt-20">
-        <section className="px-4 pt-8 pb-10">
-          <div className="container mx-auto max-w-4xl">
-            <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground mb-4">
-              <Link to="/" className="hover:text-link">Home</Link>
-              <span className="mx-2">/</span>
-              <span className="text-foreground">Departments</span>
-            </nav>
-            <h1 className="text-3xl md:text-5xl font-bold mb-4">
-              Our <span className="text-gradient">Departments</span>
-            </h1>
-            <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-              Ten departments, one philosophy: AI for everything. Every programme runs online, hybrid, or on campus
-              inside a Technology Incubation Centre, and every graduate leaves with projects, a verifiable certificate,
-              and access to our jobs board. Pick a department to see the full curriculum, tools, salaries, and how to join.
-            </p>
-          </div>
+        <section className={`${PUBLIC_CONTAINER} pb-12 pt-6 sm:pt-10`}>
+          <Breadcrumbs
+            items={[{ label: "Home", href: "/" }, { label: "Departments" }]}
+          />
+          <PublicHero
+            title={
+              <>
+                Our <span className="text-gradient">Departments</span>
+              </>
+            }
+            description="Ten departments, one philosophy: AI for everything. Every programme runs online, hybrid, or on campus inside a Technology Incubation Centre, and every graduate leaves with projects, a verifiable certificate, and access to our jobs board. Pick a department to see the full curriculum, tools, salaries, and how to join."
+          />
         </section>
 
-        <section className="px-4 pb-20">
-          <div className="container mx-auto max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-5">
+        <section className={`${PUBLIC_CONTAINER} ${PUBLIC_SECTION} pt-4`}>
+          <div className="grid auto-rows-fr gap-4 md:grid-cols-2 lg:grid-cols-3">
             {departments.map((d) => (
-              <Link key={d.slug} to={`/departments/${d.slug}`}>
-                <Card className="h-full hover:border-primary/50 transition-colors group">
-                  <CardContent className="p-6 flex flex-col h-full">
-                    <div className="flex flex-wrap items-center gap-2 mb-2">
-                      <Badge variant="outline" className="text-xs">{d.difficulty}</Badge>
-                      <span className="text-xs text-muted-foreground flex items-center gap-1">
-                        <Clock size={12} /> {d.duration}
-                      </span>
-                      <span className="text-xs text-muted-foreground flex items-center gap-1">
-                        <Users size={12} /> {d.enrollment}
-                      </span>
-                    </div>
-                    <h2 className="text-lg font-bold mb-2 group-hover:text-link transition-colors">
-                      {d.title}
-                    </h2>
-                    <p className="text-sm text-muted-foreground flex-1">{d.tagline}</p>
-                    <div className="flex items-center gap-1 text-link text-sm font-medium mt-4">
-                      Enter department <ArrowRight size={14} />
-                    </div>
-                  </CardContent>
-                </Card>
+              <Link
+                key={d.slug}
+                to={`/departments/${d.slug}`}
+                className="group flex h-full flex-col rounded-2xl border border-border bg-card p-5 shadow-sm transition-colors hover:border-link sm:p-6"
+              >
+                <div className="mb-4 flex flex-wrap items-center gap-2">
+                  <Badge variant="secondary" className="px-3 py-1 text-[11px]">
+                    {d.difficulty}
+                  </Badge>
+                  <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                    <Clock size={12} /> {d.duration}
+                  </span>
+                  <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                    <Users size={12} /> {d.enrollment}
+                  </span>
+                </div>
+                <h2 className="text-lg font-semibold tracking-tight group-hover:text-link">
+                  {d.title}
+                </h2>
+                <p className="mb-6 mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+                  {d.tagline}
+                </p>
+                <span className="mt-auto inline-flex items-center justify-between gap-1 border-t border-border pt-4 text-sm font-medium text-link">
+                  Enter department <ArrowRight size={14} />
+                </span>
               </Link>
             ))}
           </div>

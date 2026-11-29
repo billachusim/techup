@@ -1,5 +1,12 @@
 # Roadmap
 
+## Premium page batch 4 (29 Nov 2026)
+- [x] Align the shared header, mobile menu, and footer without changing links or labels.
+- [x] Apply the established premium public-page system to careers, role details, blog, locations, departments, hubs, events, products, store, outcomes, and team.
+- [x] Add UI-only breadcrumbs where missing and data-driven related links to blog posts, services, and side hustles.
+- [x] Check each targeted page for one H1 and logical H2s while preserving copy, metadata, structured data, routes, and behavior.
+- [x] Verify targeted pages at 360px and desktop, run relevant checks, and save the changes.
+
 ## Premium page batch 3 (29 Nov 2026)
 - [x] Signed-in talent and student pages: uniform mobile cards, 44px controls and bottom-bar-safe layouts
 - [x] ServiceBriefForm: visual-only polish on service and bundle order forms

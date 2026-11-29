@@ -1,21 +1,24 @@
 import { Link } from "@/lib/router-compat";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Clock, ArrowRight, Heart } from "lucide-react";
 import { useState } from "react";
 import { blogCategories, getCategoryByName } from "@/data/blogCategories";
 import { useBlogLikeCounts } from "@/hooks/useBlogLikeCounts";
 import { useAllBlogPosts } from "@/hooks/useBlogPostsData";
+import BlogCard from "@/components/blog/BlogCard";
+import {
+  Breadcrumbs,
+  PUBLIC_CONTAINER,
+  PUBLIC_SECTION,
+  PublicHero,
+} from "@/components/public/PublicLayout";
 
 const Blog = () => {
   const { posts: sortedPosts } = useAllBlogPosts();
   const categories = blogCategories;
   const likeCounts = useBlogLikeCounts();
-
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
-
   const filtered = activeCategory
     ? sortedPosts.filter((p) => p.tags[0] === activeCategory)
     : sortedPosts;
@@ -63,26 +66,26 @@ const Blog = () => {
       </>
       <Header />
       <main className="pt-20">
-        {/* Hero */}
-        <section className="py-20 px-4">
-          <div className="container mx-auto max-w-4xl text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">
-              Blog & <span className="text-gradient">Resources</span>
-            </h1>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Practical guides, career tips, and industry insights to help you
-              launch and grow your tech career in Nigeria.
-            </p>
-          </div>
+        <section className={`${PUBLIC_CONTAINER} pb-12 pt-6 sm:pt-10`}>
+          <Breadcrumbs
+            items={[{ label: "Home", href: "/" }, { label: "Blog" }]}
+          />
+          <PublicHero
+            title={
+              <>
+                Blog &amp; <span className="text-gradient">Resources</span>
+              </>
+            }
+            description="Practical guides, career tips, and industry insights to help you launch and grow your tech career in Nigeria."
+          />
         </section>
 
-        {/* Category Filters — each badge is also a real link to /blog/category/<slug> for SEO */}
-        <section className="px-4 pb-8">
-          <div className="container mx-auto max-w-4xl flex flex-wrap gap-2 justify-center">
-            <h2 className="sr-only">Browse by Category</h2>
+        <section className={`${PUBLIC_CONTAINER} pb-8`}>
+          <h2 className="sr-only">Browse by Category</h2>
+          <div className="flex flex-wrap justify-center gap-2">
             <Badge
               variant={activeCategory === null ? "default" : "outline"}
-              className="cursor-pointer px-4 py-1.5 text-sm"
+              className="min-h-9 cursor-pointer px-4 py-1.5 text-sm"
               onClick={() => setActiveCategory(null)}
             >
               All
@@ -93,7 +96,6 @@ const Blog = () => {
                 to={`/blog/category/${cat.slug}`}
                 aria-label={`${cat.name} category`}
                 onClick={(e) => {
-                  // In-page filter on plain click; modifier-keys / right-click still open the SEO page.
                   if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                   e.preventDefault();
                   setActiveCategory(cat.name);
@@ -101,19 +103,18 @@ const Blog = () => {
               >
                 <Badge
                   variant={activeCategory === cat.name ? "default" : "outline"}
-                  className="cursor-pointer px-4 py-1.5 text-sm"
+                  className="min-h-9 cursor-pointer px-4 py-1.5 text-sm"
                 >
                   {cat.name}
                 </Badge>
               </Link>
             ))}
           </div>
-          {/* Visible "view category page" link surfaces the indexable URL */}
           {activeCategory && getCategoryByName(activeCategory) && (
-            <div className="container mx-auto max-w-4xl text-center mt-4">
+            <div className="mt-5 text-center">
               <Link
                 to={`/blog/category/${getCategoryByName(activeCategory)!.slug}`}
-                className="text-sm text-link hover:underline"
+                className="inline-flex min-h-11 items-center text-sm font-medium text-link hover:underline"
               >
                 View full {activeCategory} category page →
               </Link>
@@ -121,56 +122,16 @@ const Blog = () => {
           )}
         </section>
 
-        {/* Posts Grid */}
-        <section className="px-4 pb-20">
-          <div className="container mx-auto max-w-4xl">
-            <h2 className="sr-only">Recent Articles</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {filtered.map((post) => {
-                const cat = getCategoryByName(post.tags[0]);
-                return (
-                  <Card
-                    key={post.slug}
-                    className="h-full hover:border-primary/50 transition-colors group"
-                  >
-                    <CardContent className="p-6 flex flex-col h-full">
-                      <div className="flex items-center gap-2 mb-3">
-                        {cat ? (
-                          <Link to={`/blog/category/${cat.slug}`}>
-                            <Badge variant="secondary" className="text-xs hover:bg-secondary/80">
-                              {post.tags[0]}
-                            </Badge>
-                          </Link>
-                        ) : (
-                          <Badge variant="secondary" className="text-xs">
-                            {post.tags[0]}
-                          </Badge>
-                        )}
-                        <span className="text-xs text-muted-foreground flex items-center gap-1">
-                          <Clock size={12} /> {post.readTime} min read
-                        </span>
-                        {likeCounts[post.slug] > 0 && (
-                          <span className="text-xs text-muted-foreground flex items-center gap-1">
-                            <Heart size={12} /> {likeCounts[post.slug]}
-                          </span>
-                        )}
-                      </div>
-                      <Link to={`/blog/${post.slug}`} className="flex-1 flex flex-col">
-                        <h2 className="text-lg font-bold mb-2 group-hover:text-link transition-colors">
-                          {post.title}
-                        </h2>
-                        <p className="text-sm text-muted-foreground flex-1">
-                          {post.description}
-                        </p>
-                        <div className="flex items-center gap-1 text-link text-sm font-medium mt-4">
-                          Read article <ArrowRight size={14} />
-                        </div>
-                      </Link>
-                    </CardContent>
-                  </Card>
-                );
-              })}
-            </div>
+        <section className={`${PUBLIC_CONTAINER} ${PUBLIC_SECTION} pt-8`}>
+          <h2 className="sr-only">Recent Articles</h2>
+          <div className="grid auto-rows-fr gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {filtered.map((post) => (
+              <BlogCard
+                key={post.slug}
+                post={post}
+                likeCount={likeCounts[post.slug]}
+              />
+            ))}
           </div>
         </section>
       </main>

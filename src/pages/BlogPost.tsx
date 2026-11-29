@@ -17,6 +17,12 @@ import { useAllBlogPosts } from "@/hooks/useBlogPostsData";
 import { formatDate } from "@/components/LastUpdated";
 import { articleOgImage } from "@/lib/og-image";
 import { extractFaq } from "@/lib/blog-faq";
+import {
+  Breadcrumbs,
+  PUBLIC_CONTAINER,
+  PublicSectionHeading,
+  RelatedLinks,
+} from "@/components/public/PublicLayout";
 
 const headingText = (children: unknown): string =>
   Array.isArray(children)
@@ -24,7 +30,9 @@ const headingText = (children: unknown): string =>
     : typeof children === "string" || typeof children === "number"
       ? String(children)
       : children && typeof children === "object" && "props" in children
-        ? headingText((children as { props: { children?: unknown } }).props.children)
+        ? headingText(
+            (children as { props: { children?: unknown } }).props.children,
+          )
         : "";
 
 const slugify = (text: string) =>
@@ -37,7 +45,10 @@ const slugify = (text: string) =>
 /** "## " headings in the post, for the table of contents. */
 const tocItems = (markdown: string) =>
   [...markdown.matchAll(/^##\s+(.+)$/gm)].map((m) => {
-    const text = m[1].replace(/[*_`]/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").trim();
+    const text = m[1]
+      .replace(/[*_`]/g, "")
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+      .trim();
     return { text, id: slugify(text) };
   });
 
@@ -53,15 +64,36 @@ const markdownComponents: Components = {
     </h2>
   ),
   table: ({ node, ...props }) => (
-    <div className="not-prose my-8 w-full overflow-x-auto rounded-md border border-border">
-      <table className="w-full min-w-[480px] border-collapse text-sm" {...props} />
+    <div className="not-prose my-8 w-full overflow-x-auto rounded-2xl border border-border bg-card shadow-sm">
+      <table
+        className="w-full min-w-[480px] border-collapse text-sm"
+        {...props}
+      />
     </div>
   ),
+  pre: ({ node, ...props }) => (
+    <pre
+      className="not-prose my-6 overflow-x-auto rounded-2xl border border-border bg-muted p-4 text-sm leading-7 [&_code]:bg-transparent [&_code]:p-0"
+      {...props}
+    />
+  ),
+  code: ({ node, className, ...props }) => (
+    <code
+      className={`rounded bg-muted px-1.5 py-0.5 font-mono text-[0.875em] text-foreground ${className ?? ""}`}
+      {...props}
+    />
+  ),
   th: ({ node, ...props }) => (
-    <th className="border-b border-border bg-muted px-3 py-2 text-left font-semibold text-foreground" {...props} />
+    <th
+      className="border-b border-border bg-muted px-3 py-2 text-left font-semibold text-foreground"
+      {...props}
+    />
   ),
   td: ({ node, ...props }) => (
-    <td className="border-b border-border px-3 py-2 align-top text-muted-foreground" {...props} />
+    <td
+      className="border-b border-border px-3 py-2 align-top text-muted-foreground"
+      {...props}
+    />
   ),
 };
 
@@ -113,17 +145,24 @@ const BlogPost = () => {
   }
 
   const relatedPosts = posts
-    .filter((p) => p.slug !== post.slug && p.tags.some((tag) => post.tags.includes(tag)))
-    .slice(0, 2);
+    .filter((p) => p.slug !== post.slug)
+    .map((p) => ({
+      post: p,
+      sharedTags: p.tags.filter((tag) => post.tags.includes(tag)).length,
+    }))
+    .sort((a, b) => b.sharedTags - a.sharedTags)
+    .slice(0, 4)
+    .map(({ post: relatedPost }) => relatedPost);
   const category = getCategoryByName(post.tags[0]);
   const modified = post.updated ?? post.date;
   // Only call out an edit made on a later day than publication.
   const showUpdated = modified.slice(0, 10) > post.date.slice(0, 10);
 
   // SIWES/internship articles get the Success Kit funnel; other posts are untouched.
-  const isSiwesPost = /siwes|internship|industrial training|\bIT placement\b/i.test(
-    `${post.slug} ${post.title} ${post.tags.join(" ")}`,
-  );
+  const isSiwesPost =
+    /siwes|internship|industrial training|\bIT placement\b/i.test(
+      `${post.slug} ${post.title} ${post.tags.join(" ")}`,
+    );
   // SIWES proper (not general internships) also gets the Virtual SIWES offer.
   const isVirtualSiwesPost = /siwes|industrial training|\bIT placement\b/i.test(
     `${post.slug} ${post.title} ${post.tags.join(" ")}`,
@@ -135,10 +174,13 @@ const BlogPost = () => {
     ? splitAtMiddleHeading(body)
     : [body, ""];
   const proseClass =
-    "prose prose-lg dark:prose-invert max-w-none prose-headings:font-bold prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4 prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3 prose-p:text-muted-foreground prose-p:mb-6 prose-p:leading-relaxed prose-li:text-muted-foreground prose-li:leading-relaxed prose-ul:mb-6 prose-ol:mb-6 prose-strong:text-foreground prose-a:text-link hover:prose-a:underline prose-hr:my-8";
+    "prose prose-lg dark:prose-invert max-w-none prose-headings:scroll-mt-24 prose-headings:font-bold prose-headings:tracking-tight prose-h2:text-2xl prose-h2:mt-12 prose-h2:mb-4 prose-h3:text-xl prose-h3:mt-9 prose-h3:mb-3 prose-p:text-muted-foreground prose-p:mb-6 prose-p:leading-8 prose-li:text-muted-foreground prose-li:leading-8 prose-ul:mb-6 prose-ol:mb-6 prose-strong:text-foreground prose-a:font-medium prose-a:text-link hover:prose-a:text-link-hover hover:prose-a:underline prose-blockquote:border-l-primary prose-blockquote:text-muted-foreground prose-hr:my-10";
   const renderMarkdown = (markdown: string) => (
     <div className={proseClass}>
-      <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+        components={markdownComponents}
+      >
         {markdown}
       </ReactMarkdown>
     </div>
@@ -186,8 +228,23 @@ const BlogPost = () => {
       </>
       <Header />
       <main className="pt-20">
-        <article className="py-16 px-4">
-          <div className="container mx-auto max-w-3xl">
+        <article className="pb-16 pt-6 sm:pt-10">
+          <div className={`${PUBLIC_CONTAINER} max-w-3xl`}>
+            <Breadcrumbs
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Blog", href: "/blog" },
+                ...(category
+                  ? [
+                      {
+                        label: category.name,
+                        href: `/blog/category/${category.slug}`,
+                      },
+                    ]
+                  : []),
+                { label: post.title },
+              ]}
+            />
             {/* Back link */}
             <Link to="/blog">
               <Button variant="ghost" size="sm" className="mb-6 -ml-2">
@@ -212,7 +269,8 @@ const BlogPost = () => {
               </span>
               {showUpdated && (
                 <span className="text-sm text-muted-foreground">
-                  Last updated <time dateTime={modified}>{formatDate(modified)}</time>
+                  Last updated{" "}
+                  <time dateTime={modified}>{formatDate(modified)}</time>
                 </span>
               )}
               <span className="text-sm text-muted-foreground flex items-center gap-1">
@@ -221,13 +279,39 @@ const BlogPost = () => {
             </div>
 
             {/* Title */}
-            <h1 className="text-3xl md:text-4xl font-bold mb-4">
+            <h1 className="mb-5 text-balance text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl md:text-5xl">
               {post.title}
             </h1>
             <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground mb-4">
-              <span>By <Link to={BLOG_AUTHOR.path} rel="author" className="font-medium text-foreground hover:underline">{BLOG_AUTHOR.name}</Link>, {BLOG_AUTHOR.role}</span>
-              <a href={BLOG_AUTHOR.linkedin} target="_blank" rel="author noopener" aria-label="Bill Achusim on LinkedIn" className="hover:text-foreground"><Linkedin size={15} /></a>
-                <a href={BLOG_AUTHOR.x} target="_blank" rel="author noopener" aria-label="Bill Achusim on X" className="hover:text-foreground"><Twitter size={15} /></a>
+              <span>
+                By{" "}
+                <Link
+                  to={BLOG_AUTHOR.path}
+                  rel="author"
+                  className="font-medium text-foreground hover:underline"
+                >
+                  {BLOG_AUTHOR.name}
+                </Link>
+                , {BLOG_AUTHOR.role}
+              </span>
+              <a
+                href={BLOG_AUTHOR.linkedin}
+                target="_blank"
+                rel="author noopener"
+                aria-label="Bill Achusim on LinkedIn"
+                className="hover:text-foreground"
+              >
+                <Linkedin size={15} />
+              </a>
+              <a
+                href={BLOG_AUTHOR.x}
+                target="_blank"
+                rel="author noopener"
+                aria-label="Bill Achusim on X"
+                className="hover:text-foreground"
+              >
+                <Twitter size={15} />
+              </a>
             </div>
 
             <BlogActions
@@ -236,15 +320,25 @@ const BlogPost = () => {
               description={post.description}
             />
 
-            {isSiwesPost && <SuccessKitCTA source={post.slug} variant="inline" />}
+            {isSiwesPost && (
+              <SuccessKitCTA source={post.slug} variant="inline" />
+            )}
 
             {tocItems(body).length >= 3 && (
-              <nav aria-label="Table of contents" className="my-8 rounded-lg border border-border bg-muted/40 p-5">
-                <p className="mb-3 font-semibold text-foreground">In this guide</p>
+              <nav
+                aria-label="Table of contents"
+                className="my-10 rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6"
+              >
+                <p className="mb-3 font-semibold text-foreground">
+                  In this guide
+                </p>
                 <ol className="list-decimal space-y-1.5 pl-5 text-sm">
                   {tocItems(body).map((item) => (
                     <li key={item.id}>
-                      <a href={`#${item.id}`} className="text-muted-foreground hover:text-link hover:underline">
+                      <a
+                        href={`#${item.id}`}
+                        className="text-muted-foreground hover:text-link hover:underline"
+                      >
                         {item.text}
                       </a>
                     </li>
@@ -264,51 +358,72 @@ const BlogPost = () => {
 
             <PostInternalLinks post={post} />
 
-            <div className="mt-10 rounded-lg border border-border p-5">
+            <div className="mt-10 rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
               <p className="text-sm text-muted-foreground">Written by</p>
-              <p className="font-semibold"><Link to={BLOG_AUTHOR.path} rel="author" className="hover:underline">{BLOG_AUTHOR.name}</Link></p>
-              <p className="text-sm text-muted-foreground mb-3">{BLOG_AUTHOR.role}. Building Africa's remote and physical tech workforce.</p>
+              <p className="font-semibold">
+                <Link
+                  to={BLOG_AUTHOR.path}
+                  rel="author"
+                  className="hover:underline"
+                >
+                  {BLOG_AUTHOR.name}
+                </Link>
+              </p>
+              <p className="text-sm text-muted-foreground mb-3">
+                {BLOG_AUTHOR.role}. Building Africa's remote and physical tech
+                workforce.
+              </p>
               <div className="flex items-center gap-3 text-sm text-muted-foreground">
-                <a href={BLOG_AUTHOR.linkedin} target="_blank" rel="author noopener" aria-label="Bill Achusim on LinkedIn" className="hover:text-foreground"><Linkedin size={15} /></a>
-                <a href={BLOG_AUTHOR.x} target="_blank" rel="author noopener" aria-label="Bill Achusim on X" className="hover:text-foreground"><Twitter size={15} /></a>
+                <a
+                  href={BLOG_AUTHOR.linkedin}
+                  target="_blank"
+                  rel="author noopener"
+                  aria-label="Bill Achusim on LinkedIn"
+                  className="hover:text-foreground"
+                >
+                  <Linkedin size={15} />
+                </a>
+                <a
+                  href={BLOG_AUTHOR.x}
+                  target="_blank"
+                  rel="author noopener"
+                  aria-label="Bill Achusim on X"
+                  className="hover:text-foreground"
+                >
+                  <Twitter size={15} />
+                </a>
               </div>
             </div>
 
-            {isVirtualSiwesPost && <VirtualSiwesOffer source={post.slug} variant="full" />}
+            {isVirtualSiwesPost && (
+              <VirtualSiwesOffer source={post.slug} variant="full" />
+            )}
 
-            {isSiwesPost && <SuccessKitCTA source={post.slug} variant="capture" />}
+            {isSiwesPost && (
+              <SuccessKitCTA source={post.slug} variant="capture" />
+            )}
 
             <BlogActions
               slug={post.slug}
               title={post.title}
               description={post.description}
             />
-
           </div>
         </article>
 
         {/* Related Posts */}
         {relatedPosts.length > 0 && (
-          <section className="py-12 px-4 bg-muted/30">
-            <div className="container mx-auto max-w-3xl">
-              <h2 className="text-2xl font-bold mb-6">More Articles</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {relatedPosts.map((rp) => (
-                  <Link key={rp.slug} to={`/blog/${rp.slug}`}>
-                    <div className="p-4 rounded-lg border border-border hover:border-primary/50 transition-colors">
-                      <Badge variant="secondary" className="text-xs mb-2">
-                        {rp.tags[0]}
-                      </Badge>
-                      <h3 className="font-semibold text-sm mb-1">
-                        {rp.title}
-                      </h3>
-                      <p className="text-xs text-muted-foreground">
-                        {rp.readTime} min read
-                      </p>
-                    </div>
-                  </Link>
-                ))}
-              </div>
+          <section className="border-t border-border bg-muted/30 py-16 sm:py-20">
+            <div className={PUBLIC_CONTAINER}>
+              <PublicSectionHeading title="More Articles" align="left" />
+              <RelatedLinks
+                title="More Articles"
+                links={relatedPosts.map((rp) => ({
+                  href: `/blog/${rp.slug}`,
+                  title: rp.title,
+                  meta: `${rp.tags[0]} · ${rp.readTime} min read`,
+                }))}
+              />
             </div>
           </section>
         )}

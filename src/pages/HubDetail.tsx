@@ -33,6 +33,12 @@ import { campuses, getCampusBySlug } from "@/data/campuses";
 import { getCityGuideForCity } from "@/data/internalLinks";
 import { VIRTUAL_SIWES } from "@/data/virtualSiwes";
 import { HYBRID_FEE, LOWEST_PAID_PLAN, PHYSICAL_FEE, naira } from "@/lib/fees";
+import {
+  Breadcrumbs,
+  PUBLIC_CARD,
+  PUBLIC_CONTAINER,
+  PublicHero,
+} from "@/components/public/PublicLayout";
 
 const HubDetail = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -49,7 +55,9 @@ const HubDetail = () => {
   const campus =
     (hub.campusSlug && getCampusBySlug(hub.campusSlug)) ||
     campuses.find((c) => c.city === hub.city) ||
-    (cityGuide?.nearestCampusSlug ? getCampusBySlug(cityGuide.nearestCampusSlug) : undefined);
+    (cityGuide?.nearestCampusSlug
+      ? getCampusBySlug(cityGuide.nearestCampusSlug)
+      : undefined);
 
   const faqs = [
     {
@@ -90,8 +98,18 @@ const HubDetail = () => {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://techfaculty.ng/" },
-        { "@type": "ListItem", position: 2, name: "Tech Hubs", item: "https://techfaculty.ng/hubs" },
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://techfaculty.ng/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Tech Hubs",
+          item: "https://techfaculty.ng/hubs",
+        },
         { "@type": "ListItem", position: 3, name: hub.name, item: canonical },
       ],
     },
@@ -114,50 +132,61 @@ const HubDetail = () => {
 
       <Header />
 
-      <main className="pt-24 pb-16">
-        <section className="container mx-auto px-4">
-          <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground mb-6">
-            <Link to="/" className="hover:text-link">Home</Link>
-            <span className="mx-2">/</span>
-            <Link to="/hubs" className="hover:text-link">Tech Hubs</Link>
-            <span className="mx-2">/</span>
-            <span className="text-foreground">{hub.city}</span>
-          </nav>
-
-          <div className="max-w-3xl">
-            <div className="flex flex-wrap items-center gap-2 mb-4">
-              <Badge variant={hub.isTechFaculty ? "default" : "secondary"}>{hub.type}</Badge>
-              <span className="text-sm text-muted-foreground flex items-center gap-1">
-                <MapPin className="w-3.5 h-3.5" /> {hub.city}, {hub.region}
-              </span>
-              <span className="text-sm text-muted-foreground flex items-center gap-1">
-                <Globe2 className="w-3.5 h-3.5" /> {hub.country}
-              </span>
-            </div>
-            <h1 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">{hub.name}</h1>
-            <p className="text-muted-foreground text-base md:text-lg leading-relaxed">{hub.intro}</p>
-          </div>
+      <main className="pb-16 pt-20">
+        <section className={`${PUBLIC_CONTAINER} pt-6 sm:pt-10`}>
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Tech Hubs", href: "/hubs" },
+              { label: hub.city },
+            ]}
+          />
+          <PublicHero
+            eyebrow={
+              <>
+                <Badge variant={hub.isTechFaculty ? "default" : "secondary"}>
+                  {hub.type}
+                </Badge>
+                <Badge variant="outline" className="gap-1">
+                  <MapPin className="h-3.5 w-3.5" /> {hub.city}, {hub.region}
+                </Badge>
+                <Badge variant="outline" className="gap-1">
+                  <Globe2 className="h-3.5 w-3.5" /> {hub.country}
+                </Badge>
+              </>
+            }
+            title={hub.name}
+            description={hub.intro}
+          />
         </section>
 
         {/* City context and links to the city guide and nearest campus */}
         {(cityGuide || campus) && (
-          <section className="container mx-auto px-4 mt-8">
+          <section className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 mt-8">
             <div className="max-w-3xl space-y-3 text-sm md:text-base text-muted-foreground leading-relaxed">
-              <h2 className="text-xl font-bold text-foreground">Learning tech in {hub.city}</h2>
+              <h2 className="text-xl font-bold text-foreground">
+                Learning tech in {hub.city}
+              </h2>
               {cityGuide && (
                 <>
                   <p>Local demand in {hub.city} comes mostly from:</p>
                   <div className="flex flex-wrap gap-2">
                     {cityGuide.sectors.map((s) => (
-                      <Badge key={s} variant="secondary" className="text-xs">{s}</Badge>
+                      <Badge key={s} variant="secondary" className="text-xs">
+                        {s}
+                      </Badge>
                     ))}
                   </div>
                   <p>
                     Our{" "}
-                    <Link to={`/blog/${cityGuide.slug}`} className="text-link hover:underline">
+                    <Link
+                      to={`/blog/${cityGuide.slug}`}
+                      className="text-link hover:underline"
+                    >
                       guide to the {hub.city} tech scene
                     </Link>{" "}
-                    covers the courses and first projects that fit those sectors.
+                    covers the courses and first projects that fit those
+                    sectors.
                   </p>
                 </>
               )}
@@ -166,7 +195,10 @@ const HubDetail = () => {
                   {campus.city === hub.city
                     ? "Tech Faculty also has its own campus here: "
                     : `There is no Tech Faculty campus in ${hub.city}; the nearest is `}
-                  <Link to={`/locations/${campus.slug}`} className="text-link hover:underline">
+                  <Link
+                    to={`/locations/${campus.slug}`}
+                    className="text-link hover:underline"
+                  >
                     the Tech Faculty campus in {campus.city}
                   </Link>
                   .
@@ -177,16 +209,16 @@ const HubDetail = () => {
         )}
 
         {/* Apply CTA with preloaded payload */}
-        <section className="container mx-auto px-4 mt-8">
-          <Card className="border-primary/40 bg-gradient-to-br from-primary/5 to-transparent">
+        <section className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 mt-8">
+          <Card className={`${PUBLIC_CARD} border-primary/30`}>
             <CardContent className="p-6 md:p-8">
               <h2 className="text-xl md:text-2xl font-bold mb-2">
                 Tell us what you want to study in {hub.city}
               </h2>
               <p className="text-muted-foreground mb-5">
-                Pick a course area and message us. Your WhatsApp message arrives already
-                filled in with the course, the city and this hub, so we can answer with
-                the exact cohort, fee and duration.
+                Pick a course area and message us. Your WhatsApp message arrives
+                already filled in with the course, the city and this hub, so we
+                can answer with the exact cohort, fee and duration.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
                 <div className="sm:w-72">
@@ -197,7 +229,9 @@ const HubDetail = () => {
                     <SelectContent>
                       <SelectItem value="Not sure yet">Not sure yet</SelectItem>
                       {hub.courseAreas.map((c) => (
-                        <SelectItem key={c} value={c}>{c}</SelectItem>
+                        <SelectItem key={c} value={c}>
+                          {c}
+                        </SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
@@ -217,15 +251,18 @@ const HubDetail = () => {
         </section>
 
         {/* Course areas + formats */}
-        <section className="container mx-auto px-4 mt-10 grid gap-4 md:grid-cols-2">
-          <Card>
+        <section className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 mt-10 grid gap-4 md:grid-cols-2">
+          <Card className={PUBLIC_CARD}>
             <CardContent className="p-6">
               <h2 className="font-bold text-lg mb-3">Course areas</h2>
               <ul className="space-y-2">
                 {hub.courseAreas.map((c) => (
                   <li key={c} className="flex items-start gap-2 text-sm">
                     <CheckCircle2 className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-                    <Link to={`/departments/${COURSE_AREA_DEPARTMENT[c]}`} className="hover:text-link hover:underline">
+                    <Link
+                      to={`/departments/${COURSE_AREA_DEPARTMENT[c]}`}
+                      className="hover:text-link hover:underline"
+                    >
                       {c}
                     </Link>
                   </li>
@@ -241,25 +278,33 @@ const HubDetail = () => {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className={PUBLIC_CARD}>
             <CardContent className="p-6">
               <h2 className="font-bold text-lg mb-3">How you can study</h2>
               <div className="flex flex-wrap gap-2 mb-4">
                 {hub.formats.map((f) => (
-                  <Badge key={f} variant="secondary">{f}</Badge>
+                  <Badge key={f} variant="secondary">
+                    {f}
+                  </Badge>
                 ))}
               </div>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li>Free AI course online, open to any city.</li>
-                <li>Hybrid and in-person cohorts at our campuses nationwide.</li>
-                <li>SIWES and industrial training placement, including a virtual option.</li>
+                <li>
+                  Hybrid and in-person cohorts at our campuses nationwide.
+                </li>
+                <li>
+                  SIWES and industrial training placement, including a virtual
+                  option.
+                </li>
                 <li>Verifiable certificates and routing into remote roles.</li>
               </ul>
               <div className="flex flex-wrap gap-2 mt-4">
                 {hub.isTechFaculty && hub.campusSlug && (
                   <Button asChild size="sm" variant="outline">
                     <Link to={`/locations/${hub.campusSlug}`}>
-                      <Building2 className="w-3.5 h-3.5" /> {hub.city} campus details
+                      <Building2 className="w-3.5 h-3.5" /> {hub.city} campus
+                      details
                     </Link>
                   </Button>
                 )}
@@ -275,36 +320,49 @@ const HubDetail = () => {
         </section>
 
         {/* How Tech Faculty helps */}
-        <section className="container mx-auto px-4 mt-10">
-          <Card>
+        <section className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 mt-10">
+          <Card className={PUBLIC_CARD}>
             <CardContent className="p-6 md:p-8">
               <h2 className="text-xl md:text-2xl font-bold mb-3">
                 How Tech Faculty helps students in {hub.city}
               </h2>
               <div className="grid gap-4 md:grid-cols-2 text-sm text-muted-foreground">
                 <p>
-                  <span className="text-foreground font-semibold">Advisory.</span> We help you
-                  compare hubs, courses and modes in {hub.city} for free, then recommend the
-                  shortest route to a job-ready skill.
+                  <span className="text-foreground font-semibold">
+                    Advisory.
+                  </span>{" "}
+                  We help you compare hubs, courses and modes in {hub.city} for
+                  free, then recommend the shortest route to a job-ready skill.
                 </p>
                 <p>
-                  <span className="text-foreground font-semibold">Structured teaching.</span>{" "}
-                  Licensed by the Federal Ministry of Science, Technology and Innovation via the
-                  National Board for Technology Incubation, with <Link to="/outcomes" className="text-link hover:underline">over 6,000 students trained</Link> and
-                  4+ years of training experience.
+                  <span className="text-foreground font-semibold">
+                    Structured teaching.
+                  </span>{" "}
+                  Licensed by the Federal Ministry of Science, Technology and
+                  Innovation via the National Board for Technology Incubation,
+                  with{" "}
+                  <Link to="/outcomes" className="text-link hover:underline">
+                    over 6,000 students trained
+                  </Link>{" "}
+                  and 4+ years of training experience.
                 </p>
                 <p>
-                  <span className="text-foreground font-semibold">Certification.</span> Every
-                  completed track ends in a certificate you can verify publicly at{" "}
+                  <span className="text-foreground font-semibold">
+                    Certification.
+                  </span>{" "}
+                  Every completed track ends in a certificate you can verify
+                  publicly at{" "}
                   <Link to="/verify" className="text-link hover:underline">
                     techfaculty.ng/verify
                   </Link>
                   .
                 </p>
                 <p>
-                  <span className="text-foreground font-semibold">Placement.</span> SIWES
-                  placement, logbook signing and a weekly-updated board of remote AI and tech
-                  roles for graduates.
+                  <span className="text-foreground font-semibold">
+                    Placement.
+                  </span>{" "}
+                  SIWES placement, logbook signing and a weekly-updated board of
+                  remote AI and tech roles for graduates.
                 </p>
               </div>
               {hub.website && (
@@ -315,7 +373,8 @@ const HubDetail = () => {
                     rel="nofollow noopener noreferrer"
                     className="text-link hover:underline inline-flex items-center gap-1"
                   >
-                    Visit the {hub.name} website <ExternalLink className="w-3.5 h-3.5" />
+                    Visit the {hub.name} website{" "}
+                    <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 </p>
               )}
@@ -324,14 +383,18 @@ const HubDetail = () => {
         </section>
 
         {/* FAQ */}
-        <section className="container mx-auto px-4 mt-10">
-          <h2 className="text-xl md:text-2xl font-bold mb-4">Frequently asked questions</h2>
-          <div className="grid gap-4 md:grid-cols-2">
+        <section className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 mt-10">
+          <h2 className="text-xl md:text-2xl font-bold mb-4">
+            Frequently asked questions
+          </h2>
+          <div className="grid auto-rows-fr gap-4 md:grid-cols-2">
             {faqs.map((f) => (
-              <Card key={f.q}>
+              <Card key={f.q} className={`${PUBLIC_CARD} h-full`}>
                 <CardContent className="p-5">
                   <h3 className="font-semibold mb-2">{f.q}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{f.a}</p>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {f.a}
+                  </p>
                 </CardContent>
               </Card>
             ))}
@@ -340,14 +403,22 @@ const HubDetail = () => {
 
         {/* Related */}
         {related.length > 0 && (
-          <section className="container mx-auto px-4 mt-10">
-            <h2 className="text-xl md:text-2xl font-bold mb-4">Other options in {hub.city}</h2>
-            <div className="grid gap-3 md:grid-cols-3">
+          <section className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 mt-10">
+            <h2 className="text-xl md:text-2xl font-bold mb-4">
+              Other options in {hub.city}
+            </h2>
+            <div className="grid auto-rows-fr gap-4 md:grid-cols-3">
               {related.map((r) => (
-                <Card key={r.slug}>
+                <Card
+                  key={r.slug}
+                  className={`${PUBLIC_CARD} h-full transition-colors hover:border-link`}
+                >
                   <CardContent className="p-5">
                     <h3 className="font-semibold mb-1">
-                      <Link to={`/hubs/${r.slug}`} className="hover:text-link transition-colors">
+                      <Link
+                        to={`/hubs/${r.slug}`}
+                        className="hover:text-link transition-colors"
+                      >
                         {r.name}
                       </Link>
                     </h3>
@@ -359,7 +430,7 @@ const HubDetail = () => {
           </section>
         )}
 
-        <section className="container mx-auto px-4 mt-10">
+        <section className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 mt-10">
           <div className="flex flex-wrap gap-3">
             <Button asChild variant="outline">
               <Link to="/hubs">
@@ -370,7 +441,9 @@ const HubDetail = () => {
               <Link to="/locations">Our campuses</Link>
             </Button>
           </div>
-          <p className="text-xs text-muted-foreground mt-6 max-w-3xl">{HUBS_DISCLAIMER}</p>
+          <p className="text-xs text-muted-foreground mt-6 max-w-3xl">
+            {HUBS_DISCLAIMER}
+          </p>
         </section>
       </main>
 

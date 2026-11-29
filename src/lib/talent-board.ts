@@ -8,7 +8,7 @@ export type WorkContext = { slug?: string; name?: string; category?: string; key
 export type WorkActivity = { workType: WorkType; rows: TalentPayment[]; peoplePaid: number; totalEarned: number; workingNow: number | null };
 export type TalentBoardData = {
   rows: TalentPayment[]; latestRows: TalentPayment[]; recentRows: TalentPayment[];
-  weeklyTotal: number; lastUpdated: string | null; today: string;
+  weeklyTotal: number; cycleTotal: number; cycleFriday: string; allTimeTotal: number; allTimePeople: number; lastUpdated: string | null; today: string;
   activity: WorkActivity[]; peoplePaid: number; totalEarned: number; workingNow: number | null;
   filterTypes: Record<string, WorkType | null>;
 };
@@ -19,7 +19,7 @@ export type BoardSourceRow = {
   talent_profile_id?: string | null;
   ladder_level?: string | null;
 };
-export type ActiveClaim = { talent_profile_id: string; task_title: string; status: string; family?: string };
+export type ActiveClaim = { talent_profile_id: string; task_title: string; status: string; family?: string; claimed_at?: string | null };
 
 export function syncedTalentLevel(value: string | null | undefined): TalentLevel | null {
   return TALENT_LEVELS.find((level) => level.toLowerCase() === (value ?? "").trim().toLowerCase()) ?? null;
@@ -126,6 +126,22 @@ export function payoutDayLabel(day: string, today: string): string {
   return days === 0 ? "today" : days === 1 ? "yesterday" : `${days} days ago`;
 }
 
+export function nextLagosFriday(today: string): string {
+  const weekday = new Date(`${today}T00:00:00Z`).getUTCDay();
+  return offsetDay(today, (5 - weekday + 7) % 7 || 7);
+}
+
+/** List-only deduplication: Finance totals still sum every approved/paid row. */
+export function uniquePayoutRows(rows: BoardSourceRow[]): BoardSourceRow[] {
+  const seen = new Set<string>();
+  return rows.filter((r) => {
+    const key = JSON.stringify([(r.payee ?? "").trim().toLocaleLowerCase("en-NG"), friendlyTaskType(r.category, r.task), Number(r.amount), r.payout_date]);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
 export function buildTalentBoard(source: BoardSourceRow[], today: string, lastUpdated: string | null, claims: ActiveClaim[] | null = null, filters: WorkContext[] = []): TalentBoardData {
   const { start, end } = lagosWeek(today);
   const eligible = source.filter((r) => (r.status === "approved" || r.status === "paid")
@@ -138,7 +154,12 @@ export function buildTalentBoard(source: BoardSourceRow[], today: string, lastUp
     const level = syncedTalentLevel(r.ladder_level);
     return { firstName: talentFirstName(r.payee), taskType: friendlyTaskType(r.category, r.task), amount: Number(r.amount), payoutDate: r.payout_date ?? today, ...(level ? { level } : {}) };
   };
-  const active = claims?.filter((c) => c.status === "claimed") ?? null;
+  const unfinished = claims?.filter((c) => c.status === "claimed" || c.status === "submitted") ?? null;
+  const datedClaims = unfinished?.every((c) => c.claimed_at && Number.isFinite(Date.parse(c.claimed_at)));
+  const active = unfinished && datedClaims ? unfinished.filter((c) => {
+    const day = lagosDay(new Date(c.claimed_at ?? ""));
+    return day >= offsetDay(today, -13) && day <= today && Boolean(c.talent_profile_id);
+  }) : null;
   const claimType = (c: ActiveClaim) => {
     const specific = workTypeFor(null, c.task_title);
     return specific === "task" ? workTypeFor(c.family, "") : specific;
@@ -149,7 +170,7 @@ export function buildTalentBoard(source: BoardSourceRow[], today: string, lastUp
     const mine = monthly.filter((r) => workTypeFor(r.category, r.task) === workType);
     const workers = active?.filter((c) => claimType(c) === workType);
     return {
-      workType, rows: [...mine].sort(revenueSort).slice(0, 5).map(project),
+      workType, rows: uniquePayoutRows([...mine].sort(revenueSort)).slice(0, 5).map(project),
       peoplePaid: new Set(mine.map(personKey)).size,
       totalEarned: mine.reduce((sum, r) => sum + Number(r.amount), 0),
       workingNow: workers ? new Set(workers.map((c) => c.talent_profile_id)).size : null,
@@ -157,16 +178,20 @@ export function buildTalentBoard(source: BoardSourceRow[], today: string, lastUp
   });
   return {
     today, lastUpdated,
+    cycleTotal: eligible.filter((r) => r.status === "approved").reduce((sum, r) => sum + Number(r.amount), 0),
+    cycleFriday: nextLagosFriday(today),
+    allTimeTotal: eligible.reduce((sum, r) => sum + Number(r.amount), 0),
+    allTimePeople: new Set(eligible.map((r) => `${talentFirstName(r.payee)}|${payeeLabel(r.payee).trim().toLocaleLowerCase("en-NG")}`)).size,
     filterTypes: Object.fromEntries(filters.flatMap((work) => work.slug ? [[work.slug, workTypeForPage(work)]] : [])),
     activity,
     peoplePaid: new Set(monthly.map(personKey)).size,
     totalEarned: monthly.reduce((sum, r) => sum + Number(r.amount), 0),
     workingNow: active ? new Set(active.map((c) => c.talent_profile_id)).size : null,
-    latestRows: [...recent].sort((a, b) => (b.payout_date ?? "").localeCompare(a.payout_date ?? "")).slice(0, 8).map(project),
-    recentRows: [...monthly].sort((a, b) => (b.payout_date ?? "").localeCompare(a.payout_date ?? "")).slice(0, 30).map(project),
-    weeklyTotal: eligible.filter((r) => r.payout_date && r.payout_date >= start && r.payout_date <= end)
+    latestRows: uniquePayoutRows([...recent].sort((a, b) => (b.payout_date ?? "").localeCompare(a.payout_date ?? ""))).slice(0, 8).map(project),
+    recentRows: uniquePayoutRows([...monthly].sort((a, b) => (b.payout_date ?? "").localeCompare(a.payout_date ?? ""))).slice(0, 30).map(project),
+    weeklyTotal: eligible.filter((r) => r.status === "paid" && r.payout_date && r.payout_date >= start && r.payout_date <= end)
       .reduce((sum, r) => sum + Number(r.amount), 0),
-    rows: [...recent].sort(revenueSort).slice(0, 30).map(project),
+    rows: uniquePayoutRows([...recent].sort(revenueSort)).slice(0, 30).map(project),
   };
 }
 

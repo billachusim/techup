@@ -1,5 +1,11 @@
 # Roadmap
 
+## Talent board figure corrections (30 Nov 2026 Lagos)
+- [x] Explain the old ₦88,200: approved plus paid rows dated 23–29 Nov, not paid-only.
+- [x] Use outstanding approved pay for next Friday; fall back to paid-only Lagos-week total; expose all-time earnings and distinct talents for existing proof cards.
+- [x] Deduplicate displayed payouts, label them Recent payouts and count only distinct claimed/submitted people in the last 14 days.
+- [x] All 98 talent tests pass; live full/filtered/strip/proof cards checked at 360px, 375px and 1280px, including signed-in leaderboard. Current cycle ₦70,000 (4 Dec), all-time ₦110,400 across 25 talents, current-week paid ₦0, 47 active talents, 30 displayed rows with Chibuike duplicate removed.
+
 ## Mobile sideways-scroll fix (29 Nov 2026)
 - [x] Reproduce the 375px gadget overflow (729px), contain table labels and add global scroll-wrapper/body safeguards.
 - [x] Record the viewport-width and relative scroll-container rules in src/AGENTS.md.

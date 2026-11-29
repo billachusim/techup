@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { SERVICES } from "@/data/services";
-import { buildTalentBoard, friendlyTaskType, isRevenueTask, lagosDay, lagosWeek, payoutDayLabel, revenueSort, selectWorkActivity, syncedTalentLevel, talentFirstName, talentLevelLabel, talentStripText, workTypeForPage, type BoardSourceRow } from "@/lib/talent-board";
+import { buildTalentBoard, friendlyTaskType, isRevenueTask, lagosDay, lagosWeek, nextLagosFriday, payoutDayLabel, revenueSort, selectWorkActivity, syncedTalentLevel, talentFirstName, talentLevelLabel, talentStripText, workTypeForPage, type BoardSourceRow } from "@/lib/talent-board";
+import { mapStatus } from "@/lib/talent-payouts";
 
 const row = (extra: Partial<BoardSourceRow> = {}): BoardSourceRow => ({ payee: "CHIOMA Okeke (rep)", category: "Paid task", task: "Lead list", amount: 1000, status: "paid", payout_date: "2026-11-29", currency: "NGN", ...extra });
 
@@ -30,24 +31,25 @@ describe("public Talent board", () => {
   });
   it("keeps only approved and paid people-pay rows", () => {
     const result = buildTalentBoard([row(), row({ status: "approved" }), row({ status: "pending" }), row({ category: "Staff salary" }), row({ payee: "Truehost Nigeria" })], "2026-11-29", null);
-    expect(result.rows).toHaveLength(2);
-    expect(result.weeklyTotal).toBe(2000);
+    expect(result.rows).toHaveLength(1);
+    expect(result.weeklyTotal).toBe(1000);
+    expect(result.cycleTotal).toBe(1000);
   });
   it("uses 14 calendar days inclusive of today and excludes future dates", () => {
     const result = buildTalentBoard([row({ payout_date: "2026-11-16" }), row({ payout_date: "2026-11-15" }), row({ payout_date: "2026-11-30" }), row({ payout_date: null })], "2026-11-29", null);
     expect(result.rows.map((r) => r.payoutDate)).toEqual(["2026-11-16"]);
   });
   it("limits the board to 30 without truncating the weekly sum", () => {
-    const result = buildTalentBoard(Array.from({ length: 35 }, () => row()), "2026-11-29", null);
+    const result = buildTalentBoard(Array.from({ length: 35 }, (_, i) => row({ amount: 1000 + i })), "2026-11-29", null);
     expect(result.rows).toHaveLength(30);
-    expect(result.weeklyTotal).toBe(35000);
+    expect(result.weeklyTotal).toBe(35595);
     expect(Object.keys(result.rows[0] ?? {}).sort()).toEqual(["amount", "firstName", "payoutDate", "taskType"]);
   });
   it("calculates the Monday–Sunday week in Lagos even across UTC midnight", () => {
     const today = lagosDay(new Date("2026-11-29T23:30:00Z"));
     expect(today).toBe("2026-11-30");
     expect(lagosWeek(today)).toEqual({ start: "2026-11-30", end: "2026-12-06" });
-    expect(buildTalentBoard([row({ payout_date: "2026-11-29" }), row({ payout_date: "2026-11-30", status: "approved" }), row({ payout_date: "2026-12-06" }), row({ payout_date: "2026-12-07" })], today, null).weeklyTotal).toBe(2000);
+    expect(buildTalentBoard([row({ payout_date: "2026-11-29" }), row({ payout_date: "2026-11-30", status: "approved" }), row({ payout_date: "2026-12-06" }), row({ payout_date: "2026-12-07" })], today, null).weeklyTotal).toBe(1000);
   });
   it("shows calendar-day ages, not hours", () => {
     expect(payoutDayLabel("2026-11-29", "2026-11-29")).toBe("today");
@@ -99,12 +101,13 @@ describe("public Talent board", () => {
     expect(data.rows).toHaveLength(0);
     expect(selectWorkActivity(data, { slug: "ai-video-creation" }).rows).toHaveLength(1);
   });
-  it("deduplicates in-progress task claims and excludes reviewed/completed/released work", () => {
+  it("counts distinct claimed/submitted people in the last 14 days, not approved/paid/released", () => {
     const claims = [
-      { talent_profile_id: "person-one", task_title: "App testing", status: "claimed" },
-      { talent_profile_id: "person-one", task_title: "QA report", status: "claimed" },
-      { talent_profile_id: "person-two", task_title: "Lead list", status: "claimed" },
-      ...["submitted", "approved", "paid", "released"].map((status) => ({ talent_profile_id: status, task_title: "App testing", status })),
+      { talent_profile_id: "person-one", task_title: "App testing", status: "claimed", claimed_at: "2026-11-16T00:00:00+01:00" },
+      { talent_profile_id: "person-one", task_title: "QA report", status: "claimed", claimed_at: "2026-11-29T12:00:00Z" },
+      { talent_profile_id: "person-two", task_title: "Lead list", status: "submitted", claimed_at: "2026-11-29T12:00:00Z" },
+      { talent_profile_id: "old", task_title: "App testing", status: "claimed", claimed_at: "2026-11-15T22:59:59Z" },
+      ...["approved", "paid", "released"].map((status) => ({ talent_profile_id: status, task_title: "App testing", status, claimed_at: "2026-11-29T12:00:00Z" })),
     ];
     const data = buildTalentBoard([row({ task: "App testing" })], "2026-11-29", null, claims);
     expect(data.workingNow).toBe(2);
@@ -113,8 +116,11 @@ describe("public Talent board", () => {
     expect(buildTalentBoard([], "2026-11-29", null).workingNow).toBeNull();
     expect(buildTalentBoard([], "2026-11-29", null, []).workingNow).toBe(0);
   });
+  it("hides the count when active claim dates cannot support the window", () => {
+    expect(buildTalentBoard([], "2026-11-29", null, [{ talent_profile_id: "private", task_title: "Lead list", status: "claimed" }]).workingNow).toBeNull();
+  });
   it("rotates the newest eight even when older revenue rows dominate the full board", () => {
-    const data = buildTalentBoard([row(), ...Array.from({ length: 35 }, () => row({ category: "Commission", payout_date: "2026-11-20" }))], "2026-11-29", null);
+    const data = buildTalentBoard([row(), ...Array.from({ length: 35 }, (_, i) => row({ amount: 1000 + i, category: "Commission", payout_date: "2026-11-20" }))], "2026-11-29", null);
     expect(data.rows).toHaveLength(30);
     expect(data.latestRows).toHaveLength(8);
     expect(data.latestRows[0]?.payoutDate).toBe("2026-11-29");
@@ -123,7 +129,7 @@ describe("public Talent board", () => {
     for (const level of ["Trial", "Contractor", "Pro", "Expert", "Specialist"]) expect(syncedTalentLevel(level)).toBe(level);
     expect(syncedTalentLevel("unverified")).toBeNull();
     expect(syncedTalentLevel(null)).toBeNull();
-    const data = buildTalentBoard([row({ ladder_level: "Expert" }), row(), row({ ladder_level: "unknown" })], "2026-11-29", null);
+    const data = buildTalentBoard([row({ ladder_level: "Expert" }), row({ amount: 2000 }), row({ amount: 3000, ladder_level: "unknown" })], "2026-11-29", null);
     expect(data.rows[0]?.level).toBe("Expert");
     expect(data.rows[1]).not.toHaveProperty("level");
     expect(data.rows[2]).not.toHaveProperty("level");
@@ -149,5 +155,61 @@ describe("public Talent board", () => {
     expect(Object.keys(data.filterTypes).length).toBe(SERVICES.length);
     for (const service of SERVICES) expect(data.filterTypes).toHaveProperty(service.slug);
     expect(JSON.stringify(data.filterTypes)).not.toContain("businessFrom");
+  });
+  it("uses all approved-but-unpaid people pay for the current cycle, including sent to accountant", () => {
+    const status = mapStatus("Sent to accountant");
+    expect(status).toBe("approved");
+    const data = buildTalentBoard([
+      row({ status: status ?? "pending", amount: 5000, payout_date: "2026-10-01" }),
+      row({ status: "approved", amount: 22000 }), row({ status: "paid", amount: 18200 }),
+      row({ status: "pending", amount: 9000 }), row({ category: "Staff salary", status: "approved", amount: 30000 }),
+    ], "2026-11-30", null);
+    expect(data.cycleTotal).toBe(27000);
+    expect(data.weeklyTotal).toBe(0);
+  });
+  it("chooses the next Friday in Lagos, including when today is Friday", () => {
+    expect(nextLagosFriday("2026-11-30")).toBe("2026-12-04");
+    expect(nextLagosFriday("2026-12-04")).toBe("2026-12-11");
+  });
+  it("falls back to a paid-only Monday–Sunday sum when no approved pay remains", () => {
+    const data = buildTalentBoard([
+      row({ payout_date: "2026-11-29", amount: 4000 }),
+      row({ payout_date: "2026-11-30", amount: 5000 }),
+      row({ payout_date: "2026-12-06", amount: 6000 }),
+      row({ payout_date: "2026-12-07", amount: 7000 }),
+    ], "2026-11-30", null);
+    expect(data.cycleTotal).toBe(0);
+    expect(data.weeklyTotal).toBe(11000);
+  });
+  it("sums approved+paid people pay all-time, not just the current month", () => {
+    const data = buildTalentBoard([
+      row({ amount: 22200, payout_date: "2025-01-01" }),
+      row({ amount: 70000, status: "approved" }),
+      row({ amount: 18200 }), row({ amount: 9000, status: "pending" }),
+    ], "2026-11-30", null);
+    expect(data.allTimeTotal).toBe(110400);
+    expect(data.totalEarned).toBe(88200);
+  });
+  it("counts all-time talents by first-name plus private payee, not first-name alone", () => {
+    const data = buildTalentBoard([
+      row({ payee: "Chioma Okeke", payout_date: "2025-01-01" }),
+      row({ payee: "CHIOMA OKEKE", status: "approved" }),
+      row({ payee: "Chioma Different" }), row({ payee: "Pending", status: "pending" }),
+    ], "2026-11-30", null);
+    expect(data.allTimePeople).toBe(2);
+    expect(JSON.stringify(data)).not.toContain("Okeke");
+    expect(JSON.stringify(data)).not.toContain("Different");
+  });
+  it("shows the same payee+task type+amount+date once without merging different payees", () => {
+    const data = buildTalentBoard([
+      row({ payee: "Chibuike Name", task: "Copywriting" }),
+      row({ payee: "Chibuike Name", task: "Writing", status: "approved" }),
+      row({ payee: "Chibuike Other", task: "Writing" }),
+      row({ payee: "Chibuike Name", task: "Writing", amount: 2000 }),
+    ], "2026-11-29", null);
+    expect(data.rows).toHaveLength(3);
+    expect(data.latestRows).toHaveLength(3);
+    expect(data.activity.find((a) => a.workType === "writing")?.rows).toHaveLength(3);
+    expect(data.allTimeTotal).toBe(5000);
   });
 });

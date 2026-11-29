@@ -51,7 +51,7 @@ class MobileWidthTest(unittest.IsolatedAsyncioTestCase):
                     await current.goto(BASE_URL + path, wait_until="networkidle")
                     await current.locator("main").first.wait_for()
                     if current == signed_page:
-                        await current.get_by_role("heading", name="Talents getting paid", exact=True).wait_for()
+                        await current.get_by_role("heading", name="Recent payouts", exact=True).wait_for()
                     measured = await current.evaluate("""() => ({
                       viewport: innerWidth,
                       scrollWidth: document.documentElement.scrollWidth,
@@ -73,7 +73,7 @@ class MobileWidthTest(unittest.IsolatedAsyncioTestCase):
                         await wrapper.scroll_into_view_if_needed()
                         await page.screenshot(path=str(OUTPUT / f"model-{width}.png"))
                     if path == "/talent":
-                        board = page.get_by_role("heading", name="Talents getting paid", exact=True)
+                        board = page.get_by_role("heading", name="Recent payouts", exact=True)
                         if await board.count():
                             await board.scroll_into_view_if_needed()
                         await page.screenshot(path=str(OUTPUT / f"talent-{width}.png"))

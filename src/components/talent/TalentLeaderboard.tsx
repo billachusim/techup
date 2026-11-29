@@ -6,6 +6,8 @@ import { BADGES, badgesFor, filterBoard, findMe, nextMilestone, weeklyStreak, ty
 import type { ShareMoment } from "@/components/talent/ShareCards";
 const ShareCards = lazy(() => import("@/components/talent/ShareCards"));
 import { Link } from "@/lib/router-compat";
+import { useQuery } from "@tanstack/react-query";
+import { talentBoardQuery } from "@/lib/talent-board.query";
 import { Button } from "@/components/ui/button";
 import {
   HALL_OF_FAME,
@@ -27,6 +29,7 @@ const podiumIcon = [Crown, Trophy, Medal];
 
 /** Public Talent leaderboard: proof that talent are working and getting paid. */
 const TalentLeaderboard = () => {
+  const { data: earnings } = useQuery(talentBoardQuery);
   const ranked = rankedLeaderboard();
   const today = lagosDate();
   const [drawDate, setDrawDate] = useState(today);
@@ -118,8 +121,8 @@ const TalentLeaderboard = () => {
 
         <div className="grid grid-cols-3 gap-2 sm:gap-3">
           {[
-            { icon: Wallet, label: `Paid to talent, ${LEADERBOARD_STATS.month}`, value: naira(LEADERBOARD_STATS.totalPaidNGN) },
-            { icon: Users, label: "Talents paid", value: String(LEADERBOARD_STATS.talentsPaid) },
+            { icon: Wallet, label: "earned by talents for tasks so far", value: earnings ? naira(earnings.allTimeTotal) : "—" },
+            { icon: Users, label: "talents earned so far", value: earnings ? String(earnings.allTimePeople) : "—" },
             { icon: CheckCircle2, label: "Tasks completed", value: String(LEADERBOARD_STATS.tasksCompleted) },
           ].map((s) => (
             <div key={s.label} className="flex h-full flex-col justify-center rounded-2xl border border-border bg-card p-3 text-center shadow-sm sm:p-4">

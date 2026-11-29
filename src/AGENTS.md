@@ -1,3 +1,4 @@
 # Layout rules
 - No page may be wider than the viewport at 360px; scroll containers must be position:relative; sr-only/absolute elements inside tables need a relative ancestor inside the scroll box. This contains accessibility labels without disabling horizontal table scrolling.
 - Keep the default relative positioning for overflow-auto/overflow-x-auto wrappers in the global base CSS, including responsive variants, and retain html/body overflow-x clipping as a backstop against page-level horizontal overflow.
+- Earnings proof cards and all TalentBoard variants reuse one paginated, cached public-safe projection; deduplicate displayed payout rows only, not Finance totals, so distinct source payments remain counted and no private identities reach the browser.

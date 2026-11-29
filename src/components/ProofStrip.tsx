@@ -1,18 +1,19 @@
 import { Link } from "@/lib/router-compat";
 import { LEADERBOARD_STATS, LEADERBOARD_UPDATED } from "@/data/talent-leaderboard";
+import { useQuery } from "@tanstack/react-query";
+import { talentBoardQuery } from "@/lib/talent-board.query";
 
 const naira = (n: number) => `₦${n.toLocaleString("en-NG")}`;
 const day = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString("en-NG", { day: "numeric", month: "short" });
 
 /**
- * Real proof numbers only (Bill, 27 Nov 2026): talent task pay actually paid this month
- * (from the Finance Master, refreshed weekly with the leaderboard) and learners trained.
- * Never inflate: these come from the same data as /talent/leaderboard.
+ * Earnings and people totals share the live Talent board query; leaderboard task counts stay unchanged.
  */
 const ProofStrip = ({ compact = false }: { compact?: boolean }) => {
+  const { data } = useQuery(talentBoardQuery);
   const items = [
-    { value: naira(LEADERBOARD_STATS.totalPaidNGN), label: `paid to talent for tasks in ${LEADERBOARD_STATS.month}` },
-    { value: String(LEADERBOARD_STATS.talentsPaid), label: "talents paid this month" },
+    { value: data ? naira(data.allTimeTotal) : "—", label: "earned by talents for tasks so far" },
+    { value: data ? String(data.allTimePeople) : "—", label: "talents earned so far" },
     { value: String(LEADERBOARD_STATS.tasksCompleted), label: "paid tasks done this month" },
     { value: "6,000+", label: "learners trained since 2022" },
   ];
@@ -28,7 +29,7 @@ const ProofStrip = ({ compact = false }: { compact?: boolean }) => {
           ))}
         </div>
         <p className="mt-4 text-center text-xs leading-relaxed text-muted-foreground">
-          Real payouts, updated weekly ({day(LEADERBOARD_UPDATED)}).{" "}
+          Earnings updated twice daily. Task count updated {day(LEADERBOARD_UPDATED)}.{" "}
           <Link to="/talent/leaderboard" className="text-link hover:underline">See who got paid</Link>
         </p>
       </div>

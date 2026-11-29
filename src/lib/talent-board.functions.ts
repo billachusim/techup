@@ -1,12 +1,12 @@
 import { createServerFn } from "@tanstack/react-start";
-import { buildTalentBoard, lagosDay, lagosWeek, offsetDay, type ActiveClaim, type BoardSourceRow, type TalentBoardData } from "@/lib/talent-board";
+import { buildTalentBoard, lagosDay, offsetDay, type ActiveClaim, type BoardSourceRow, type TalentBoardData } from "@/lib/talent-board";
 
 /** Public endpoint: only the explicitly projected, contact-free DTO leaves this handler. */
 export const getTalentBoard = createServerFn({ method: "GET" }).handler(async (): Promise<TalentBoardData> => {
   const today = lagosDay();
   // Cloudflare Cache API, not ephemeral module memory. A day-specific key avoids stale relative dates.
   const cache = (globalThis as typeof globalThis & { caches?: CacheStorage & { default?: Cache } }).caches?.default;
-  const key = new Request(`https://techfaculty.ng/__public-cache/talent-board-v3/${today}`);
+  const key = new Request(`https://techfaculty.ng/__public-cache/talent-board-v4/${today}`);
   if (cache) {
     try {
       const hit = await cache.match(key);
@@ -16,13 +16,11 @@ export const getTalentBoard = createServerFn({ method: "GET" }).handler(async ()
   try {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const rows: BoardSourceRow[] = [];
-    const { end } = lagosWeek(today);
-    // Read all pages so excluded rows cannot crowd out real talents, or truncate the weekly sum.
+    // All-time approved/paid source; pagination keeps lifetime/cycle totals exact.
     for (let from = 0; ; from += 500) {
       const { data, error } = await supabaseAdmin.from("talent_payouts")
         .select("payee, category, task, amount, payout_date, status, currency, talent_profile_id")
         .in("status", ["approved", "paid"]).eq("currency", "NGN")
-        .gte("payout_date", offsetDay(today, -29)).lte("payout_date", end)
         .order("payout_date", { ascending: false }).order("id").range(from, from + 499);
       if (error) throw error;
       rows.push(...(data ?? []));
@@ -32,15 +30,18 @@ export const getTalentBoard = createServerFn({ method: "GET" }).handler(async ()
     const { data: latest, error } = await supabaseAdmin.from("talent_payouts")
       .select("synced_at").order("synced_at", { ascending: false }).limit(1).maybeSingle();
     if (error) throw error;
-    // Finance's existing Task claims sync is present. Count only unfinished claimed work,
+    // Finance's existing Task claims sync is present. Count only recent claimed/submitted work,
     // deduplicating people privately; never return claim IDs, titles, scores or identities.
     let claims: ActiveClaim[] | null = null;
     try {
-      const claimRows: { talent_profile_id: string; task_id: string; task_title: string; status: string }[] = [];
+      const claimRows: { talent_profile_id: string; task_id: string; task_title: string; status: string; claimed_at: string }[] = [];
       for (let from = 0; ; from += 500) {
         const { data, error: claimError } = await supabaseAdmin.from("task_claims")
-          .select("talent_profile_id, task_id, task_title, status")
-          .eq("status", "claimed").order("claimed_at").order("id").range(from, from + 499);
+          .select("talent_profile_id, task_id, task_title, status, claimed_at")
+          .in("status", ["claimed", "submitted"])
+          .gte("claimed_at", `${offsetDay(today, -13)}T00:00:00+01:00`)
+          .lt("claimed_at", `${offsetDay(today, 1)}T00:00:00+01:00`)
+          .order("claimed_at").order("id").range(from, from + 499);
         if (claimError) throw claimError;
         claimRows.push(...(data ?? []));
         if (!data || data.length < 500) break;
@@ -54,7 +55,7 @@ export const getTalentBoard = createServerFn({ method: "GET" }).handler(async ()
         for (const task of tasks ?? []) bank.set(task.id, task);
       }
       claims = claimRows.map((c) => ({
-        talent_profile_id: c.talent_profile_id, status: c.status,
+        talent_profile_id: c.talent_profile_id, status: c.status, claimed_at: c.claimed_at,
         task_title: bank.get(c.task_id)?.title || c.task_title,
         family: bank.get(c.task_id)?.family ?? "",
       }));

@@ -1,5 +1,5 @@
 import { Link } from "@/lib/router-compat";
-import { ArrowRight, GraduationCap, Store, Wallet } from "lucide-react";
+import { ArrowRight, GraduationCap, Wallet } from "lucide-react";
 import { useUser } from "@/contexts/UserContext";
 import { useState, useEffect } from "react";
 import JoinWhatsAppButton from "@/components/JoinWhatsAppButton";
@@ -78,34 +78,28 @@ const Hero = () => {
             Learn a tech skill, or start earning today from paid tasks and jobs.
           </p>
 
-          {/* Three equal action cards: students, talent, businesses */}
-          <div className="mx-auto mt-8 grid max-w-4xl grid-cols-1 gap-3 text-left sm:grid-cols-3">
-            {[
-              { icon: GraduationCap, title: "Start learning", line: "Courses, classes and certificates", cta: "Start learning", href: learnHref, primary: false },
-              { icon: Wallet, title: "Start earning", line: "Paid tasks, side hustles and jobs", cta: "Start earning", href: earnHref, primary: true },
-              { icon: Store, title: "For businesses", line: "Get work done for less", cta: "Register your business", href: "/business", primary: false },
-            ].map((c) => (
-              <div key={c.title} className="flex h-full flex-col rounded-2xl border border-border bg-background/95 p-4 shadow-sm sm:p-5">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-link">
-                  <c.icon size={22} aria-hidden="true" />
+          {/* CTAs: earn first, learn second */}
+          <div className="mx-auto mt-8 grid max-w-xl grid-cols-2 gap-3">
+            <Button asChild size="lg" className="h-auto min-h-20 w-full justify-start gap-3 px-3 py-3 text-left sm:px-5">
+              <Link to={earnHref} className="group">
+                <Wallet className="shrink-0" size={26} />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-bold leading-tight sm:text-lg">Start earning</span>
+                  <span className="mt-1 block whitespace-normal text-[11px] font-medium leading-tight opacity-90 sm:text-xs">Paid tasks, side hustles and jobs</span>
                 </span>
-                <h2 className="mt-3 text-lg font-bold leading-tight">{c.title}</h2>
-                <p className="mt-1 min-h-10 text-sm text-muted-foreground">{c.line}</p>
-                <div className="mt-auto pt-4">
-                  <Button asChild size="lg" variant={c.primary ? "default" : "outline"} className="min-h-11 w-full">
-                    <Link to={c.href} className="group">
-                      {c.cta}
-                      <ArrowRight className="shrink-0 transition-transform group-hover:translate-x-0.5" size={18} />
-                    </Link>
-                  </Button>
-                  <p className="mt-2 min-h-8 text-center text-xs text-muted-foreground">
-                    {c.title === "For businesses" ? (
-                      <Link to="/services" className="text-link hover:underline">Already registered? Browse 107 services</Link>
-                    ) : null}
-                  </p>
-                </div>
-              </div>
-            ))}
+                <ArrowRight className="hidden shrink-0 transition-transform group-hover:translate-x-0.5 sm:block" size={20} />
+              </Link>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="h-auto min-h-20 w-full justify-start gap-3 bg-background px-3 py-3 text-left hover:bg-secondary sm:px-5">
+              <Link to={learnHref} className="group">
+                <GraduationCap className="shrink-0 text-link" size={26} />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-bold leading-tight sm:text-lg">Start learning</span>
+                  <span className="mt-1 block whitespace-normal text-[11px] leading-tight text-muted-foreground sm:text-xs">Courses, classes and certificates</span>
+                </span>
+                <ArrowRight className="hidden shrink-0 transition-transform group-hover:translate-x-0.5 sm:block" size={20} />
+              </Link>
+            </Button>
           </div>
 
           <div className="mt-6 flex flex-col items-center gap-1">

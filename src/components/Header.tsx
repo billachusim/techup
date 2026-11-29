@@ -230,7 +230,7 @@ const Header = () => {
 
           {/* Desktop Nav */}
           <nav
-            className="hidden min-w-0 flex-1 items-center justify-end gap-1 lg:flex"
+            className="hidden min-w-0 flex-1 items-center justify-end gap-1 min-[1200px]:flex"
             aria-label="Main navigation"
           >
             {navGroups.map((group) => (
@@ -343,7 +343,7 @@ const Header = () => {
           </nav>
 
           {/* Mobile Menu */}
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center gap-2 min-[1200px]:hidden">
             <CurrencyToggle />
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger asChild>

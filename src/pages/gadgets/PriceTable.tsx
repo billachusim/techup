@@ -1,5 +1,7 @@
 import { Link } from "@/lib/router-compat";
 import { naira, niceDate, type GadgetSummary } from "@/lib/gadgets";
+import { MessageCircle } from "lucide-react";
+import { modelMessage, waLinkProps } from "@/lib/gadget-whatsapp";
 import { SourceLink, VerificationBadge } from "./PriceVerification";
 
 /** Plain, fast table of models with price ranges and last-checked dates. */
@@ -53,6 +55,12 @@ export default function PriceTable({
             >
               Source and last checked
             </th>
+            <th
+              scope="col"
+              className="bg-secondary px-5 py-4 font-semibold lg:sticky lg:top-0 lg:z-10"
+            >
+              <span className="sr-only">Order on WhatsApp</span>
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -87,6 +95,16 @@ export default function PriceTable({
                     Checked {niceDate(r.checkedAt)}
                   </span>
                 </div>
+              </td>
+              <td className="px-3 py-4 align-top">
+                <a
+                  {...waLinkProps(modelMessage(r))}
+                  aria-label={`Order ${r.model} on WhatsApp`}
+                  title="Order this on WhatsApp"
+                  className="inline-flex size-11 items-center justify-center rounded-full text-link hover:bg-link/10"
+                >
+                  <MessageCircle size={18} aria-hidden="true" />
+                </a>
               </td>
             </tr>
           ))}

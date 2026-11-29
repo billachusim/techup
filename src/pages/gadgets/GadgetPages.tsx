@@ -13,6 +13,8 @@ import GadgetShell from "./GadgetShell";
 import PriceTable from "./PriceTable";
 import { SourceLink, VerificationBadge } from "./PriceVerification";
 import BuyVerifiedCard from "./BuyVerifiedCard";
+import { modelMessage, rowMessage, waLinkProps } from "@/lib/gadget-whatsapp";
+import { MessageCircle as WaIcon } from "lucide-react";
 import {
   CONDITION_LABEL,
   GADGET_CATEGORIES,
@@ -23,7 +25,6 @@ import {
   naira,
   niceDate,
   summarise,
-  verifiedWhatsAppUrl,
   type GadgetRow,
   type GadgetSummary,
 } from "@/lib/gadgets";
@@ -353,6 +354,12 @@ export function GadgetModel({
               >
                 Source
               </th>
+              <th
+                scope="col"
+                className="bg-secondary px-5 py-4 font-semibold lg:sticky lg:top-0 lg:z-10"
+              >
+                <span className="sr-only">Order</span>
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -381,6 +388,14 @@ export function GadgetModel({
                 <td className="px-5 py-4 align-top text-muted-foreground">
                   <SourceLink source={r.source} sourceUrl={r.source_url} />
                 </td>
+                <td className="px-5 py-4 align-top">
+                  <a
+                    {...waLinkProps(rowMessage(r))}
+                    className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap text-sm font-medium text-link hover:underline"
+                  >
+                    <WaIcon size={15} aria-hidden="true" /> Order this on WhatsApp
+                  </a>
+                </td>
               </tr>
             ))}
           </tbody>
@@ -400,7 +415,7 @@ export function GadgetModel({
             </ul>
           </div>
         )}
-        <BuyVerifiedCard item={displayName} />
+        <BuyVerifiedCard message={modelMessage(s)} />
       </div>
       <h2 className="mt-12 text-2xl font-bold sm:mt-16 sm:text-3xl">
         Questions
@@ -498,9 +513,7 @@ export function BuyVerified() {
       </p>
       <Button asChild className="mt-7 h-12 w-full px-6 font-semibold sm:w-auto">
         <a
-          href={verifiedWhatsAppUrl()}
-          target="_blank"
-          rel="noopener noreferrer"
+          {...waLinkProps()}
         >
           Order on WhatsApp
         </a>

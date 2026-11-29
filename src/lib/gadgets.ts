@@ -59,6 +59,8 @@ export type GadgetSummary = {
   source: string;
   sourceUrl: string | null;
   verificationStatus: GadgetVerificationStatus;
+  variants: string[];
+  conditions: GadgetCondition[];
 };
 
 /** Service fee for verified buying: ₦5,000 under ₦300k, ₦10,000 from ₦300k to ₦1M. */
@@ -120,6 +122,8 @@ export function summarise(rows: GadgetRow[]): GadgetSummary[] {
         source: r.source,
         sourceUrl: r.source_url,
         verificationStatus: r.verification_status,
+        variants: r.variant?.trim() ? [r.variant.trim()] : [],
+        conditions: [r.condition],
       });
     } else {
       s.low = Math.min(s.low, r.price_low);
@@ -131,6 +135,8 @@ export function summarise(rows: GadgetRow[]): GadgetSummary[] {
       }
       if (r.verification_status === "online_unverified") s.verificationStatus = "online_unverified";
       s.offers++;
+      if (r.variant?.trim() && !s.variants.includes(r.variant.trim())) s.variants.push(r.variant.trim());
+      if (!s.conditions.includes(r.condition)) s.conditions.push(r.condition);
     }
   }
   return [...byKey.values()].sort((a, b) => a.brand.localeCompare(b.brand) || a.model.localeCompare(b.model));
@@ -144,8 +150,3 @@ export const addDays = (iso: string, days: number) => {
   d.setUTCDate(d.getUTCDate() + days);
   return d.toISOString().slice(0, 10);
 };
-
-export const verifiedWhatsAppUrl = (item?: string) =>
-  `https://wa.me/2348068597140?text=${encodeURIComponent(
-    `Hello Tech Faculty, I want to buy ${item ? `a ${item}` : "a gadget"} verified from Computer Village. Model/storage: . New or UK-used: . My budget: . (via techfaculty.ng/gadgets, src=mirror)`,
-  )}`;

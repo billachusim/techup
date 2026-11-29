@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { SERVICES } from "@/data/services";
 import { buildTalentBoard, friendlyTaskType, groupPayoutRows, isRevenueTask, lagosDay, lagosWeek, nextLagosFriday, payoutDayLabel, revenueSort, selectWorkActivity, syncedTalentLevel, talentFirstName, talentLevelLabel, talentStripText, talentWorkingLine, talentWorkingSuffix, workNameFromSlug, workTypeForPage, type BoardSourceRow } from "@/lib/talent-board";
 import { mapStatus } from "@/lib/talent-payouts";
+import { matchesTalentWork, TALENT_WORK_BY_SLUG } from "@/lib/talent-work-matching";
 
 const row = (extra: Partial<BoardSourceRow> = {}): BoardSourceRow => ({ payee: "CHIOMA Okeke (rep)", category: "Paid task", task: "Lead list", amount: 1000, status: "paid", payout_date: "2026-11-29", currency: "NGN", ...extra });
 
@@ -91,17 +92,19 @@ describe("public Talent board", () => {
     expect(selected.peoplePaid).toBe(2);
     expect(selected.totalEarned).toBe(10000);
   });
-  it("falls back to latest site-wide payments when this type has none", () => {
+  it("never supplies unrelated payout rows or totals when this work has none", () => {
     const data = buildTalentBoard([row(), row({ payee: "Irene", task: "Social post", payout_date: "2026-11-28" })], "2026-11-29", null);
     const selected = selectWorkActivity(data, { slug: "logo-brand-kit-design" });
     expect(selected.matched).toBe(false);
-    expect(selected.rows.map((r) => r.firstName)).toEqual(["Chioma", "Irene"]);
-    expect(selected.totalEarned).toBe(2000);
+    expect(selected.rows).toEqual([]);
+    expect(selected.totalEarned).toBe(0);
+    expect(selected.workingNow).toBeNull();
   });
-  it("uses real older monthly rows for fallback when the fortnight has none", () => {
+  it("keeps older monthly rows available to the site-wide strip, not an unrelated filtered list", () => {
     const data = buildTalentBoard([row({ payout_date: "2026-11-05" })], "2026-11-29", null);
     expect(data.rows).toHaveLength(0);
-    expect(selectWorkActivity(data, { slug: "ai-video-creation" }).rows).toHaveLength(1);
+    expect(data.recentRows).toHaveLength(1);
+    expect(selectWorkActivity(data, { slug: "ai-video-creation" }).rows).toHaveLength(0);
   });
   it("counts distinct claimed/submitted people in the last 14 days, not approved/paid/released", () => {
     const claims = [
@@ -254,6 +257,57 @@ describe("public Talent board", () => {
     expect(grouped).toHaveLength(1);
     expect(JSON.stringify(grouped)).not.toContain("private-one");
     expect(JSON.stringify(grouped)).not.toContain("Okeke");
+  });
+});
+describe("strict offer matching", () => {
+  it("explicitly maps every service and corresponding side-hustle slug, with no unknown fallback", () => {
+    expect(Object.keys(TALENT_WORK_BY_SLUG).sort()).toEqual(SERVICES.map((s) => s.slug).sort());
+    expect(matchesTalentWork("unknown-offer", "Writing", "Copywriting")).toBe(false);
+    expect(workTypeForPage({ slug: "unknown-offer", keywords: ["Writing"] })).toBeNull();
+  });
+  it.each(["Writing", "Copywriting", "SEO article", "Competitor research about GBP setup", "Mobile App Testing post ideas", "WRI-01 caption sets: Google Business Profile Setup", "Short video about Google Business Profile"])("GBP excludes %s", (task) => {
+    expect(matchesTalentWork("google-business-profile-setup", "Writing", task)).toBe(false);
+  });
+  it.each(["Google listings setup", "Google Business Profile verification", "Google My Business setup", "Google Maps listing"])("GBP includes actual %s work", (task) => {
+    expect(matchesTalentWork("google-business-profile-setup", "Paid task", task)).toBe(true);
+  });
+  it.each([
+    ["copywriting", "Writing", "Video"], ["flyer-graphic-design", "Flyer design", "Flyer post"],
+    ["ai-video-creation", "AI video", "Copywriting"], ["mobile-app-testing", "App testing", "Post ideas about app testing"],
+    ["event-registration-promotion", "Business sign-ups", "Lead list"], ["door-to-door-marketing", "Field sales", "Writing"],
+    ["lead-generation", "Lead list", "Google listings setup"],
+  ])("%s admits only its explicit work", (slug, yes, no) => {
+    expect(matchesTalentWork(slug, "Paid task", yes)).toBe(true);
+    expect(matchesTalentWork(slug, "Paid task", no)).toBe(false);
+  });
+  it("uses word boundaries, not fragments buried in unrelated words", () => {
+    expect(matchesTalentWork("google-business-profile-setup", "Paid task", "gbpremium research")).toBe(false);
+    expect(matchesTalentWork("copywriting", "Paid task", "rewritingly")).toBe(false);
+    expect(matchesTalentWork("mobile-app-testing", "Paid task", "contestingly")).toBe(false);
+  });
+  it("does not assign an unsplittable mixed research/writing payment to GBP or app testing", () => {
+    const category = "Side hustle paid task (ADM-01 research + WRI-01 copywriting)";
+    const task = "ADM-01 competitor price sheet, GBP setup, 15 providers + WRI-01 Mobile App Testing post ideas";
+    for (const slug of ["google-business-profile-setup", "mobile-app-testing", "copywriting", "online-research"]) expect(matchesTalentWork(slug, category, task)).toBe(false);
+  });
+  it("GBP projects only matching payouts and matching distinct active people/tasks", () => {
+    const claims = [
+      { talent_profile_id: "one", task_id: "gbp", task_title: "Google Business Profile setup", status: "claimed", claimed_at: "2026-11-29T12:00:00Z" },
+      { talent_profile_id: "two", task_id: "write", task_title: "Copywriting", status: "submitted", claimed_at: "2026-11-29T12:00:00Z" },
+    ];
+    const data = buildTalentBoard([row({ task: "Writing", amount: 9000 }), row({ task: "Google listings setup", amount: 5000 })], "2026-11-29", null, claims);
+    expect(selectWorkActivity(data, "google-business-profile-setup")).toMatchObject({ matched: true, matchedRows: 1, totalEarned: 5000, workingNow: 1, activeTasks: 1 });
+    expect(selectWorkActivity(data, "google-business-profile-setup").rows.map((r) => r.taskType)).toEqual(["Google listings"]);
+    expect(data.allTimeTotal).toBe(14000);
+    const noGBP = buildTalentBoard([row({ task: "Writing" })], "2026-11-29", null, claims.slice(1));
+    expect(selectWorkActivity(noGBP, "google-business-profile-setup")).toMatchObject({ matched: false, rows: [], workingNow: 0, activeTasks: 0 });
+  });
+  it("labels writing about another offer as Writing, not that mentioned work", () => {
+    const data = buildTalentBoard([row({ category: "WRI-01 copywriting", task: "WRI-01 Google Business Profile caption sets" }), row({ category: "WRI-01 copywriting", task: "WRI-01 video post ideas" })], "2026-11-29", null);
+    expect(selectWorkActivity(data, "copywriting").rows).toHaveLength(1);
+    expect(selectWorkActivity(data, "copywriting").rows[0]).toMatchObject({ taskType: "Writing", taskCount: 2, amount: 2000, additionalTaskTypes: 0 });
+    expect(selectWorkActivity(data, "google-business-profile-setup").matchedRows).toBe(0);
+    expect(selectWorkActivity(data, "ai-video-creation").matchedRows).toBe(0);
   });
 });
 describe("active-work line", () => {

@@ -40,8 +40,11 @@ function Board({ variant, filter }: TalentBoardProps) {
   const { data } = useSuspenseQuery(talentBoardQuery);
   const headingId = useId();
   const [index, setIndex] = useState(0);
+  const selected = selectWorkActivity(data, filter);
+  const isFiltered = variant === "filtered";
+  const emptyWork = isFiltered && Boolean(filter) && !selected.matched;
   useEffect(() => {
-    if (variant !== "strip") return;
+    if (variant !== "strip" && !emptyWork) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let timer: ReturnType<typeof setInterval> | undefined;
     const update = () => {
@@ -51,7 +54,7 @@ function Board({ variant, filter }: TalentBoardProps) {
     update();
     motion.addEventListener("change", update);
     return () => { if (timer) clearInterval(timer); motion.removeEventListener("change", update); };
-  }, [variant, data.latestRows.length]);
+  }, [variant, emptyWork, data.latestRows.length]);
 
   if (variant === "strip") {
     const row = data.latestRows[index % data.latestRows.length];
@@ -68,18 +71,31 @@ function Board({ variant, filter }: TalentBoardProps) {
     </div>;
   }
 
-  const selected = selectWorkActivity(data, filter);
-  const isFiltered = variant === "filtered";
   const rows = isFiltered ? selected.rows : data.rows;
   if (!rows.length && !isFiltered) return null;
   const title = "Recent payouts";
   const workingNow = isFiltered ? selected.workingNow : data.workingNow;
   const activeTasks = isFiltered ? selected.activeTasks : data.activeTasks;
-  const workSuffix = isFiltered && selected.matched && filter
+  const workSuffix = isFiltered && filter
     ? talentWorkingSuffix(workingNow, activeTasks, [workNameFromSlug(filter), selected.workType ? workTypeLabel(selected.workType) : null])
-    : isFiltered ? "site-wide" : null;
+    : null;
   const workingLine = talentWorkingLine(workingNow, activeTasks, workSuffix);
   const updatedDay = data.lastUpdated ? lagosDay(new Date(data.lastUpdated)) : null;
+  if (emptyWork) {
+    const siteRows = data.latestRows.length ? data.latestRows : data.recentRows;
+    const row = siteRows[index % siteRows.length];
+    return <section aria-labelledby={headingId} data-talent-board="filtered" data-talent-empty-work className={`${boardFrame} justify-center gap-4`}>
+      <h2 id={headingId} className="text-lg font-bold">Activity on this type of work</h2>
+      {workingLine && <p className="truncate text-xs font-medium text-link" title={workingLine}>{workingLine}</p>}
+      {row && <div className="border-y border-border bg-primary/5 py-3">
+        <p className="mb-1 text-xs font-medium text-muted-foreground">Across Tech Faculty</p>
+        <Link to="/talent" title={talentStripText(row)} className="flex min-h-8 items-center gap-2 text-sm text-link">
+          <Banknote size={16} className="shrink-0" /><span key={index} className="min-w-0 truncate motion-safe:animate-in motion-safe:fade-in">{talentStripText(row)}</span><ArrowUpRight size={14} className="shrink-0" />
+        </Link>
+      </div>}
+      <Link to="/talent" className="inline-flex min-h-8 items-center gap-1 font-semibold text-link hover:text-link-hover">Be the first talent paid for this work <ArrowUpRight size={14} /></Link>
+    </section>;
+  }
   return <section aria-labelledby={headingId} data-talent-board={variant} className={boardFrame}>
     <h2 id={headingId} className="text-lg font-bold leading-snug">{title}</h2>
     <div className="my-3 flex shrink-0 items-center gap-3 rounded-lg bg-primary/10 px-4 py-3">

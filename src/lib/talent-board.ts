@@ -1,9 +1,10 @@
 import { isPeoplePayRow, payeeLabel } from "@/lib/talent-payouts";
+import { matchesTalentWork, TALENT_WORK_BY_SLUG, TALENT_WORK_LABELS } from "@/lib/talent-work-matching";
 
 export const TALENT_LEVELS = ["Trial", "Contractor", "Pro", "Expert", "Specialist"] as const;
 export type TalentLevel = (typeof TALENT_LEVELS)[number];
 export type TalentPayment = { firstName: string; taskType: string; amount: number; payoutDate: string; taskCount: number; additionalTaskTypes: number; hasRevenue: boolean; level?: TalentLevel };
-export type WorkType = "leads" | "business" | "sales" | "social" | "video" | "testing" | "design" | "web" | "data" | "security" | "automation" | "writing" | "admin" | "referral" | "client" | "task";
+export type WorkType = "google" | "leads" | "business" | "sales" | "social" | "video" | "testing" | "design" | "web" | "data" | "security" | "automation" | "writing" | "admin" | "referral" | "client" | "task";
 export type WorkContext = { slug?: string; name?: string; category?: string; keywords?: string[] };
 export type WorkActivity = { workType: WorkType; rows: TalentPayment[]; peoplePaid: number; totalEarned: number; workingNow: number | null; activeTasks: number | null };
 export type TalentBoardData = {
@@ -11,6 +12,7 @@ export type TalentBoardData = {
   weeklyTotal: number; cycleTotal: number; cycleFriday: string; allTimeTotal: number; allTimePeople: number; lastUpdated: string | null; today: string;
   activity: WorkActivity[]; peoplePaid: number; totalEarned: number; workingNow: number | null; activeTasks: number | null;
   filterTypes: Record<string, WorkType | null>;
+  filteredActivity: Record<string, WorkActivity & { matchedRows: number }>;
 };
 export type BoardSourceRow = {
   payee: string | null; category: string | null; task: string; amount: number;
@@ -54,7 +56,7 @@ export function friendlyTaskType(category: string | null | undefined, task: stri
   if (/service\s*orders?/.test(text)) return "Service order";
   if (/client\s*work/.test(text)) return "Client work";
   const labels: Record<WorkType, string> = {
-    leads: "Lead list", business: "Business sign-ups", sales: "Sales", social: "Social post",
+    google: "Google listings", leads: "Lead list", business: "Business sign-ups", sales: "Sales", social: "Social post",
     video: "Video", testing: "App testing", design: "Design", web: "Website work", data: "Data work",
     security: "Security check", automation: "Automation", writing: "Writing", admin: "Support task",
     referral: "Referral", client: "Client work", task: "Task",
@@ -92,14 +94,10 @@ export function workTypeFor(category: string | null | undefined, task: string): 
 }
 
 export function workTypeForPage(work?: WorkContext): WorkType | null {
-  if (!work) return null;
-  // Use the literal offer first; SEO phrases can mention adjacent work and must not override it.
-  const specific = workTypeFor(null, `${work.slug ?? ""} ${work.name ?? ""}`);
-  if (specific !== "task") return specific;
-  const keywords = workTypeFor(null, (work.keywords ?? []).join(" "));
-  if (keywords !== "task") return keywords;
-  const category = workTypeFor(null, work.category ?? "");
-  return category === "task" ? null : category;
+  const rule = work?.slug ? TALENT_WORK_BY_SLUG[work.slug] : null;
+  if (!rule) return null;
+  const buckets: Record<string, WorkType> = { google: "google", leads: "leads", business: "business", sales: "sales", social: "social", video: "video", testing: "testing", design: "design", web: "web", data: "data", security: "security", automation: "automation", writing: "writing", research: "admin" };
+  return buckets[rule] ?? "task";
 }
 
 export function revenueSort(a: BoardSourceRow, b: BoardSourceRow): number {
@@ -157,7 +155,7 @@ export function workNameFromSlug(slug: string | undefined): string | null {
 /** Short public name for a work bucket; used when a page slug is too long for one line. */
 export function workTypeLabel(workType: WorkType): string {
   const labels: Record<WorkType, string> = {
-    leads: "lead lists", business: "business sign-ups", sales: "sales", social: "social posts",
+    google: "Google listings", leads: "lead lists", business: "business sign-ups", sales: "sales", social: "social posts",
     video: "videos", testing: "app testing", design: "design work", web: "website work",
     data: "data work", security: "security checks", automation: "automation", writing: "writing",
     admin: "support tasks", referral: "referrals", client: "client work", task: "tasks",
@@ -179,7 +177,7 @@ function personKey(row: BoardSourceRow): string {
 }
 
 /** Every source row is a real task. Group privately before any display limit. */
-export function groupPayoutRows(rows: BoardSourceRow[], sort: "revenue" | "newest" = "revenue"): TalentPayment[] {
+export function groupPayoutRows(rows: BoardSourceRow[], sort: "revenue" | "newest" = "revenue", taskLabel: (row: BoardSourceRow) => string = (row) => friendlyTaskType(row.category, row.task)): TalentPayment[] {
   const people = new Map<string, BoardSourceRow[]>();
   for (const row of rows) {
     const key = personKey(row);
@@ -194,7 +192,7 @@ export function groupPayoutRows(rows: BoardSourceRow[], sort: "revenue" | "newes
     if (!first?.payout_date) continue;
     const types = new Map<string, { count: number; newest: string; revenue: boolean }>();
     for (const row of newest) {
-      const label = friendlyTaskType(row.category, row.task);
+      const label = taskLabel(row);
       const type = types.get(label);
       if (type) type.count += 1;
       else types.set(label, { count: 1, newest: row.payout_date ?? "", revenue: isRevenueTask(row.category, row.task) });
@@ -243,6 +241,17 @@ export function buildTalentBoard(source: BoardSourceRow[], today: string, lastUp
       activeTasks: workers ? distinctActiveTasks(workers) : null,
     };
   });
+  const filteredActivity = Object.fromEntries(Object.keys(TALENT_WORK_BY_SLUG).map((slug) => {
+    const mine = monthly.filter((r) => matchesTalentWork(slug, r.category, r.task));
+    const workers = active?.filter((c) => matchesTalentWork(slug, c.family, c.task_title));
+    const rule = TALENT_WORK_BY_SLUG[slug];
+    return [slug, {
+      workType: workTypeForPage({ slug }) ?? "task", rows: groupPayoutRows(mine, "revenue", (row) => rule ? TALENT_WORK_LABELS[rule] : friendlyTaskType(row.category, row.task)).slice(0, 5), matchedRows: mine.length,
+      peoplePaid: new Set(mine.map(personKey)).size, totalEarned: mine.reduce((sum, r) => sum + Number(r.amount), 0),
+      workingNow: workers ? new Set(workers.map((c) => c.talent_profile_id)).size : null,
+      activeTasks: workers ? distinctActiveTasks(workers) : null,
+    }];
+  }));
   return {
     today, lastUpdated,
     cycleTotal: eligible.filter((r) => r.status === "approved").reduce((sum, r) => sum + Number(r.amount), 0),
@@ -250,7 +259,7 @@ export function buildTalentBoard(source: BoardSourceRow[], today: string, lastUp
     allTimeTotal: eligible.reduce((sum, r) => sum + Number(r.amount), 0),
     allTimePeople: new Set(eligible.map((r) => `${talentFirstName(r.payee)}|${payeeLabel(r.payee).trim().toLocaleLowerCase("en-NG")}`)).size,
     filterTypes: Object.fromEntries(filters.flatMap((work) => work.slug ? [[work.slug, workTypeForPage(work)]] : [])),
-    activity,
+    activity, filteredActivity,
     peoplePaid: new Set(monthly.map(personKey)).size,
     totalEarned: monthly.reduce((sum, r) => sum + Number(r.amount), 0),
     workingNow: active ? new Set(active.map((c) => c.talent_profile_id)).size : null,
@@ -264,11 +273,13 @@ export function buildTalentBoard(source: BoardSourceRow[], today: string, lastUp
 }
 
 export function selectWorkActivity(data: TalentBoardData, work?: WorkContext | string) {
-  const workType = typeof work === "string" ? data.filterTypes[work] ?? null : workTypeForPage(work);
-  const match = workType ? data.activity.find((a) => a.workType === workType && a.rows.length > 0) : null;
-  if (match) return { ...match, matched: true };
+  const slug = typeof work === "string" ? work : work?.slug;
+  const workType = workTypeForPage(slug ? { slug } : undefined);
+  const match = slug ? data.filteredActivity[slug] : null;
+  if (match) return { ...match, matched: match.matchedRows > 0 };
+  if (work) return { matched: false, workType, rows: [], matchedRows: 0, peoplePaid: 0, totalEarned: 0, workingNow: null, activeTasks: null };
   return {
-    matched: !work, workType, rows: (data.latestRows.length ? data.latestRows : data.recentRows).slice(0, 5),
+    matched: true, workType, rows: (data.latestRows.length ? data.latestRows : data.recentRows).slice(0, 5), matchedRows: 0,
     peoplePaid: data.peoplePaid, totalEarned: data.totalEarned, workingNow: data.workingNow, activeTasks: data.activeTasks,
   };
 }

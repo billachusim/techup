@@ -1,5 +1,10 @@
 # Roadmap
 
+## Strict Talent board work matching
+- [x] Explicitly map all 108 shared service/side-hustle slugs; match private task/category text with word boundaries, exclude contextual mentions and unsplittable mixed work, and keep claim counts work-specific.
+- [x] Replace unrelated filtered lists with a labelled site-wide strip and first-talent invitation; 129 Talent tests pass, including GBP-versus-Writing and real caption/video mentions.
+- [x] Live GBP has 0 matching payouts/claims; Writing has 11 underlying payouts, App testing 5. Full board remains 47 talents / 10 tasks, ₦70,000 cycle / ₦110,400 all-time. Verified at 360/375/1280px with reduced motion and preserved dimensions; full per-page count list delivered in Files.
+
 ## Talent board working-on-tasks line (30 Nov 2026 Lagos)
 - [x] Full boards always read "N talents working on M tasks" from live distinct people and distinct active task ids.
 - [x] Filtered boards add the page's own work name only when the line stays short, otherwise say site-wide on fallback; hide when either count is missing or zero.

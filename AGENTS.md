@@ -30,3 +30,4 @@
 - Focus rings come from one global `:focus-visible` outline in `src/styles.css` using `--link` (the mint `--ring` fails contrast on white); loading placeholders use `src/components/PageSkeletons.tsx`, and 404/error pages share `HelpfulLinks`.
 - Password reset: Login "Forgot your password?" uses `ForgotPasswordForm` (redirect fixed to https://techfaculty.ng/reset-password, same message whether or not the email exists, to avoid account enumeration); `/reset-password` (noindex) sets the new password with `updateUser` after the recovery link signs the user in.
 - /gadgets WhatsApp links all come from `src/lib/gadget-whatsapp.ts` (tested) so product and general wording never drift.
+- Talent proof shares one component/RPC to prevent drift.

@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import TalentBoard from "@/components/TalentBoard";
 import { Button } from "@/components/ui/button";
 import { OUTCOMES } from "@/data/outcomes";
 import {
@@ -171,6 +172,11 @@ const Outcomes = () => {
             <TalentPoolEvidence />
           </div>
         </section>
+
+        <div className={`${PUBLIC_CONTAINER} py-12 sm:py-16`}>
+          <p className="mx-auto mb-5 max-w-2xl text-sm leading-relaxed text-muted-foreground">As a student or graduate you can take paid tasks too. Here is who is earning now.</p>
+          <TalentBoard variant="filtered" />
+        </div>
 
         <GraduateStories />
 

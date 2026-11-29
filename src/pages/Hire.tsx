@@ -3,6 +3,7 @@ import { Link } from "@/lib/router-compat";
 import { CheckCircle2, MessageCircle } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import TalentBoard from "@/components/TalentBoard";
 import TalentNav from "@/components/talent/TalentNav";
 import AgentConnect from "@/components/talent/AgentConnect";
 import { Button } from "@/components/ui/button";
@@ -265,6 +266,7 @@ const Hire = () => {
             </div>
           </div>
         </section>
+        <div className="mx-auto w-full max-w-6xl px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8"><TalentBoard variant="filtered" /></div>
         <AgentConnect />
       </main>
       <Footer />

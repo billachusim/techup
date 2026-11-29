@@ -1,0 +1,183 @@
+import { isPeoplePayRow, payeeLabel } from "@/lib/talent-payouts";
+
+export const TALENT_LEVELS = ["Trial", "Contractor", "Pro", "Expert", "Specialist"] as const;
+export type TalentLevel = (typeof TALENT_LEVELS)[number];
+export type TalentPayment = { firstName: string; taskType: string; amount: number; payoutDate: string; level?: TalentLevel };
+export type WorkType = "leads" | "business" | "sales" | "social" | "video" | "testing" | "design" | "web" | "data" | "security" | "automation" | "writing" | "admin" | "referral" | "client" | "task";
+export type WorkContext = { slug?: string; name?: string; category?: string; keywords?: string[] };
+export type WorkActivity = { workType: WorkType; rows: TalentPayment[]; peoplePaid: number; totalEarned: number; workingNow: number | null };
+export type TalentBoardData = {
+  rows: TalentPayment[]; latestRows: TalentPayment[]; recentRows: TalentPayment[];
+  weeklyTotal: number; lastUpdated: string | null; today: string;
+  activity: WorkActivity[]; peoplePaid: number; totalEarned: number; workingNow: number | null;
+  filterTypes: Record<string, WorkType | null>;
+};
+export type BoardSourceRow = {
+  payee: string | null; category: string | null; task: string; amount: number;
+  payout_date: string | null; status: string; currency: string;
+  /** Private identity used for distinct-person counts; never part of a public row. */
+  talent_profile_id?: string | null;
+  ladder_level?: string | null;
+};
+export type ActiveClaim = { talent_profile_id: string; task_title: string; status: string; family?: string };
+
+export function syncedTalentLevel(value: string | null | undefined): TalentLevel | null {
+  return TALENT_LEVELS.find((level) => level.toLowerCase() === (value ?? "").trim().toLowerCase()) ?? null;
+}
+
+export function talentLevelLabel(level: TalentLevel): string {
+  return `${level === "Contractor" ? "Contract" : level} talent`;
+}
+
+export function talentStripText(row: TalentPayment): string {
+  const activity = row.taskType.toLowerCase();
+  const article = ["App testing", "Business sign-ups", "Sales", "Client work", "Website work", "Data work", "Writing", "Automation"].includes(row.taskType) ? "" : /^[aeiou]/i.test(activity) ? "an " : "a ";
+  return `${row.firstName}${row.level ? `, ${talentLevelLabel(row.level)},` : ""} just earned ${talentNaira(row.amount)} for ${article}${activity}`;
+}
+
+/** Never publish a contact value masquerading as a payee name. */
+export function talentFirstName(payee: string | null | undefined): string {
+  const first = payeeLabel(payee).split(/\s+/)[0] ?? "";
+  if (!/^[\p{L}][\p{L}'’-]*$/u.test(first)) return "Talent";
+  return first.charAt(0).toLocaleUpperCase("en-NG") + first.slice(1).toLocaleLowerCase("en-NG");
+}
+
+export function isRevenueTask(category: string | null | undefined, task: string): boolean {
+  return /commission|business\s*(?:track|sign[\s-]?ups?)|service\s*orders?|sales?|client\s*work/i.test(`${category ?? ""} ${task}`);
+}
+
+export function friendlyTaskType(category: string | null | undefined, task: string): string {
+  const text = `${category ?? ""} ${task}`.toLowerCase();
+  if (/commission/.test(text)) return "Commission";
+  if (/service\s*orders?/.test(text)) return "Service order";
+  if (/client\s*work/.test(text)) return "Client work";
+  const labels: Record<WorkType, string> = {
+    leads: "Lead list", business: "Business sign-ups", sales: "Sales", social: "Social post",
+    video: "Video", testing: "App testing", design: "Design", web: "Website work", data: "Data work",
+    security: "Security check", automation: "Automation", writing: "Writing", admin: "Support task",
+    referral: "Referral", client: "Client work", task: "Task",
+  };
+  return labels[workTypeFor(category, task)];
+}
+
+function classifyWorkText(raw: string): WorkType {
+  const text = raw.toLowerCase().replace(/[-_]/g, " ");
+  if (/cyber|security|phishing|pen\s*test|penetration|vulnerability/.test(text)) return "security";
+  if (/business\s*(?:track|sign\s*ups?)|sign\s*ups?|onboard.*business/.test(text)) return "business";
+  if (/commission|\bsales?\b|door to door|field rep|market survey|mystery shop/.test(text)) return "sales";
+  if (/lead\s*(?:list|generation|research)|\bleads?\b/.test(text)) return "leads";
+  if (/app\s*test|testing|tester|\bqa\b|usability|regression|bug report|user feedback|service check/.test(text)) return "testing";
+  if (/video|reels?|tiktok/.test(text)) return "video";
+  if (/design|logo|graphic|photo/.test(text)) return "design";
+  if (/social|flyer|post|engagement crew|community|moderation|influencer/.test(text)) return "social";
+  if (/spreadsheet|data entry|data clean|\bexcel\b|data analytics/.test(text)) return "data";
+  if (/automation|chatbot|ai assistant|workflow/.test(text)) return "automation";
+  if (/website|wordpress|landing page|developer|web development/.test(text)) return "web";
+  if (/writing|article|\bseo\b|copywriting/.test(text)) return "writing";
+  if (/support|virtual assist|admin|transcri|bookkeep|research|customer|inbox/.test(text)) return "admin";
+  if (/referral|invite/.test(text)) return "referral";
+  if (/service\s*orders?|client\s*work/.test(text)) return "client";
+  return "task";
+}
+
+/** Fixed public buckets: neither private task text nor Finance categories leave the server. */
+export function workTypeFor(category: string | null | undefined, task: string): WorkType {
+  const c = category ?? "";
+  // Explicit revenue categories retain their Finance meaning; otherwise the actual task wins.
+  if (/commission|business\s*(?:track|sign[\s-]?ups?)/i.test(c)) return classifyWorkText(c);
+  const specific = classifyWorkText(task);
+  return specific === "task" ? classifyWorkText(c) : specific;
+}
+
+export function workTypeForPage(work?: WorkContext): WorkType | null {
+  if (!work) return null;
+  // Use the literal offer first; SEO phrases can mention adjacent work and must not override it.
+  const specific = workTypeFor(null, `${work.slug ?? ""} ${work.name ?? ""}`);
+  if (specific !== "task") return specific;
+  const keywords = workTypeFor(null, (work.keywords ?? []).join(" "));
+  if (keywords !== "task") return keywords;
+  const category = workTypeFor(null, work.category ?? "");
+  return category === "task" ? null : category;
+}
+
+export function revenueSort(a: BoardSourceRow, b: BoardSourceRow): number {
+  return Number(isRevenueTask(b.category, b.task)) - Number(isRevenueTask(a.category, a.task))
+    || (b.payout_date ?? "").localeCompare(a.payout_date ?? "");
+}
+
+export function lagosDay(now = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+}
+
+export function offsetDay(day: string, offset: number): string {
+  const date = new Date(`${day}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + offset);
+  return date.toISOString().slice(0, 10);
+}
+
+export function lagosWeek(today: string): { start: string; end: string } {
+  const weekday = new Date(`${today}T00:00:00Z`).getUTCDay();
+  const start = offsetDay(today, -((weekday + 6) % 7));
+  return { start, end: offsetDay(start, 6) };
+}
+
+export function payoutDayLabel(day: string, today: string): string {
+  const days = Math.round((Date.parse(`${today}T00:00:00Z`) - Date.parse(`${day}T00:00:00Z`)) / 86400000);
+  return days === 0 ? "today" : days === 1 ? "yesterday" : `${days} days ago`;
+}
+
+export function buildTalentBoard(source: BoardSourceRow[], today: string, lastUpdated: string | null, claims: ActiveClaim[] | null = null, filters: WorkContext[] = []): TalentBoardData {
+  const { start, end } = lagosWeek(today);
+  const eligible = source.filter((r) => (r.status === "approved" || r.status === "paid")
+    && r.currency === "NGN" && Number.isFinite(Number(r.amount)) && Number(r.amount) >= 0
+    && isPeoplePayRow(r.category, r.payee));
+  const monthly = eligible.filter((r) => r.payout_date && r.payout_date >= offsetDay(today, -29) && r.payout_date <= today);
+  const recent = monthly.filter((r) => r.payout_date && r.payout_date >= offsetDay(today, -13));
+  const personKey = (r: BoardSourceRow) => r.talent_profile_id || payeeLabel(r.payee).toLocaleLowerCase("en-NG");
+  const project = (r: BoardSourceRow): TalentPayment => {
+    const level = syncedTalentLevel(r.ladder_level);
+    return { firstName: talentFirstName(r.payee), taskType: friendlyTaskType(r.category, r.task), amount: Number(r.amount), payoutDate: r.payout_date ?? today, ...(level ? { level } : {}) };
+  };
+  const active = claims?.filter((c) => c.status === "claimed") ?? null;
+  const claimType = (c: ActiveClaim) => {
+    const specific = workTypeFor(null, c.task_title);
+    return specific === "task" ? workTypeFor(c.family, "") : specific;
+  };
+  const buckets = new Set<WorkType>(monthly.map((r) => workTypeFor(r.category, r.task)));
+  for (const c of active ?? []) buckets.add(claimType(c));
+  const activity = [...buckets].map((workType): WorkActivity => {
+    const mine = monthly.filter((r) => workTypeFor(r.category, r.task) === workType);
+    const workers = active?.filter((c) => claimType(c) === workType);
+    return {
+      workType, rows: [...mine].sort(revenueSort).slice(0, 5).map(project),
+      peoplePaid: new Set(mine.map(personKey)).size,
+      totalEarned: mine.reduce((sum, r) => sum + Number(r.amount), 0),
+      workingNow: workers ? new Set(workers.map((c) => c.talent_profile_id)).size : null,
+    };
+  });
+  return {
+    today, lastUpdated,
+    filterTypes: Object.fromEntries(filters.flatMap((work) => work.slug ? [[work.slug, workTypeForPage(work)]] : [])),
+    activity,
+    peoplePaid: new Set(monthly.map(personKey)).size,
+    totalEarned: monthly.reduce((sum, r) => sum + Number(r.amount), 0),
+    workingNow: active ? new Set(active.map((c) => c.talent_profile_id)).size : null,
+    latestRows: [...recent].sort((a, b) => (b.payout_date ?? "").localeCompare(a.payout_date ?? "")).slice(0, 8).map(project),
+    recentRows: [...monthly].sort((a, b) => (b.payout_date ?? "").localeCompare(a.payout_date ?? "")).slice(0, 30).map(project),
+    weeklyTotal: eligible.filter((r) => r.payout_date && r.payout_date >= start && r.payout_date <= end)
+      .reduce((sum, r) => sum + Number(r.amount), 0),
+    rows: [...recent].sort(revenueSort).slice(0, 30).map(project),
+  };
+}
+
+export function selectWorkActivity(data: TalentBoardData, work?: WorkContext | string) {
+  const workType = typeof work === "string" ? data.filterTypes[work] ?? null : workTypeForPage(work);
+  const match = workType ? data.activity.find((a) => a.workType === workType && a.rows.length > 0) : null;
+  if (match) return { ...match, matched: true };
+  return {
+    matched: !work, rows: (data.latestRows.length ? data.latestRows : data.recentRows).slice(0, 5),
+    peoplePaid: data.peoplePaid, totalEarned: data.totalEarned, workingNow: data.workingNow,
+  };
+}
+
+export const talentNaira = (amount: number) => `₦${amount.toLocaleString("en-NG", { maximumFractionDigits: 2 })}`;

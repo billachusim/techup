@@ -3,6 +3,7 @@ import { Link, useParams } from "@/lib/router-compat";
 import { ArrowRight, CheckCircle2, Search } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import TalentBoard from "@/components/TalentBoard";
 import NotFound from "@/pages/NotFound";
 import ServiceBriefForm from "@/components/services/ServiceBriefForm";
 import VisitorStateLine from "@/components/VisitorStateLine";
@@ -204,6 +205,8 @@ const Services = () => {
             </Link>
           )}
         </section>
+
+        {!cat && <div className={`${PAGE_CONTAINER} pb-12 sm:pb-16`}><TalentBoard variant="filtered" /></div>}
 
         <section
           id="service-list"

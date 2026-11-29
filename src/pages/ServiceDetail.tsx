@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import TalentBoard from "@/components/TalentBoard";
 import NotFound from "@/pages/NotFound";
 import ServiceBriefForm from "@/components/services/ServiceBriefForm";
 import { Badge } from "@/components/ui/badge";
@@ -214,6 +215,10 @@ const ServiceDetail = () => {
             </div>
           </div>
         </section>
+
+        <div className={`${PAGE_CONTAINER} pb-12 sm:pb-16`}>
+          <TalentBoard variant="filtered" filter={svc.slug} />
+        </div>
 
         <section className="border-t border-border py-16 sm:py-20">
           <div className={PAGE_CONTAINER}>

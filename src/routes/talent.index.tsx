@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Talent from "@/pages/Talent";
 import { pageHead } from "@/lib/seo";
-import { taskersBoardQuery } from "@/lib/taskers-board.query";
+import { talentBoardQuery } from "@/lib/talent-board.query";
 
 export const Route = createFileRoute("/talent/")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(taskersBoardQuery),
+  loader: async ({ context }) => { await context.queryClient.ensureQueryData(talentBoardQuery); },
   errorComponent: () => <p role="alert">This page could not load. Please try again.</p>,
   notFoundComponent: () => <p>Talent page not found.</p>,
   head: () =>

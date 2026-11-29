@@ -1,5 +1,6 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import TalentBoard from "@/components/TalentBoard";
 import TalentNav from "@/components/talent/TalentNav";
 import TalentLeaderboard from "@/components/talent/TalentLeaderboard";
 
@@ -10,6 +11,7 @@ const Leaderboard = () => (
     <main className="pt-20">
       <TalentNav />
       <TalentLeaderboard />
+      <div className="mx-auto w-full max-w-6xl px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8"><TalentBoard variant="full" /></div>
     </main>
     <Footer />
   </div>

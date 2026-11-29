@@ -1,5 +1,6 @@
 import { Link, useParams } from "@/lib/router-compat";
 import LeaderboardLink from "@/components/talent/LeaderboardLink";
+import TalentBoard from "@/components/TalentBoard";
 import {
   ArrowRight,
   Check,
@@ -246,6 +247,10 @@ const HustleDetail = ({ slug }: { slug: string }) => {
         </div>
       </section>
 
+      <div className={`${PAGE_CONTAINER} pb-12 sm:pb-16`}>
+        <TalentBoard variant="filtered" filter={svc.slug} />
+      </div>
+
       <section className="border-t border-border py-16 sm:py-20">
         <div className={PAGE_CONTAINER}>
           <p className="mx-auto mb-12 max-w-4xl text-center leading-relaxed text-muted-foreground">
@@ -448,6 +453,8 @@ const HustleIndex = () => (
         </div>
       </div>
     </section>
+
+    <div className={`${PAGE_CONTAINER} pb-12 sm:pb-16`}><TalentBoard variant="full" /></div>
 
     <section className="border-y border-border bg-muted/30 py-16 sm:py-20">
       <div className={PAGE_CONTAINER}>

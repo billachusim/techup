@@ -1,8 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Services from "@/pages/Services";
 import { pageHead } from "@/lib/seo";
+import { talentBoardQuery } from "@/lib/talent-board.query";
 
 export const Route = createFileRoute("/services/")({
+  loader: async ({ context }) => { await context.queryClient.ensureQueryData(talentBoardQuery); },
+  errorComponent: () => <p role="alert">This page could not load. Please try again.</p>,
+  notFoundComponent: () => <p>Page not found.</p>,
   head: () =>
     pageHead({
       title: "Pay-per-Task Services for Small Businesses in Nigeria",

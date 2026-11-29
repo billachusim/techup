@@ -1,5 +1,19 @@
 # Roadmap
 
+## Founder’s final Talent board refinements (29 Nov 2026)
+- [x] Display the stored Contractor tier as Contract talent, without changing stored levels or existing payout rules.
+- [x] Keep the strip short: first name, real level plus talent when available, then earnings; omit the repeated Tech Faculty phrase.
+- [x] Rename all public board wording to talents and show only real synced ladder levels.
+- [x] Consolidate to one TalentBoard with full, filtered and strip variants and work-key filters.
+- [x] Add full boards to public talent leaderboards and side-hustles index; use strips on homepage, business top and careers; keep outcomes as the only student placement. Personal /talent/earnings is not public-facing and stays unchanged.
+- [x] Verify private identities never leave the server, test levels/filters and check every final placement. 36 tests pass; every variant checked at 360px/1280px, safe single RPC and cache reuse confirmed, strip rotation/reduced motion and signup placement verified.
+
+## Shared Taskers activity variants (29 Nov 2026)
+- [x] Consolidate the board and rotating line into one shared component with business, work-type and student variants.
+- [x] Extend the same private-source read with 30-day unique-person/earnings aggregates and existing Finance task-claim counts (47 distinct people working now).
+- [x] Place it on all requested business/service/side-hustle pages and outcomes only on the student side.
+- [x] Test matching, fallback, privacy and active counts; verify all page types on phone and desktop, a single payout RPC with cached navigation reuse, and reduced-motion rotation. 31 tests pass; no metadata/price/checkout/discovery/notification changes.
+
 ## Live Taskers board (29 Nov 2026)
 - [x] Add private-source, public-safe payout projection with Lagos dates, weekly total and 30-minute server cache.
 - [x] Add the talent board above signup and a rotating homepage proof line.

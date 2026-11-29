@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import TalentBoard from "@/components/TalentBoard";
 import PlatformPartners from "@/components/jobs/PlatformPartners";
 import RoleCard from "@/components/talent/RoleCard";
 import TalentNav from "@/components/talent/TalentNav";
@@ -199,6 +200,8 @@ const Careers = () => {
             )}
           </PublicHero>
         </section>
+
+        <TalentBoard variant="strip" />
 
         <section className="border-y border-border bg-muted/30 py-16 sm:py-20">
           <div

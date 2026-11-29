@@ -5,7 +5,7 @@ import StatsBar from "@/components/StatsBar";
 import HowItWorks from "@/components/HowItWorks";
 import LatestJobs from "@/components/LatestJobs";
 import ProofStrip from "@/components/ProofStrip";
-import TaskersProofLine from "@/components/TaskersProofLine";
+import TalentBoard from "@/components/TalentBoard";
 import Footer from "@/components/Footer";
 import HomeWhatsAppPrompts from "@/components/HomeWhatsAppPrompts";
 import { planMinimum } from "@/lib/fees";
@@ -131,7 +131,7 @@ const Index = () => {
       <main>
         <Hero />
         <ProofStrip />
-        <TaskersProofLine />
+        <TalentBoard variant="strip" />
         <LatestJobs />
         <StatsBar />
         <Suspense fallback={null}>

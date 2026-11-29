@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import TalentBoard from "@/components/TalentBoard";
 import CredibilityBanner from "@/components/CredibilityBanner";
 import LeadCaptureForm from "@/components/leads/LeadCaptureForm";
 import {
@@ -149,6 +150,8 @@ const BusinessPartnerships = () => {
             <CredibilityBanner compact />
           </div>
         </section>
+
+        <div className="mx-auto w-full max-w-6xl px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8"><TalentBoard variant="filtered" /></div>
 
         {/* Training packages */}
         <section id="packages" className="py-16 px-4 scroll-mt-24">

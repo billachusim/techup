@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import TalentBoard from "@/components/TalentBoard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -159,6 +160,8 @@ const Business = () => {
               Tell us what you need and get matched to paid services, done by our trained team.
             </p>
           </div>
+
+          <div className="mx-auto mb-6 max-w-3xl"><TalentBoard variant="strip" /></div>
 
           <div className="mx-auto max-w-3xl rounded-3xl border border-border bg-card p-4 shadow-sm sm:p-6 lg:p-8">
             {result ? (
@@ -318,6 +321,8 @@ const Business = () => {
             </p>
           </div>
         </section>
+
+        <div className={`${PAGE_CONTAINER} pb-12 sm:pb-16`}><TalentBoard variant="filtered" /></div>
 
         <section className="border-y border-border bg-muted/30 py-16 sm:py-20">
           <div className={PAGE_CONTAINER}>

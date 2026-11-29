@@ -1,8 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import SideHustles from "@/pages/SideHustles";
 import { pageHead } from "@/lib/seo";
+import { talentBoardQuery } from "@/lib/talent-board.query";
 
 export const Route = createFileRoute("/side-hustles/")({
+  loader: async ({ context }) => { await context.queryClient.ensureQueryData(talentBoardQuery); },
+  errorComponent: () => <p role="alert">This page could not load. Please try again.</p>,
+  notFoundComponent: () => <p>Page not found.</p>,
   head: () =>
     pageHead({
       title: "Pay-per-Task Side Hustles in Nigeria, Paid Weekly",

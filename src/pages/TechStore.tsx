@@ -59,8 +59,8 @@ const faqs = [
     a: "Yes, and pickup is free. Collect your order at our Nnewi headquarters or at any Technology Incubation Centre where we operate, including Onitsha, Awka, Enugu, Owerri, Aba, Abakaliki, Abuja, Lagos and other major cities. Tell us your preferred centre in the WhatsApp chat and we confirm when it is ready.",
   },
   {
-    q: "What is the Battery Bank power bank and why is it different?",
-    a: `Battery Bank is a ${priceOf("battery-bank-replaceable-power-bank")} power bank assembled by our Hardware & Robotics Department in Nnewi. Instead of a sealed battery that dies and becomes waste, you open it and replace the 18650 or AA batteries yourself, so one casing lasts for years. It comes with a one-year battery replacement guarantee.`,
+    q: "What is the Tech Faculty power bank and why is it different?",
+    a: `It is a ${priceOf("battery-bank-replaceable-power-bank")} 20,000mAh power bank assembled by our Hardware & Robotics Department in Nnewi. Instead of a sealed battery that dies and becomes waste, you open it and replace the 18650 or AA batteries yourself, so one casing lasts for years. It comes with a one-year battery replacement guarantee.`,
   },
   {
     q: "Are the laptops new or used?",
@@ -76,7 +76,7 @@ const faqs = [
   },
   {
     q: "Do the products have a warranty?",
-    a: "Yes. Accessories carry a 7-day replacement window for defects, laptops carry three months of hardware support, and Battery Bank carries a one-year battery replacement guarantee at our centres. Keep your receipt or your WhatsApp order chat as proof of purchase when you bring an item back.",
+    a: "Yes. Accessories carry a 7-day replacement window for defects, laptops carry three months of hardware support, and the power bank carries a one-year battery replacement guarantee at our centres. Keep your receipt or your WhatsApp order chat as proof of purchase when you bring an item back.",
   },
 ];
 
@@ -221,7 +221,7 @@ const TechStore = () => {
               </Badge>
             }
             title="Tech Store — Affordable Tech Gear in Nigeria"
-            description="The everyday tech Nigerians actually search for: our locally assembled Battery Bank power bank, tested student laptops, laptop accessories, custom phone cases printed in Nigeria, and robotics kits from our Hardware & Robotics department. Pick what you need, message us on WhatsApp, and we deliver."
+            description="The everyday tech Nigerians actually search for: our locally assembled 20,000mAh power bank, tested student laptops, laptop accessories, custom phone cases printed in Nigeria, and robotics kits from our Hardware & Robotics department. Pick what you need, message us on WhatsApp, and we deliver."
           >
             <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 border-t border-border pt-6 text-xs text-muted-foreground sm:text-sm">
               <span className="flex items-center gap-2">

@@ -8,7 +8,7 @@ export const Route = createFileRoute("/tech-store")({
       title:
         "Tech Store: Power Banks & Laptops",
       description:
-        "Buy affordable tech in Nigeria: locally assembled Battery Bank power banks, student laptops, laptop accessories, custom phone cases and robotics kits. Order on WhatsApp — nationwide delivery, pay on delivery.",
+        "Buy affordable tech in Nigeria: locally assembled 20,000mAh power banks, student laptops, laptop accessories, custom phone cases and robotics kits. Order on WhatsApp — nationwide delivery, pay on delivery.",
       path: "/tech-store",
     }),
   component: TechStore,

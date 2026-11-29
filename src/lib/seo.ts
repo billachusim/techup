@@ -19,7 +19,7 @@ export function cardOgImage(card: { title: string; category: string; subtitle: s
 
 /** base64url of the card text, so the share image URL is a plain path. Decoded by /og-card/$file. */
 export function encodeOgKey(card: { title: string; category: string; subtitle: string }) {
-  const json = JSON.stringify({ v: 2, t: card.title.slice(0, 240), c: card.category.slice(0, 64), s: card.subtitle.slice(0, 320) });
+  const json = JSON.stringify({ v: 3, t: card.title.slice(0, 240), c: card.category.slice(0, 64), s: card.subtitle.slice(0, 320) });
   const bytes = new TextEncoder().encode(json);
   let bin = "";
   bytes.forEach((b) => (bin += String.fromCharCode(b)));

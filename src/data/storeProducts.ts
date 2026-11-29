@@ -54,17 +54,17 @@ export interface StoreProduct {
 export const storeProducts: StoreProduct[] = [
   {
     slug: "battery-bank-replaceable-power-bank",
-    name: "Battery Bank — Replaceable Battery Power Bank",
-    tagline: "Use any battery. Replace. Recharge. Reuse.",
+    name: "Power Bank 20,000mAh — Replaceable Batteries",
+    tagline: "20,000mAh. Replace the batteries, keep the power bank.",
     shortDescription:
-      "The power bank you can repair yourself. Assembled in our Hardware & Robotics department in Nnewi and built for 18650 or AA batteries.",
+      "A 20,000mAh power bank with replaceable batteries, assembled in our Hardware & Robotics department in Nnewi. Delivered nationwide.",
     description:
-      "Battery Bank is the power bank that never becomes waste. Instead of a sealed cell that dies after a year, you open it, swap in fresh 18650 lithium cells or ordinary AA (finger) batteries, and keep the same casing for years. It charges phones, earbuds, routers and small devices over USB-A and USB-C, shows exact battery level on a digital display, and comes with a one-year battery replacement guarantee at any of our Technology Incubation Centres. Assembled locally by the Hardware & Robotics Department at Tech Faculty NG, Nnewi. Buy it with batteries, without batteries, or grab extra cells to always stay powered.",
-    price: 24500,
-    compareAtPrice: 32000,
+      "Our 20,000mAh power bank never becomes waste. Instead of a sealed cell that dies after a year or two, you open it, swap in fresh 18650 lithium cells or ordinary AA (finger) batteries, and keep the same casing for years. It charges phones, earbuds, routers and small devices over USB-A and USB-C, shows exact battery level on a digital display, and comes with a one-year battery replacement guarantee at any of our Technology Incubation Centres. Assembled locally by the Hardware & Robotics Department at Tech Faculty NG, Nnewi. After about two years, change the batteries yourself or send it back to us for an upgrade. Delivered nationwide by GUO transport.",
+    price: 20000,
     category: "Power & Charging",
     badges: ["Made in Nigeria", "Assembled at Tech Faculty", "1-Year Battery Guarantee"],
     specs: [
+      "20,000mAh capacity",
       "Works with 18650 Li-ion (3.7V) or AA (1.2V) batteries",
       "USB-A + USB-C fast charging output",
       "Digital percentage display",
@@ -78,10 +78,10 @@ export const storeProducts: StoreProduct[] = [
       "18650 power bank Nigeria",
     ],
     images: [
-      { src: batteryBankBox, alt: "Battery Bank replaceable battery power bank retail box, made in Nigeria" },
+      { src: batteryBankBox, alt: "20,000mAh replaceable battery power bank retail box, made in Nigeria" },
       {
         src: batteryBankDetails,
-        alt: "Battery Bank features: works with 18650 and AA batteries, colour options, 1-year battery replacement guarantee",
+        alt: "Power bank features: works with 18650 and AA batteries, colour options, 1-year battery replacement guarantee",
       },
     ],
     inStock: true,
@@ -337,7 +337,7 @@ export const formatNaira = (amount: number) => `₦${amount.toLocaleString("en-N
 export const productWhatsAppUrl = (product: StoreProduct) => {
   const message = `Hello Tech Faculty, I want to order: ${product.name} — ${formatNaira(
     product.price,
-  )}. Please confirm availability, delivery to my location and payment options (including pay on delivery).`;
+  )}. Please confirm availability, delivery to my location and payment options (including pay on delivery). Referred by (name, if any): `;
   return `https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 };
 

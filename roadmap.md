@@ -1,5 +1,9 @@
 # Roadmap
 
+## Group repeated Talent board tasks (30 Nov 2026 Lagos)
+- [x] Replace list deduplication with per-person aggregation within existing date ranges; retain all tasks and exact sums, latest dates, counts and mixed-type summaries.
+- [x] All 102 talent tests pass; full/filtered/strip variants verified at 360px, 375px and 1280px. Chibuike shows 2 tasks, Social post, ₦2,000, yesterday; full board groups 37 payouts into 24 entries. Totals remain ₦70,000 current cycle and ₦110,400 all-time; no page overflow.
+
 ## Talent board figure corrections (30 Nov 2026 Lagos)
 - [x] Explain the old ₦88,200: approved plus paid rows dated 23–29 Nov, not paid-only.
 - [x] Use outstanding approved pay for next Friday; fall back to paid-only Lagos-week total; expose all-time earnings and distinct talents for existing proof cards.

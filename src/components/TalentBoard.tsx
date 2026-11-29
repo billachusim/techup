@@ -4,7 +4,7 @@ import { ArrowUpRight, Banknote } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { Skeleton } from "@/components/ui/skeleton";
 import { talentBoardQuery } from "@/lib/talent-board.query";
-import { isRevenueTask, lagosDay, payoutDayLabel, selectWorkActivity, talentLevelLabel, talentNaira, talentStripText, type TalentPayment } from "@/lib/talent-board";
+import { lagosDay, payoutDayLabel, selectWorkActivity, talentLevelLabel, talentNaira, talentStripText, type TalentPayment } from "@/lib/talent-board";
 
 type TalentBoardProps = { variant: "full" | "filtered" | "strip"; filter?: string };
 const boardFrame = "mx-auto flex h-[480px] w-full max-w-2xl flex-col border-y border-border py-5 text-left sm:h-[460px]";
@@ -24,8 +24,9 @@ function PaymentList({ rows, today }: { rows: TalentPayment[]; today: string }) 
       <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
         <span className="font-semibold">{row.firstName}</span>
         {row.level && <span data-talent-level={row.level} className="rounded border border-border bg-muted px-1.5 py-0.5 text-[10px] font-semibold text-link">{row.level === "Contractor" ? talentLevelLabel(row.level) : row.level}</span>}
-        <span aria-hidden="true" className="text-muted-foreground">–</span><span className="text-muted-foreground">{row.taskType}</span>
-        {isRevenueTask(null, row.taskType) && <span className="rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold text-link">Revenue</span>}
+        <span aria-hidden="true" className="text-muted-foreground">–</span><span className="text-muted-foreground">{row.taskCount} {row.taskCount === 1 ? "task" : "tasks"}</span>
+        <span aria-hidden="true" className="text-muted-foreground">–</span><span className="text-muted-foreground">{row.taskType}{row.additionalTaskTypes > 0 && <> +{row.additionalTaskTypes} more</>}</span>
+        {row.hasRevenue && <span className="rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold text-link">Revenue</span>}
       </span>
       <span className="flex flex-col items-end gap-0.5 sm:flex-row sm:items-center sm:gap-2">
         <span className="whitespace-nowrap font-semibold tabular-nums">{talentNaira(row.amount)}</span>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SERVICES } from "@/data/services";
-import { buildTalentBoard, friendlyTaskType, isRevenueTask, lagosDay, lagosWeek, nextLagosFriday, payoutDayLabel, revenueSort, selectWorkActivity, syncedTalentLevel, talentFirstName, talentLevelLabel, talentStripText, workTypeForPage, type BoardSourceRow } from "@/lib/talent-board";
+import { buildTalentBoard, friendlyTaskType, groupPayoutRows, isRevenueTask, lagosDay, lagosWeek, nextLagosFriday, payoutDayLabel, revenueSort, selectWorkActivity, syncedTalentLevel, talentFirstName, talentLevelLabel, talentStripText, workTypeForPage, type BoardSourceRow } from "@/lib/talent-board";
 import { mapStatus } from "@/lib/talent-payouts";
 
 const row = (extra: Partial<BoardSourceRow> = {}): BoardSourceRow => ({ payee: "CHIOMA Okeke (rep)", category: "Paid task", task: "Lead list", amount: 1000, status: "paid", payout_date: "2026-11-29", currency: "NGN", ...extra });
@@ -32,6 +32,7 @@ describe("public Talent board", () => {
   it("keeps only approved and paid people-pay rows", () => {
     const result = buildTalentBoard([row(), row({ status: "approved" }), row({ status: "pending" }), row({ category: "Staff salary" }), row({ payee: "Truehost Nigeria" })], "2026-11-29", null);
     expect(result.rows).toHaveLength(1);
+    expect(result.rows[0]).toMatchObject({ taskCount: 2, amount: 2000 });
     expect(result.weeklyTotal).toBe(1000);
     expect(result.cycleTotal).toBe(1000);
   });
@@ -40,10 +41,10 @@ describe("public Talent board", () => {
     expect(result.rows.map((r) => r.payoutDate)).toEqual(["2026-11-16"]);
   });
   it("limits the board to 30 without truncating the weekly sum", () => {
-    const result = buildTalentBoard(Array.from({ length: 35 }, (_, i) => row({ amount: 1000 + i })), "2026-11-29", null);
+    const result = buildTalentBoard(Array.from({ length: 35 }, (_, i) => row({ payee: `Talent Person${i}`, amount: 1000 + i })), "2026-11-29", null);
     expect(result.rows).toHaveLength(30);
     expect(result.weeklyTotal).toBe(35595);
-    expect(Object.keys(result.rows[0] ?? {}).sort()).toEqual(["amount", "firstName", "payoutDate", "taskType"]);
+    expect(Object.keys(result.rows[0] ?? {}).sort()).toEqual(["additionalTaskTypes", "amount", "firstName", "hasRevenue", "payoutDate", "taskCount", "taskType"]);
   });
   it("calculates the Monday–Sunday week in Lagos even across UTC midnight", () => {
     const today = lagosDay(new Date("2026-11-29T23:30:00Z"));
@@ -61,7 +62,8 @@ describe("public Talent board", () => {
     const data = buildTalentBoard(source, "2026-11-29", null);
     expect(data.peoplePaid).toBe(2);
     expect(data.totalEarned).toBe(4000);
-    expect(data.rows).toHaveLength(2);
+    expect(data.rows).toHaveLength(1);
+    expect(data.rows[0]).toMatchObject({ taskCount: 2, amount: 3000 });
     expect(data.activity.find((a) => a.workType === "leads")).toMatchObject({ peoplePaid: 2, totalEarned: 4000 });
     expect(JSON.stringify(data)).not.toContain("private-one");
     expect(JSON.stringify(data)).not.toContain("Different");
@@ -120,7 +122,7 @@ describe("public Talent board", () => {
     expect(buildTalentBoard([], "2026-11-29", null, [{ talent_profile_id: "private", task_title: "Lead list", status: "claimed" }]).workingNow).toBeNull();
   });
   it("rotates the newest eight even when older revenue rows dominate the full board", () => {
-    const data = buildTalentBoard([row(), ...Array.from({ length: 35 }, (_, i) => row({ amount: 1000 + i, category: "Commission", payout_date: "2026-11-20" }))], "2026-11-29", null);
+    const data = buildTalentBoard([row(), ...Array.from({ length: 35 }, (_, i) => row({ payee: `Talent Person${i}`, amount: 1000 + i, category: "Commission", payout_date: "2026-11-20" }))], "2026-11-29", null);
     expect(data.rows).toHaveLength(30);
     expect(data.latestRows).toHaveLength(8);
     expect(data.latestRows[0]?.payoutDate).toBe("2026-11-29");
@@ -129,7 +131,7 @@ describe("public Talent board", () => {
     for (const level of ["Trial", "Contractor", "Pro", "Expert", "Specialist"]) expect(syncedTalentLevel(level)).toBe(level);
     expect(syncedTalentLevel("unverified")).toBeNull();
     expect(syncedTalentLevel(null)).toBeNull();
-    const data = buildTalentBoard([row({ ladder_level: "Expert" }), row({ amount: 2000 }), row({ amount: 3000, ladder_level: "unknown" })], "2026-11-29", null);
+    const data = buildTalentBoard([row({ ladder_level: "Expert" }), row({ payee: "Irene", amount: 2000 }), row({ payee: "Josiah", amount: 3000, ladder_level: "unknown" })], "2026-11-29", null);
     expect(data.rows[0]?.level).toBe("Expert");
     expect(data.rows[1]).not.toHaveProperty("level");
     expect(data.rows[2]).not.toHaveProperty("level");
@@ -140,7 +142,7 @@ describe("public Talent board", () => {
     expect(talentLevelLabel("Trial")).toBe("Trial talent");
   });
   it("keeps the strip short with name and real level only", () => {
-    const payment = { firstName: "Chioma", taskType: "Lead list", amount: 1000, payoutDate: "2026-11-29" };
+    const payment = { firstName: "Chioma", taskType: "Lead list", amount: 1000, payoutDate: "2026-11-29", taskCount: 1, additionalTaskTypes: 0, hasRevenue: false };
     expect(talentStripText({ ...payment, level: "Contractor" })).toBe("Chioma, Contract talent, just earned ₦1,000 for a lead list");
     expect(talentStripText(payment)).toBe("Chioma just earned ₦1,000 for a lead list");
     expect(talentStripText({ ...payment, level: "Expert" })).not.toContain("Tech Faculty");
@@ -200,16 +202,57 @@ describe("public Talent board", () => {
     expect(JSON.stringify(data)).not.toContain("Okeke");
     expect(JSON.stringify(data)).not.toContain("Different");
   });
-  it("shows the same payee+task type+amount+date once without merging different payees", () => {
+  it("counts every repeated task and sums amounts, without merging different people sharing a first name", () => {
     const data = buildTalentBoard([
       row({ payee: "Chibuike Name", task: "Copywriting" }),
       row({ payee: "Chibuike Name", task: "Writing", status: "approved" }),
       row({ payee: "Chibuike Other", task: "Writing" }),
       row({ payee: "Chibuike Name", task: "Writing", amount: 2000 }),
     ], "2026-11-29", null);
-    expect(data.rows).toHaveLength(3);
-    expect(data.latestRows).toHaveLength(3);
-    expect(data.activity.find((a) => a.workType === "writing")?.rows).toHaveLength(3);
+    expect(data.rows).toHaveLength(2);
+    expect(data.latestRows).toHaveLength(2);
+    expect(data.activity.find((a) => a.workType === "writing")?.rows).toHaveLength(2);
+    expect(data.rows[0]).toMatchObject({ firstName: "Chibuike", taskCount: 3, amount: 4000, additionalTaskTypes: 0 });
+    expect(data.rows[1]).toMatchObject({ firstName: "Chibuike", taskCount: 1, amount: 1000 });
     expect(data.allTimeTotal).toBe(5000);
+  });
+  it("shows two identical real Social post tasks as two tasks worth ₦2,000", () => {
+    const source = row({ payee: "Chibuike Name", task: "Social post", ladder_level: "Trial" });
+    const grouped = groupPayoutRows([source, { ...source }]);
+    expect(grouped).toHaveLength(1);
+    expect(grouped[0]).toMatchObject({ firstName: "Chibuike", level: "Trial", taskType: "Social post", taskCount: 2, amount: 2000, payoutDate: "2026-11-29" });
+  });
+  it("groups across the existing date range with the most recent date and top type plus remaining types", () => {
+    const data = buildTalentBoard([
+      row({ task: "Social post", payout_date: "2026-11-20", amount: 1000 }),
+      row({ task: "Social post", payout_date: "2026-11-28", amount: 1000 }),
+      row({ task: "Writing", payout_date: "2026-11-29", amount: 3000 }),
+      row({ task: "Video", payout_date: "2026-11-05", amount: 2000 }),
+    ], "2026-11-29", null);
+    expect(data.rows).toHaveLength(1);
+    expect(data.rows[0]).toMatchObject({ taskCount: 3, amount: 5000, taskType: "Social post", additionalTaskTypes: 1, payoutDate: "2026-11-29" });
+    expect(data.recentRows[0]).toMatchObject({ taskCount: 4, amount: 7000, additionalTaskTypes: 2, payoutDate: "2026-11-29" });
+    expect(selectWorkActivity(data, { slug: "social-media-management" }).rows[0]).toMatchObject({ taskCount: 2, amount: 2000, additionalTaskTypes: 0, taskType: "Social post" });
+    expect(data.allTimeTotal).toBe(7000);
+  });
+  it("retains revenue-first sorting even when the most frequent grouped type is non-revenue", () => {
+    const grouped = groupPayoutRows([
+      row({ payee: "Chioma", task: "Social post" }),
+      row({ payee: "Chioma", task: "Social post" }),
+      row({ payee: "Chioma", category: "Commission", payout_date: "2026-11-20" }),
+      row({ payee: "Irene", task: "Lead list" }),
+    ]);
+    expect(grouped[0]).toMatchObject({ firstName: "Chioma", taskType: "Social post", hasRevenue: true, taskCount: 3, amount: 3000 });
+    expect(grouped[1]?.firstName).toBe("Irene");
+  });
+  it("groups by real private person identity even when payee descriptions differ", () => {
+    const grouped = groupPayoutRows([
+      row({ talent_profile_id: "private-one", payee: "Chioma Okeke (rep)" }),
+      row({ talent_profile_id: "private-one", payee: "Chioma Okeke (writer)" }),
+    ]);
+    expect(grouped[0]).toMatchObject({ taskCount: 2, amount: 2000 });
+    expect(grouped).toHaveLength(1);
+    expect(JSON.stringify(grouped)).not.toContain("private-one");
+    expect(JSON.stringify(grouped)).not.toContain("Okeke");
   });
 });

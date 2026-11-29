@@ -2,7 +2,7 @@ import { isPeoplePayRow, payeeLabel } from "@/lib/talent-payouts";
 
 export const TALENT_LEVELS = ["Trial", "Contractor", "Pro", "Expert", "Specialist"] as const;
 export type TalentLevel = (typeof TALENT_LEVELS)[number];
-export type TalentPayment = { firstName: string; taskType: string; amount: number; payoutDate: string; level?: TalentLevel };
+export type TalentPayment = { firstName: string; taskType: string; amount: number; payoutDate: string; taskCount: number; additionalTaskTypes: number; hasRevenue: boolean; level?: TalentLevel };
 export type WorkType = "leads" | "business" | "sales" | "social" | "video" | "testing" | "design" | "web" | "data" | "security" | "automation" | "writing" | "admin" | "referral" | "client" | "task";
 export type WorkContext = { slug?: string; name?: string; category?: string; keywords?: string[] };
 export type WorkActivity = { workType: WorkType; rows: TalentPayment[]; peoplePaid: number; totalEarned: number; workingNow: number | null };
@@ -30,9 +30,11 @@ export function talentLevelLabel(level: TalentLevel): string {
 }
 
 export function talentStripText(row: TalentPayment): string {
+  const name = `${row.firstName}${row.level ? `, ${talentLevelLabel(row.level)},` : ""}`;
+  if (row.taskCount > 1) return `${name} just earned ${talentNaira(row.amount)} for ${row.taskCount} tasks (${row.taskType}${row.additionalTaskTypes ? ` +${row.additionalTaskTypes} more` : ""})`;
   const activity = row.taskType.toLowerCase();
   const article = ["App testing", "Business sign-ups", "Sales", "Client work", "Website work", "Data work", "Writing", "Automation"].includes(row.taskType) ? "" : /^[aeiou]/i.test(activity) ? "an " : "a ";
-  return `${row.firstName}${row.level ? `, ${talentLevelLabel(row.level)},` : ""} just earned ${talentNaira(row.amount)} for ${article}${activity}`;
+  return `${name} just earned ${talentNaira(row.amount)} for ${article}${activity}`;
 }
 
 /** Never publish a contact value masquerading as a payee name. */
@@ -131,15 +133,43 @@ export function nextLagosFriday(today: string): string {
   return offsetDay(today, (5 - weekday + 7) % 7 || 7);
 }
 
-/** List-only deduplication: Finance totals still sum every approved/paid row. */
-export function uniquePayoutRows(rows: BoardSourceRow[]): BoardSourceRow[] {
-  const seen = new Set<string>();
-  return rows.filter((r) => {
-    const key = JSON.stringify([(r.payee ?? "").trim().toLocaleLowerCase("en-NG"), friendlyTaskType(r.category, r.task), Number(r.amount), r.payout_date]);
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
+function personKey(row: BoardSourceRow): string {
+  return row.talent_profile_id || payeeLabel(row.payee).trim().toLocaleLowerCase("en-NG");
+}
+
+/** Every source row is a real task. Group privately before any display limit. */
+export function groupPayoutRows(rows: BoardSourceRow[], sort: "revenue" | "newest" = "revenue"): TalentPayment[] {
+  const people = new Map<string, BoardSourceRow[]>();
+  for (const row of rows) {
+    const key = personKey(row);
+    const group = people.get(key);
+    if (group) group.push(row);
+    else people.set(key, [row]);
+  }
+  const payments: TalentPayment[] = [];
+  for (const group of people.values()) {
+    const newest = [...group].sort((a, b) => (b.payout_date ?? "").localeCompare(a.payout_date ?? ""));
+    const first = newest[0];
+    if (!first?.payout_date) continue;
+    const types = new Map<string, { count: number; newest: string; revenue: boolean }>();
+    for (const row of newest) {
+      const label = friendlyTaskType(row.category, row.task);
+      const type = types.get(label);
+      if (type) type.count += 1;
+      else types.set(label, { count: 1, newest: row.payout_date ?? "", revenue: isRevenueTask(row.category, row.task) });
+    }
+    const top = [...types].sort((a, b) => b[1].count - a[1].count || Number(b[1].revenue) - Number(a[1].revenue) || b[1].newest.localeCompare(a[1].newest) || a[0].localeCompare(b[0]))[0];
+    if (!top) continue;
+    const level = newest.map((r) => syncedTalentLevel(r.ladder_level)).find((value) => value !== null);
+    payments.push({
+      firstName: talentFirstName(first.payee), taskType: top[0],
+      amount: group.reduce((sum, row) => sum + Number(row.amount), 0),
+      taskCount: group.length, additionalTaskTypes: types.size - 1,
+      payoutDate: first.payout_date, hasRevenue: group.some((r) => isRevenueTask(r.category, r.task)),
+      ...(level ? { level } : {}),
+    });
+  }
+  return payments.sort((a, b) => (sort === "revenue" ? Number(b.hasRevenue) - Number(a.hasRevenue) : 0) || b.payoutDate.localeCompare(a.payoutDate));
 }
 
 export function buildTalentBoard(source: BoardSourceRow[], today: string, lastUpdated: string | null, claims: ActiveClaim[] | null = null, filters: WorkContext[] = []): TalentBoardData {
@@ -149,11 +179,6 @@ export function buildTalentBoard(source: BoardSourceRow[], today: string, lastUp
     && isPeoplePayRow(r.category, r.payee));
   const monthly = eligible.filter((r) => r.payout_date && r.payout_date >= offsetDay(today, -29) && r.payout_date <= today);
   const recent = monthly.filter((r) => r.payout_date && r.payout_date >= offsetDay(today, -13));
-  const personKey = (r: BoardSourceRow) => r.talent_profile_id || payeeLabel(r.payee).toLocaleLowerCase("en-NG");
-  const project = (r: BoardSourceRow): TalentPayment => {
-    const level = syncedTalentLevel(r.ladder_level);
-    return { firstName: talentFirstName(r.payee), taskType: friendlyTaskType(r.category, r.task), amount: Number(r.amount), payoutDate: r.payout_date ?? today, ...(level ? { level } : {}) };
-  };
   const unfinished = claims?.filter((c) => c.status === "claimed" || c.status === "submitted") ?? null;
   const datedClaims = unfinished?.every((c) => c.claimed_at && Number.isFinite(Date.parse(c.claimed_at)));
   const active = unfinished && datedClaims ? unfinished.filter((c) => {
@@ -170,7 +195,7 @@ export function buildTalentBoard(source: BoardSourceRow[], today: string, lastUp
     const mine = monthly.filter((r) => workTypeFor(r.category, r.task) === workType);
     const workers = active?.filter((c) => claimType(c) === workType);
     return {
-      workType, rows: uniquePayoutRows([...mine].sort(revenueSort)).slice(0, 5).map(project),
+      workType, rows: groupPayoutRows(mine).slice(0, 5),
       peoplePaid: new Set(mine.map(personKey)).size,
       totalEarned: mine.reduce((sum, r) => sum + Number(r.amount), 0),
       workingNow: workers ? new Set(workers.map((c) => c.talent_profile_id)).size : null,
@@ -187,11 +212,11 @@ export function buildTalentBoard(source: BoardSourceRow[], today: string, lastUp
     peoplePaid: new Set(monthly.map(personKey)).size,
     totalEarned: monthly.reduce((sum, r) => sum + Number(r.amount), 0),
     workingNow: active ? new Set(active.map((c) => c.talent_profile_id)).size : null,
-    latestRows: uniquePayoutRows([...recent].sort((a, b) => (b.payout_date ?? "").localeCompare(a.payout_date ?? ""))).slice(0, 8).map(project),
-    recentRows: uniquePayoutRows([...monthly].sort((a, b) => (b.payout_date ?? "").localeCompare(a.payout_date ?? ""))).slice(0, 30).map(project),
+    latestRows: groupPayoutRows(recent, "newest").slice(0, 8),
+    recentRows: groupPayoutRows(monthly, "newest").slice(0, 30),
     weeklyTotal: eligible.filter((r) => r.status === "paid" && r.payout_date && r.payout_date >= start && r.payout_date <= end)
       .reduce((sum, r) => sum + Number(r.amount), 0),
-    rows: uniquePayoutRows([...recent].sort(revenueSort)).slice(0, 30).map(project),
+    rows: groupPayoutRows(recent).slice(0, 30),
   };
 }
 

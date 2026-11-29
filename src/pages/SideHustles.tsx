@@ -1,6 +1,12 @@
 import { Link, useParams } from "@/lib/router-compat";
 import LeaderboardLink from "@/components/talent/LeaderboardLink";
-import { ArrowRight, CheckCircle2, MessageCircle } from "lucide-react";
+import {
+  ArrowRight,
+  Check,
+  CheckCircle2,
+  CreditCard,
+  MessageCircle,
+} from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import NotFound from "@/pages/NotFound";
@@ -15,22 +21,59 @@ import { naira } from "@/lib/fees";
 import { talentWhatsAppUrl } from "@/lib/talent";
 import {
   OPENINGS_PER_SERVICE,
-  SERVICES,
   SERVICE_CATEGORIES,
+  businessPrice,
   getService,
   getServiceCategory,
   servicesInCategory,
   sideHustleRolePath,
-  talentPay, PUBLIC_SERVICE_COUNT } from "@/data/services";
+  talentPay,
+  PUBLIC_SERVICE_COUNT,
+  type Service,
+} from "@/data/services";
+
+const PAGE_CONTAINER = "mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8";
 
 /** Date the side hustles were first listed; used for JobPosting.datePosted. */
 const LISTED_ON = "2026-11-15";
+
+const HustleCard = ({ service }: { service: Service }) => {
+  const category = getServiceCategory(service.category);
+
+  return (
+    <Link
+      to={`/side-hustles/${service.slug}`}
+      className="group flex h-full flex-col rounded-2xl border border-border bg-card p-5 shadow-sm transition-colors hover:border-link"
+    >
+      <Badge
+        variant="secondary"
+        className="mb-4 w-fit px-3 py-1 text-[11px] font-medium"
+      >
+        {category?.name}
+      </Badge>
+      <span className="mb-6 text-lg font-semibold tracking-tight text-foreground group-hover:text-link">
+        {service.hustleTitle}
+      </span>
+      <span className="mt-auto flex items-end justify-between gap-3 border-t border-border pt-4">
+        <span className="text-sm font-medium leading-relaxed text-foreground">
+          Trial up to {naira(5_000)}/week · Contractor{" "}
+          {naira(talentPay(service))}/task
+        </span>
+        <ArrowRight
+          className="shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-link"
+          size={18}
+        />
+      </span>
+    </Link>
+  );
+};
 
 const HustleDetail = ({ slug }: { slug: string }) => {
   const svc = getService(slug);
   if (!svc) return <NotFound />;
   const cat = getServiceCategory(svc.category)!;
   const pay = talentPay(svc);
+  const price = businessPrice(svc);
   const waMessage = `Hello Tech Faculty, I want to apply for the ${svc.hustleTitle} side hustle (pay per task).`;
 
   const jsonLd = {
@@ -56,164 +99,371 @@ const HustleDetail = ({ slug }: { slug: string }) => {
   };
 
   return (
-    <section className="px-4 py-12">
+    <>
       <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-      <div className="container mx-auto max-w-3xl space-y-6">
-        <nav className="text-sm text-muted-foreground">
+      <section className={`${PAGE_CONTAINER} pb-16 pt-6 sm:pb-20 sm:pt-10`}>
+        <nav
+          aria-label="Breadcrumb"
+          className="mb-6 flex flex-wrap items-center gap-2 text-sm text-muted-foreground"
+        >
           <Link to="/side-hustles" className="hover:text-link">
             Side hustles
-          </Link>{" "}
-          › {cat.name}
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span>{cat.name}</span>
         </nav>
-        <h1 className="text-3xl font-bold md:text-4xl">
-          {svc.hustleTitle}: pay-per-task side hustle in Nigeria
-        </h1>
-        <VisitorStateLine>{(st) => `Open to talent in ${st}: remote tasks plus field work in your area`}</VisitorStateLine>
-        <div className="flex flex-wrap gap-3">
-          <Badge className="text-base">Trial: up to {naira(5_000)} a week</Badge>
-          <Badge className="text-base" variant="secondary">Contractor: {naira(pay)} per task</Badge>
-          <Badge variant="outline">Paid weekly</Badge>
-          <Badge variant="outline">{OPENINGS_PER_SERVICE} openings</Badge>
-          <Badge variant="outline">Remote or in your city</Badge>
+
+        <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
+          <div className="px-4 py-10 text-center sm:px-10 sm:py-14 lg:px-16">
+            <Badge
+              variant="secondary"
+              className="mb-5 px-3 py-1 text-xs font-medium"
+            >
+              {cat.name}
+            </Badge>
+            <h1 className="mx-auto max-w-4xl text-balance text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
+              {svc.hustleTitle}: pay-per-task side hustle in Nigeria
+            </h1>
+            <div className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              <VisitorStateLine>
+                {(st) =>
+                  `Open to talent in ${st}: remote tasks plus field work in your area`
+                }
+              </VisitorStateLine>
+            </div>
+
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <Badge
+                variant="outline"
+                className="border-primary/30 bg-primary/10 px-4 py-2 text-sm text-foreground"
+              >
+                Contractor: {naira(pay)} per task
+              </Badge>
+              <Badge
+                variant="outline"
+                className="bg-background px-4 py-2 text-sm font-medium"
+              >
+                {OPENINGS_PER_SERVICE} openings
+              </Badge>
+            </div>
+
+            <div className="mx-auto mt-8 grid max-w-xl grid-cols-2 gap-3">
+              <Button
+                asChild
+                size="lg"
+                className="h-12 w-full gap-2 px-2 text-xs sm:px-4 sm:text-sm"
+              >
+                <Link to={sideHustleRolePath(svc.category)}>
+                  Join as talent
+                  <ArrowRight size={18} />
+                </Link>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="h-12 w-full gap-2 bg-background px-2 text-xs hover:bg-secondary sm:px-4 sm:text-sm"
+              >
+                <a
+                  href={talentWhatsAppUrl(waMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <MessageCircle size={18} />
+                  Apply on WhatsApp
+                </a>
+              </Button>
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 border-t border-border pt-6 text-xs text-muted-foreground sm:text-sm">
+              <span className="inline-flex items-center gap-2">
+                <CheckCircle2 className="shrink-0 text-link" size={17} />
+                Trial: up to {naira(5_000)} a week
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <CheckCircle2 className="shrink-0 text-link" size={17} />
+                Paid weekly
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <CheckCircle2 className="shrink-0 text-link" size={17} />
+                Remote or in your city
+              </span>
+            </div>
+          </div>
         </div>
-        <p className="leading-relaxed text-muted-foreground">
-          Small businesses order{" "}
-          <Link
-            to={`/services/${svc.slug}`}
-            className="text-link hover:underline"
-          >
-            {svc.name.toLowerCase()}
-          </Link>{" "}
-          from Tech Faculty ({svc.unit}). You do the work, a Tech Faculty
-          manager checks it, and you are paid for every approved task. Take as
-          tasks around school, work or business. You start on small paid
-          trial tasks (up to {naira(5_000)} a week) and move up to{" "}
-          <Link to="/talent/leaderboard" className="text-link hover:underline">Contractor</Link>{" "}
-          pay of {naira(pay)} per task as you deliver.
-        </p>
-        <div>
-          <h2 className="mb-2 text-xl font-semibold">A typical task</h2>
-          <ul className="space-y-1.5">
-            {svc.deliverables.map((d) => (
-              <li key={d} className="flex gap-2 text-sm">
-                <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-link" />{" "}
-                {d}
+
+        <div className="mt-6 rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-8">
+          <div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:justify-between sm:text-left">
+            <div>
+              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-link">
+                For businesses
+              </p>
+              <h2 className="text-2xl font-bold tracking-tight">
+                Need this done for your business?
+              </h2>
+              <p className="mt-2 text-sm text-muted-foreground sm:text-base">
+                {svc.name}
+              </p>
+            </div>
+            <Badge
+              variant="outline"
+              className="shrink-0 border-primary/30 bg-primary/10 px-4 py-2 text-sm text-foreground"
+            >
+              From {naira(price)} {svc.unit}
+            </Badge>
+          </div>
+          <div className="mx-auto mt-6 grid max-w-xl grid-cols-2 gap-3">
+            <Button
+              asChild
+              size="lg"
+              className="h-12 w-full gap-2 px-2 text-xs sm:px-4 sm:text-sm"
+            >
+              <Link to={`/services/${svc.slug}#brief`}>
+                <CreditCard size={18} />
+                Pay now
+              </Link>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="h-12 w-full gap-2 bg-background px-2 text-xs hover:bg-secondary sm:px-4 sm:text-sm"
+            >
+              <Link to={`/services/${svc.slug}`}>
+                See the service
+                <ArrowRight size={18} />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-border py-16 sm:py-20">
+        <div className={PAGE_CONTAINER}>
+          <p className="mx-auto mb-12 max-w-4xl text-center leading-relaxed text-muted-foreground">
+            Small businesses order{" "}
+            <Link
+              to={`/services/${svc.slug}`}
+              className="text-link hover:text-link-hover hover:underline"
+            >
+              {svc.name.toLowerCase()}
+            </Link>{" "}
+            from Tech Faculty ({svc.unit}). You do the work, a Tech Faculty
+            manager checks it, and you are paid for every approved task. Take as
+            tasks around school, work or business. You start on small paid trial
+            tasks (up to {naira(5_000)} a week) and move up to{" "}
+            <Link
+              to="/talent/leaderboard"
+              className="text-link hover:text-link-hover hover:underline"
+            >
+              Contractor
+            </Link>{" "}
+            pay of {naira(pay)} per task as you deliver.
+          </p>
+
+          <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-link">
+              Your work
+            </p>
+            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+              A typical task
+            </h2>
+          </div>
+          <ul className="grid auto-rows-fr grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">
+            {svc.deliverables.map((deliverable) => (
+              <li
+                key={deliverable}
+                className="h-full rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5"
+              >
+                <span className="mb-4 flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-link">
+                  <Check size={18} strokeWidth={2.5} />
+                </span>
+                <p className="text-sm font-medium leading-snug sm:text-base">
+                  {deliverable}
+                </p>
               </li>
             ))}
           </ul>
         </div>
-        <div>
-          <h2 className="mb-2 text-xl font-semibold">What you need</h2>
-          <ul className="list-disc space-y-1 pl-5 text-sm text-muted-foreground">
-            {svc.hustleNeeds.map((n) => (
-              <li key={n}>{n}</li>
+      </section>
+
+      <section className="border-y border-border bg-muted/30 py-16 sm:py-20">
+        <div className={PAGE_CONTAINER}>
+          <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-link">
+              Get ready
+            </p>
+            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+              What you need
+            </h2>
+          </div>
+          <ul className="grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {svc.hustleNeeds.map((need) => (
+              <li
+                key={need}
+                className="flex h-full gap-3 rounded-2xl border border-border bg-card p-5 text-sm leading-relaxed shadow-sm"
+              >
+                <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-link" />
+                {need}
+              </li>
             ))}
           </ul>
         </div>
-        <div>
-          <h2 className="mb-2 text-xl font-semibold">How to start</h2>
-          <ol className="space-y-1.5 text-sm text-muted-foreground">
-            {HUSTLE_STEPS.map((s, i) => (
-              <li key={s}>
-                <strong className="text-foreground">{i + 1}.</strong> {s}
+      </section>
+
+      <section className="py-16 sm:py-20">
+        <div className={PAGE_CONTAINER}>
+          <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-link">
+              Start earning
+            </p>
+            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+              How to start
+            </h2>
+          </div>
+          <ol className="grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {HUSTLE_STEPS.map((step, index) => (
+              <li
+                key={step}
+                className="h-full rounded-2xl border border-border bg-card p-6 shadow-sm"
+              >
+                <span className="mb-5 inline-flex h-9 min-w-9 items-center justify-center rounded-full bg-secondary px-3 text-xs font-bold text-link">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  {step}
+                </p>
               </li>
             ))}
           </ol>
         </div>
-        <TrustFacts />
-        <div className="flex flex-wrap gap-3">
-          <Link to={sideHustleRolePath(svc.category)}>
-            <Button>
-              Apply now (free) <ArrowRight size={16} className="ml-2" />
-            </Button>
-          </Link>
-          <a
-            href={talentWhatsAppUrl(waMessage)}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Button variant="outline">
-              <MessageCircle size={16} className="mr-2" /> Apply on WhatsApp
-            </Button>
-          </a>
+      </section>
+
+      <section className="border-y border-border bg-muted/30 py-16 sm:py-20">
+        <div className={`${PAGE_CONTAINER} max-w-4xl`}>
+          <div className="[&>div]:rounded-2xl [&>div]:shadow-sm">
+            <TrustFacts />
+          </div>
+          <div className="mt-6 rounded-2xl border border-border bg-card p-6 text-center shadow-sm">
+            <LeaderboardLink />
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+              No skills yet? Learn them first with a{" "}
+              <Link
+                to="/departments"
+                className="text-link hover:text-link-hover hover:underline"
+              >
+                Tech Faculty course
+              </Link>
+              , then start earning.
+            </p>
+          </div>
         </div>
-        <LeaderboardLink />
-        <p className="text-sm text-muted-foreground">
-          No skills yet? Learn them first with a{" "}
-          <Link to="/departments" className="text-link hover:underline">
-            Tech Faculty course
-          </Link>
-          , then start earning.
-        </p>
-      </div>
-    </section>
+      </section>
+    </>
   );
 };
 
 const HustleIndex = () => (
-  <section className="px-4 py-12">
-    <div className="container mx-auto max-w-6xl space-y-8">
-      <div className="max-w-3xl space-y-4">
-        <h1 className="text-3xl font-bold md:text-4xl">
-          Pay-per-task <span className="text-gradient">side hustles</span> in
-          Nigeria
-        </h1>
-        <VisitorStateLine>{(st) => `Open to talent in ${st}: remote tasks plus field work in your area`}</VisitorStateLine>
-        <p className="text-lg leading-relaxed text-muted-foreground">
-          {PUBLIC_SERVICE_COUNT} ways to earn from small tasks for real businesses:
-          video editing, social media, flyer distribution, app testing, data
-          entry, cybersecurity and more. Start with small paid tasks, up to{" "}
-          {naira(5_000)} a week, then move up to {naira(5_000)} to{" "}
-          {naira(10_000)} per task as a Contractor. Paid weekly, with{" "}
-          {OPENINGS_PER_SERVICE} openings per side hustle.
-        </p>
-        <p className="text-muted-foreground">
-          Pick a side hustle below, then tap Apply on its page. Your application
-          goes straight to our team.
-        </p>
-        <p>
-          <LeaderboardLink />
-        </p>
-      </div>
-      <ProofStrip compact />
-      <TrustFacts />
-      <script type="application/ld+json">{JSON.stringify(talentFaqJsonLd())}</script>
-      {SERVICE_CATEGORIES.map((c) => (
-        <div key={c.slug}>
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-xl font-semibold">{c.name}</h2>
-            <Link
-              to={sideHustleRolePath(c.slug)}
-              className="text-sm text-link hover:underline"
-            >
-              Apply: {c.name} <ArrowRight size={14} className="inline" />
-            </Link>
+  <>
+    <script type="application/ld+json">
+      {JSON.stringify(talentFaqJsonLd())}
+    </script>
+    <section className={`${PAGE_CONTAINER} pb-16 pt-10 sm:pb-20`}>
+      <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
+        <div className="px-4 py-10 text-center sm:px-10 sm:py-14 lg:px-16">
+          <Badge
+            variant="secondary"
+            className="mb-5 px-3 py-1 text-xs font-medium"
+          >
+            Pay per task
+          </Badge>
+          <h1 className="mx-auto max-w-4xl text-balance text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
+            Pay-per-task side hustles in Nigeria
+          </h1>
+          <div className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <VisitorStateLine>
+              {(st) =>
+                `Open to talent in ${st}: remote tasks plus field work in your area`
+              }
+            </VisitorStateLine>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {servicesInCategory(c.slug).map((s) => (
-              <Link
-                key={s.slug}
-                to={`/side-hustles/${s.slug}`}
-                className="rounded-lg border border-border bg-card p-4 hover:border-link"
-              >
-                <div className="font-medium text-link">{s.hustleTitle}</div>
-                <div className="text-sm text-foreground">
-                  Trial up to {naira(5_000)}/week · Contractor {naira(talentPay(s))}/task
-                </div>
-              </Link>
-            ))}
+          <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            {PUBLIC_SERVICE_COUNT} ways to earn from small tasks for real
+            businesses: video editing, social media, flyer distribution, app
+            testing, data entry, cybersecurity and more. Start with small paid
+            tasks, up to {naira(5_000)} a week, then move up to {naira(5_000)}{" "}
+            to {naira(10_000)} per task as a Contractor. Paid weekly, with{" "}
+            {OPENINGS_PER_SERVICE} openings per side hustle.
+          </p>
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            Pick a side hustle below, then tap Apply on its page. Your
+            application goes straight to our team.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <Badge
+              variant="outline"
+              className="border-primary/30 bg-primary/10 px-4 py-2 text-sm text-foreground"
+            >
+              Trial: up to {naira(5_000)} a week
+            </Badge>
+            <Badge
+              variant="outline"
+              className="bg-background px-4 py-2 text-sm font-medium"
+            >
+              {OPENINGS_PER_SERVICE} openings per side hustle
+            </Badge>
+          </div>
+          <div className="mt-8 border-t border-border pt-6">
+            <LeaderboardLink />
           </div>
         </div>
-      ))}
-      <p className="text-sm text-muted-foreground">
-        Running a business?{" "}
-        <Link to="/services" className="text-link hover:underline">
-          Order any of these as a service
-        </Link>
-        .
-      </p>
-    </div>
-  </section>
+      </div>
+    </section>
+
+    <section className="border-y border-border bg-muted/30 py-16 sm:py-20">
+      <div className={PAGE_CONTAINER}>
+        <ProofStrip compact />
+        <div className="mx-auto mt-8 max-w-4xl [&>div]:rounded-2xl [&>div]:shadow-sm">
+          <TrustFacts />
+        </div>
+      </div>
+    </section>
+
+    <section id="side-hustle-list" className="scroll-mt-24 py-16 sm:py-20">
+      <div className={`${PAGE_CONTAINER} space-y-12`}>
+        {SERVICE_CATEGORIES.map((category) => (
+          <div key={category.slug}>
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+              <h2 className="text-2xl font-bold tracking-tight">
+                {category.name}
+              </h2>
+              <Link
+                to={sideHustleRolePath(category.slug)}
+                className="inline-flex items-center gap-1 text-sm font-medium text-link hover:text-link-hover hover:underline"
+              >
+                Apply: {category.name} <ArrowRight size={14} />
+              </Link>
+            </div>
+            <div className="grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {servicesInCategory(category.slug).map((service) => (
+                <HustleCard key={service.slug} service={service} />
+              ))}
+            </div>
+          </div>
+        ))}
+        <div className="rounded-2xl border border-border bg-muted/30 p-6 text-center text-sm leading-relaxed shadow-sm">
+          Running a business?{" "}
+          <Link
+            to="/services"
+            className="font-medium text-link hover:text-link-hover hover:underline"
+          >
+            Order any of these as a service
+          </Link>
+          .
+        </div>
+      </div>
+    </section>
+  </>
 );
 
 /** /side-hustles and /side-hustles/$slug. */

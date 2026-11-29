@@ -2,9 +2,7 @@ import { Link } from "@/lib/router-compat";
 import { ArrowRight, GraduationCap, Wallet } from "lucide-react";
 import { useUser } from "@/contexts/UserContext";
 import { useState, useEffect } from "react";
-import JoinWhatsAppButton from "@/components/JoinWhatsAppButton";
 import { Button } from "@/components/ui/button";
-import { COMMUNITY_WHATSAPP_URL } from "@/lib/whatsapp";
 import { departments } from "@/data/departments";
 import { AFRICAN_COUNTRIES, countryName } from "@/lib/visitor-state";
 import { useVisitorLocation } from "@/hooks/use-visitor-location";
@@ -102,25 +100,11 @@ const Hero = () => {
             </Button>
           </div>
 
-          {/* Businesses (Bill, 29 Nov 2026): one small line, the hero design stays as is. */}
-          <p className="mt-4 text-sm">
-            <Link to="/business" className="font-semibold text-link hover:underline">
+          {/* Businesses (Bill, 29 Nov 2026): one small line in place of the WhatsApp community link. */}
+          <div className="mt-6 flex flex-col items-center gap-1">
+            <Link to="/business" className="text-sm font-semibold text-link hover:underline">
               Own a business? Get work done for less →
             </Link>
-          </p>
-
-          <div className="mt-6 flex flex-col items-center gap-1">
-            <JoinWhatsAppButton
-              size="sm"
-              variant="link"
-              url={COMMUNITY_WHATSAPP_URL}
-              groupName="the Tech Faculty WhatsApp community"
-              captureSource="home-hero"
-              captureContext="Homepage hero"
-              label="Or join our free WhatsApp community"
-              className="h-auto whitespace-normal px-2 text-center text-muted-foreground"
-            />
-            <p className="text-xs text-muted-foreground">Get job alerts, paid tasks and class updates first.</p>
           </div>
 
           <p className="mt-5 min-h-[1.5em] text-sm font-medium text-muted-foreground md:text-base">

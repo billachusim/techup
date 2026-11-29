@@ -66,23 +66,18 @@ export const registerBusiness = createServerFn({ method: "POST" })
       referredText = data.by;
     }
 
-    const { data: existing } = await db.from("businesses").select("id, needs, name, sector, city, contact_name, problems, offers").eq("phone_key", key).maybeSingle();
+    const { data: existing } = await db.from("businesses").select("id, needs, sector").eq("phone_key", key).maybeSingle();
     if (existing) {
-      // Already known: add the new needs and fill blanks, but never move the credit to a new tasker.
-      const needs = Array.from(new Set([...(existing.needs ?? []), ...data.needs]));
-      await db
-        .from("businesses")
-        .update({
-          needs,
-          sector: existing.sector ?? fields.sector,
-          city: existing.city ?? fields.city,
-          contact_name: existing.contact_name ?? fields.contact_name,
-          problems: existing.problems ?? fields.problems,
-          offers: existing.offers ?? fields.offers,
-          updated_at: new Date().toISOString(),
-        })
-        .eq("id", existing.id);
-      return { ok: true as const, existed: true, businessId: businessIdFor(existing.id), matched: matchServices(data.sector ?? existing.sector, needs) };
+      // Already known (security, 29 Nov 2026): an anonymous form must not change a business it
+      // can't prove it owns, so nothing on the record is updated here. Owners update through
+      // their claim link or by talking to us. They still see services matched to what they sent.
+      return {
+        ok: true as const,
+        existed: true,
+        // Not shown to an anonymous visitor: the ID would link a phone number to a record.
+        businessId: null,
+        matched: matchServices(data.sector ?? existing.sector, data.needs.length ? data.needs : existing.needs ?? []),
+      };
     }
 
     const { data: inserted, error } = await db.from("businesses").insert({

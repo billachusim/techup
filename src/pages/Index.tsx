@@ -1,7 +1,6 @@
 import { lazy, Suspense } from "react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import WhoWeServe from "@/components/WhoWeServe";
 import StatsBar from "@/components/StatsBar";
 import HowItWorks from "@/components/HowItWorks";
 import LatestJobs from "@/components/LatestJobs";
@@ -130,7 +129,6 @@ const Index = () => {
       <Header />
       <main>
         <Hero />
-        <WhoWeServe />
         <ProofStrip />
         <LatestJobs />
         <StatsBar />

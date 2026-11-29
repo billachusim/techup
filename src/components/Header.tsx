@@ -20,6 +20,7 @@ import {
   Menu,
   ShieldCheck,
   ShoppingBag,
+  Store,
   Wallet,
   GraduationCap,
 } from "lucide-react";
@@ -70,6 +71,19 @@ const navGroups = [
       { label: "Virtual SIWES (online IT)", href: "/virtual-siwes" },
       { label: "SIWES Success Kit", href: "/siwes-success-kit" },
       { label: "Pricing", description: "Plans and fees", href: "/#pricing" },
+    ],
+  },
+  {
+    label: "For businesses",
+    icon: Store,
+    items: [
+      {
+        label: "Register your business",
+        description: "Get work done for less",
+        href: "/business",
+      },
+      { label: "Browse services", description: "Pay-per-task services", href: "/services" },
+      { label: "Starter packs", description: "One price bundles", href: "/services/bundles" },
     ],
   },
   {

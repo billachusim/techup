@@ -3,11 +3,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://techfaculty.ng/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/about</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-26</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/blog</loc>
@@ -370,12 +370,20 @@
     <lastmod>2026-08-14</lastmod>
   </url>
   <url>
+    <loc>https://techfaculty.ng/build-in-public</loc>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://techfaculty.ng/business</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <url>
     <loc>https://techfaculty.ng/business-partnerships</loc>
     <lastmod>2026-10-27</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/careers</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/careers/jobs/roundup-technologies-limited-data-collection-officer-t7riwa</loc>
@@ -491,39 +499,43 @@
   </url>
   <url>
     <loc>https://techfaculty.ng/careers/platforms/micro1</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/careers/platforms/ask-ethos</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/careers/platforms/atlas-capture</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/careers/platforms/mercor</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/careers/platforms/outlier</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/careers/platforms/handshake-ai</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/careers/platforms/alignerr</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/careers/platforms/toloka</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/careers/platforms/turing</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://techfaculty.ng/certified</loc>
+    <lastmod>2026-11-23</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/departments</loc>
@@ -587,7 +599,7 @@
   </url>
   <url>
     <loc>https://techfaculty.ng/hire</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/hubs</loc>
@@ -595,79 +607,79 @@
   </url>
   <url>
     <loc>https://techfaculty.ng/hubs/tech-faculty-nnewi</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/hubs/tech-faculty-onitsha</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/hubs/tech-faculty-enugu</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/hubs/tech-faculty-owerri</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/hubs/tech-faculty-aba</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/hubs/tech-faculty-abuja</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/hubs/tech-faculty-lagos</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/hubs/tech-faculty-port-harcourt</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/hubs/tech-faculty-ibadan</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/hubs/tech-faculty-kano</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/hubs/co-creation-hub-lagos</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/hubs/ventures-platform-hub-abuja</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/hubs/genesys-tech-hub-enugu</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/hubs/roar-nigeria-hub-nsukka</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/hubs/nhub-jos</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/hubs/colab-kaduna</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/hubs/wennovation-hub-ibadan</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/hubs/hebron-startup-lab-ota</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/hubs/innovation-growth-hub-port-harcourt</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/locations</loc>
@@ -675,91 +687,91 @@
   </url>
   <url>
     <loc>https://techfaculty.ng/locations/nnewi</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/locations/awka</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/locations/onitsha</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/locations/owerri</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/locations/aba</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/locations/enugu</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/locations/abakaliki</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/locations/abuja</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/locations/lagos</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/locations/ibadan</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/locations/port-harcourt</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/locations/benin-city</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/locations/kaduna</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/locations/kano</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/locations/jos</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/locations/bauchi</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/locations/makurdi</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/locations/uyo</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/locations/calabar</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/locations/sokoto</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/locations/ilorin</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/locations/akure</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-21</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/lovable</loc>
@@ -767,7 +779,7 @@
   </url>
   <url>
     <loc>https://techfaculty.ng/outcomes</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/products</loc>
@@ -827,7 +839,7 @@
   </url>
   <url>
     <loc>https://techfaculty.ng/services</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/services/ai-video-creation</loc>
@@ -935,6 +947,10 @@
   </url>
   <url>
     <loc>https://techfaculty.ng/services/online-service-check</loc>
+    <lastmod>2026-11-17</lastmod>
+  </url>
+  <url>
+    <loc>https://techfaculty.ng/services/business-online-diagnosis</loc>
     <lastmod>2026-11-17</lastmod>
   </url>
   <url>
@@ -1259,475 +1275,479 @@
   </url>
   <url>
     <loc>https://techfaculty.ng/services/category/content-creative</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/services/category/marketing-social-media</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/services/category/field-sales</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/services/category/web-development</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/services/category/testing-qa</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/services/category/cybersecurity</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/services/category/ai-automation</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/services/category/admin-support</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/ai-video-creation</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/short-form-video-editing</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/flyer-graphic-design</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/logo-brand-kit-design</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/product-photo-editing</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/social-media-management</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/social-media-content-pack</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/seo-blog-articles</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/google-business-profile-setup</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/whatsapp-business-catalogue-setup</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/seo-audit</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/door-to-door-marketing</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/flyer-distribution</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/lead-generation</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/market-survey</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/mystery-shopping</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/website-review</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/landing-page-build</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/website-bug-fix</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/wordpress-updates</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/data-entry-spreadsheet</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/spreadsheet-automation</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/mobile-app-testing</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/website-usability-testing</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/release-regression-testing</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/user-feedback-interviews</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/online-service-check</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://techfaculty.ng/side-hustles/business-online-diagnosis</loc>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/website-security-scan</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/penetration-testing</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/business-email-security</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/social-account-security</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/phishing-awareness-training</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/office-wifi-security-check</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/ugc-video-ads</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/explainer-video</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/youtube-video-editing</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/youtube-thumbnail-design</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/podcast-editing</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/voiceover-recording</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/menu-price-list-design</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/business-card-design</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/presentation-design</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/infographic-design</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/event-photography</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/product-photography</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/ai-avatar-videos</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/whatsapp-status-videos</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/facebook-instagram-ads</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/google-ads-setup</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/tiktok-account-growth</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/linkedin-profile-optimisation</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/email-newsletter</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/copywriting</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/influencer-outreach</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/community-management</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/local-seo-citations</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/seo-on-page-fixes</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/backlink-outreach</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/sms-marketing-campaign</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/product-sampling</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/retail-shelf-audit</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/merchandising</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/school-outreach</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/event-registration-promotion</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/sales-calls-telemarketing</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/delivery-verification</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/business-website-build</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/ecommerce-store-setup</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/website-speed-optimisation</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/domain-email-setup</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/website-migration</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/api-integration</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/mobile-app-bug-fix</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/app-store-publishing</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/mvp-prototype</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/google-sheets-crm</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/data-analysis-report</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/payment-flow-testing</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/accessibility-check</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/device-compatibility-testing</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/beta-tester-group</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/form-survey-testing</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/game-testing</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/password-manager-rollout</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/data-backup-setup</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/ndpr-privacy-review</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/laptop-security-hardening</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/incident-response-help</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/vulnerability-scan-network</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/ai-customer-service-chatbot</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/whatsapp-ai-agent</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/ai-product-descriptions</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/workflow-automation</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/ai-document-processing</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/ai-training-for-staff</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/ai-content-calendar</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/ai-voice-assistant</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/virtual-assistant-hourly</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/customer-support-replies</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/transcription</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/bookkeeping-entries</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/cv-screening</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/online-research</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/document-typing-formatting</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/cv-linkedin-writing</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/proposal-grant-writing</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/side-hustles/translation</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/siwes-success-kit</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-11-23</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/siwes</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/siwes/courses</loc>
@@ -1735,23 +1755,23 @@
   </url>
   <url>
     <loc>https://techfaculty.ng/siwes/courses/electrical-electronic-computer-engineering</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/siwes/courses/mass-communication</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/siwes/courses/statistics-mathematics</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/siwes/courses/accounting-business-economics</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/siwes/courses/office-technology-management</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/study-online-africa</loc>
@@ -1759,90 +1779,98 @@
   </url>
   <url>
     <loc>https://techfaculty.ng/talent</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-11-28</lastmod>
+  </url>
+  <url>
+    <loc>https://techfaculty.ng/talent/leaderboard</loc>
+    <lastmod>2026-11-26</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/talent/pool</loc>
-    <lastmod>2026-10-30</lastmod>
-  </url>
-  <url>
-    <loc>https://techfaculty.ng/talent/roles/side-hustles-testing-qa</loc>
-    <lastmod>2026-11-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techfaculty.ng/talent/roles/social-media-account-setup-pay-per-task-0552</loc>
-    <lastmod>2026-11-20</lastmod>
-  </url>
-  <url>
-    <loc>https://techfaculty.ng/talent/roles/social-media-account-manager-pay-per-task-7695</loc>
-    <lastmod>2026-11-19</lastmod>
-  </url>
-  <url>
-    <loc>https://techfaculty.ng/talent/roles/engagement-crew-pay-per-task-4288</loc>
-    <lastmod>2026-11-19</lastmod>
-  </url>
-  <url>
-    <loc>https://techfaculty.ng/talent/roles/bootcamp-growth-researcher-pay-per-task-9760</loc>
-    <lastmod>2026-11-19</lastmod>
-  </url>
-  <url>
-    <loc>https://techfaculty.ng/talent/roles/app-ambassador-installs-and-daily-users-pay-per-task-0622</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-28</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/talent/roles/location-scout-pay-per-task-1409</loc>
-    <lastmod>2026-11-19</lastmod>
-  </url>
-  <url>
-    <loc>https://techfaculty.ng/talent/roles/whatsapp-community-moderator-pay-per-task-4011</loc>
-    <lastmod>2026-11-19</lastmod>
-  </url>
-  <url>
-    <loc>https://techfaculty.ng/talent/roles/lead-caller-close-enrolments-and-deals-commission-1707</loc>
-    <lastmod>2026-11-19</lastmod>
-  </url>
-  <url>
-    <loc>https://techfaculty.ng/talent/roles/deal-finder-bring-clients-earn-10-commission-9735</loc>
-    <lastmod>2026-11-19</lastmod>
-  </url>
-  <url>
-    <loc>https://techfaculty.ng/talent/roles/claire-anonymous-advisor-on-the-dear-claire-app-women-pay-per-task-4696</loc>
-    <lastmod>2026-11-19</lastmod>
-  </url>
-  <url>
-    <loc>https://techfaculty.ng/talent/roles/side-hustles-admin-support</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-26</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/talent/roles/side-hustles-ai-automation</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://techfaculty.ng/talent/roles/side-hustles-web-development</loc>
-    <lastmod>2026-11-19</lastmod>
+    <loc>https://techfaculty.ng/talent/roles/side-hustles-admin-support</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://techfaculty.ng/talent/roles/engagement-crew-pay-per-task-4288</loc>
+    <lastmod>2026-11-26</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/talent/roles/side-hustles-field-sales</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://techfaculty.ng/talent/roles/side-hustles-marketing-social-media</loc>
-    <lastmod>2026-11-19</lastmod>
+    <loc>https://techfaculty.ng/talent/roles/whatsapp-community-moderator-pay-per-task-4011</loc>
+    <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://techfaculty.ng/talent/roles/side-hustles-content-creative</loc>
-    <lastmod>2026-11-19</lastmod>
+    <loc>https://techfaculty.ng/talent/roles/deal-finder-bring-clients-earn-10-commission-9735</loc>
+    <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://techfaculty.ng/talent/roles/side-hustles-cybersecurity</loc>
-    <lastmod>2026-11-19</lastmod>
+    <loc>https://techfaculty.ng/talent/roles/app-ambassador-installs-and-daily-users-pay-per-task-0622</loc>
+    <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://techfaculty.ng/talent/roles/qa-expert-paid-reviewer-centres-apps-and-services-remote-and-physical-nigeria-wi-5474</loc>
-    <lastmod>2026-11-09</lastmod>
+    <loc>https://techfaculty.ng/talent/roles/social-media-account-manager-pay-per-task-7695</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://techfaculty.ng/talent/roles/side-hustles-web-development</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://techfaculty.ng/talent/roles/side-hustles-testing-qa</loc>
+    <lastmod>2026-11-26</lastmod>
   </url>
   <url>
     <loc>https://techfaculty.ng/talent/roles/video-editor-physical-anambra-nnewi-preferred-1503</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://techfaculty.ng/talent/roles/side-hustles-marketing-social-media</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://techfaculty.ng/talent/roles/side-hustles-cybersecurity</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://techfaculty.ng/talent/roles/side-hustles-content-creative</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://techfaculty.ng/talent/roles/social-media-account-setup-pay-per-task-0552</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://techfaculty.ng/talent/roles/lead-caller-close-enrolments-and-deals-commission-1707</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://techfaculty.ng/talent/roles/claire-anonymous-advisor-on-the-dear-claire-app-women-pay-per-task-4696</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://techfaculty.ng/talent/roles/bootcamp-growth-researcher-pay-per-task-9760</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://techfaculty.ng/talent/roles/location-manager-tech-faculty-centres-nationwide-4284</loc>
+    <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://techfaculty.ng/talent/roles/qa-expert-paid-reviewer-centres-apps-and-services-remote-and-physical-nigeria-wi-5474</loc>
     <lastmod>2026-11-09</lastmod>
   </url>
   <url>
@@ -1851,10 +1879,6 @@
   </url>
   <url>
     <loc>https://techfaculty.ng/talent/roles/web-development-tutor-and-siwes-supervisor-on-site-nationwide-5696</loc>
-    <lastmod>2026-11-03</lastmod>
-  </url>
-  <url>
-    <loc>https://techfaculty.ng/talent/roles/location-manager-tech-faculty-centres-nationwide-4284</loc>
     <lastmod>2026-11-03</lastmod>
   </url>
   <url>

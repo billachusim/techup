@@ -13,7 +13,7 @@ export default defineTool({
   inputSchema: {
     category: z.enum(categorySlugs).optional().describe("Category slug, e.g. testing-qa or field-sales."),
     query: z.string().max(100).optional().describe("Words to match in the service name, summary or keywords, e.g. 'instagram' or 'logo'."),
-    limit: z.number().int().min(1).max(107).optional().describe("Max services to return (default 30)."),
+    limit: z.number().int().min(1).max(200).optional().describe("Max services to return (default 30)."),
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: ({ category, query, limit }) => {

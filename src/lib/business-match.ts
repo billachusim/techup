@@ -3,7 +3,7 @@ import { businessPrice, getService, type Service } from "@/data/services";
 /**
  * Business onboarding (Bill, 28 Nov 2026): every business gets a "starter pack" of our
  * services matched to its sector and the needs it ticks, shown at our normal prices.
- * Slugs are from src/data/services.ts (107 services).
+ * Slugs are from src/data/services.ts (all services).
  */
 
 export const BUSINESS_SECTORS: { id: string; label: string; pack: string[] }[] = [

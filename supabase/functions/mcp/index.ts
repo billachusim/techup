@@ -42,7 +42,7 @@ var services = [
 var list_services_default = defineTool2({
   name: "list_services",
   title: "List services",
-  description: "List Tech Faculty service areas beyond courses: business partnerships, school collaborations, events and SIWES. For the 107 pay-per-task business services use list_business_services.",
+  description: "List Tech Faculty service areas beyond courses: business partnerships, school collaborations, events and SIWES. For the 108 pay-per-task business services use list_business_services.",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: () => ({
@@ -1968,6 +1968,35 @@ var SERVICES = [
     ],
     hustleTitle: "Online Service Checker",
     hustleNeeds: ["Smartphone or laptop", "Honest, clear notes"]
+  }),
+  s({
+    slug: "business-online-diagnosis",
+    name: "Business Online Diagnosis",
+    category: "marketing-social-media",
+    size: "big",
+    unit: "per business",
+    businessFrom: 5e4,
+    summary: "A full check of why your business is struggling online: Facebook and Instagram pages (including suspensions and restrictions), Google Business Profile, Google Ads and WhatsApp. You get a clear report of what is wrong and a step-by-step fix plan.",
+    forWho: "Businesses whose pages keep getting restricted or suspended, or whose online sales have dropped.",
+    deliverables: [
+      "Review of your Facebook/Instagram pages, Google Business Profile, Google Ads and WhatsApp (through manager access, never your passwords)",
+      "Report of what is causing the problems",
+      "Step-by-step fix plan with prices for any work you want us to do"
+    ],
+    turnaround: "3-5 working days after access is shared",
+    keywords: [
+      "facebook page suspended fix Nigeria",
+      "business online audit Nigeria",
+      "social media account restricted help"
+    ],
+    faqs: [
+      {
+        q: "Do you need my passwords?",
+        a: "No. You add us as a manager or user on your pages and accounts. You stay the owner and can remove us at any time."
+      }
+    ],
+    hustleTitle: "Online Presence Analyst",
+    hustleNeeds: ["Experience with Meta Business Suite", "Clear written reports"]
   }),
   // ---------- Cybersecurity ----------
   s({
@@ -8033,7 +8062,7 @@ var list_business_services_default = defineTool8({
   inputSchema: {
     category: z4.enum(categorySlugs).optional().describe("Category slug, e.g. testing-qa or field-sales."),
     query: z4.string().max(100).optional().describe("Words to match in the service name, summary or keywords, e.g. 'instagram' or 'logo'."),
-    limit: z4.number().int().min(1).max(107).optional().describe("Max services to return (default 30).")
+    limit: z4.number().int().min(1).max(200).optional().describe("Max services to return (default 30).")
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: ({ category, query, limit }) => {
@@ -8082,7 +8111,7 @@ var list_side_hustles_default = defineTool9({
     category: z5.enum(categorySlugs2).optional().describe("Category slug, e.g. content-creative or field-sales."),
     query: z5.string().max(100).optional().describe("Words to match in the side hustle title, requirements or keywords, e.g. 'video' or 'tester'."),
     pay: z5.union([z5.literal(5e3), z5.literal(1e4)]).optional().describe("Only side hustles paying this many naira per task."),
-    limit: z5.number().int().min(1).max(107).optional().describe("Max side hustles to return (default 30).")
+    limit: z5.number().int().min(1).max(200).optional().describe("Max side hustles to return (default 30).")
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: ({ category, query, pay, limit }) => {
@@ -8422,7 +8451,7 @@ var mcp_default = defineMcp({
   name: "tech-faculty-ng",
   title: "Tech Faculty NG",
   version: "0.3.0",
-  instructions: "Public, read-only tools for Tech Faculty NG (techfaculty.ng), a licensed Nigerian tech training institute, jobs marketplace and pay-per-task services provider. No sign-in needed. list_departments and list_campuses: programmes, fees and campuses. list_business_services: 107 fixed-price tasks businesses can order. list_side_hustles: the matching 107 paid side hustles (\u20A65,000 or \u20A610,000 per task, paid weekly). list_open_roles: Tech Faculty roles and client projects; show these first to job seekers. search_jobs: curated remote and AI-training jobs. list_job_platforms: partner platform guides. search_talent_pool: a few matching talent for a skill (first names, top skills and profile links only; introductions go through Tech Faculty). list_services, list_blog_categories, list_blog_posts, get_blog_post, search_blog: services overview and guides. Students manage courses, classes and certificates on the website dashboard.",
+  instructions: "Public, read-only tools for Tech Faculty NG (techfaculty.ng), a licensed Nigerian tech training institute, jobs marketplace and pay-per-task services provider. No sign-in needed. list_departments and list_campuses: programmes, fees and campuses. list_business_services: 108 fixed-price tasks businesses can order. list_side_hustles: the matching 107 paid side hustles (\u20A65,000 or \u20A610,000 per task, paid weekly). list_open_roles: Tech Faculty roles and client projects; show these first to job seekers. search_jobs: curated remote and AI-training jobs. list_job_platforms: partner platform guides. search_talent_pool: a few matching talent for a skill (first names, top skills and profile links only; introductions go through Tech Faculty). list_services, list_blog_categories, list_blog_posts, get_blog_post, search_blog: services overview and guides. Students manage courses, classes and certificates on the website dashboard.",
   tools: [
     list_departments_default,
     list_services_default,

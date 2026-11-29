@@ -43,8 +43,8 @@ describe("robots.txt welcomes AI assistants", () => {
 });
 
 describe("AI summary files cover the services and side hustles", () => {
-  it("there are 107 services", () => {
-    expect(SERVICES).toHaveLength(107);
+  it("there are 108 services", () => {
+    expect(SERVICES).toHaveLength(108);
   });
 
   it("llms.txt links every business service and every side hustle", () => {
@@ -71,14 +71,14 @@ describe("AI tools", () => {
     (tool.handler as (a: object, ctx: object) => { structuredContent: Record<string, unknown> })(args, {}).structuredContent;
 
   it("Testing & QA side hustles all pay ₦5,000 per task", () => {
-    const out = call(listSideHustles, { category: "testing-qa", limit: 107 }) as { sideHustles: { payPerTaskNGN: number }[] };
+    const out = call(listSideHustles, { category: "testing-qa", limit: 200 }) as { sideHustles: { payPerTaskNGN: number }[] };
     expect(out.sideHustles.length).toBe(11);
     expect(new Set(out.sideHustles.map((h) => h.payPerTaskNGN))).toEqual(new Set([5000]));
   });
 
   it("business services start from ₦7,500", () => {
-    const out = call(listBusinessServices, { limit: 107 }) as { services: { priceFromNGN: number }[] };
-    expect(out.services).toHaveLength(107);
+    const out = call(listBusinessServices, { limit: 200 }) as { services: { priceFromNGN: number }[] };
+    expect(out.services).toHaveLength(108);
     expect(Math.min(...out.services.map((s) => s.priceFromNGN))).toBe(7500);
   });
 });

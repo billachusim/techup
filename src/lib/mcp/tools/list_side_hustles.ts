@@ -20,7 +20,7 @@ export default defineTool({
     category: z.enum(categorySlugs).optional().describe("Category slug, e.g. content-creative or field-sales."),
     query: z.string().max(100).optional().describe("Words to match in the side hustle title, requirements or keywords, e.g. 'video' or 'tester'."),
     pay: z.union([z.literal(5000), z.literal(10000)]).optional().describe("Only side hustles paying this many naira per task."),
-    limit: z.number().int().min(1).max(107).optional().describe("Max side hustles to return (default 30)."),
+    limit: z.number().int().min(1).max(200).optional().describe("Max side hustles to return (default 30)."),
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: ({ category, query, pay, limit }) => {

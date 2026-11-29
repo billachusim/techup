@@ -12,13 +12,30 @@ export const DEFAULT_OG_IMAGE = ogImage("default.jpg");
  * URL is the cache key on the CDN and in WhatsApp/Facebook preview caches.
  */
 export function cardOgImage(card: { title: string; category: string; subtitle: string }) {
-  const query = new URLSearchParams({
-    title: card.title.slice(0, 240),
-    category: card.category.slice(0, 64),
-    subtitle: card.subtitle.slice(0, 320),
-    v: "1",
-  });
-  return `${SITE_URL}/api/public/og?${query}`;
+  // v2 (29 Nov 2026): a JPEG at a plain .jpg path. WhatsApp showed the old PNG from
+  // /api/public/og?... as a blurry stretched thumbnail.
+  return `${SITE_URL}/og-card/${encodeOgKey(card)}.jpg`;
+}
+
+/** base64url of the card text, so the share image URL is a plain path. Decoded by /og-card/$file. */
+export function encodeOgKey(card: { title: string; category: string; subtitle: string }) {
+  const json = JSON.stringify({ v: 2, t: card.title.slice(0, 240), c: card.category.slice(0, 64), s: card.subtitle.slice(0, 320) });
+  const bytes = new TextEncoder().encode(json);
+  let bin = "";
+  bytes.forEach((b) => (bin += String.fromCharCode(b)));
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+export function decodeOgKey(key: string): { title: string; category: string; subtitle: string } | null {
+  try {
+    const b64 = key.replace(/-/g, "+").replace(/_/g, "/");
+    const bin = atob(b64 + "===".slice((b64.length + 3) % 4));
+    const json = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))));
+    if (typeof json?.t !== "string") return null;
+    return { title: json.t, category: String(json.c ?? ""), subtitle: String(json.s ?? "") };
+  } catch {
+    return null;
+  }
 }
 
 /** Card label by the first path segment; anything else gets the licence line. */
@@ -136,6 +153,9 @@ export function pageHead(opts: PageHeadOptions) {
       { property: "og:type", content: opts.type ?? "website" },
       { property: "og:url", content: url },
       { property: "og:image", content: image },
+      { property: "og:image:secure_url", content: image },
+      { property: "og:image:type", content: image.endsWith(".png") ? "image/png" : "image/jpeg" },
+      { property: "og:image:alt", content: title },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: opts.description },

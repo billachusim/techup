@@ -81,6 +81,7 @@ import { Route as HubsIndexRouteImport } from './routes/hubs.index'
 import { Route as HubsSlugRouteImport } from './routes/hubs.$slug'
 import { Route as LocationsIndexRouteImport } from './routes/locations.index'
 import { Route as LocationsSlugRouteImport } from './routes/locations.$slug'
+import { Route as OgCardFileRouteImport } from './routes/og-card.$file'
 import { Route as ProductsIndexRouteImport } from './routes/products.index'
 import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
 import { Route as RCodeRouteImport } from './routes/r.$code'
@@ -484,6 +485,11 @@ const LocationsSlugRoute = LocationsSlugRouteImport.update({
   path: '/locations/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OgCardFileRoute = OgCardFileRouteImport.update({
+  id: '/og-card/$file',
+  path: '/og-card/$file',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductsIndexRoute = ProductsIndexRouteImport.update({
   id: '/products/',
   path: '/products/',
@@ -757,6 +763,7 @@ export interface FileRoutesByFullPath {
   '/events/$slug': typeof EventsSlugRoute
   '/hubs/$slug': typeof HubsSlugRoute
   '/locations/$slug': typeof LocationsSlugRoute
+  '/og-card/$file': typeof OgCardFileRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/r/$code': typeof RCodeRoute
   '/reports/nigeria-tech-salaries': typeof ReportsNigeriaTechSalariesRoute
@@ -871,6 +878,7 @@ export interface FileRoutesByTo {
   '/events/$slug': typeof EventsSlugRoute
   '/hubs/$slug': typeof HubsSlugRoute
   '/locations/$slug': typeof LocationsSlugRoute
+  '/og-card/$file': typeof OgCardFileRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/r/$code': typeof RCodeRoute
   '/reports/nigeria-tech-salaries': typeof ReportsNigeriaTechSalariesRoute
@@ -986,6 +994,7 @@ export interface FileRoutesById {
   '/events/$slug': typeof EventsSlugRoute
   '/hubs/$slug': typeof HubsSlugRoute
   '/locations/$slug': typeof LocationsSlugRoute
+  '/og-card/$file': typeof OgCardFileRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/r/$code': typeof RCodeRoute
   '/reports/nigeria-tech-salaries': typeof ReportsNigeriaTechSalariesRoute
@@ -1102,6 +1111,7 @@ export interface FileRouteTypes {
     | '/events/$slug'
     | '/hubs/$slug'
     | '/locations/$slug'
+    | '/og-card/$file'
     | '/products/$slug'
     | '/r/$code'
     | '/reports/nigeria-tech-salaries'
@@ -1216,6 +1226,7 @@ export interface FileRouteTypes {
     | '/events/$slug'
     | '/hubs/$slug'
     | '/locations/$slug'
+    | '/og-card/$file'
     | '/products/$slug'
     | '/r/$code'
     | '/reports/nigeria-tech-salaries'
@@ -1330,6 +1341,7 @@ export interface FileRouteTypes {
     | '/events/$slug'
     | '/hubs/$slug'
     | '/locations/$slug'
+    | '/og-card/$file'
     | '/products/$slug'
     | '/r/$code'
     | '/reports/nigeria-tech-salaries'
@@ -1444,6 +1456,7 @@ export interface RootRouteChildren {
   EventsSlugRoute: typeof EventsSlugRoute
   HubsSlugRoute: typeof HubsSlugRoute
   LocationsSlugRoute: typeof LocationsSlugRoute
+  OgCardFileRoute: typeof OgCardFileRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
   RCodeRoute: typeof RCodeRoute
   ReportsNigeriaTechSalariesRoute: typeof ReportsNigeriaTechSalariesRoute
@@ -1995,6 +2008,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocationsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/og-card/$file': {
+      id: '/og-card/$file'
+      path: '/og-card/$file'
+      fullPath: '/og-card/$file'
+      preLoaderRoute: typeof OgCardFileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/products/': {
       id: '/products/'
       path: '/products'
@@ -2384,6 +2404,7 @@ const rootRouteChildren: RootRouteChildren = {
   EventsSlugRoute: EventsSlugRoute,
   HubsSlugRoute: HubsSlugRoute,
   LocationsSlugRoute: LocationsSlugRoute,
+  OgCardFileRoute: OgCardFileRoute,
   ProductsSlugRoute: ProductsSlugRoute,
   RCodeRoute: RCodeRoute,
   ReportsNigeriaTechSalariesRoute: ReportsNigeriaTechSalariesRoute,

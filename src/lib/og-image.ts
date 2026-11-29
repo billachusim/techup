@@ -6,7 +6,7 @@ export const ogInputSchema = z.object({
   title: z.string().trim().min(1).max(240).default("Tech Faculty NG"),
   category: z.string().trim().min(1).max(64).default("Tech skills"),
   subtitle: z.string().trim().max(320).default("Licensed technology training, career guides and opportunities across Nigeria."),
-  format: z.enum(["png", "svg"]).default("png"),
+  format: z.enum(["png", "svg", "jpg"]).default("png"),
 });
 export type OgInput = z.infer<typeof ogInputSchema>;
 

@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Link } from "@/lib/router-compat";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ChristmasBoxes from "@/components/store/ChristmasBoxes";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -263,6 +264,8 @@ const TechStore = () => {
             </div>
           </PublicHero>
         </section>
+
+        <ChristmasBoxes />
 
         {/* Search & filter */}
         <section

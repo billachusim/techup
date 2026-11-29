@@ -1,5 +1,10 @@
 # Roadmap
 
+## Live Taskers board (29 Nov 2026)
+- [x] Add private-source, public-safe payout projection with Lagos dates, weekly total and 30-minute server cache.
+- [x] Add the talent board above signup and a rotating homepage proof line.
+- [x] Test privacy, mapping, eligibility, limits and dates; verify real rows and mobile/desktop displays (30 of 37 eligible rows; ₦88,200 this week). Existing homepage free-course currency hydration warning left unchanged, as prices are outside scope.
+
 ## Gadget online-price verification and seed catalogue (29 Nov 2026)
 - [x] Add online-verification status, source links and refurbished condition to gadget price data.
 - [x] Insert the 70 supplied Jumia rows exactly, then verify active row and per-category model counts.

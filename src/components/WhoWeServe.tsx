@@ -14,6 +14,7 @@ const WhoWeServe = () => {
       line: "Get work done for less by vetted talent.",
       links: [
         { label: "Register your business", href: "/business" },
+        { label: "Browse 107 services", href: "/services" },
         { label: "Starter packs", href: "/services/bundles" },
       ],
     },

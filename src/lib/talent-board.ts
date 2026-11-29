@@ -5,11 +5,11 @@ export type TalentLevel = (typeof TALENT_LEVELS)[number];
 export type TalentPayment = { firstName: string; taskType: string; amount: number; payoutDate: string; taskCount: number; additionalTaskTypes: number; hasRevenue: boolean; level?: TalentLevel };
 export type WorkType = "leads" | "business" | "sales" | "social" | "video" | "testing" | "design" | "web" | "data" | "security" | "automation" | "writing" | "admin" | "referral" | "client" | "task";
 export type WorkContext = { slug?: string; name?: string; category?: string; keywords?: string[] };
-export type WorkActivity = { workType: WorkType; rows: TalentPayment[]; peoplePaid: number; totalEarned: number; workingNow: number | null };
+export type WorkActivity = { workType: WorkType; rows: TalentPayment[]; peoplePaid: number; totalEarned: number; workingNow: number | null; activeTasks: number | null };
 export type TalentBoardData = {
   rows: TalentPayment[]; latestRows: TalentPayment[]; recentRows: TalentPayment[];
   weeklyTotal: number; cycleTotal: number; cycleFriday: string; allTimeTotal: number; allTimePeople: number; lastUpdated: string | null; today: string;
-  activity: WorkActivity[]; peoplePaid: number; totalEarned: number; workingNow: number | null;
+  activity: WorkActivity[]; peoplePaid: number; totalEarned: number; workingNow: number | null; activeTasks: number | null;
   filterTypes: Record<string, WorkType | null>;
 };
 export type BoardSourceRow = {
@@ -19,7 +19,7 @@ export type BoardSourceRow = {
   talent_profile_id?: string | null;
   ladder_level?: string | null;
 };
-export type ActiveClaim = { talent_profile_id: string; task_title: string; status: string; family?: string; claimed_at?: string | null };
+export type ActiveClaim = { talent_profile_id: string; task_title: string; status: string; family?: string; claimed_at?: string | null; task_id?: string | null };
 
 export function syncedTalentLevel(value: string | null | undefined): TalentLevel | null {
   return TALENT_LEVELS.find((level) => level.toLowerCase() === (value ?? "").trim().toLowerCase()) ?? null;
@@ -133,6 +133,47 @@ export function nextLagosFriday(today: string): string {
   return offsetDay(today, (5 - weekday + 7) % 7 || 7);
 }
 
+/** One live claim row is one person's hold on one task; distinct tasks are counted, never named. */
+function distinctActiveTasks(claims: ActiveClaim[]): number {
+  return new Set(claims.map((c) => c.task_id?.trim() || c.task_title.trim().toLowerCase()).filter(Boolean)).size;
+}
+
+/** The only public wording for active work: "47 talents working on 15 tasks", plus an optional short suffix. */
+export function talentWorkingLine(people: number | null, tasks: number | null, suffix?: string | null): string | null {
+  if (people === null || tasks === null || people < 1 || tasks < 1) return null;
+  const line = `${people} ${people === 1 ? "talent" : "talents"} working on ${tasks} ${tasks === 1 ? "task" : "tasks"}`;
+  return suffix ? `${line} · ${suffix}` : line;
+}
+
+/** Human name for a filtered board's own work, from the page's real slug. */
+export function workNameFromSlug(slug: string | undefined): string | null {
+  const words = (slug ?? "").split(/[-_\s]+/).filter(Boolean);
+  if (!words.length) return null;
+  const acronym = /^(?:seo|qa|ai|ui|ux|it|uk|us|pdf|api|crm|saas)$/i;
+  const text = words.map((w, i) => (acronym.test(w) ? w.toUpperCase() : i === 0 ? w.charAt(0).toLocaleUpperCase("en-NG") + w.slice(1).toLocaleLowerCase("en-NG") : w.toLocaleLowerCase("en-NG"))).join(" ");
+  return text || null;
+}
+
+/** Short public name for a work bucket; used when a page slug is too long for one line. */
+export function workTypeLabel(workType: WorkType): string {
+  const labels: Record<WorkType, string> = {
+    leads: "lead lists", business: "business sign-ups", sales: "sales", social: "social posts",
+    video: "videos", testing: "app testing", design: "design work", web: "website work",
+    data: "data work", security: "security checks", automation: "automation", writing: "writing",
+    admin: "support tasks", referral: "referrals", client: "client work", task: "tasks",
+  };
+  return labels[workType];
+}
+
+/** Shortest work name that keeps the active-work line on one short line; null means no name. */
+export function talentWorkingSuffix(people: number | null, tasks: number | null, candidates: (string | null | undefined)[], maxLength = 52): string | null {
+  for (const candidate of candidates) {
+    const line = talentWorkingLine(people, tasks, candidate ?? null);
+    if (line && line.length <= maxLength) return candidate ?? null;
+  }
+  return null;
+}
+
 function personKey(row: BoardSourceRow): string {
   return row.talent_profile_id || payeeLabel(row.payee).trim().toLocaleLowerCase("en-NG");
 }
@@ -199,6 +240,7 @@ export function buildTalentBoard(source: BoardSourceRow[], today: string, lastUp
       peoplePaid: new Set(mine.map(personKey)).size,
       totalEarned: mine.reduce((sum, r) => sum + Number(r.amount), 0),
       workingNow: workers ? new Set(workers.map((c) => c.talent_profile_id)).size : null,
+      activeTasks: workers ? distinctActiveTasks(workers) : null,
     };
   });
   return {
@@ -212,6 +254,7 @@ export function buildTalentBoard(source: BoardSourceRow[], today: string, lastUp
     peoplePaid: new Set(monthly.map(personKey)).size,
     totalEarned: monthly.reduce((sum, r) => sum + Number(r.amount), 0),
     workingNow: active ? new Set(active.map((c) => c.talent_profile_id)).size : null,
+    activeTasks: active ? distinctActiveTasks(active) : null,
     latestRows: groupPayoutRows(recent, "newest").slice(0, 8),
     recentRows: groupPayoutRows(monthly, "newest").slice(0, 30),
     weeklyTotal: eligible.filter((r) => r.status === "paid" && r.payout_date && r.payout_date >= start && r.payout_date <= end)
@@ -225,8 +268,8 @@ export function selectWorkActivity(data: TalentBoardData, work?: WorkContext | s
   const match = workType ? data.activity.find((a) => a.workType === workType && a.rows.length > 0) : null;
   if (match) return { ...match, matched: true };
   return {
-    matched: !work, rows: (data.latestRows.length ? data.latestRows : data.recentRows).slice(0, 5),
-    peoplePaid: data.peoplePaid, totalEarned: data.totalEarned, workingNow: data.workingNow,
+    matched: !work, workType, rows: (data.latestRows.length ? data.latestRows : data.recentRows).slice(0, 5),
+    peoplePaid: data.peoplePaid, totalEarned: data.totalEarned, workingNow: data.workingNow, activeTasks: data.activeTasks,
   };
 }
 

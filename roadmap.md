@@ -1,5 +1,11 @@
 # Roadmap
 
+## Talent board working-on-tasks line (30 Nov 2026 Lagos)
+- [x] Full boards always read "N talents working on M tasks" from live distinct people and distinct active task ids.
+- [x] Filtered boards add the page's own work name only when the line stays short, otherwise say site-wide on fallback; hide when either count is missing or zero.
+- [x] Verify the live line on /talent, a service page and a side-hustle page at 360px: full board "47 talents working on 10 tasks", business "· site-wide", work-type boards with no active claims show no line; homepage strip still rotates; scrollWidth 360 everywhere.
+- [ ] Publish so the corrected line goes live on techfaculty.ng.
+
 ## Group repeated Talent board tasks (30 Nov 2026 Lagos)
 - [x] Replace list deduplication with per-person aggregation within existing date ranges; retain all tasks and exact sums, latest dates, counts and mixed-type summaries.
 - [x] All 102 talent tests pass; full/filtered/strip variants verified at 360px, 375px and 1280px. Chibuike shows 2 tasks, Social post, ₦2,000, yesterday; full board groups 37 payouts into 24 entries. Totals remain ₦70,000 current cycle and ₦110,400 all-time; no page overflow.

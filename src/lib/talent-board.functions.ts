@@ -6,7 +6,7 @@ export const getTalentBoard = createServerFn({ method: "GET" }).handler(async ()
   const today = lagosDay();
   // Cloudflare Cache API, not ephemeral module memory. A day-specific key avoids stale relative dates.
   const cache = (globalThis as typeof globalThis & { caches?: CacheStorage & { default?: Cache } }).caches?.default;
-  const key = new Request(`https://techfaculty.ng/__public-cache/talent-board-v5/${today}`);
+  const key = new Request(`https://techfaculty.ng/__public-cache/talent-board-v6/${today}`);
   if (cache) {
     try {
       const hit = await cache.match(key);
@@ -55,7 +55,7 @@ export const getTalentBoard = createServerFn({ method: "GET" }).handler(async ()
         for (const task of tasks ?? []) bank.set(task.id, task);
       }
       claims = claimRows.map((c) => ({
-        talent_profile_id: c.talent_profile_id, status: c.status, claimed_at: c.claimed_at,
+        talent_profile_id: c.talent_profile_id, status: c.status, claimed_at: c.claimed_at, task_id: c.task_id,
         task_title: bank.get(c.task_id)?.title || c.task_title,
         family: bank.get(c.task_id)?.family ?? "",
       }));

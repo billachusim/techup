@@ -4,7 +4,7 @@ import { ArrowUpRight, Banknote } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { Skeleton } from "@/components/ui/skeleton";
 import { talentBoardQuery } from "@/lib/talent-board.query";
-import { lagosDay, payoutDayLabel, selectWorkActivity, talentLevelLabel, talentNaira, talentStripText, type TalentPayment } from "@/lib/talent-board";
+import { lagosDay, payoutDayLabel, selectWorkActivity, talentLevelLabel, talentNaira, talentStripText, talentWorkingLine, talentWorkingSuffix, workNameFromSlug, workTypeLabel, type TalentPayment } from "@/lib/talent-board";
 
 type TalentBoardProps = { variant: "full" | "filtered" | "strip"; filter?: string };
 const boardFrame = "mx-auto flex h-[480px] w-full max-w-2xl flex-col border-y border-border py-5 text-left sm:h-[460px]";
@@ -74,6 +74,11 @@ function Board({ variant, filter }: TalentBoardProps) {
   if (!rows.length && !isFiltered) return null;
   const title = "Recent payouts";
   const workingNow = isFiltered ? selected.workingNow : data.workingNow;
+  const activeTasks = isFiltered ? selected.activeTasks : data.activeTasks;
+  const workSuffix = isFiltered && selected.matched && filter
+    ? talentWorkingSuffix(workingNow, activeTasks, [workNameFromSlug(filter), selected.workType ? workTypeLabel(selected.workType) : null])
+    : isFiltered ? "site-wide" : null;
+  const workingLine = talentWorkingLine(workingNow, activeTasks, workSuffix);
   const updatedDay = data.lastUpdated ? lagosDay(new Date(data.lastUpdated)) : null;
   return <section aria-labelledby={headingId} data-talent-board={variant} className={boardFrame}>
     <h2 id={headingId} className="text-lg font-bold leading-snug">{title}</h2>
@@ -84,7 +89,7 @@ function Board({ variant, filter }: TalentBoardProps) {
       </div> : <><Banknote size={24} className="shrink-0 text-link" /><div><p className="text-xs font-medium text-muted-foreground">{data.cycleTotal > 0 ? "Being paid to talents this Friday" : "Paid to talents this week"}</p><p className="text-2xl font-bold tabular-nums text-link">{talentNaira(data.cycleTotal > 0 ? data.cycleTotal : data.weeklyTotal)}</p>{data.cycleTotal > 0 && <p className="text-xs text-muted-foreground">{new Date(`${data.cycleFriday}T12:00:00Z`).toLocaleDateString("en-NG", { timeZone: "Africa/Lagos", day: "numeric", month: "short", year: "numeric" })}</p>}</div></>}
     </div>
     {isFiltered && !filter && <p className="mb-2 shrink-0 text-xs text-muted-foreground">{talentNaira(data.cycleTotal > 0 ? data.cycleTotal : data.weeklyTotal)} {data.cycleTotal > 0 ? "being paid to talents this Friday" : "paid to talents this week"}</p>}
-    <div className="mb-2 min-h-5 shrink-0 text-xs font-medium text-link">{workingNow !== null && `${workingNow} ${workingNow === 1 ? "talent" : "talents"} ${!isFiltered ? "working now" : filter && !selected.matched ? "working site-wide now" : "working on this now"}`}</div>
+    <div className="mb-2 min-h-5 shrink-0 truncate text-xs font-medium text-link" title={workingLine ?? undefined}>{workingLine}</div>
     {rows.length ? <PaymentList rows={rows} today={data.today} /> : <p className="flex flex-1 items-center text-sm text-muted-foreground">Recent payments will appear here.</p>}
     <div className="mt-3 flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs">
       <p className="text-muted-foreground">Updated twice daily{updatedDay && <> · Last updated {payoutDayLabel(updatedDay, data.today)}</>}</p>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SERVICES } from "@/data/services";
-import { buildTalentBoard, friendlyTaskType, groupPayoutRows, isRevenueTask, lagosDay, lagosWeek, nextLagosFriday, payoutDayLabel, revenueSort, selectWorkActivity, syncedTalentLevel, talentFirstName, talentLevelLabel, talentStripText, workTypeForPage, type BoardSourceRow } from "@/lib/talent-board";
+import { buildTalentBoard, friendlyTaskType, groupPayoutRows, isRevenueTask, lagosDay, lagosWeek, nextLagosFriday, payoutDayLabel, revenueSort, selectWorkActivity, syncedTalentLevel, talentFirstName, talentLevelLabel, talentStripText, talentWorkingLine, talentWorkingSuffix, workNameFromSlug, workTypeForPage, type BoardSourceRow } from "@/lib/talent-board";
 import { mapStatus } from "@/lib/talent-payouts";
 
 const row = (extra: Partial<BoardSourceRow> = {}): BoardSourceRow => ({ payee: "CHIOMA Okeke (rep)", category: "Paid task", task: "Lead list", amount: 1000, status: "paid", payout_date: "2026-11-29", currency: "NGN", ...extra });
@@ -254,5 +254,39 @@ describe("public Talent board", () => {
     expect(grouped).toHaveLength(1);
     expect(JSON.stringify(grouped)).not.toContain("private-one");
     expect(JSON.stringify(grouped)).not.toContain("Okeke");
+  });
+});
+describe("active-work line", () => {
+  it("always names distinct people and distinct tasks", () => {
+    expect(talentWorkingLine(47, 15)).toBe("47 talents working on 15 tasks");
+    expect(talentWorkingLine(1, 1)).toBe("1 talent working on 1 task");
+    expect(talentWorkingLine(1, 3)).toBe("1 talent working on 3 tasks");
+    expect(talentWorkingLine(5, 1, "Google listings")).toBe("5 talents working on 1 task · Google listings");
+  });
+  it("stays silent when either count is missing or zero", () => {
+    expect(talentWorkingLine(null, 15)).toBeNull();
+    expect(talentWorkingLine(47, null)).toBeNull();
+    expect(talentWorkingLine(0, 0)).toBeNull();
+  });
+  it("counts distinct active tasks by real task id, not by claim row", () => {
+    const claims = [
+      { talent_profile_id: "person-one", task_id: "task-alpha", task_title: "Lead list", status: "claimed", claimed_at: "2026-11-29T12:00:00Z" },
+      { talent_profile_id: "person-two", task_id: "task-alpha", task_title: "Lead list", status: "claimed", claimed_at: "2026-11-29T12:00:00Z" },
+      { talent_profile_id: "person-two", task_id: "task-beta", task_title: "QA report", status: "submitted", claimed_at: "2026-11-29T12:00:00Z" },
+    ];
+    const data = buildTalentBoard([row({ task: "App testing" })], "2026-11-29", null, claims);
+    expect(data.workingNow).toBe(2);
+    expect(data.activeTasks).toBe(2);
+    expect(selectWorkActivity(data, { slug: "mobile-app-testing" }).activeTasks).toBe(1);
+    expect(buildTalentBoard([], "2026-11-29", null).activeTasks).toBeNull();
+    expect(JSON.stringify(data)).not.toContain("task-alpha");
+  });
+  it("names the page's own work only when the line stays short", () => {
+    expect(workNameFromSlug("google-business-profile-setup")).toBe("Google business profile setup");
+    expect(workNameFromSlug("seo-audit")).toBe("SEO audit");
+    expect(workNameFromSlug(undefined)).toBeNull();
+    expect(talentWorkingSuffix(5, 3, ["Google business profile setup", "business sign-ups"])).toBe("business sign-ups");
+    expect(talentWorkingSuffix(5, 3, ["Google listings", "sales"])).toBe("Google listings");
+    expect(talentWorkingSuffix(47, 15, ["a very long work name that cannot fit"])).toBeNull();
   });
 });

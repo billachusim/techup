@@ -1,5 +1,10 @@
 # Roadmap
 
+## Premium page batch 2 (29 Nov 2026)
+- [x] Business: phone-first registration hero, benefits, bundles strip and FAQs; preserve registration/matching flows
+- [x] Homepage: uniform spacing, card grids, chips and buttons without changing copy or section order
+- [x] Talent: premium hero, equal cards and aligned actions without changing copy or links
+
 ## Slack community management (Nov 2026)
 - [x] Post Aboutbot + Tech Faculty outreach reps priority update in #general
 - [x] One-time follow-up tagging people who listed skills in #general with matching roles

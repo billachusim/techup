@@ -17,17 +17,17 @@ const ProofStrip = ({ compact = false }: { compact?: boolean }) => {
     { value: "6,000+", label: "learners trained since 2022" },
   ];
   return (
-    <section className={compact ? "" : "px-4 py-8"} aria-label="Proof in numbers">
-      <div className={compact ? "" : "container mx-auto max-w-5xl"}>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
+    <section className={compact ? "" : "px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8"} aria-label="Proof in numbers">
+      <div className={compact ? "" : "mx-auto w-full max-w-5xl"}>
+        <div className="grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
           {items.map((i) => (
-            <div key={i.label} className="rounded-xl border border-border bg-card p-3 text-center">
+            <div key={i.label} className="flex h-full flex-col justify-center rounded-2xl border border-border bg-card p-4 text-center shadow-sm">
               <p className="text-xl font-bold sm:text-2xl">{i.value}</p>
               <p className="text-[11px] leading-tight text-muted-foreground sm:text-xs">{i.label}</p>
             </div>
           ))}
         </div>
-        <p className="mt-2 text-center text-xs text-muted-foreground">
+        <p className="mt-4 text-center text-xs leading-relaxed text-muted-foreground">
           Real payouts, updated weekly ({day(LEADERBOARD_UPDATED)}).{" "}
           <Link to="/talent/leaderboard" className="text-link hover:underline">See who got paid</Link>
         </p>

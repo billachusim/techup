@@ -129,7 +129,7 @@ function useStackedCards() {
 const stackItemClass =
   "fp-reveal max-md:motion-safe:sticky max-md:top-[calc(5rem+var(--i)*0.75rem)]";
 const cardShellClass =
-  "h-full origin-top rounded-[1.75rem] transition-[box-shadow,translate] duration-500 ease-out max-md:min-h-[30rem]";
+  "h-full origin-top rounded-3xl shadow-sm transition-[box-shadow,translate] duration-500 ease-out max-md:min-h-[30rem]";
 
 /** Starts the free Bootcamp Starter enrolment in the pricing section below. */
 const startFreeBootcamp = () => window.dispatchEvent(new Event(START_FREE_BOOTCAMP_EVENT));
@@ -244,14 +244,14 @@ const FeaturedPrograms = () => {
   const listRef = useStackedCards();
 
   return (
-    <section id="featured-programs" className="px-4 py-24">
-      <div className="container mx-auto max-w-6xl">
-        <div className="mb-12 flex flex-col gap-4 md:mb-16 md:flex-row md:items-end md:justify-between">
+    <section id="featured-programs" className="px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <div className="mx-auto w-full max-w-6xl">
+        <div className="mb-8 flex flex-col gap-4 sm:mb-10 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-link">
               Featured programs
             </p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight md:text-5xl">
+            <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
               Find your way <span className="text-gradient">into tech</span>
             </h2>
           </div>
@@ -261,7 +261,7 @@ const FeaturedPrograms = () => {
           </p>
         </div>
 
-        <ul ref={listRef} className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <ul ref={listRef} className="grid auto-rows-fr grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           <li className={`${stackItemClass} md:col-span-2`} style={{ "--i": 0 } as CSSProperties}>
             <BootcampCard />
           </li>

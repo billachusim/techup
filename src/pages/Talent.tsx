@@ -10,6 +10,8 @@ import RoleCard from "@/components/talent/RoleCard";
 import { fetchPublishedRoles } from "@/lib/talent";
 import { useUser } from "@/contexts/UserContext";
 
+const PAGE_CONTAINER = "mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8";
+
 const steps = [
   {
     icon: UserCheck,
@@ -55,92 +57,104 @@ const Talent = () => {
 
       <main className="pt-20">
         <TalentNav />
-        <section className="px-4 py-16">
-          <div className="container mx-auto max-w-5xl space-y-6 text-center">
-            <h1 className="text-3xl font-bold md:text-5xl">
-              Get paid for your skills. <span className="text-gradient">One profile, real projects.</span>
-            </h1>
-            <p className="mx-auto max-w-3xl text-base leading-relaxed text-muted-foreground md:text-lg">
-              Tech Faculty Talent connects trained Nigerian and African talent with businesses that need real work
-              done — websites, data, design, marketing, support and AI work. Build your profile once, and we match you
-              to openings as they come in.
-            </p>
-            <LeaderboardLink />
-            <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Link to={joinHref}>
-                <Button size="lg">Join the talent pool</Button>
-              </Link>
-              <Link to="/hire">
-                <Button size="lg" variant="outline">
-                  <Building2 className="mr-2" size={18} /> I'm a company hiring
+        <section className={`${PAGE_CONTAINER} pb-16 pt-6 sm:pb-20 sm:pt-10`}>
+          <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
+            <div className="px-4 py-10 text-center sm:px-10 sm:py-14 lg:px-16">
+              <h1 className="mx-auto max-w-4xl text-balance text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
+                Get paid for your skills. <span className="text-gradient">One profile, real projects.</span>
+              </h1>
+              <p className="mx-auto mt-5 max-w-3xl text-balance text-base leading-relaxed text-muted-foreground sm:text-lg">
+                Tech Faculty Talent connects trained Nigerian and African talent with businesses that need real work
+                done — websites, data, design, marketing, support and AI work. Build your profile once, and we match you
+                to openings as they come in.
+              </p>
+              <div className="mx-auto mt-8 grid max-w-xl grid-cols-2 gap-3">
+                <Button asChild size="lg" className="h-12 w-full px-2 text-xs sm:px-4 sm:text-sm">
+                  <Link to={joinHref}>Join the talent pool</Link>
                 </Button>
-              </Link>
+                <Button asChild size="lg" variant="outline" className="h-12 w-full gap-2 bg-background px-2 text-xs hover:bg-secondary sm:px-4 sm:text-sm">
+                  <Link to="/hire">
+                    <Building2 size={18} /> I'm a company hiring
+                  </Link>
+                </Button>
+              </div>
+              <div className="mt-8 flex flex-col items-center gap-4 border-t border-border pt-6">
+                <LeaderboardLink />
+                <p className="flex items-center justify-center gap-2 text-center text-xs text-muted-foreground sm:text-sm">
+                  <ShieldCheck className="shrink-0 text-link" size={16} /> Free to join. Your CV and contact details are never public.
+                </p>
+              </div>
             </div>
-            <p className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
-              <ShieldCheck size={14} /> Free to join. Your CV and contact details are never public.
-            </p>
           </div>
         </section>
 
-        <section className="border-y border-border bg-card/40 px-4 py-14">
-          <div className="container mx-auto max-w-5xl">
-            <h2 className="mb-8 text-center text-2xl font-bold">How it works</h2>
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <section className="border-y border-border bg-muted/30 py-16 sm:py-20">
+          <div className={`${PAGE_CONTAINER} max-w-5xl`}>
+            <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
+              <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">How it works</h2>
+            </div>
+            <ol className="grid auto-rows-fr gap-4 md:grid-cols-3">
               {steps.map((step, i) => (
-                <div key={step.title} className="rounded-lg border border-border bg-card p-6">
-                  <div className="mb-3 flex items-center gap-3">
-                    <step.icon size={20} className="text-primary" />
-                    <span className="text-xs font-medium text-muted-foreground">Step {i + 1}</span>
+                <li key={step.title} className="h-full rounded-2xl border border-border bg-card p-6 shadow-sm">
+                  <div className="mb-5 flex items-center justify-between gap-3">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-link">
+                      <step.icon size={20} />
+                    </span>
+                    <span className="inline-flex h-9 min-w-9 items-center justify-center rounded-full bg-secondary px-3 text-xs font-bold text-link">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
                   </div>
-                  <h3 className="mb-2 font-semibold">{step.title}</h3>
-                  <p className="text-sm leading-relaxed text-muted-foreground">{step.body}</p>
-                </div>
+                  <h3 className="text-lg font-semibold tracking-tight">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </section>
 
-        <section className="px-4 py-16">
-          <div className="container mx-auto max-w-6xl">
-            <div className="mb-8 flex flex-wrap items-baseline justify-between gap-3">
+        <section className="py-16 sm:py-20">
+          <div className={PAGE_CONTAINER}>
+            <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <h2 className="text-2xl font-bold">Open roles</h2>
-                <p className="mt-1 text-sm text-muted-foreground">
+                <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Open roles</h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   Current Tech Faculty openings and approved client projects.
                 </p>
               </div>
-              <Link to="/careers" className="inline-flex items-center gap-1.5 text-sm text-link hover:underline">
+              <Link to="/careers" className="inline-flex items-center gap-1.5 text-sm font-medium text-link hover:text-link-hover hover:underline">
                 Browse all openings <ArrowRight size={14} />
               </Link>
             </div>
 
             {isLoading ? (
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {Array.from({ length: 3 }).map((_, i) => (
-                  <div key={i} className="h-64 animate-pulse rounded-lg border border-border bg-card" />
+                  <div key={i} className="h-64 animate-pulse rounded-2xl border border-border bg-card" />
                 ))}
               </div>
             ) : roles.length ? (
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {roles.map((role) => <RoleCard key={role.id} role={role} />)}
               </div>
             ) : (
-              <div className="rounded-lg border border-border bg-card p-10 text-center text-muted-foreground">
+              <div className="rounded-2xl border border-border bg-card p-10 text-center text-muted-foreground shadow-sm">
                 New roles are added every week. Create your profile now so you are matched the moment one opens.
               </div>
             )}
           </div>
         </section>
 
-        <section className="border-t border-border px-4 py-16">
-          <div className="container mx-auto max-w-3xl space-y-4 text-center">
-            <h2 className="text-2xl font-bold">Already trained with us?</h2>
-            <p className="text-muted-foreground">
-              Sign in with the account tied to your Faculty ID and your profile starts half-filled.
-            </p>
-            <Link to={joinHref}>
-              <Button size="lg">Build my talent profile</Button>
-            </Link>
+        <section className="border-t border-border bg-muted/30 py-16 sm:py-20">
+          <div className={`${PAGE_CONTAINER} max-w-4xl`}>
+            <div className="rounded-3xl border border-border bg-card px-5 py-10 text-center shadow-sm sm:px-10 sm:py-12">
+              <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Already trained with us?</h2>
+              <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-muted-foreground">
+                Sign in with the account tied to your Faculty ID and your profile starts half-filled.
+              </p>
+              <Button asChild size="lg" className="mt-7 h-12 w-full sm:w-auto">
+                <Link to={joinHref}>Build my talent profile</Link>
+              </Button>
+            </div>
           </div>
         </section>
       </main>

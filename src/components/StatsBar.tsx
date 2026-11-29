@@ -11,18 +11,18 @@ const stats = [
 
 const StatsBar = () => {
   return (
-    <section className="py-12 px-4 bg-primary/5 border-y border-border">
-      <div className="container mx-auto max-w-5xl">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+    <section className="border-b border-border bg-primary/5 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <div className="mx-auto w-full max-w-5xl">
+        <div className="grid auto-rows-fr grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
           {stats.map((stat) => (
-            <div key={stat.label} className="flex flex-col items-center text-center gap-2">
+            <div key={stat.label} className="flex h-full flex-col items-center justify-center gap-2 rounded-2xl border border-border bg-card p-4 text-center shadow-sm sm:p-5">
               <stat.icon className="w-7 h-7 text-primary" aria-hidden="true" />
               <span className="text-3xl md:text-4xl font-bold text-foreground">{stat.value}</span>
               <span className="text-sm text-muted-foreground">{stat.label}</span>
             </div>
           ))}
         </div>
-        <p className="text-xs text-muted-foreground text-center mt-6">
+        <p className="mt-6 text-center text-xs text-muted-foreground">
           <Link to="/outcomes" className="underline hover:text-link">How we count these numbers</Link>
         </p>
         <p className="text-xs text-muted-foreground text-center mt-4 max-w-3xl mx-auto leading-relaxed">

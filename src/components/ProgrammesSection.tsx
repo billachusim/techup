@@ -70,7 +70,7 @@ const DepartmentCard = ({ dept }: { dept: Department }) => {
   const fee = dept.planId ? planFee(dept.planId) : undefined;
 
   return (
-    <article className="group flex h-full flex-col rounded-[1.75rem] border border-border bg-card p-6 transition-[box-shadow,translate] duration-500 ease-out hover:shadow-2xl hover:shadow-foreground/5 md:hover:-translate-y-1 motion-reduce:hover:translate-y-0">
+    <article className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-sm transition-colors hover:border-link">
       <div className="flex items-start justify-between gap-3">
         <span
           className="grid size-12 place-items-center rounded-2xl"
@@ -270,15 +270,15 @@ const ProgrammesSection = () => {
 
   return (
     <EnrolProvider handleFreeBootcamp>
-      <section ref={ref} id="departments" className="scroll-mt-20 px-4 py-24">
+      <section ref={ref} id="departments" className="scroll-mt-20 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <span id="pricing" className="block scroll-mt-20" aria-hidden />
-        <div className="container mx-auto max-w-6xl">
-          <div className="mb-10 flex flex-col gap-4 md:mb-12 md:flex-row md:items-end md:justify-between">
+        <div className="mx-auto w-full max-w-6xl">
+          <div className="mb-8 flex flex-col gap-4 sm:mb-10 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-link">
                 Departments &amp; fees
               </p>
-              <h2 className="mt-3 text-3xl font-bold tracking-tight md:text-5xl">
+              <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
                 One clear price.{" "}
                 <span className="text-gradient">Every course included.</span>
               </h2>
@@ -294,7 +294,7 @@ const ProgrammesSection = () => {
             {trustPoints.map(({ icon: Icon, label }) => (
               <li
                 key={label}
-                className="inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-2 text-sm"
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-2 text-xs font-medium shadow-sm sm:text-sm"
               >
                 <Icon size={15} className="text-primary" />
                 {label}
@@ -306,7 +306,7 @@ const ProgrammesSection = () => {
             <FreeBootcampCard />
           </div>
 
-          <ul className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid auto-rows-fr grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {cards.map((dept, i) => (
               <li
                 key={dept.slug}

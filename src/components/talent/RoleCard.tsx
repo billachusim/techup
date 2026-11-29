@@ -10,7 +10,7 @@ import {
 } from "@/lib/talent";
 
 const RoleCard = ({ role }: { role: TalentRole }) => (
-  <article className="relative flex flex-col justify-between rounded-xl border border-border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md">
+  <article className="relative flex h-full flex-col justify-between rounded-2xl border border-border bg-card p-5 shadow-sm transition-colors hover:border-link">
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-1.5">
         {roleBadges(role).map((badge) => (
@@ -18,8 +18,8 @@ const RoleCard = ({ role }: { role: TalentRole }) => (
             key={badge}
             className={
               badge === "Paid training" || badge === "New"
-                ? "rounded-full bg-primary px-2 py-0.5 text-xs font-medium text-primary-foreground"
-                : "rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground"
+                ? "rounded-full bg-primary px-3 py-1 text-[11px] font-medium text-primary-foreground"
+                : "rounded-full bg-secondary px-3 py-1 text-[11px] font-medium text-secondary-foreground"
             }
           >
             {badge}
@@ -44,7 +44,7 @@ const RoleCard = ({ role }: { role: TalentRole }) => (
       {role.required_skills.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
           {role.required_skills.slice(0, 4).map((skill) => (
-            <span key={skill} className="rounded-full border border-border px-2 py-0.5 text-xs text-muted-foreground">
+            <span key={skill} className="rounded-full border border-border px-2.5 py-1 text-[11px] text-muted-foreground">
               {skill}
             </span>
           ))}

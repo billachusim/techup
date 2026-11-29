@@ -4,9 +4,9 @@ import { Link } from "@/lib/router-compat";
 
 const FacultyDiscount = () => {
   return (
-    <section className="py-24 px-4 bg-gradient-to-br from-primary/5 via-background to-primary/5">
-      <div className="container mx-auto max-w-5xl">
-        <div className="bg-card border-2 border-primary/20 rounded-3xl p-8 md:p-12 shadow-xl">
+    <section className="bg-primary/5 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <div className="mx-auto w-full max-w-5xl">
+        <div className="rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-10">
           <div className="flex flex-col md:flex-row items-center gap-8">
             {/* Icon Section */}
             <div className="flex-shrink-0">
@@ -32,7 +32,7 @@ const FacultyDiscount = () => {
               <Link to="/tech-store">
                 <Button
                   size="lg"
-                  className="bg-gradient-to-r from-primary to-[hsl(180,100%,45%)] hover:opacity-90 shadow-lg font-semibold text-background"
+                  className="h-12 w-full font-semibold sm:w-auto"
                 >
                   <ShoppingBag className="mr-2" size={20} />
                   Shop Now

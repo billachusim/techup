@@ -41,26 +41,26 @@ const HowItWorks = () => {
   ];
 
   const cardClass =
-    "group relative flex flex-col h-full bg-card border border-border rounded-3xl p-7 text-left transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/60 hover:shadow-[0_20px_50px_-20px_hsl(var(--primary)/0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary";
+    "group relative flex h-full flex-col rounded-2xl border border-border bg-card p-6 text-left shadow-sm transition-colors hover:border-link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
   return (
-    <section className="py-24 px-4 bg-secondary/30">
-      <div className="container mx-auto max-w-5xl">
-        <div className="text-center mb-14 space-y-4">
-          <h2 className="text-3xl md:text-5xl font-bold">
+    <section className="border-y border-border bg-muted/30 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <div className="mx-auto w-full max-w-5xl">
+        <div className="mx-auto mb-8 max-w-3xl text-center sm:mb-10">
+          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
             From L
             <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">earn</span>
             er to{" "}
             <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">Earn</span>
             er; <span className="text-primary">3</span> Steps in <span className="text-primary">3</span> Months.
           </h2>
-          <p className="text-base md:text-lg text-muted-foreground max-w-xl mx-auto">
+          <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">
             <Link to="/outcomes" className="underline hover:text-link">Over 6,000 students</Link> trained.
             Learn, get certified, and start earning from month 3.
           </p>
         </div>
 
-        <div className="relative grid md:grid-cols-3 gap-6">
+        <div className="relative grid auto-rows-fr gap-4 md:grid-cols-3">
           <div
             aria-hidden
             className="hidden md:block absolute top-14 left-[16%] right-[16%] h-px bg-gradient-to-r from-primary/0 via-primary/50 to-primary/0"
@@ -89,7 +89,7 @@ const HowItWorks = () => {
           ))}
         </div>
 
-        <div className="text-center mt-12">
+        <div className="mt-8 text-center">
           <Button
             size="lg"
             onClick={() => document.getElementById("get-started")?.scrollIntoView({ behavior: "smooth" })}

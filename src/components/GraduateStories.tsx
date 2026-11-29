@@ -3,7 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { graduateStories, type GraduateStory } from "@/data/graduateStories";
 
 const StoryCard = ({ story }: { story: GraduateStory }) => (
-  <Card className="bg-card border-border h-full">
+  <Card className="h-full rounded-2xl border-border bg-card shadow-sm">
     <CardContent className="p-6 flex flex-col gap-4 h-full">
       <div className="flex items-center gap-3">
         {story.photo ? (
@@ -68,7 +68,7 @@ const StoryCard = ({ story }: { story: GraduateStory }) => (
 // Renders nothing until src/data/graduateStories.ts has a real story in it.
 const GraduateStories = ({
   limit,
-  className = "py-16 px-4",
+  className = "px-4 py-16 sm:px-6 sm:py-20 lg:px-8",
 }: {
   limit?: number;
   className?: string;
@@ -78,15 +78,15 @@ const GraduateStories = ({
 
   return (
     <section id="graduate-stories" className={className}>
-      <div className="container mx-auto max-w-6xl">
-        <div className="text-center mb-10 space-y-3">
-          <h2 className="text-3xl md:text-4xl font-bold">Graduate stories</h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
+      <div className="mx-auto w-full max-w-6xl">
+        <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
+          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Graduate stories</h2>
+          <p className="mx-auto mt-3 max-w-2xl leading-relaxed text-muted-foreground">
             Where some of our graduates started, and where they are now, in
             their own words.
           </p>
         </div>
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid auto-rows-fr gap-4 md:grid-cols-2 lg:grid-cols-3">
           {stories.map((story) => (
             <StoryCard key={story.name} story={story} />
           ))}

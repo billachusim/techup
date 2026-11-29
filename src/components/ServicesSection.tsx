@@ -39,29 +39,26 @@ const services = [
 
 const ServicesSection = () => {
   return (
-    <section className="py-24 px-4">
-      <div className="container mx-auto max-w-6xl">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-5xl font-bold mb-4">
+    <section className="px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <div className="mx-auto w-full max-w-6xl">
+        <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
+          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
             Beyond <span className="text-gradient">Training</span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="mx-auto mt-3 max-w-2xl leading-relaxed text-muted-foreground">
             Tech Faculty NG partners with businesses, schools, and communities to bring technology education and innovation to every level.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((service) => {
             const Icon = service.icon;
             return (
-              <Link key={service.href} to={service.href} className="group">
-                <Card className={`h-full border-2 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 bg-gradient-to-br ${service.gradient}`}>
-                  <CardContent className="p-6 flex flex-col h-full">
-                    <div
-                      className="p-3 rounded-lg w-fit mb-4 transition-transform duration-300 group-hover:scale-110"
-                      style={{ backgroundColor: `${service.iconColor}20` }}
-                    >
-                      <Icon className="h-6 w-6" style={{ color: service.iconColor }} />
+              <Link key={service.href} to={service.href} className="group h-full">
+                <Card className="h-full rounded-2xl border-border bg-card shadow-sm transition-colors group-hover:border-link">
+                  <CardContent className="flex h-full flex-col p-6">
+                    <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
+                      <Icon className="h-5 w-5 text-link" />
                     </div>
                     <h3 className="text-lg font-bold mb-2">{service.title}</h3>
                     <p className="text-sm text-muted-foreground flex-1">{service.description}</p>

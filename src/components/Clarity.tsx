@@ -73,8 +73,8 @@ const Clarity = () => {
   };
 
   return (
-    <section className="py-24 px-4 bg-muted/30">
-      <div className="container mx-auto max-w-4xl">
+    <section className="border-y border-border bg-muted/30 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <div className="mx-auto w-full max-w-4xl">
         <div 
           className="relative overflow-hidden"
           onMouseEnter={() => setIsPaused(true)}
@@ -86,7 +86,7 @@ const Clarity = () => {
           {cards.map((card, index) => (
             <Card
               key={index}
-              className={`p-8 md:p-12 text-center space-y-6 bg-gradient-to-br from-background to-muted/50 border-2 transition-all duration-500 ${
+              className={`rounded-3xl border-border bg-card p-6 text-center shadow-sm transition-all duration-500 sm:p-10 ${
                 index === currentCard
                   ? "opacity-100 translate-x-0"
                   : index < currentCard
@@ -100,20 +100,20 @@ const Clarity = () => {
                 </div>
               </div>
               
-              <h2 className="text-3xl md:text-4xl font-bold">{card.title}</h2>
+              <h2 className="mb-4 text-2xl font-bold tracking-tight sm:text-3xl">{card.title}</h2>
               
               {card.description && (
                 <p className="text-muted-foreground max-w-2xl mx-auto">{card.description}</p>
               )}
               
-              <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+              <div className={`mx-auto grid max-w-xl gap-3 pt-6 ${card.buttons.length > 1 ? "sm:grid-cols-2" : "sm:max-w-sm"}`}>
                 {card.buttons.map((button, btnIndex) => (
                   <Button
                     key={btnIndex}
                     size="lg"
                     variant={btnIndex === 0 ? "default" : "outline"}
                     onClick={() => handleButtonClick(button.action)}
-                    className={btnIndex === 0 ? "bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg" : "shadow-lg"}
+                    className={btnIndex === 0 ? "h-12 w-full" : "h-12 w-full bg-background"}
                   >
                     <button.icon className="mr-2" size={20} />
                     {button.label}

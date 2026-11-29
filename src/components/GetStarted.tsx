@@ -67,18 +67,18 @@ const GetStarted = () => {
   };
 
   return (
-    <section id="get-started" className="py-24 px-4 bg-gradient-to-b from-background to-accent/5">
-      <div className="container mx-auto max-w-6xl">
+    <section id="get-started" className="border-t border-border bg-accent/5 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <div className="mx-auto w-full max-w-6xl">
         {isLoggedIn ? (
           <div className="text-center space-y-6">
-            <h2 className="text-3xl md:text-5xl font-bold mb-4">
+            <h2 className="mb-4 text-2xl font-bold tracking-tight sm:text-3xl">
               Welcome Back, {userData?.name}!
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
               Head to your dashboard to track progress, view upcoming classes, and access your certificates.
             </p>
             <Link to="/dashboard">
-              <Button size="lg" className="bg-gradient-to-r from-primary to-[hsl(180,100%,45%)] text-white hover:opacity-90 gap-2">
+              <Button size="lg" className="h-12 w-full gap-2 sm:w-auto">
                 <LayoutDashboard size={20} />
                 Go to Dashboard
               </Button>
@@ -86,8 +86,8 @@ const GetStarted = () => {
           </div>
         ) : (
           <>
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-5xl font-bold mb-4">
+            <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
+              <h2 className="mb-4 text-2xl font-bold tracking-tight sm:text-3xl">
                 Join the{" "}
                 <span className="bg-gradient-to-r from-primary via-[hsl(170,100%,47%)] to-[hsl(180,100%,45%)] bg-clip-text text-transparent">
                   Faculty
@@ -98,8 +98,8 @@ const GetStarted = () => {
               </p>
             </div>
 
-            <Card className="bg-card border-border max-w-2xl mx-auto">
-              <CardContent className="p-8">
+            <Card className="mx-auto max-w-2xl rounded-3xl border-border bg-card shadow-sm">
+              <CardContent className="p-4 sm:p-8">
                 <Tabs value={activeTab} onValueChange={(val) => setActiveTab(val as "login" | "signup")} className="w-full">
                   <TabsList className="grid w-full grid-cols-2">
                     <TabsTrigger value="login">Login</TabsTrigger>

@@ -24,33 +24,33 @@ const LatestJobs = () => {
   const global = pickGlobalJobs(jobs, 6 - featured.length);
 
   return (
-    <section className="bg-secondary/20 px-4 py-16">
-      <div className="container mx-auto max-w-6xl space-y-10">
-        <div className="space-y-3 text-center">
-          <h2 className="text-2xl font-bold md:text-3xl">Open roles for African talent</h2>
-          <p className="mx-auto max-w-2xl text-muted-foreground">
+    <section className="border-y border-border bg-muted/30 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <div className="mx-auto w-full max-w-6xl space-y-8 sm:space-y-10">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Open roles for African talent</h2>
+          <p className="mx-auto mt-3 max-w-2xl leading-relaxed text-muted-foreground">
             Paid Tech Faculty roles plus selected global remote AI and software contracts open to African talent.
           </p>
         </div>
 
         {isLoading ? (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {Array.from({ length: 3 }).map((_, index) => <div key={index} className="h-56 animate-pulse rounded-lg border border-border bg-card" />)}
+          <div className="grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {Array.from({ length: 3 }).map((_, index) => <div key={index} className="h-56 animate-pulse rounded-2xl border border-border bg-card" />)}
           </div>
         ) : featured.length + global.length > 0 ? (
-          <div className="grid gap-6 text-left sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid auto-rows-fr gap-4 text-left sm:grid-cols-2 lg:grid-cols-3 [&>article]:h-full [&>article]:rounded-2xl [&>article]:shadow-sm">
             {featured.map((role) => <RoleCard key={role.id} role={role} />)}
             {global.map((job) => <JobCard key={job.id} job={job} />)}
           </div>
         ) : (
-          <div className="rounded-lg border border-border bg-card p-8 text-center text-muted-foreground">
+          <div className="rounded-2xl border border-border bg-card p-8 text-center text-muted-foreground shadow-sm">
             New openings are added as businesses submit approved work.
           </div>
         )}
 
         <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Link to="/careers"><Button className="gap-2">Browse Careers <ArrowRight size={16} /></Button></Link>
-          <Link to="/hire"><Button variant="outline" className="gap-2"><BriefcaseBusiness size={16} /> Companies: hire talent</Button></Link>
+          <Button asChild className="h-12 w-full gap-2 sm:w-auto"><Link to="/careers">Browse Careers <ArrowRight size={16} /></Link></Button>
+          <Button asChild variant="outline" className="h-12 w-full gap-2 bg-background sm:w-auto"><Link to="/hire"><BriefcaseBusiness size={16} /> Companies: hire talent</Link></Button>
         </div>
         <div className="mt-4 text-center">
           <LeaderboardLink />

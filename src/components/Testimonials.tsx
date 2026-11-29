@@ -23,15 +23,15 @@ const getInitialColor = (name: string) => {
 // No review/rating JSON-LD on purpose: see src/data/googleReviews.ts.
 const Testimonials = () => {
   return (
-    <section id="testimonials" className="py-24 px-4 bg-secondary">
-      <div className="container mx-auto max-w-6xl">
-        <div className="text-center mb-12 space-y-4">
-          <h2 className="text-3xl md:text-5xl font-bold">What Our Students Say</h2>
+    <section id="testimonials" className="border-y border-border bg-muted/30 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <div className="mx-auto w-full max-w-6xl">
+        <div className="mx-auto mb-8 max-w-3xl text-center sm:mb-10">
+          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">What Our Students Say</h2>
           <a
             href={GOOGLE_REVIEWS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex flex-wrap items-center justify-center gap-2 text-lg text-muted-foreground hover:text-foreground"
+            className="mt-4 inline-flex flex-wrap items-center justify-center gap-2 text-base text-muted-foreground hover:text-foreground sm:text-lg"
           >
             <span className="flex gap-0.5" aria-hidden="true">
               {Array.from({ length: 5 }).map((_, i) => (
@@ -46,12 +46,12 @@ const Testimonials = () => {
           </a>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid auto-rows-fr gap-4 md:grid-cols-2 lg:grid-cols-3">
           {googleReviews.map((review) => (
-            <Card key={review.name} className="bg-card border-border">
-              <CardContent className="p-6 space-y-4">
-                <p className="text-muted-foreground">&quot;{review.text}&quot;</p>
-                <div className="flex items-center gap-3 pt-4 border-t border-border">
+            <Card key={review.name} className="h-full rounded-2xl border-border bg-card shadow-sm">
+              <CardContent className="flex h-full flex-col gap-4 p-6">
+                <p className="flex-1 leading-relaxed text-muted-foreground">&quot;{review.text}&quot;</p>
+                <div className="flex items-center gap-3 border-t border-border pt-4">
                   <div
                     className={`w-10 h-10 shrink-0 rounded-full ${getInitialColor(review.name)} flex items-center justify-center`}
                   >
@@ -69,7 +69,7 @@ const Testimonials = () => {
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Button asChild size="lg" className="h-auto min-h-11 max-w-full whitespace-normal py-2.5 text-center">
             <a href={GOOGLE_WRITE_REVIEW_URL} target="_blank" rel="noopener noreferrer">
               Trained with us? Leave a Google review

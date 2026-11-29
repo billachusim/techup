@@ -80,6 +80,9 @@ const Verify = () => {
               <img
                 src="/verify/TFNGCertVerify.jpg"
                 alt="Tech Faculty NG certificate verification logo"
+                width={80}
+                height={80}
+                decoding="async"
                 className="h-full w-full object-cover"
               />
             </div>

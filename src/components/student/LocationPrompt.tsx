@@ -55,7 +55,7 @@ export const LocationPrompt = () => {
   };
 
   return (
-    <Card>
+    <Card className="rounded-2xl border-border shadow-sm">
       <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
         <div className="flex items-center gap-2 text-sm font-medium">
           <MapPin size={16} /> Where are you based?
@@ -68,12 +68,12 @@ export const LocationPrompt = () => {
           className="sm:flex-1"
           aria-label="City / State"
         />
-        <div className="flex gap-2">
-          <Button size="sm" variant="outline" onClick={useMyLocation} disabled={saving}>
+        <div className="grid grid-cols-2 gap-2 min-[420px]:flex">
+          <Button className="min-h-11" variant="outline" onClick={useMyLocation} disabled={saving}>
             <LocateFixed size={14} className="mr-1" /> Use my location
           </Button>
-          <Button size="sm" onClick={save} disabled={saving || !value.trim()}>Save</Button>
-          <Button size="sm" variant="ghost" onClick={skip}>Skip</Button>
+          <Button className="min-h-11" onClick={save} disabled={saving || !value.trim()}>Save</Button>
+          <Button className="min-h-11" variant="ghost" onClick={skip}>Skip</Button>
         </div>
       </CardContent>
     </Card>

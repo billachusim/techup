@@ -346,7 +346,7 @@ const TalentProfile = () => {
 
       <main className="pt-20">
         <TalentNav />
-        <div className="container mx-auto max-w-3xl px-4 py-10 md:py-12">
+        <div className="mx-auto w-full max-w-3xl px-4 py-6 sm:py-10">
           <Link to="/talent/dashboard" className="mb-6 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
             <ArrowLeft size={14} /> Back to dashboard
           </Link>
@@ -361,7 +361,7 @@ const TalentProfile = () => {
             <SocialTasks audience="talent" />
           </div>
 
-          <div className="mt-6 rounded-lg border border-border bg-card p-5">
+          <div className="mt-6 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
             <div className="mb-2 flex items-center justify-between text-sm">
               <span className="font-medium">Profile strength</span>
               <span className="text-muted-foreground">{strength}%</span>
@@ -388,7 +388,7 @@ const TalentProfile = () => {
                 ["certificates", "Certificates"],
               ].map(([id, label]) => (
                 <li key={id} className="shrink-0">
-                  <a href={`#${id}`} className="block rounded-full px-3 py-1.5 text-sm text-muted-foreground hover:bg-muted hover:text-foreground">
+                  <a href={`#${id}`} className="flex min-h-11 items-center rounded-full px-3.5 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground">
                     {label}
                   </a>
                 </li>
@@ -396,8 +396,8 @@ const TalentProfile = () => {
             </ul>
           </nav>
 
-          <div className="mt-6 space-y-6">
-            <section id="basics" className="scroll-mt-36 space-y-4 rounded-xl border border-border bg-card p-5 sm:p-6">
+          <div className="mt-6 space-y-6 [&_input]:min-h-11 [&_input]:rounded-xl [&_textarea]:rounded-xl">
+            <section id="basics" className="scroll-mt-36 space-y-4 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6">
               <h2 className="text-lg font-semibold">Required details</h2>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
@@ -447,7 +447,7 @@ const TalentProfile = () => {
                     }}
                     placeholder="Type a skill and press Enter"
                   />
-                  <Button type="button" variant="outline" onClick={() => { addSkill(skillInput); setSkillInput(""); }}>
+                  <Button type="button" variant="outline" className="min-h-11 shrink-0" onClick={() => { addSkill(skillInput); setSkillInput(""); }}>
                     Add
                   </Button>
                 </div>
@@ -458,7 +458,7 @@ const TalentProfile = () => {
                         key={skill}
                         type="button"
                         onClick={() => set("skills", form.skills.filter((s) => s !== skill))}
-                        className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 text-xs text-primary"
+                        className="min-h-11 rounded-full border border-primary/40 bg-primary/10 px-3.5 py-2 text-xs text-foreground"
                       >
                         {skill} ×
                       </button>
@@ -471,7 +471,7 @@ const TalentProfile = () => {
                       key={s}
                       type="button"
                       onClick={() => addSkill(s)}
-                      className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground hover:border-primary hover:text-foreground"
+                      className="min-h-11 rounded-full border border-border px-3.5 py-2 text-xs text-muted-foreground hover:border-primary hover:text-foreground"
                     >
                       + {s}
                     </button>
@@ -508,7 +508,7 @@ const TalentProfile = () => {
                       We read your PDF CV and fill in your headline, experience, education, certificates and skills. Nothing is
                       saved until you check it and press save.
                     </p>
-                    <Button type="button" variant="outline" size="sm" className="mt-3" onClick={autofillFromCv} disabled={parsing}>
+                    <Button type="button" variant="outline" className="mt-3 min-h-11 w-full sm:w-auto" onClick={autofillFromCv} disabled={parsing}>
                       {parsing ? <Loader2 size={14} className="mr-1.5 animate-spin" /> : <Sparkles size={14} className="mr-1.5" />}
                       {parsing ? "Reading your CV…" : "Fill in from my CV"}
                     </Button>
@@ -517,7 +517,7 @@ const TalentProfile = () => {
               </div>
             </section>
 
-            <section id="skills" className="scroll-mt-36 space-y-4 rounded-xl border border-border bg-card p-5 sm:p-6">
+            <section id="skills" className="scroll-mt-36 space-y-4 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6">
               <div>
                 <h2 className="text-lg font-semibold">Optional — but it raises your matches</h2>
                 <p className="text-sm text-muted-foreground">You can come back and add these any time.</p>
@@ -606,7 +606,7 @@ const TalentProfile = () => {
               </div>
             </section>
 
-            <section id="experience" className="scroll-mt-36 space-y-4 rounded-xl border border-border bg-card p-5 sm:p-6">
+            <section id="experience" className="scroll-mt-36 space-y-4 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6">
               <div>
                 <h2 className="text-lg font-semibold">Work experience</h2>
                 <p className="text-sm text-muted-foreground">
@@ -616,7 +616,7 @@ const TalentProfile = () => {
               <ExperienceEditor items={form.experiences} onChange={(v) => set("experiences", v)} />
             </section>
 
-            <section id="education" className="scroll-mt-36 space-y-4 rounded-xl border border-border bg-card p-5 sm:p-6">
+            <section id="education" className="scroll-mt-36 space-y-4 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6">
               <div>
                 <h2 className="text-lg font-semibold">Education</h2>
                 <p className="text-sm text-muted-foreground">Degrees, diplomas and training programmes.</p>
@@ -624,7 +624,7 @@ const TalentProfile = () => {
               <EducationEditor items={form.education} onChange={(v) => set("education", v)} />
             </section>
 
-            <section id="certificates" className="scroll-mt-36 space-y-4 rounded-xl border border-border bg-card p-5 sm:p-6">
+            <section id="certificates" className="scroll-mt-36 space-y-4 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6">
               <div>
                 <h2 className="text-lg font-semibold">Certificates</h2>
                 <p className="text-sm text-muted-foreground">Anything you have been awarded, including your Tech Faculty certificate.</p>
@@ -632,7 +632,7 @@ const TalentProfile = () => {
               <CertificationEditor items={form.certifications} onChange={(v) => set("certifications", v)} />
             </section>
 
-            <Button size="lg" className="w-full sm:w-auto" onClick={save} disabled={saving}>
+            <Button size="lg" className="h-12 w-full sm:w-auto" onClick={save} disabled={saving}>
               {saving ? "Saving…" : profileId ? "Save changes" : "Join the talent pool"}
             </Button>
           </div>

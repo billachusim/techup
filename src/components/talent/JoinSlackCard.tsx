@@ -39,7 +39,7 @@ export default function JoinSlackCard({ reason = "tasks" }: { reason?: "tasks" |
       href={SLACK_JOIN_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex items-center gap-3 rounded-lg border border-primary/40 bg-primary/5 p-4 transition-colors hover:bg-primary/10"
+      className="grid min-h-11 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border border-primary/40 bg-primary/5 p-4 shadow-sm transition-colors hover:bg-primary/10"
     >
       <Slack size={20} className="shrink-0 text-primary" />
       <span className="min-w-0 flex-1">
@@ -51,7 +51,7 @@ export default function JoinSlackCard({ reason = "tasks" }: { reason?: "tasks" |
           Join with {state.email ? <span className="font-medium">{state.email}</span> : "the email on your profile"} so we can add you automatically.
         </span>
       </span>
-      <span className="shrink-0 rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground">Join</span>
+      <span className="flex min-h-11 shrink-0 items-center rounded-xl bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground">Join</span>
     </a>
   );
 }

@@ -1,5 +1,5 @@
 import { notifyMarketplaceEvent } from "@/lib/marketplace-emails.functions";
-import { useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { Link, useNavigate } from "@/lib/router-compat";
 import { Loader2, Sparkles, Briefcase, Pencil, ShieldCheck, Users2, MessageCircle, Wallet, Eye, ArrowLeft, Gift } from "lucide-react";
 import Header from "@/components/Header";
@@ -14,22 +14,20 @@ import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { applyWhatsAppMessage, talentIdFor, talentWhatsAppUrl, displayRoleTitle,
   APPLICATION_STATUS_LABEL,
-  ENGAGEMENT_STATUS_LABEL,
   MATCH_STATUS_LABEL,
   fetchProjectGroupUrl,
   formatBudget,
-  formatMoney,
   projectManagerUrl,
-  weeksSince,
   workTrialText,
   type TalentEngagement,
   type TalentProfile,
 } from "@/lib/talent";
-import SocialTasks from "@/components/SocialTasks";
-import TalentTasks from "@/components/talent/TalentTasks";
+
 import { SLACK_JOIN_URL } from "@/data/coursePrograms";
 import JoinSlackCard from "@/components/talent/JoinSlackCard";
-import ProjectWorkspace from "@/components/talent/ProjectWorkspace";
+const SocialTasks = lazy(() => import("@/components/SocialTasks"));
+const TalentTasks = lazy(() => import("@/components/talent/TalentTasks"));
+const ProjectWorkspace = lazy(() => import("@/components/talent/ProjectWorkspace"));
 
 const MATCHED_STATUSES = ["approved", "accepted", "trial", "assessment", "interview", "hired"];
 
@@ -198,12 +196,12 @@ const TalentDashboard = () => {
 
       <main className="pt-20">
         <TalentNav />
-        <div className="container mx-auto max-w-4xl space-y-8 px-4 py-10 md:py-12">
+        <div className="mx-auto w-full max-w-5xl space-y-6 px-4 py-6 sm:space-y-8 sm:py-10">
           <Link to="/careers" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
             <ArrowLeft size={14} /> Back to open roles
           </Link>
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div>
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4 sm:flex sm:justify-between">
+            <div className="min-w-0">
               <h1 className="text-2xl font-bold sm:text-3xl">
                 {profile ? `Welcome, ${profile.full_name.split(" ")[0]}` : "Your talent dashboard"}
               </h1>
@@ -225,20 +223,20 @@ const TalentDashboard = () => {
                 </p>
               )}
             </div>
-            <Link to="/talent/profile">
-              <Button variant="outline"><Pencil className="mr-2" size={15} /> Edit profile</Button>
-            </Link>
+            <Button asChild variant="outline" className="min-h-11 shrink-0 px-3 sm:px-4">
+              <Link to="/talent/profile"><Pencil size={15} /> <span className="hidden min-[380px]:inline">Edit profile</span><span className="min-[380px]:hidden">Edit</span></Link>
+            </Button>
           </div>
 
           {profile && welcome && (
-            <section className="space-y-4 rounded-xl border border-primary/40 bg-primary/5 p-4 sm:p-6" aria-label="Your next steps">
+            <section className="space-y-4 rounded-2xl border border-primary/40 bg-primary/5 p-4 shadow-sm sm:p-6" aria-label="Your next steps">
               <div>
                 <h2 className="text-lg font-semibold">You're in, {profile.full_name.split(" ")[0]}. Two steps to start earning</h2>
                 <p className="mt-1 text-sm text-muted-foreground">
                   No waiting: your free entry task is right here (no rush, do it at your own pace), then paid tasks.
                 </p>
               </div>
-              <div className="rounded-lg border border-border bg-card p-4">
+              <div className="rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
                 <p className="text-sm font-semibold">1. Join our Slack</p>
                 <p className="mt-1 text-sm text-muted-foreground">
                   Slack is a free work chat app, like WhatsApp for teams. Your tasks come there and you submit your work there.
@@ -246,16 +244,18 @@ const TalentDashboard = () => {
                   It works in your browser too, no download needed.
                 </p>
                 <a href={SLACK_JOIN_URL} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block">
-                  <Button size="sm">Join Slack</Button>
+                  <Button className="min-h-11">Join Slack</Button>
                 </a>
               </div>
               <div>
                 <p className="mb-2 text-sm font-semibold">2. Pick your free entry task</p>
-                <TalentTasks
-                  profileId={profile.id}
-                  family={(profile as { task_family?: string | null }).task_family ?? null}
-                  step={(profile as { ladder_step?: string | null }).ladder_step ?? "Trial"}
-                />
+                <Suspense fallback={<div className="h-32 animate-pulse rounded-2xl border border-border bg-card" />}>
+                  <TalentTasks
+                    profileId={profile.id}
+                    family={(profile as { task_family?: string | null }).task_family ?? null}
+                    step={(profile as { ladder_step?: string | null }).ladder_step ?? "Trial"}
+                  />
+                </Suspense>
               </div>
               <p className="text-xs text-muted-foreground">
                 Stuck? <a href={talentWhatsAppUrl(waHelp)} target="_blank" rel="noopener noreferrer" className="font-medium text-link hover:underline">Message us on WhatsApp</a> (optional).
@@ -264,7 +264,7 @@ const TalentDashboard = () => {
           )}
 
           {!profile ? (
-            <div className="rounded-lg border border-border bg-card p-8 text-center">
+            <div className="rounded-2xl border border-border bg-card p-6 text-center shadow-sm sm:p-8">
               <h2 className="text-lg font-semibold">You have not built your profile yet</h2>
               <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
                 Add your skills, CV and availability and you will start being matched to open roles.
@@ -275,8 +275,8 @@ const TalentDashboard = () => {
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                <div className="rounded-lg border border-border bg-card p-5">
+              <div className="grid auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-3">
+                <div className="h-full rounded-2xl border border-border bg-card p-5 shadow-sm">
                   <p className="text-sm font-medium">Profile strength</p>
                   <p className="mt-1 text-2xl font-bold">{profile.profile_strength}%</p>
                   <Progress className="mt-3" value={profile.profile_strength} />
@@ -286,7 +286,7 @@ const TalentDashboard = () => {
                     </Link>
                   )}
                 </div>
-                <div className="rounded-lg border border-border bg-card p-5">
+                <div className="h-full rounded-2xl border border-border bg-card p-5 shadow-sm">
                   <p className="text-sm font-medium">Availability</p>
                   <Select value={profile.availability} onValueChange={setAvailability}>
                     <SelectTrigger className="mt-2"><SelectValue /></SelectTrigger>
@@ -297,7 +297,7 @@ const TalentDashboard = () => {
                   </Select>
                   <p className="mt-3 text-xs text-muted-foreground">Only open profiles enter new matching runs.</p>
                 </div>
-                <div className="rounded-lg border border-border bg-card p-5">
+                <div className="h-full rounded-2xl border border-border bg-card p-5 shadow-sm">
                   <p className="text-sm font-medium">Vetting</p>
                   <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
                     <ShieldCheck size={16} className={profile.is_vetted ? "text-primary" : ""} />
@@ -311,13 +311,13 @@ const TalentDashboard = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-3">
                 {[
                   { to: "/talent/earnings", icon: Wallet, title: "Earnings", text: "Your pay, what is approved for Friday and what is paid" },
                   { to: "/talent/referrals", icon: Gift, title: "Referrals", text: "₦1,000 for every 10 real talent you invite" },
                   { to: "/side-hustles", icon: Sparkles, title: "Find paid tasks", text: "Side hustles open now, paid weekly" },
                 ].map((q) => (
-                  <Link key={q.to} to={q.to} className="group flex items-start gap-3 rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary/50">
+                  <Link key={q.to} to={q.to} className="group flex h-full min-h-11 items-start gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm transition-colors hover:border-link">
                     <q.icon size={20} className="mt-0.5 shrink-0 text-primary" />
                     <span>
                       <span className="block text-sm font-semibold group-hover:underline">{q.title}</span>
@@ -333,16 +333,16 @@ const TalentDashboard = () => {
                 href={talentWhatsAppUrl(waHelp)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 rounded-lg border border-border bg-card p-4 transition-colors hover:bg-accent"
+                className="flex min-h-11 items-center gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm transition-colors hover:bg-secondary"
               >
-                <MessageCircle size={20} className="shrink-0 text-emerald-600" />
+                <MessageCircle size={20} className="shrink-0 text-link" />
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-semibold">Questions? Message us on WhatsApp</span>
                   <span className="block text-xs text-muted-foreground">Optional. Your tasks come here on the website and on Slack.</span>
                 </span>
               </a>
 
-              <SocialTasks audience="talent" />
+              <Suspense fallback={null}><SocialTasks audience="talent" /></Suspense>
 
               <div className="flex flex-wrap gap-2">
                 {profile.is_client_interested && <Badge>A client is interested in you</Badge>}
@@ -352,8 +352,8 @@ const TalentDashboard = () => {
                 {engagements.some((e) => e.status === "active") && <Badge variant="outline">Working and earning</Badge>}
               </div>
 
-              <div className="rounded-lg border border-border bg-card p-5">
-                <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
+                <div className="flex items-center justify-between gap-4">
                   <div>
                     <p className="flex items-center gap-2 text-sm font-medium"><Eye size={16} /> Show me in the public talent directory</p>
                     <p className="mt-1 text-xs text-muted-foreground">
@@ -369,11 +369,13 @@ const TalentDashboard = () => {
 
 
               {!welcome && (
-                <TalentTasks
-                  profileId={profile.id}
-                  family={(profile as { task_family?: string | null }).task_family ?? null}
-                  step={(profile as { ladder_step?: string | null }).ladder_step ?? "Trial"}
-                />
+                <Suspense fallback={<div className="h-32 animate-pulse rounded-2xl border border-border bg-card" />}>
+                  <TalentTasks
+                    profileId={profile.id}
+                    family={(profile as { task_family?: string | null }).task_family ?? null}
+                    step={(profile as { ladder_step?: string | null }).ladder_step ?? "Trial"}
+                  />
+                </Suspense>
               )}
 
               {/* Bill, 28 Nov 2026: projects and matches in one section, so an active project shows once. */}
@@ -386,6 +388,7 @@ const TalentDashboard = () => {
                     <div className="space-y-4">
                     {activeProjects.map((match) => (
                       <div key={match.id} className="space-y-2">
+                        <Suspense fallback={<div className="h-32 animate-pulse rounded-2xl border border-border bg-card" />}>
                         <ProjectWorkspace
                           roleId={match.role_id}
                         roleTitle={match.talent_roles?.title ?? "Project"}
@@ -396,6 +399,7 @@ const TalentDashboard = () => {
                         trialDueAt={match.trial_due_at}
                         trialBrief={match.talent_roles?.trial_brief}
                       />
+                        </Suspense>
                         <div className="flex flex-wrap gap-3 text-xs">
                           {match.talent_roles && (
                             <Link to={`/talent/roles/${match.talent_roles.slug}`} className="font-medium text-link hover:underline">View role</Link>
@@ -418,9 +422,9 @@ const TalentDashboard = () => {
                   <div className="space-y-4">
                     {activeProjects.length > 0 && <h3 className="text-sm font-semibold text-muted-foreground">New matches</h3>}
                     {otherMatches.map((match) => (
-                      <div key={match.id} className="rounded-lg border border-border bg-card p-5">
-                        <div className="flex flex-wrap items-start justify-between gap-3">
-                          <div>
+                      <div key={match.id} className="rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
+                        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 sm:flex sm:justify-between">
+                          <div className="min-w-0">
                             <h3 className="font-semibold">{displayRoleTitle(match.talent_roles?.title ?? "Role", match.talent_roles?.slug)}</h3>
                             <p className="text-sm text-muted-foreground">{match.talent_roles?.company}</p>
                           </div>
@@ -453,20 +457,20 @@ const TalentDashboard = () => {
                         <div className="mt-4 flex flex-wrap gap-2">
                           {match.talent_roles && (
                             <Link to={`/talent/roles/${match.talent_roles.slug}`}>
-                              <Button size="sm" variant="outline">View role</Button>
+                              <Button className="min-h-11" variant="outline">View role</Button>
                             </Link>
                           )}
                           {match.status === "approved" && (
                             <>
-                              <Button size="sm" onClick={() => respond(match.id, "accepted", (match.talent_roles?.work_trial_works ?? 0) > 0)}>
+                              <Button className="min-h-11" onClick={() => respond(match.id, "accepted", (match.talent_roles?.work_trial_works ?? 0) > 0)}>
                                 {(match.talent_roles?.work_trial_works ?? 0) > 0 ? "I am interested, start the trial" : "I am interested"}
                               </Button>
-                              <Button size="sm" variant="ghost" onClick={() => respond(match.id, "declined")}>Not for me</Button>
+                              <Button className="min-h-11" variant="ghost" onClick={() => respond(match.id, "declined")}>Not for me</Button>
                             </>
                           )}
                           {MATCHED_STATUSES.includes(match.status) && groupUrls[match.role_id] && (
                             <a href={groupUrls[match.role_id]} target="_blank" rel="noopener noreferrer">
-                              <Button size="sm"><Users2 className="mr-1.5" size={14} /> Join the project group</Button>
+                              <Button className="min-h-11"><Users2 className="mr-1.5" size={14} /> Join the project group</Button>
                             </a>
                           )}
                           {MATCHED_STATUSES.includes(match.status) && (
@@ -475,7 +479,7 @@ const TalentDashboard = () => {
                               target="_blank"
                               rel="noopener noreferrer"
                             >
-                              <Button size="sm" variant="outline">
+                              <Button className="min-h-11" variant="outline">
                                 <MessageCircle className="mr-1.5" size={14} /> Reach out to the project manager
                               </Button>
                             </a>
@@ -485,7 +489,7 @@ const TalentDashboard = () => {
                     ))}
                   </div>
                 ) : activeProjects.length ? null : (
-                  <div className="rounded-lg border border-border bg-card p-8 text-center text-sm text-muted-foreground">
+                  <div className="rounded-2xl border border-border bg-card p-6 text-center text-sm text-muted-foreground shadow-sm sm:p-8">
                     No matches yet. Every new role is scored against your profile, so keep it complete and current.
                   </div>
                 )}
@@ -496,10 +500,10 @@ const TalentDashboard = () => {
                   <Briefcase size={18} className="text-primary" /> Your applications
                 </h2>
                 {otherApplications.length ? (
-                  <div className="divide-y divide-border overflow-hidden rounded-lg border border-border bg-card">
+                  <div className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
                     {otherApplications.map((app) => (
-                      <div key={app.id} className="flex flex-wrap items-center justify-between gap-3 p-4">
-                        <div>
+                      <div key={app.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 p-4 sm:flex sm:justify-between">
+                        <div className="min-w-0">
                           <p className="font-medium">{displayRoleTitle(app.talent_roles?.title ?? "Role", app.talent_roles?.slug)}</p>
                           <p className="text-xs text-muted-foreground">
                             {app.talent_roles?.company} · {new Date(app.created_at).toLocaleDateString("en-GB")}
@@ -510,7 +514,7 @@ const TalentDashboard = () => {
                     ))}
                   </div>
                 ) : (
-                  <div className="rounded-lg border border-border bg-card p-8 text-center text-sm text-muted-foreground">
+                  <div className="rounded-2xl border border-border bg-card p-6 text-center text-sm text-muted-foreground shadow-sm sm:p-8">
                     {applications.length ? "Every role you applied to is shown under Your roles above." : "You have not applied to anything yet."}{" "}
                     <Link to="/talent" className="text-link hover:underline">Browse open roles</Link>.
                   </div>

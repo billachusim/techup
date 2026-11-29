@@ -34,7 +34,7 @@ export function ReferralCard() {
 
   if (!info.eligible || !info.code) {
     return (
-      <Card>
+      <Card className="rounded-2xl border-border shadow-sm">
         <CardContent className="p-6 space-y-2">
           <h3 className="text-xl font-semibold flex items-center gap-2">
             <Gift className="text-primary" size={20} />Refer a friend
@@ -62,7 +62,7 @@ export function ReferralCard() {
   const paid = (info.rewards ?? []).filter((r) => r.paid_out > 0);
 
   return (
-    <Card>
+    <Card className="rounded-2xl border-border shadow-sm">
       <CardContent className="p-6 space-y-4">
         <div>
           <h3 className="text-xl font-semibold flex items-center gap-2">
@@ -73,17 +73,17 @@ export function ReferralCard() {
             you earn {REFERRER_REWARD_PERCENT}% of what they paid, and Tech Faculty pays it to you.
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <code className="rounded-md border bg-muted px-3 py-2 text-lg font-bold tracking-wider">{info.code}</code>
-          <Button variant="outline" size="sm" onClick={() => copy(info.code!, "Code")}>
+        <div className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-2 sm:flex sm:flex-wrap sm:items-center">
+          <code className="col-span-1 flex min-h-11 items-center justify-center break-all rounded-xl border bg-muted px-3 py-2 text-lg font-bold tracking-wider min-[420px]:col-span-2 sm:col-span-1">{info.code}</code>
+          <Button variant="outline" className="min-h-11 w-full sm:w-auto" onClick={() => copy(info.code!, "Code")}>
             <Copy className="mr-2 h-4 w-4" />Copy code
           </Button>
-          <Button variant="outline" size="sm" asChild>
+          <Button variant="outline" className="min-h-11 w-full sm:w-auto" asChild>
             <a href={`https://wa.me/?text=${encodeURIComponent(shareText)}`} target="_blank" rel="noopener noreferrer">
               <Share2 className="mr-2 h-4 w-4" />Share on WhatsApp
             </a>
           </Button>
-          <Button variant="ghost" size="sm" onClick={() => copy(shareUrl, "Link")}>Copy link</Button>
+          <Button variant="ghost" className="min-h-11 w-full sm:w-auto" onClick={() => copy(shareUrl, "Link")}>Copy link</Button>
         </div>
         <p className="text-sm">
           <span className="font-medium">{info.joined ?? 0}</span> friend{info.joined === 1 ? "" : "s"} joined with your code

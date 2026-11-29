@@ -1,5 +1,11 @@
 # Roadmap
 
+## Premium page batch 3 (29 Nov 2026)
+- [x] Signed-in talent and student pages: uniform mobile cards, 44px controls and bottom-bar-safe layouts
+- [x] ServiceBriefForm: visual-only polish on service and bundle order forms
+- [x] Speed: defer below-fold sections, dimension/lazy-load images, keep fonts non-blocking and remove unused imports
+- [x] Verify 360px/tablet/desktop and signed-in welcome/dashboard flows; leave PR #245 security fix untouched
+
 ## Premium page batch 2 (29 Nov 2026)
 - [x] Business: phone-first registration hero, benefits, bundles strip and FAQs; preserve registration/matching flows
 - [x] Homepage: uniform spacing, card grids, chips and buttons without changing copy or section order

@@ -183,7 +183,7 @@ const ServiceBriefForm = ({ slug, serviceName, priceFrom, unit }: Props) => {
 
   if (done) {
     return (
-      <div className="space-y-4 rounded-lg border border-border bg-card p-6 text-center">
+      <div className="space-y-4 rounded-2xl border border-border bg-card p-5 text-center shadow-sm sm:p-6">
         {done === "unpaid" ? (
           <AlertCircle className="mx-auto text-destructive" size={40} />
         ) : (
@@ -208,7 +208,7 @@ const ServiceBriefForm = ({ slug, serviceName, priceFrom, unit }: Props) => {
           target="_blank"
           rel="noopener noreferrer"
         >
-          <Button>
+          <Button className="min-h-11 w-full sm:w-auto">
             <MessageCircle className="mr-2" size={18} /> Message us now
           </Button>
         </a>
@@ -221,9 +221,9 @@ const ServiceBriefForm = ({ slug, serviceName, priceFrom, unit }: Props) => {
     <form
       id="brief"
       onSubmit={submit}
-      className="space-y-4 rounded-lg border border-border bg-card p-6"
+      className="space-y-5 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6 [&_input]:h-11 [&_input]:rounded-xl [&_label]:mb-2 [&_label]:block [&_textarea]:rounded-xl"
     >
-      <h2 className="text-lg font-semibold">
+      <h2 className="text-xl font-semibold tracking-tight">
         {payNow ? "Order and pay" : "Send a brief"}
       </h2>
       {canPayNow && (
@@ -239,7 +239,7 @@ const ServiceBriefForm = ({ slug, serviceName, priceFrom, unit }: Props) => {
               role="radio"
               aria-checked={mode === m}
               onClick={() => setMode(m)}
-              className={`rounded-md border px-3 py-2 ${mode === m ? "border-link font-medium text-link" : "border-border text-muted-foreground"}`}
+              className={`min-h-11 rounded-xl border px-2 py-2 text-xs leading-tight sm:px-3 sm:text-sm ${mode === m ? "border-link bg-primary/10 font-medium text-link" : "border-border bg-background text-muted-foreground hover:bg-secondary"}`}
             >
               {m === "pay" ? "Standard: pay now" : "Custom: get a quote"}
             </button>
@@ -338,7 +338,7 @@ const ServiceBriefForm = ({ slug, serviceName, priceFrom, unit }: Props) => {
               placeholder="FIRST20"
             />
           </div>
-          <p className="text-sm text-muted-foreground">
+          <p className="rounded-2xl border border-border bg-muted/40 p-4 text-sm leading-relaxed text-muted-foreground">
             {qty} × {naira(priceFrom!)} {unit} ={" "}
             {first20 ? (
               <>
@@ -353,13 +353,13 @@ const ServiceBriefForm = ({ slug, serviceName, priceFrom, unit }: Props) => {
             )}{" "}
             Pay by card, bank transfer or USSD.
           </p>
-          <Button type="submit" className="w-full" disabled={submitting}>
+          <Button type="submit" className="h-12 w-full text-base font-semibold" disabled={submitting}>
             <CreditCard className="mr-2" size={18} />
             {submitting ? "Preparing payment…" : `Pay now ${naira(first20 ? Math.round(total * 0.8) : total)}`}
           </Button>
         </>
       ) : (
-        <Button type="submit" className="w-full" disabled={submitting}>
+        <Button type="submit" className="h-12 w-full text-base font-semibold" disabled={submitting}>
           {submitting ? "Sending…" : "Send my brief"}
         </Button>
       )}
@@ -367,7 +367,7 @@ const ServiceBriefForm = ({ slug, serviceName, priceFrom, unit }: Props) => {
         href={talentWhatsAppUrl(waMessage)}
         target="_blank"
         rel="noopener noreferrer"
-        className="block text-center text-sm text-link hover:underline"
+        className="flex min-h-11 items-center justify-center text-center text-sm font-medium text-link hover:underline"
       >
         Rather order on WhatsApp
       </a>

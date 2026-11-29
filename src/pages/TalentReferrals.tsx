@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
-import BusinessReferralCard from "@/components/talent/BusinessReferralCard";
-import AmbassadorCard from "@/components/talent/AmbassadorCard";
+import { lazy, Suspense, useEffect, useState } from "react";
+
+const BusinessReferralCard = lazy(() => import("@/components/talent/BusinessReferralCard"));
+const AmbassadorCard = lazy(() => import("@/components/talent/AmbassadorCard"));
 import { Link } from "@/lib/router-compat";
 import { Check, Copy, Loader2, MessageCircle, Users } from "lucide-react";
 import Header from "@/components/Header";
@@ -56,8 +57,8 @@ const TalentReferrals = () => {
       <Header />
       <main className="pt-20">
         <TalentNav />
-        <section className="px-4 py-10">
-          <div className="container mx-auto max-w-3xl space-y-6">
+        <section className="px-4 py-6 sm:py-10">
+          <div className="mx-auto w-full max-w-3xl space-y-6">
             <div>
               <h1 className="text-2xl font-bold sm:text-3xl">Referrals</h1>
               <p className="mt-1 text-sm text-muted-foreground">
@@ -68,7 +69,7 @@ const TalentReferrals = () => {
             {data === null && <Loader2 className="animate-spin" />}
 
             {!signedIn && (
-              <div className="rounded-xl border border-border bg-card p-8 text-center">
+              <div className="rounded-2xl border border-border bg-card p-8 text-center">
                 <p className="font-medium">Sign in to see your referrals.</p>
                 <Button asChild className="mt-4"><Link to="/login?next=/talent/referrals">Sign in</Link></Button>
               </div>
@@ -76,20 +77,20 @@ const TalentReferrals = () => {
 
             {data && signedIn && (
               <>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                  <div className="rounded-xl border border-border bg-card p-4">
+                <div className="grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-3">
+                  <div className="h-full rounded-2xl border border-border bg-card p-5 shadow-sm">
                     <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><Users size={14} /> People you invited</p>
                     <p className="mt-1 text-2xl font-bold">{total}</p>
                     <p className="text-xs text-muted-foreground">{data.last_7_days} in the last 7 days</p>
                   </div>
-                  <div className="rounded-xl border border-border bg-card p-4">
+                  <div className="h-full rounded-2xl border border-border bg-card p-5 shadow-sm">
                     <p className="text-xs text-muted-foreground">Next ₦1,000</p>
                     <p className="mt-1 text-2xl font-bold">{toNext} to go</p>
                     <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted">
                       <div className="h-full bg-primary" style={{ width: `${((total % 10) / 10) * 100}%` }} />
                     </div>
                   </div>
-                  <div className="rounded-xl border border-border bg-card p-4">
+                  <div className="h-full rounded-2xl border border-border bg-card p-5 shadow-sm">
                     <p className="text-xs text-muted-foreground">Earned from referrals</p>
                     <p className="mt-1 text-2xl font-bold">₦{earned.toLocaleString("en-NG")}</p>
                     <p className="text-xs text-muted-foreground">Paid after HR checks the signups</p>
@@ -102,15 +103,15 @@ const TalentReferrals = () => {
                   </p>
                 )}
 
-                <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
+                <div className="rounded-2xl border border-border bg-card p-4 sm:p-6">
                   <p className="font-semibold">Share this message</p>
-                  <pre className="mt-3 whitespace-pre-wrap rounded-lg bg-muted/50 p-3 font-sans text-sm">{message}</pre>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    <Button onClick={copy} variant="outline">
+                  <pre className="mt-3 whitespace-pre-wrap break-words rounded-xl bg-muted/50 p-4 font-sans text-sm leading-relaxed">{message}</pre>
+                  <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                    <Button onClick={copy} variant="outline" className="min-h-11 w-full">
                       {copied ? <Check size={16} className="mr-1.5" /> : <Copy size={16} className="mr-1.5" />}
                       {copied ? "Copied" : "Copy message"}
                     </Button>
-                    <Button asChild>
+                    <Button asChild className="min-h-11 w-full">
                       <a href={`https://wa.me/?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer">
                         <MessageCircle size={16} className="mr-1.5" /> Share on WhatsApp
                       </a>
@@ -118,7 +119,7 @@ const TalentReferrals = () => {
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-border bg-card p-4 text-sm sm:p-6">
+                <div className="rounded-2xl border border-border bg-card p-4 text-sm sm:p-6">
                   <p className="font-semibold">How it works</p>
                   <ol className="mt-2 list-decimal space-y-1 pl-5 text-muted-foreground">
                     <li>Your friend signs up as talent at techfaculty.ng/talent/profile.</li>
@@ -128,9 +129,10 @@ const TalentReferrals = () => {
                   </ol>
                 </div>
 
-                <BusinessReferralCard />
-
-                <AmbassadorCard />
+                <Suspense fallback={null}>
+                  <BusinessReferralCard />
+                  <AmbassadorCard />
+                </Suspense>
               </>
             )}
           </div>

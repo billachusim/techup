@@ -202,6 +202,9 @@ const ProgramCard = ({ program }: { program: Program }) => (
         src={program.image}
         alt={program.alt}
         loading="lazy"
+        decoding="async"
+        width={program.title === "Talent & Jobs Marketplace" ? 1280 : 720}
+        height={720}
         className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
       />
       <span className="absolute left-3 top-3 rounded-full bg-background/85 px-3 py-1 text-xs font-medium shadow-sm backdrop-blur">

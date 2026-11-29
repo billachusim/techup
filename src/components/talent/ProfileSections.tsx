@@ -15,12 +15,12 @@ import {
 type RowProps = { onRemove: () => void; index: number; label: string; children: React.ReactNode };
 
 const Row = ({ onRemove, index, label, children }: RowProps) => (
-  <div className="rounded-lg border border-border bg-card p-4">
+  <div className="rounded-2xl border border-border bg-background p-4 shadow-sm">
     <div className="mb-3 flex items-center justify-between">
       <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
         {label} {index + 1}
       </span>
-      <Button type="button" variant="ghost" size="sm" onClick={onRemove} className="h-8 px-2 text-muted-foreground">
+      <Button type="button" variant="ghost" size="sm" onClick={onRemove} className="h-11 w-11 shrink-0 px-2 text-muted-foreground">
         <Trash2 size={14} />
         <span className="sr-only">Remove</span>
       </Button>
@@ -51,7 +51,7 @@ const Field = ({
 );
 
 const AddButton = ({ onClick, children }: { onClick: () => void; children: React.ReactNode }) => (
-  <Button type="button" variant="outline" size="sm" onClick={onClick}>
+  <Button type="button" variant="outline" className="min-h-11" onClick={onClick}>
     <Plus size={14} className="mr-1.5" /> {children}
   </Button>
 );

@@ -95,11 +95,11 @@ export const CertificateCard = ({ certificate, studentName }: CertificateCardPro
   };
 
   return (
-    <Card className="bg-gradient-to-br from-primary/10 to-secondary/10 border-2 border-primary/20">
-      <CardContent className="p-6">
-        <div className="flex items-start justify-between">
-          <div className="flex gap-4">
-            <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center">
+    <Card className="rounded-2xl border-primary/20 bg-primary/5 shadow-sm">
+      <CardContent className="p-4 sm:p-6">
+        <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start">
+          <div className="flex min-w-0 gap-3 sm:gap-4">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/20">
               <Award className="w-6 h-6 text-primary" />
             </div>
             <div>
@@ -117,21 +117,19 @@ export const CertificateCard = ({ certificate, studentName }: CertificateCardPro
               ) : null}
             </div>
           </div>
-          <div className="flex gap-2">
+          <div className="grid grid-cols-2 gap-2 sm:flex">
             <Button
-              size="sm"
               variant="outline"
               onClick={() => window.open('/verify', '_blank')}
-              className="gap-2"
+              className="min-h-11 w-full gap-2"
             >
               <Award className="w-4 h-4" />
               Verify
             </Button>
             <Button
-              size="sm"
               onClick={handleDownload}
               disabled={!!certificate.revoked_at}
-              className="gap-2"
+              className="min-h-11 w-full gap-2"
             >
               <Download className="w-4 h-4" />
               Download

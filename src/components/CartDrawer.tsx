@@ -82,7 +82,11 @@ export const CartDrawer = () => {
                           <img
                             src={item.product.node.images.edges[0].node.url}
                             alt={item.product.node.title}
-                            className="w-full h-full object-cover"
+                            width={64}
+                            height={64}
+                            loading="lazy"
+                            decoding="async"
+                            className="h-full w-full object-cover"
                           />
                         )}
                       </div>

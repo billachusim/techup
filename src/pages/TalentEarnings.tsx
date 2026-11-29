@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import JoinSlackCard from "@/components/talent/JoinSlackCard";
 import { talentIdFor } from "@/lib/talent";
 import { Link } from "@/lib/router-compat";
@@ -10,8 +10,10 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { byMonth, byTask, summarise, type Payout } from "@/lib/talent-payouts";
-import ShareCards, { type ShareMoment } from "@/components/talent/ShareCards";
-import SocialTasks from "@/components/SocialTasks";
+import type { ShareMoment } from "@/components/talent/ShareCards";
+
+const ShareCards = lazy(() => import("@/components/talent/ShareCards"));
+const SocialTasks = lazy(() => import("@/components/SocialTasks"));
 
 const naira = (n: number) => `₦${Math.round(n).toLocaleString("en-NG")}`;
 const day = (iso: string | null) =>
@@ -112,10 +114,10 @@ const TalentEarnings = () => {
       <Header />
       <main className="pt-20">
         <TalentNav />
-        <section className="px-4 py-10">
-          <div className="container mx-auto max-w-5xl space-y-8">
-            <div className="flex flex-wrap items-end justify-between gap-3">
-              <div>
+        <section className="px-4 py-6 sm:py-10">
+          <div className="mx-auto w-full max-w-5xl space-y-6 sm:space-y-8">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <div className="min-w-0">
                 <h1 className="text-2xl font-bold sm:text-3xl">Earnings</h1>
                 <p className={`mt-1 text-sm text-muted-foreground ${signedIn ? "" : "hidden"}`}>
                   Total earned to date <strong className="text-foreground">{naira(s.total)}</strong>
@@ -126,7 +128,7 @@ const TalentEarnings = () => {
                   </p>
                 )}
               </div>
-              <Link to="/talent/leaderboard" className="text-sm font-medium text-link hover:underline">
+              <Link to="/talent/leaderboard" className="inline-flex min-h-11 shrink-0 items-center self-start text-sm font-medium text-link hover:underline sm:self-auto">
                 See the Talent leaderboard
               </Link>
             </div>
@@ -136,7 +138,7 @@ const TalentEarnings = () => {
             {rows === null && <Loader2 className="animate-spin" />}
 
             {!signedIn && (
-              <div className="rounded-xl border border-border bg-card p-8 text-center">
+              <div className="rounded-2xl border border-border bg-card p-8 text-center">
                 <p className="font-medium">Sign in to see your earnings.</p>
                 <Button asChild className="mt-4"><Link to="/login?next=/talent/earnings">Sign in</Link></Button>
               </div>
@@ -144,13 +146,13 @@ const TalentEarnings = () => {
 
             {rows && signedIn && (
               <>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  <div className="grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-3">
                   {[
                     { icon: CalendarClock, label: "Next payout", value: naira(s.upcoming), note: "Approved, pays next Friday" },
                     { icon: Clock3, label: "In review", value: naira(s.pending), note: "Waiting for HR to verify" },
                     { icon: CheckCircle2, label: "Paid this month", value: naira(s.paidThisMonth), note: `${s.paidThisMonthCount} payout${s.paidThisMonthCount === 1 ? "" : "s"}` },
                   ].map((c) => (
-                    <div key={c.label} className="rounded-xl border border-border bg-card p-4">
+                    <div key={c.label} className="h-full rounded-2xl border border-border bg-card p-5 shadow-sm">
                       <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><c.icon size={14} /> {c.label}</p>
                       <p className="mt-1 text-2xl font-bold">{c.value}</p>
                       <p className="text-xs text-muted-foreground">{c.note}</p>
@@ -158,10 +160,10 @@ const TalentEarnings = () => {
                   ))}
                 </div>
 
-                <ShareCards moments={moments} title="Share your earnings (only if you want to)" />
+                <Suspense fallback={null}><ShareCards moments={moments} title="Share your earnings (only if you want to)" /></Suspense>
 
                 {rows.length === 0 ? (
-                  <div className="rounded-xl border border-dashed border-border bg-card p-8 text-center">
+                  <div className="rounded-2xl border border-dashed border-border bg-card p-8 text-center">
                     <Wallet className="mx-auto mb-2 text-link" />
                     <p className="font-medium">No earnings yet</p>
                     <p className="mt-1 text-sm text-muted-foreground">Paid tasks show here once HR verifies them. Everyone starts with a free entry task, then paid tasks.</p>
@@ -170,7 +172,7 @@ const TalentEarnings = () => {
                 ) : (
                   <>
                     {months.length > 0 && (
-                      <div className="rounded-xl border border-border bg-card p-4">
+                      <div className="rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
                         <p className="mb-3 text-sm font-semibold">Paid over time</p>
                         <div className="flex h-40 items-end gap-2 sm:gap-4">
                           {months.map((m) => (
@@ -187,7 +189,7 @@ const TalentEarnings = () => {
                     {tasks.length > 0 && (
                       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                         {tasks.slice(0, 6).map((t) => (
-                          <div key={t.task} className="rounded-xl border border-border bg-card p-4">
+                          <div key={t.task} className="rounded-2xl border border-border bg-card p-4">
                             <p className="truncate text-sm font-medium">{t.task}</p>
                             <p className="mt-1 text-xl font-bold">{naira(t.total)}</p>
                             <p className="text-xs text-muted-foreground">Total earned</p>
@@ -197,7 +199,7 @@ const TalentEarnings = () => {
                     )}
 
                     {/* Desktop table */}
-                    <div className="hidden overflow-hidden rounded-xl border border-border bg-card md:block">
+                    <div className="hidden overflow-hidden rounded-2xl border border-border bg-card md:block">
                       <table className="w-full text-sm">
                         <thead className="bg-muted/40 text-left text-xs text-muted-foreground">
                           <tr><th className="px-4 py-3">Date</th><th className="px-4 py-3">Task</th><th className="px-4 py-3">Type</th><th className="px-4 py-3">Status</th><th className="px-4 py-3 text-right">Amount</th></tr>
@@ -219,9 +221,9 @@ const TalentEarnings = () => {
                     {/* Mobile cards */}
                     <div className="space-y-2 md:hidden">
                       {rows.map((r) => (
-                        <div key={r.id} className="rounded-xl border border-border bg-card p-4">
-                          <div className="flex items-start justify-between gap-3">
-                            <div>
+                        <div key={r.id} className="rounded-2xl border border-border bg-card p-4">
+                          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
+                            <div className="min-w-0">
                               <p className="text-sm font-medium">{r.task}</p>
                               <p className="text-xs text-muted-foreground">{day(r.payout_date)} · {KIND[r.kind] ?? r.kind}</p>
                             </div>
@@ -233,7 +235,7 @@ const TalentEarnings = () => {
                     </div>
                   </>
                 )}
-                <SocialTasks audience="talent" />
+                <Suspense fallback={null}><SocialTasks audience="talent" /></Suspense>
                 <p className="text-xs text-muted-foreground">
                   Updated from our payment records after each Wednesday verification. Payouts go out on Fridays. A question about a payment? Message HR on WhatsApp.
                 </p>

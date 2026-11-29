@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { Crown, Medal, Trophy, Users, CheckCircle2, Wallet, Flame, Target, Star } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { CHALLENGE_WINNERS, CHALLENGES_NOTE, dailyChallenge, drawPosition, lagosDate, weeklyChallenge } from "@/lib/challenges";
 import { BADGES, badgesFor, filterBoard, findMe, nextMilestone, weeklyStreak, type Board } from "@/lib/leaderboard-game";
-import ShareCards, { type ShareMoment } from "@/components/talent/ShareCards";
+import type { ShareMoment } from "@/components/talent/ShareCards";
+const ShareCards = lazy(() => import("@/components/talent/ShareCards"));
 import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import {
@@ -106,8 +107,8 @@ const TalentLeaderboard = () => {
   const rest = shown.slice(3);
 
   return (
-    <section id="leaderboard" className="scroll-mt-24 border-y border-border bg-card/40 px-4 py-16" aria-labelledby="leaderboard-heading">
-      <div className="container mx-auto max-w-5xl space-y-8">
+    <section id="leaderboard" className="scroll-mt-24 border-y border-border bg-muted/30 px-4 py-8 sm:py-12" aria-labelledby="leaderboard-heading">
+      <div className="mx-auto w-full max-w-5xl space-y-6 sm:space-y-8">
         <div className="space-y-2 text-center">
           <h2 id="leaderboard-heading" className="text-2xl font-bold md:text-3xl">
             Talent <span className="text-gradient">leaderboard</span>
@@ -121,7 +122,7 @@ const TalentLeaderboard = () => {
             { icon: Users, label: "Talents paid", value: String(LEADERBOARD_STATS.talentsPaid) },
             { icon: CheckCircle2, label: "Tasks completed", value: String(LEADERBOARD_STATS.tasksCompleted) },
           ].map((s) => (
-            <div key={s.label} className="rounded-xl border border-border bg-background p-3 text-center sm:p-4">
+            <div key={s.label} className="flex h-full flex-col justify-center rounded-2xl border border-border bg-card p-3 text-center shadow-sm sm:p-4">
               <s.icon className="mx-auto mb-1 text-link" size={20} />
               <p className="text-base font-bold sm:text-2xl">{s.value}</p>
               <p className="text-[11px] leading-tight text-muted-foreground sm:text-xs">{s.label}</p>
@@ -133,7 +134,7 @@ const TalentLeaderboard = () => {
           {[dailyChallenge(today), weeklyChallenge(today)].map((c) => (
             <div
               key={c.id}
-              className={`rounded-xl border p-4 ${c.kind === "daily" ? "border-primary/40 bg-primary/10" : "border-amber-500/40 bg-amber-500/10"}`}
+              className={`rounded-2xl border p-4 ${c.kind === "daily" ? "border-primary/40 bg-primary/10" : "border-amber-500/40 bg-amber-500/10"}`}
             >
               <p
                 className={`flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide ${c.kind === "daily" ? "text-link" : "text-amber-700 dark:text-amber-300"}`}
@@ -153,8 +154,8 @@ const TalentLeaderboard = () => {
           {CHALLENGES_NOTE}{" "}
           <Link to="/side-hustles" className="text-link hover:underline">Find tasks</Link>
         </p>
-        <details className="rounded-xl border border-border bg-background p-4 text-sm">
-          <summary className="cursor-pointer font-medium">How winners are picked (nobody can cheat it)</summary>
+        <details className="rounded-2xl border border-border bg-background p-4 text-sm">
+          <summary className="flex min-h-11 cursor-pointer items-center font-medium">How winners are picked (nobody can cheat it)</summary>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-muted-foreground">
             <li>Entries count in the order HR approves them, not when you send them, so nobody can time their way to 1st, 5th or 10th.</li>
             <li>
@@ -171,7 +172,7 @@ const TalentLeaderboard = () => {
                 type="date"
                 value={drawDate}
                 onChange={(ev) => setDrawDate(ev.target.value)}
-                className="mt-0.5 block h-9 rounded-md border border-border bg-background px-2 text-sm"
+                className="mt-1 block h-11 rounded-xl border border-border bg-background px-2 text-sm"
               />
             </label>
             <label className="text-xs">
@@ -182,7 +183,7 @@ const TalentLeaderboard = () => {
                 inputMode="numeric"
                 value={drawCount}
                 onChange={(ev) => setDrawCount(ev.target.value)}
-                className="mt-0.5 block h-9 w-28 rounded-md border border-border bg-background px-2 text-sm"
+                className="mt-1 block h-11 w-28 rounded-xl border border-border bg-background px-2 text-sm"
               />
             </label>
             <p className="pb-2 text-sm">
@@ -195,7 +196,7 @@ const TalentLeaderboard = () => {
           </div>
         </details>
         {CHALLENGE_WINNERS.length > 0 && (
-          <div className="rounded-xl border border-border bg-background p-4">
+          <div className="rounded-2xl border border-border bg-background p-4">
             <p className="text-sm font-semibold">Recent challenge winners</p>
             <ul className="mt-2 flex flex-wrap gap-2 text-sm">
               {CHALLENGE_WINNERS.slice(0, 8).map((w) => (
@@ -208,7 +209,7 @@ const TalentLeaderboard = () => {
         )}
 
         {myName !== null && (
-          <div className="rounded-xl border border-primary/40 bg-primary/5 p-4">
+          <div className="rounded-2xl border border-primary/40 bg-primary/5 p-4">
             {me ? (
               <div className="flex flex-wrap items-center gap-4">
                 <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary text-xl font-bold text-primary-foreground">#{me.rank}</div>
@@ -224,7 +225,7 @@ const TalentLeaderboard = () => {
                   </p>
                 </div>
                 <div className="w-full">
-                  <ShareCards moments={myMoments} title="Your share cards" />
+                  <Suspense fallback={null}><ShareCards moments={myMoments} title="Your share cards" /></Suspense>
                 </div>
               </div>
             ) : (
@@ -249,7 +250,7 @@ const TalentLeaderboard = () => {
                 role="tab"
                 aria-selected={board === id}
                 onClick={() => setBoard(id)}
-                className={`rounded-full px-3 py-1.5 text-sm ${board === id ? "bg-primary font-semibold text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
+                className={`min-h-11 rounded-full px-3.5 py-2 text-sm ${board === id ? "bg-primary font-semibold text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
               >
                 {label}
               </button>
@@ -259,7 +260,7 @@ const TalentLeaderboard = () => {
             aria-label="City"
             value={city}
             onChange={(ev) => setCity(ev.target.value)}
-            className="h-9 rounded-full border border-border bg-background px-3 text-sm"
+            className="h-11 max-w-full rounded-full border border-border bg-card px-3 text-sm"
           >
             <option value="">All cities</option>
             {cities.map((c) => (
@@ -270,7 +271,7 @@ const TalentLeaderboard = () => {
             aria-label="Track"
             value={track}
             onChange={(ev) => setTrack(ev.target.value as Track | "")}
-            className="h-9 rounded-full border border-border bg-background px-3 text-sm"
+            className="h-11 max-w-full rounded-full border border-border bg-card px-3 text-sm"
           >
             <option value="">All kinds of work</option>
             {tracks.map((t) => (
@@ -280,19 +281,19 @@ const TalentLeaderboard = () => {
         </div>
 
         {shown.length === 0 && (
-          <p className="rounded-xl border border-dashed border-border bg-background p-6 text-center text-sm text-muted-foreground">
+          <p className="rounded-2xl border border-dashed border-border bg-background p-6 text-center text-sm text-muted-foreground">
             Nobody here yet. Be the first: <Link to="/side-hustles" className="text-link hover:underline">take a task</Link>.
           </p>
         )}
 
-        <ol className="grid grid-cols-1 gap-3 sm:grid-cols-3" aria-label="Top 3 talent">
+        <ol className="grid auto-rows-fr grid-cols-1 gap-3 min-[420px]:grid-cols-3" aria-label="Top 3 talent">
           {podium.map((t, i) => {
             const Icon = podiumIcon[i];
             const cls = ladderStyle(t.step);
             return (
               <li
                 key={t.firstName}
-                className={`rounded-2xl border bg-background p-5 text-center ${i === 0 ? "border-2 border-primary/50 shadow-lg sm:-translate-y-2" : "border-border"}`}
+                className={`h-full rounded-2xl border bg-card p-4 text-center shadow-sm sm:p-5 ${i === 0 ? "border-2 border-primary/50 shadow-lg sm:-translate-y-2" : "border-border"}`}
               >
                 <Icon className={`mx-auto mb-2 ${i === 0 ? "text-amber-500" : "text-muted-foreground"}`} size={28} />
                 <p className="text-xs font-medium text-muted-foreground">#{i + 1}</p>
@@ -318,12 +319,12 @@ const TalentLeaderboard = () => {
         </ol>
 
         {rest.length > 0 && (
-          <ol start={4} className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-background">
+          <ol start={4} className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-background">
             {rest.map((t, i) => {
               const cls = ladderStyle(t.step);
               return (
-                <li key={t.firstName} className="flex items-center gap-3 px-4 py-3 text-sm">
-                  <span className="w-6 text-muted-foreground">{i + 4}</span>
+                <li key={t.firstName} className="flex flex-wrap items-center gap-2 px-3 py-3 text-sm sm:flex-nowrap sm:gap-3 sm:px-4">
+                  <span className="w-6 shrink-0 text-muted-foreground">{i + 4}</span>
                   <span className="min-w-0 flex-1 font-medium">
                     {t.firstName}
                     {t.city && <span className="ml-1 font-normal text-muted-foreground">· {t.city}</span>}
@@ -338,8 +339,8 @@ const TalentLeaderboard = () => {
                       <Flame size={14} />{streakOf(t)}
                     </span>
                   )}
-                  <span className={`rounded-full border px-2 py-0.5 text-xs ${cls}`}>{t.step}</span>
-                  <span className="w-16 text-right">{board === "month" ? t.monthTasks : t.tasks} task{(board === "month" ? t.monthTasks : t.tasks) === 1 ? "" : "s"}</span>
+                  <span className={`shrink-0 rounded-full border px-2 py-0.5 text-xs ${cls}`}>{t.step}</span>
+                  <span className="w-16 shrink-0 text-right">{board === "month" ? t.monthTasks : t.tasks} task{(board === "month" ? t.monthTasks : t.tasks) === 1 ? "" : "s"}</span>
                   <span className="hidden w-16 text-right text-xs text-muted-foreground sm:inline">{shortDate(t.lastActive)}</span>
                 </li>
               );
@@ -348,7 +349,7 @@ const TalentLeaderboard = () => {
         )}
 
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-          <div className="rounded-xl border border-border bg-background p-4">
+          <div className="rounded-2xl border border-border bg-background p-4">
             <p className="flex items-center gap-1.5 text-sm font-semibold"><Star size={16} className="text-amber-500" /> Hall of fame</p>
             {HALL_OF_FAME.length ? (
               <ul className="mt-2 space-y-1.5 text-sm">
@@ -364,7 +365,7 @@ const TalentLeaderboard = () => {
               </p>
             )}
           </div>
-          <div className="rounded-xl border border-border bg-background p-4">
+          <div className="rounded-2xl border border-border bg-background p-4">
             <p className="text-sm font-semibold">Badges you can earn</p>
             <ul className="mt-2 grid grid-cols-2 gap-1.5 text-xs">
               {BADGES.map((b) => (
@@ -377,7 +378,7 @@ const TalentLeaderboard = () => {
           </div>
         </div>
 
-        <div className="rounded-xl border border-border bg-background p-4">
+        <div className="rounded-2xl border border-border bg-background p-4">
           <p className="text-sm font-semibold">The Talent Ladder</p>
           <p className="mb-2 text-xs text-muted-foreground">
             Free entry task → Trial → Contractor → Pro → Expert → Specialist. Keep delivering and you move up.
@@ -398,7 +399,7 @@ const TalentLeaderboard = () => {
           </p>
         </div>
 
-        <div className="rounded-xl border border-border bg-background p-4">
+        <div className="rounded-2xl border border-border bg-background p-4">
           <p className="text-sm font-semibold">Milestone rewards</p>
           <p className="mb-2 text-xs text-muted-foreground">Bonuses are paid on top of your weekly task pay.</p>
           <ul className="grid grid-cols-1 gap-2 text-sm sm:grid-cols-5">
@@ -412,7 +413,7 @@ const TalentLeaderboard = () => {
         </div>
 
         <div className="text-center">
-          <Button asChild size="lg">
+          <Button asChild size="lg" className="h-12 w-full sm:w-auto">
             <Link to="/side-hustles">Take a task</Link>
           </Button>
         </div>

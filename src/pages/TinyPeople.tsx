@@ -48,7 +48,8 @@ const TinyPeople = () => {
                 alt="Tiny People AI agent connecting through messaging apps"
                 width={1280}
                 height={736}
-                className="w-full h-auto"
+                decoding="async"
+                className="h-auto w-full"
               />
             </div>
           </div>

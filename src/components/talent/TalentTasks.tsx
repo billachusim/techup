@@ -101,12 +101,12 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
       </div>
 
       {!family ? (
-        <div className="rounded-xl border border-border bg-card p-5">
+        <div className="rounded-2xl border border-border bg-card p-5">
           <p className="font-semibold">Which kind of work fits you best?</p>
           <p className="mt-1 text-sm text-muted-foreground">We show you tasks from this area. You can change it later.</p>
           <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
             {TASK_FAMILIES.map((f) => (
-              <Button key={f} variant="outline" className="justify-start" disabled={busy !== null} onClick={() => pickFamily(f)}>
+              <Button key={f} variant="outline" className="min-h-11 justify-start" disabled={busy !== null} onClick={() => pickFamily(f)}>
                 {busy === f ? <Loader2 size={14} className="mr-2 animate-spin" /> : null}
                 {f}
               </Button>
@@ -116,7 +116,7 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
       ) : (
         <p className="text-xs text-muted-foreground">
           Showing tasks for <strong className="text-foreground">{family}</strong> ·{" "}
-          <button type="button" className="text-link hover:underline" onClick={() => setFamily(null)}>
+          <button type="button" className="inline-flex min-h-11 items-center font-medium text-link hover:underline" onClick={() => setFamily(null)}>
             change
           </button>
         </p>
@@ -128,7 +128,7 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
             const t = taskById.get(c.task_id);
             const stepIndex = CLAIM_STEPS.indexOf(c.status);
             return (
-              <article key={c.id} className={cn("rounded-xl border bg-card p-5", c.status === "claimed" ? "border-primary/50" : "border-border")}>
+              <article key={c.id} className={cn("rounded-2xl border bg-card p-5", c.status === "claimed" ? "border-primary/50" : "border-border")}>
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="text-xs font-medium text-muted-foreground">
@@ -176,7 +176,7 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
                           key={n}
                           type="button"
                           onClick={() => rate(c.id, n)}
-                          className="h-9 w-9 rounded-full border border-border text-sm font-medium hover:border-primary hover:bg-primary/10"
+                          className="h-11 w-11 shrink-0 rounded-full border border-border text-sm font-medium hover:border-primary hover:bg-primary/10"
                           aria-label={`${n} out of 5`}
                         >
                           {n}
@@ -193,20 +193,20 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
 
       {family && !entryApproved && (
         <div className="space-y-3">
-          <div className="rounded-xl border border-primary/30 bg-primary/5 p-4 text-sm">
+          <div className="rounded-2xl border border-primary/30 bg-primary/5 p-4 text-sm">
             <p className="font-semibold">Choose a free entry task</p>
             <p className="mt-1 text-muted-foreground">
               Pick one below, do it, and submit it in Slack (DM) with a copy on WhatsApp. The same tasks also come to you by Slack DM. After that, paid tasks open up for you to choose.
             </p>
           </div>
           {entryOpen.length === 0 ? (
-            <p className="rounded-xl border border-dashed border-border bg-card p-5 text-sm text-muted-foreground">
+            <p className="rounded-2xl border border-dashed border-border bg-card p-5 text-sm text-muted-foreground">
               We also send your free entry task on Slack the same day you join. No rush: do it at your own pace. You can also pick a different area above.
             </p>
           ) : (
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               {entryOpen.map((t) => (
-                <article key={t.id} className="flex flex-col justify-between rounded-xl border border-border bg-card p-5">
+                <article key={t.id} className="flex flex-col justify-between rounded-2xl border border-border bg-card p-5">
                   <div>
                     <p className="text-xs font-medium text-muted-foreground">Free entry task</p>
                     <h3 className="mt-0.5 font-semibold leading-snug">{taskLabel(t)}</h3>
@@ -232,13 +232,13 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
             </p>
           </div>
           {open.length === 0 ? (
-            <p className="rounded-xl border border-dashed border-border bg-card p-5 text-sm text-muted-foreground">
+            <p className="rounded-2xl border border-dashed border-border bg-card p-5 text-sm text-muted-foreground">
               No open tasks in this area right now. New ones are added every week.
             </p>
           ) : (
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               {open.map((t) => (
-                <article key={t.id} className="flex flex-col justify-between rounded-xl border border-border bg-card p-5">
+                <article key={t.id} className="flex flex-col justify-between rounded-2xl border border-border bg-card p-5">
                   <div>
                     <p className="text-xs font-medium text-muted-foreground">{t.family}</p>
                     <h3 className="mt-0.5 font-semibold leading-snug">{taskLabel(t)}</h3>

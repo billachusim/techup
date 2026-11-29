@@ -182,7 +182,7 @@ const SocialTasks = ({ audience, showReview = true }: { audience: "talent" | "st
             }
             setCardClosed(true);
           }}
-          className="shrink-0 rounded-md p-1 text-muted-foreground hover:bg-accent"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-muted-foreground hover:bg-accent"
         >
           <X size={16} />
         </button>
@@ -191,7 +191,7 @@ const SocialTasks = ({ audience, showReview = true }: { audience: "talent" | "st
   }
 
   return (
-    <div className="rounded-xl border border-border bg-card p-4 sm:p-5">
+    <div className="rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="flex items-center gap-2 font-semibold">
@@ -241,7 +241,7 @@ const SocialTasks = ({ audience, showReview = true }: { audience: "talent" | "st
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => mark(i.id)}
-                className="ml-11 mt-1 inline-block text-xs font-medium text-link hover:underline"
+                className="ml-11 mt-1 inline-flex min-h-11 items-center text-xs font-medium text-link hover:underline"
               >
                 {i.alt.label}
               </a>

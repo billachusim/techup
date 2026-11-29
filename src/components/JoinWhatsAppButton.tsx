@@ -137,7 +137,11 @@ const JoinWhatsAppButton = ({
               <img
                 src={qr}
                 alt="QR code to join the Tech Faculty WhatsApp group"
-                className="w-56 h-56 rounded-lg border border-border bg-card p-2"
+                width={224}
+                height={224}
+                loading="lazy"
+                decoding="async"
+                className="h-56 w-56 rounded-lg border border-border bg-card p-2"
               />
             ) : (
               <div className="w-56 h-56 rounded-lg border border-border animate-pulse bg-muted" />

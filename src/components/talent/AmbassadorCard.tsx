@@ -42,7 +42,7 @@ export default function AmbassadorCard() {
   };
 
   return (
-    <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
+    <div className="rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6">
       <p className="flex items-center gap-2 font-semibold">
         <Smartphone size={18} className="text-primary" /> App Ambassador: Dear Claire
       </p>
@@ -72,12 +72,12 @@ export default function AmbassadorCard() {
         </ul>
       )}
       <pre className="mt-3 whitespace-pre-wrap break-all rounded-lg bg-muted/50 p-3 font-sans text-sm">{message}</pre>
-      <div className="mt-3 flex flex-wrap gap-2">
-        <Button onClick={copy} variant="outline">
+      <div className="mt-4 grid gap-2 sm:grid-cols-2">
+        <Button onClick={copy} variant="outline" className="min-h-11 w-full">
           {copied ? <Check size={16} className="mr-1.5" /> : <Copy size={16} className="mr-1.5" />}
           {copied ? "Copied" : "Copy message"}
         </Button>
-        <Button asChild>
+        <Button asChild className="min-h-11 w-full">
           <a href={`https://wa.me/?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer">
             <MessageCircle size={16} className="mr-1.5" /> Share on WhatsApp
           </a>

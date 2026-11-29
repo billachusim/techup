@@ -1,20 +1,18 @@
-import { useState, useEffect } from "react";
+import { lazy, Suspense, useState, useEffect } from "react";
 import JoinWhatsAppButton from "@/components/JoinWhatsAppButton";
 import { COMMUNITY_WHATSAPP_URL } from "@/lib/whatsapp";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { LogOut, Lock, Calendar, Users, BookOpen, ExternalLink, MessageCircle, CheckCircle2, Circle, FileText, BadgeCheck, RefreshCw, PlayCircle } from "lucide-react";
+import { LogOut, Lock, Calendar, Users, BookOpen, MessageCircle, FileText, BadgeCheck, RefreshCw, PlayCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
 import { Progress } from "@/components/ui/progress";
 import { useUser } from "@/contexts/UserContext";
-import { HandoutModal, type ClassPack } from "@/components/HandoutModal";
+import type { ClassPack } from "@/components/HandoutModal";
 import { CertificateCard } from "@/components/CertificateCard";
-import { StudentClassroom } from "@/components/student/StudentClassroom";
-import { ReferralCard } from "@/components/student/ReferralCard";
-import SocialTasks from "@/components/SocialTasks";
+
 import StudentNav, { STUDENT_TABS, isStudentTab, type StudentTab } from "@/components/student/StudentNav";
 import { BalanceDue } from "@/components/student/BalanceDue";
 import { LocationPrompt } from "@/components/student/LocationPrompt";
@@ -29,6 +27,11 @@ import techFacultyLogo from "@/assets/tech-faculty-logo.png";
 import googleLogo from "@/assets/partners/google-logo.png";
 import microsoftLogo from "@/assets/partners/microsoft-logo.png";
 import fmstiLogo from "@/assets/partners/fmsti-logo.png";
+
+const StudentClassroom = lazy(() => import("@/components/student/StudentClassroom").then((m) => ({ default: m.StudentClassroom })));
+const ReferralCard = lazy(() => import("@/components/student/ReferralCard").then((m) => ({ default: m.ReferralCard })));
+const SocialTasks = lazy(() => import("@/components/SocialTasks"));
+const HandoutModal = lazy(() => import("@/components/HandoutModal").then((m) => ({ default: m.HandoutModal })));
 
 // whatsapp_group_link and meeting_link are read below but are not in the generated table types
 type Course = Tables<"courses"> & { whatsapp_group_link?: string };
@@ -437,10 +440,10 @@ const Dashboard = () => {
       <Header />
       <main className="pt-20">
         <StudentNav tab={tab} onSelect={setTab} />
-        <section className="py-8 px-4 md:py-10">
-          <div className="container mx-auto max-w-5xl space-y-6">
+        <section className="px-4 py-6 sm:py-10">
+          <div className="mx-auto w-full max-w-5xl space-y-6">
             {/* Header with Sign Out */}
-            <div className="flex justify-between items-start gap-3">
+            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 sm:flex sm:justify-between">
               <div className="min-w-0">
                 <h1 className="text-2xl md:text-3xl font-bold mb-1">
                   {tab === "home" ? `Welcome back, ${userData?.name ?? ""}` : STUDENT_TABS.find((t) => t.id === tab)?.label}
@@ -449,7 +452,7 @@ const Dashboard = () => {
                   Your Faculty ID: <span className="font-mono font-semibold text-foreground">{userData?.faculty_id}</span>
                 </p>
               </div>
-              <Button variant="ghost" size="sm" onClick={handleSignOut} className="shrink-0">
+              <Button variant="ghost" onClick={handleSignOut} className="min-h-11 shrink-0 px-2 sm:px-4">
                 <LogOut className="mr-2" size={16} />
                 Sign out
               </Button>
@@ -458,14 +461,14 @@ const Dashboard = () => {
               <>
             <LocationPrompt />
 
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:[&>*:only-child]:col-span-2">
+            <div className="grid auto-rows-fr grid-cols-1 gap-4 md:grid-cols-2 md:[&>*:only-child]:col-span-2">
               {enrollmentData && <BalanceDue enrollment={enrollmentData} />}
 
               {/* Next Lecture Card */}
-              <Card>
+              <Card className="rounded-2xl border-border shadow-sm">
                 <CardContent className="p-6 space-y-4">
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-xl font-semibold flex items-center gap-2">
+                  <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 sm:flex sm:justify-between">
+                    <h3 className="flex items-center gap-2 text-xl font-semibold tracking-tight">
                       <Calendar className="text-primary" size={20} />
                       Next Class
                     </h3>
@@ -474,8 +477,8 @@ const Dashboard = () => {
                   {nextLecture ? (
                     <div className="space-y-3">
                       <div>
-                        <div className="flex items-center justify-between">
-                          <h4 className="font-semibold">{(aiGeneratedContent?.title || nextLecture.title).replace(/\s*-?\s*(Session|Class)\s+\d+/gi, '')}</h4>
+                        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2 sm:flex sm:items-center sm:justify-between">
+                          <h4 className="min-w-0 font-semibold">{(aiGeneratedContent?.title || nextLecture.title).replace(/\s*-?\s*(Session|Class)\s+\d+/gi, '')}</h4>
                           <Badge variant="secondary" className="ml-2"><BadgeCheck className="mr-1" size={14} />AI Course Rep</Badge>
                         </div>
                         <p className="text-sm text-muted-foreground">{nextLecture.courses?.name}</p>
@@ -511,10 +514,10 @@ const Dashboard = () => {
                           </ul>
                         </div>
                       )}
-                      <Button size="sm" variant="outline" className="w-full" onClick={() => openCurrentClass(0)}>
+                      <Button variant="outline" className="min-h-11 w-full" onClick={() => openCurrentClass(0)}>
                         <FileText className="mr-2" size={16} />Open Class Handout & Videos
                       </Button>
-                      <Button size="sm" variant="ghost" className="w-full" onClick={handleRefreshContent} disabled={isRefreshingContent}>
+                      <Button variant="ghost" className="min-h-11 w-full" onClick={handleRefreshContent} disabled={isRefreshingContent}>
                         <RefreshCw className={`mr-2 ${isRefreshingContent ? 'animate-spin' : ''}`} size={16} />
                         {isRefreshingContent ? 'Refreshing...' : 'Refresh Content'}
                       </Button>
@@ -530,6 +533,7 @@ const Dashboard = () => {
             </div>
 
             {/* Class group (Slack, WhatsApp, live class) + class assignment */}
+            <Suspense fallback={<div className="h-40 animate-pulse rounded-2xl border border-border bg-card" />}>
             <StudentClassroom
               facultyId={facultyId || userData?.faculty_id}
               department={userData?.department}
@@ -542,9 +546,7 @@ const Dashboard = () => {
               whatsappGroupLink={nextLecture && !nextLecture.isAiGenerated ? nextLecture.courses?.whatsapp_group_link : null}
               liveClassMessage={nextLecture ? `Hi! I'm ready for the next class: ${nextLecture.title} (${nextLecture.courses?.name})` : null}
             />
-
-
-
+            </Suspense>
 
               </>
             )}
@@ -552,7 +554,7 @@ const Dashboard = () => {
             {tab === "courses" && (
               <>
             {/* Courses and Progress */}
-            <Card>
+            <Card className="rounded-2xl border-border shadow-sm">
               <CardContent className="p-6 space-y-4">
                 <h3 className="text-xl font-semibold flex items-center gap-2">
                   <BookOpen className="text-primary" size={20} />Your Courses
@@ -571,9 +573,9 @@ const Dashboard = () => {
                       const isCourseActive = !isPreviousCourseIncomplete;
 
                       return (
-                        <div key={enrollment.id} className="border rounded-lg p-4 space-y-4">
-                          <div className="flex justify-between items-start">
-                            <div>
+                        <div key={enrollment.id} className="space-y-4 rounded-2xl border border-border bg-background p-4 shadow-sm">
+                          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 sm:flex sm:justify-between">
+                            <div className="min-w-0">
                               <h4 className="font-semibold">{enrollment.courses?.name}</h4>
                               <p className="text-sm text-muted-foreground">{enrollment.courses?.description}</p>
                             </div>
@@ -601,7 +603,7 @@ const Dashboard = () => {
                                         if (isNext && enrollment.course_id === nextLecture?.course_id) openCurrentClass(0);
                                         else openPastClass(enrollment.course_id, checkpoint);
                                       }}
-                                      className={`flex-1 h-8 rounded-md border-2 flex items-center justify-center gap-1 transition-colors disabled:cursor-not-allowed ${
+                                      className={`flex h-11 min-w-0 flex-1 items-center justify-center gap-1 rounded-xl border-2 transition-colors disabled:cursor-not-allowed ${
                                         !isCourseActive ? "bg-background border-muted-foreground/20 opacity-40"
                                           : isCompleted ? "bg-primary border-primary text-primary-foreground hover:opacity-90"
                                           : isNext ? "bg-background border-primary/50 hover:bg-accent"
@@ -622,7 +624,7 @@ const Dashboard = () => {
                             )}
                             <div className="flex gap-2 pt-2">
                               {enrollment.courses?.whatsapp_group_link && (
-                                <Button variant="outline" size="sm" onClick={() => window.open(enrollment.courses?.whatsapp_group_link, "_blank")}>
+                                <Button variant="outline" className="min-h-11" onClick={() => window.open(enrollment.courses?.whatsapp_group_link, "_blank")}>
                                   <MessageCircle className="mr-2" size={14} />Course Group
                                 </Button>
                               )}
@@ -644,7 +646,7 @@ const Dashboard = () => {
                     <BookOpen className="mx-auto mb-2 opacity-50" size={32} />
                     <p>No courses enrolled yet.</p>
                     <Link to="/#pricing">
-                      <Button variant="outline" size="sm" className="mt-4">Choose Your Plan</Button>
+                      <Button variant="outline" className="mt-4 min-h-11">Choose Your Plan</Button>
                     </Link>
                   </div>
                 )}
@@ -658,7 +660,7 @@ const Dashboard = () => {
               <>
             {/* Certificates */}
             {certificates.length > 0 ? (
-              <Card>
+              <Card className="rounded-2xl border-border shadow-sm">
                 <CardContent className="p-6">
                   <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
                     <BadgeCheck className="text-primary" size={20} />Your Certificates
@@ -671,7 +673,7 @@ const Dashboard = () => {
                 </CardContent>
               </Card>
             ) : (
-              <Card>
+              <Card className="rounded-2xl border-border shadow-sm">
                 <CardContent className="p-8 text-center text-muted-foreground">
                   <BadgeCheck className="mx-auto mb-2 opacity-50" size={32} />
                   <p>Your certificates appear here when you finish a course.</p>
@@ -681,20 +683,22 @@ const Dashboard = () => {
               </>
             )}
 
-            {tab === "invite" && <ReferralCard />}
+            {tab === "invite" && <Suspense fallback={null}><ReferralCard /></Suspense>}
 
             {tab === "profile" && (
-              <SocialTasks
-                audience="student"
-                showReview={coursesData.some((c) => (c.course_progress?.[0]?.classes_completed || 0) >= 2)}
-              />
+              <Suspense fallback={null}>
+                <SocialTasks
+                  audience="student"
+                  showReview={coursesData.some((c) => (c.course_progress?.[0]?.classes_completed || 0) >= 2)}
+                />
+              </Suspense>
             )}
 
             {tab === "profile" && (
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              <div className="grid auto-rows-fr grid-cols-1 gap-4 md:grid-cols-2">
               {/* Profile Certificate Card */}
-              <Card className="bg-gradient-to-br from-card via-background to-card border-2 border-primary/20 shadow-xl">
-                <CardContent className="p-8 space-y-6 relative overflow-hidden">
+              <Card className="rounded-2xl border-primary/20 bg-card shadow-sm">
+                <CardContent className="relative space-y-6 overflow-hidden p-4 sm:p-8">
                   <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.03] pointer-events-none">
                     <BadgeCheck size={300} className="text-primary" />
                   </div>
@@ -703,7 +707,7 @@ const Dashboard = () => {
                   <div className="absolute bottom-0 left-0 w-20 h-20 border-b-4 border-l-4 border-primary/30 rounded-bl-lg" />
                   <div className="absolute bottom-0 right-0 w-20 h-20 border-b-4 border-r-4 border-primary/30 rounded-br-lg" />
                   <div className="flex justify-center pt-4">
-                    <img src={techFacultyLogo} alt="Tech Faculty" className="h-16 w-auto object-contain" />
+                    <img src={techFacultyLogo} alt="Tech Faculty" width={128} height={128} loading="lazy" decoding="async" className="h-16 w-16 object-contain" />
                   </div>
                   <div className="text-center space-y-2">
                     <h3 className="text-2xl font-bold bg-gradient-to-r from-primary via-[hsl(170,100%,47%)] to-[hsl(180,100%,45%)] bg-clip-text text-transparent">Student Profile</h3>
@@ -739,19 +743,19 @@ const Dashboard = () => {
                   <div className="border-t border-border/50 pt-4">
                     <p className="text-xs text-center text-muted-foreground mb-3 uppercase tracking-wide">In Partnership With</p>
                     <div className="flex justify-center items-center gap-4 flex-wrap">
-                      <img src={googleLogo} alt="Google" className="h-8 w-auto object-contain opacity-70 hover:opacity-100 transition-opacity" />
-                      <img src={microsoftLogo} alt="Microsoft" className="h-8 w-auto object-contain opacity-70 hover:opacity-100 transition-opacity" />
-                      <img src={fmstiLogo} alt="Federal Ministry of Science Technology and Innovation" className="h-10 w-auto object-contain opacity-70 hover:opacity-100 transition-opacity" />
+                      <img src={googleLogo} alt="Google" width={512} height={512} loading="lazy" decoding="async" className="h-8 w-8 object-contain opacity-70 transition-opacity hover:opacity-100" />
+                      <img src={microsoftLogo} alt="Microsoft" width={512} height={512} loading="lazy" decoding="async" className="h-8 w-8 object-contain opacity-70 transition-opacity hover:opacity-100" />
+                      <img src={fmstiLogo} alt="Federal Ministry of Science Technology and Innovation" width={128} height={128} loading="lazy" decoding="async" className="h-10 w-10 object-contain opacity-70 transition-opacity hover:opacity-100" />
                     </div>
                   </div>
                 </CardContent>
               </Card>
 
             {/* Quick Actions */}
-            <Card>
+            <Card className="rounded-2xl border-border shadow-sm">
               <CardContent className="p-6">
                 <h3 className="text-xl font-semibold mb-4">Quick Actions</h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 [&_button]:min-h-11">
                   <Button variant="outline" onClick={() => {
                     const message = `Hi! I'm ${userData?.name} (Faculty ID: ${userData?.faculty_id}). I need assistance with my account.`;
                     window.open(`https://wa.me/2348068597140?text=${encodeURIComponent(message)}`, "_blank");
@@ -778,6 +782,7 @@ const Dashboard = () => {
       </main>
       <Footer />
 
+      <Suspense fallback={null}>
       <HandoutModal
         open={handoutModalOpen}
         onOpenChange={setHandoutModalOpen}
@@ -793,6 +798,7 @@ const Dashboard = () => {
           setTimeout(() => document.getElementById("work-link")?.scrollIntoView({ behavior: "smooth", block: "center" }), 400);
         }}
       />
+      </Suspense>
     </div>
   );
 };

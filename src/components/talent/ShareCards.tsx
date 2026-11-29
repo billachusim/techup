@@ -35,16 +35,16 @@ const ShareCards = ({
   };
 
   return (
-    <div className="space-y-3">
+    <div className="min-w-0 space-y-3">
       {fresh && (
-        <div className="flex flex-wrap items-center gap-3 rounded-xl border border-primary/40 bg-primary/10 p-4">
+        <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border border-primary/40 bg-primary/10 p-4 shadow-sm">
           <Sparkles className="shrink-0 text-primary" size={22} />
           <p className="min-w-0 flex-1 text-sm">
             <strong>New: {fresh.label}!</strong> Share it on WhatsApp status or
             social media and inspire your friends.
           </p>
           <Button
-            size="sm"
+            className="col-span-2 min-h-11 sm:col-span-1"
             onClick={() => go(fresh)}
             disabled={busy === fresh.id}
           >
@@ -53,7 +53,7 @@ const ShareCards = ({
           <button
             type="button"
             aria-label="Not now"
-            className="text-muted-foreground hover:text-foreground"
+            className="flex h-11 w-11 items-center justify-center justify-self-end rounded-xl text-muted-foreground hover:bg-accent hover:text-foreground"
             onClick={() => {
               markMomentSeen(fresh.id);
               setDismissed(true);
@@ -72,7 +72,7 @@ const ShareCards = ({
               type="button"
               onClick={() => go(m)}
               disabled={busy === m.id}
-              className="flex w-36 shrink-0 flex-col items-center gap-1 rounded-xl border border-border bg-background p-3 text-center transition-colors hover:border-primary/50"
+              className="flex min-h-11 w-36 shrink-0 flex-col items-center gap-1 rounded-2xl border border-border bg-card p-3 text-center shadow-sm transition-colors hover:border-primary/50"
             >
               <span className="text-2xl font-bold leading-none">
                 {m.card.big}

@@ -1,21 +1,24 @@
+import { lazy, Suspense } from "react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import StatsBar from "@/components/StatsBar";
-import FeaturedPrograms from "@/components/FeaturedPrograms";
 import HowItWorks from "@/components/HowItWorks";
-import ProgrammesSection from "@/components/ProgrammesSection";
 import LatestJobs from "@/components/LatestJobs";
 import ProofStrip from "@/components/ProofStrip";
-import UpcomingEvents from "@/components/UpcomingEvents";
-import Testimonials from "@/components/Testimonials";
-import GraduateStories from "@/components/GraduateStories";
-import Clarity from "@/components/Clarity";
-import FacultyDiscount from "@/components/FacultyDiscount";
-import ServicesSection from "@/components/ServicesSection";
-import GetStarted from "@/components/GetStarted";
 import Footer from "@/components/Footer";
 import HomeWhatsAppPrompts from "@/components/HomeWhatsAppPrompts";
 import { planMinimum } from "@/lib/fees";
+
+// Below-the-fold sections load in their own chunks instead of competing with the hero.
+const FeaturedPrograms = lazy(() => import("@/components/FeaturedPrograms"));
+const ProgrammesSection = lazy(() => import("@/components/ProgrammesSection"));
+const UpcomingEvents = lazy(() => import("@/components/UpcomingEvents"));
+const Testimonials = lazy(() => import("@/components/Testimonials"));
+const GraduateStories = lazy(() => import("@/components/GraduateStories"));
+const Clarity = lazy(() => import("@/components/Clarity"));
+const FacultyDiscount = lazy(() => import("@/components/FacultyDiscount"));
+const ServicesSection = lazy(() => import("@/components/ServicesSection"));
+const GetStarted = lazy(() => import("@/components/GetStarted"));
 
 const provider = { "@type": "Organization", "name": "Tech Faculty NG", "url": "https://techfaculty.ng" };
 
@@ -129,16 +132,34 @@ const Index = () => {
         <ProofStrip />
         <LatestJobs />
         <StatsBar />
-        <FeaturedPrograms />
+        <Suspense fallback={null}>
+          <FeaturedPrograms />
+        </Suspense>
         <HowItWorks />
-        <ProgrammesSection />
-        <UpcomingEvents />
-        <GraduateStories limit={3} />
-        <Testimonials />
-        <ServicesSection />
-        <Clarity />
-        <FacultyDiscount />
-        <GetStarted />
+        <Suspense fallback={null}>
+          <ProgrammesSection />
+        </Suspense>
+        <Suspense fallback={null}>
+          <UpcomingEvents />
+        </Suspense>
+        <Suspense fallback={null}>
+          <GraduateStories limit={3} />
+        </Suspense>
+        <Suspense fallback={null}>
+          <Testimonials />
+        </Suspense>
+        <Suspense fallback={null}>
+          <ServicesSection />
+        </Suspense>
+        <Suspense fallback={null}>
+          <Clarity />
+        </Suspense>
+        <Suspense fallback={null}>
+          <FacultyDiscount />
+        </Suspense>
+        <Suspense fallback={null}>
+          <GetStarted />
+        </Suspense>
       </main>
       <Footer />
       <HomeWhatsAppPrompts />

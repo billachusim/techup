@@ -60,7 +60,7 @@ const ProductDetail = () => {
             <div className={`h-1.5 bg-gradient-to-r ${app.accent}`} />
             {app.previewImage && (
               <div className="w-full aspect-[2/1] overflow-hidden bg-muted">
-                <img src={app.previewImage} alt={`${app.name} preview`} className="w-full h-full object-cover" />
+                <img src={app.previewImage} alt={`${app.name} preview`} width={1200} height={600} loading="lazy" decoding="async" className="h-full w-full object-cover" />
               </div>
             )}
             <CardContent className="p-6 md:p-8 space-y-5">
@@ -88,12 +88,12 @@ const ProductDetail = () => {
                 )}
                 {app.links.playstore && (
                   <a href={app.links.playstore} target="_blank" rel="noopener noreferrer" aria-label={`Get ${app.name} on Google Play`} className="inline-block hover:opacity-80">
-                    <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" className="h-[50px] w-auto" />
+                    <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width={646} height={250} loading="lazy" decoding="async" className="h-[50px] w-auto" />
                   </a>
                 )}
                 {app.links.appstore && (
                   <a href={app.links.appstore} target="_blank" rel="noopener noreferrer" aria-label={`Download ${app.name} on the App Store`} className="inline-block hover:opacity-80">
-                    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" className="h-[34px] w-auto mt-2" />
+                    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" width={120} height={40} loading="lazy" decoding="async" className="mt-2 h-[34px] w-auto" />
                   </a>
                 )}
               </div>

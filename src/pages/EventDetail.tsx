@@ -126,7 +126,10 @@ const EventDetail = () => {
               src={event.image_url}
               alt={`${event.title} event cover`}
               loading="lazy"
-              className="w-full rounded-lg border border-border object-cover max-h-80"
+              decoding="async"
+              width={1200}
+              height={630}
+              className="max-h-80 w-full rounded-lg border border-border object-cover"
             />
           )}
 

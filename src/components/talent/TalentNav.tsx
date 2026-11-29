@@ -148,7 +148,7 @@ const TalentNav = () => {
                   to={item.to}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "flex flex-col items-center gap-0.5 py-2 text-[11px]",
+                    "flex min-h-12 w-full flex-col items-center justify-center gap-0.5 px-1 py-2 text-[11px]",
                     active ? "font-semibold text-primary" : "text-muted-foreground",
                   )}
                 >
@@ -170,7 +170,7 @@ const SideLink = ({ item, active }: { item: NavItem; active: boolean }) => (
       to={item.to}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors",
+        "flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-sm transition-colors",
         active ? "bg-primary/15 font-semibold text-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground",
       )}
     >

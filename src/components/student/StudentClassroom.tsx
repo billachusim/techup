@@ -176,10 +176,10 @@ export const StudentClassroom = ({ facultyId, department, courseName, classNumbe
 
   return (
     <div className="space-y-6">
-      <Card>
-        <CardContent className="p-6 space-y-4">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
+      <Card className="rounded-2xl border-border shadow-sm">
+        <CardContent className="space-y-4 p-4 sm:p-6">
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 sm:flex sm:justify-between">
+            <div className="flex min-w-0 items-center gap-2">
               <Hash className="h-5 w-5" />
               <h3 className="font-semibold">Your class group</h3>
             </div>
@@ -193,30 +193,30 @@ export const StudentClassroom = ({ facultyId, department, courseName, classNumbe
               ? "Class briefings, notes and questions happen in your class group on Slack."
               : "Join the Tech Faculty Slack with the same email you registered with, then connect to be added automatically."}
           </p>
-          <div className="flex flex-wrap gap-2">
+          <div className="grid gap-2 sm:flex sm:flex-wrap">
             {slackChannelUrl(channelId) && (
-              <Button size="sm" onClick={() => window.open(slackChannelUrl(channelId)!, "_blank")}>
+              <Button className="min-h-11 w-full sm:w-auto" onClick={() => window.open(slackChannelUrl(channelId)!, "_blank")}>
                 Open #{channelName} <ExternalLink className="ml-2 h-4 w-4" />
               </Button>
             )}
-            <Button size="sm" variant="outline" onClick={() => window.open(joinUrl, "_blank")}>
+            <Button className="min-h-11 w-full sm:w-auto" variant="outline" onClick={() => window.open(joinUrl, "_blank")}>
               Tech Faculty Slack <ExternalLink className="ml-2 h-4 w-4" />
             </Button>
             {meetingLink && (
-              <Button size="sm" onClick={() => window.open(meetingLink, "_blank")}>
+              <Button className="min-h-11 w-full sm:w-auto" onClick={() => window.open(meetingLink, "_blank")}>
                 Join Class <ExternalLink className="ml-2 h-4 w-4" />
               </Button>
             )}
-            <Button size="sm" variant="outline" onClick={() => window.open(`https://wa.me/2348068597140?text=${encodeURIComponent(liveClassMessage ?? `Hi! I'm ready for my next ${program.title} class`)}`, "_blank")}>
+            <Button className="min-h-11 w-full sm:w-auto" variant="outline" onClick={() => window.open(`https://wa.me/2348068597140?text=${encodeURIComponent(liveClassMessage ?? `Hi! I'm ready for my next ${program.title} class`)}`, "_blank")}>
               Join Live Class
             </Button>
             {whatsappGroupLink && (
-              <Button size="sm" variant="outline" onClick={() => window.open(whatsappGroupLink, "_blank")}>
+              <Button className="min-h-11 w-full sm:w-auto" variant="outline" onClick={() => window.open(whatsappGroupLink, "_blank")}>
                 Class WhatsApp Group <ExternalLink className="ml-2 h-4 w-4" />
               </Button>
             )}
             {!slackLinked && (
-              <Button size="sm" variant="secondary" onClick={() => connect(false)} disabled={connecting}>
+              <Button className="min-h-11 w-full sm:w-auto" variant="secondary" onClick={() => connect(false)} disabled={connecting}>
                 {connecting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
                 Connect my class group
               </Button>
@@ -225,8 +225,8 @@ export const StudentClassroom = ({ facultyId, department, courseName, classNumbe
         </CardContent>
       </Card>
 
-      <Card>
-        <CardContent className="p-6 space-y-4">
+      <Card className="rounded-2xl border-border shadow-sm">
+        <CardContent className="space-y-4 p-4 sm:p-6">
           <div className="flex items-center gap-2">
             <Upload className="h-5 w-5" />
             <h3 className="font-semibold">{classNumber ? `Your Class ${classNumber} assignment` : "Your class assignment"}</h3>
@@ -256,7 +256,7 @@ export const StudentClassroom = ({ facultyId, department, courseName, classNumbe
               <Label htmlFor="work-notes">Anything you struggled with? (optional)</Label>
               <Textarea id="work-notes" value={summary} onChange={(e) => setSummary(e.target.value)} rows={3} maxLength={1000} />
             </div>
-            <Button onClick={submit} disabled={saving}>
+            <Button onClick={submit} disabled={saving} className="min-h-11 w-full">
               {saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
               Submit my assignment
             </Button>
@@ -267,8 +267,8 @@ export const StudentClassroom = ({ facultyId, department, courseName, classNumbe
               <p className="text-sm font-medium">Your submissions</p>
               {items.map((d) => (
                 <div key={d.id} className="rounded-lg border p-3 space-y-1">
-                  <div className="flex items-start justify-between gap-2">
-                    <p className="text-sm font-medium">
+                  <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2 sm:flex sm:justify-between">
+                    <p className="min-w-0 text-sm font-medium">
                       {d.class_number ? `Class ${d.class_number}: ` : ""}
                       {d.title}
                     </p>

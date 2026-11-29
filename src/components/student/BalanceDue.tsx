@@ -50,7 +50,7 @@ export function BalanceDue({
     enrollment.balance_due_by < lagosToday();
 
   return (
-    <Card className={overdue ? "border-destructive/50" : "border-primary/40"}>
+    <Card className={`rounded-2xl shadow-sm ${overdue ? "border-destructive/50" : "border-primary/40"}`}>
       <CardContent className="p-6 space-y-3">
         <h3 className="text-lg font-semibold flex items-center gap-2">
           <Wallet className="h-5 w-5 text-primary" /> Balance to pay
@@ -65,7 +65,7 @@ export function BalanceDue({
             : ""}
           .
         </p>
-        <Button onClick={pay} disabled={busy} className="w-full">
+        <Button onClick={pay} disabled={busy} className="min-h-11 w-full">
           {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}Pay balance
         </Button>
       </CardContent>

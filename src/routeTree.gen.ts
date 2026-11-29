@@ -26,6 +26,7 @@ import { Route as OrderCompleteRouteImport } from './routes/order-complete'
 import { Route as OutcomesRouteImport } from './routes/outcomes'
 import { Route as PayBalanceRouteImport } from './routes/pay-balance'
 import { Route as PaymentSuccessRouteImport } from './routes/payment-success'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as SaveContactRouteImport } from './routes/save-contact'
 import { Route as SchoolCollaborationsRouteImport } from './routes/school-collaborations'
@@ -208,6 +209,11 @@ const PayBalanceRoute = PayBalanceRouteImport.update({
 const PaymentSuccessRoute = PaymentSuccessRouteImport.update({
   id: '/payment-success',
   path: '/payment-success',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RssDotxmlRoute = RssDotxmlRouteImport.update({
@@ -727,6 +733,7 @@ export interface FileRoutesByFullPath {
   '/outcomes': typeof OutcomesRoute
   '/pay-balance': typeof PayBalanceRoute
   '/payment-success': typeof PaymentSuccessRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/save-contact': typeof SaveContactRoute
   '/school-collaborations': typeof SchoolCollaborationsRoute
@@ -844,6 +851,7 @@ export interface FileRoutesByTo {
   '/outcomes': typeof OutcomesRoute
   '/pay-balance': typeof PayBalanceRoute
   '/payment-success': typeof PaymentSuccessRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/save-contact': typeof SaveContactRoute
   '/school-collaborations': typeof SchoolCollaborationsRoute
@@ -962,6 +970,7 @@ export interface FileRoutesById {
   '/outcomes': typeof OutcomesRoute
   '/pay-balance': typeof PayBalanceRoute
   '/payment-success': typeof PaymentSuccessRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/save-contact': typeof SaveContactRoute
   '/school-collaborations': typeof SchoolCollaborationsRoute
@@ -1081,6 +1090,7 @@ export interface FileRouteTypes {
     | '/outcomes'
     | '/pay-balance'
     | '/payment-success'
+    | '/reset-password'
     | '/rss.xml'
     | '/save-contact'
     | '/school-collaborations'
@@ -1198,6 +1208,7 @@ export interface FileRouteTypes {
     | '/outcomes'
     | '/pay-balance'
     | '/payment-success'
+    | '/reset-password'
     | '/rss.xml'
     | '/save-contact'
     | '/school-collaborations'
@@ -1315,6 +1326,7 @@ export interface FileRouteTypes {
     | '/outcomes'
     | '/pay-balance'
     | '/payment-success'
+    | '/reset-password'
     | '/rss.xml'
     | '/save-contact'
     | '/school-collaborations'
@@ -1433,6 +1445,7 @@ export interface RootRouteChildren {
   OutcomesRoute: typeof OutcomesRoute
   PayBalanceRoute: typeof PayBalanceRoute
   PaymentSuccessRoute: typeof PaymentSuccessRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   RssDotxmlRoute: typeof RssDotxmlRoute
   SaveContactRoute: typeof SaveContactRoute
   SchoolCollaborationsRoute: typeof SchoolCollaborationsRoute
@@ -1647,6 +1660,13 @@ declare module '@tanstack/react-router' {
       path: '/payment-success'
       fullPath: '/payment-success'
       preLoaderRoute: typeof PaymentSuccessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rss.xml': {
@@ -2396,6 +2416,7 @@ const rootRouteChildren: RootRouteChildren = {
   OutcomesRoute: OutcomesRoute,
   PayBalanceRoute: PayBalanceRoute,
   PaymentSuccessRoute: PaymentSuccessRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   RssDotxmlRoute: RssDotxmlRoute,
   SaveContactRoute: SaveContactRoute,
   SchoolCollaborationsRoute: SchoolCollaborationsRoute,

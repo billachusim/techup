@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "@/lib/router-compat";
 import { LoginForm } from "@/components/Auth/LoginForm";
 import { SignupForm } from "@/components/Auth/SignupForm";
+import { ForgotPasswordForm } from "@/components/Auth/ForgotPasswordForm";
 
 function sanitizeNext(next: string | null): string {
   if (!next) return "/";
@@ -13,7 +14,7 @@ const Login = () => {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const next = sanitizeNext(params.get("next"));
-  const [mode, setMode] = useState<"login" | "signup">("login");
+  const [mode, setMode] = useState<"login" | "signup" | "forgot">("login");
 
   const goNext = () => navigate(next, { replace: true });
 
@@ -23,20 +24,22 @@ const Login = () => {
         <div className="space-y-6 rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
           <div className="space-y-2 text-center">
             <h1 className="text-2xl font-bold tracking-tight text-foreground">
-              {mode === "login" ? "Sign in to Tech Faculty" : "Create your Tech Faculty account"}
+              {mode === "login" ? "Sign in to Tech Faculty" : mode === "forgot" ? "Reset your password" : "Create your Tech Faculty account"}
             </h1>
             <p className="text-sm text-muted-foreground">
-              {mode === "login" ? "Access your dashboard, courses, and integrations." : "Join to enroll in courses and connect AI clients."}
+              {mode === "forgot" ? "We'll email you a secure link." : mode === "login" ? "Access your dashboard, courses, and integrations." : "Join to enroll in courses and connect AI clients."}
             </p>
           </div>
 
           {mode === "login" ? (
-            <LoginForm onSuccess={goNext} onForgotPassword={() => {}} />
+            <LoginForm onSuccess={goNext} onForgotPassword={() => setMode("forgot")} />
+          ) : mode === "forgot" ? (
+            <ForgotPasswordForm onBack={() => setMode("login")} />
           ) : (
             <SignupForm onSuccess={goNext} />
           )}
 
-          <div className="border-t border-border pt-4 text-center text-sm text-muted-foreground">
+          {mode !== "forgot" && <div className="border-t border-border pt-4 text-center text-sm text-muted-foreground">
             {mode === "login" ? (
               <>
                 New here?{" "}
@@ -52,7 +55,7 @@ const Login = () => {
                 </button>
               </>
             )}
-          </div>
+          </div>}
         </div>
 
         <div className="mt-4 text-center text-sm text-muted-foreground">

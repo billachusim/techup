@@ -102,6 +102,13 @@ const Hero = () => {
             </Button>
           </div>
 
+          {/* Businesses (Bill, 29 Nov 2026): one small line, the hero design stays as is. */}
+          <p className="mt-4 text-sm">
+            <Link to="/business" className="font-semibold text-link hover:underline">
+              Own a business? Get work done for less →
+            </Link>
+          </p>
+
           <div className="mt-6 flex flex-col items-center gap-1">
             <JoinWhatsAppButton
               size="sm"

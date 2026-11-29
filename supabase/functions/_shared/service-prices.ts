@@ -31,6 +31,7 @@ export const SERVICE_PRICES: Record<string, ServicePrice> = {
   "release-regression-testing": { name: "Release Regression Testing", price: 15000, unit: "per release" },
   "user-feedback-interviews": { name: "User Feedback Interviews", price: 22500, unit: "per 3 interviews" },
   "online-service-check": { name: "Online Service Check", price: 7500, unit: "per check" },
+  "business-online-diagnosis": { name: "Business Online Diagnosis", price: 50000, unit: "per business" },
   "website-security-scan": { name: "Website Security Scan", price: 15000, unit: "per website" },
   "penetration-testing": { name: "Penetration Testing for Small Businesses", price: 75000, unit: "per web app" },
   "business-email-security": { name: "Business Email Security Setup", price: 15000, unit: "per domain" },

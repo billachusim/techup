@@ -1969,6 +1969,35 @@ var SERVICES = [
     hustleTitle: "Online Service Checker",
     hustleNeeds: ["Smartphone or laptop", "Honest, clear notes"]
   }),
+  s({
+    slug: "business-online-diagnosis",
+    name: "Business Online Diagnosis",
+    category: "marketing-social-media",
+    size: "big",
+    unit: "per business",
+    businessFrom: 5e4,
+    summary: "A full check of why your business is struggling online: Facebook and Instagram pages (including suspensions and restrictions), Google Business Profile, Google Ads and WhatsApp. You get a clear report of what is wrong and a step-by-step fix plan.",
+    forWho: "Businesses whose pages keep getting restricted or suspended, or whose online sales have dropped.",
+    deliverables: [
+      "Review of your Facebook/Instagram pages, Google Business Profile, Google Ads and WhatsApp (through manager access, never your passwords)",
+      "Report of what is causing the problems",
+      "Step-by-step fix plan with prices for any work you want us to do"
+    ],
+    turnaround: "3-5 working days after access is shared",
+    keywords: [
+      "facebook page suspended fix Nigeria",
+      "business online audit Nigeria",
+      "social media account restricted help"
+    ],
+    faqs: [
+      {
+        q: "Do you need my passwords?",
+        a: "No. You add us as a manager or user on your pages and accounts. You stay the owner and can remove us at any time."
+      }
+    ],
+    hustleTitle: "Online Presence Analyst",
+    hustleNeeds: ["Experience with Meta Business Suite", "Clear written reports"]
+  }),
   // ---------- Cybersecurity ----------
   s({
     slug: "website-security-scan",

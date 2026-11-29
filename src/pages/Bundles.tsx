@@ -8,6 +8,7 @@ import { BUNDLES, bundlePrice, bundleServices, getBundle, type Bundle } from "@/
 import { businessPrice } from "@/data/services";
 import { naira } from "@/lib/fees";
 import { talentWhatsAppUrl } from "@/lib/talent";
+import { SITE_URL } from "@/lib/seo";
 
 const waOrder = (b: Bundle) =>
   talentWhatsAppUrl(`Hello Tech Faculty, I want the ${b.name} (${naira(bundlePrice(b))}). I'd like to use code FIRST20 for 20% off my first order.`);
@@ -44,8 +45,31 @@ function BundleCard({ b }: { b: Bundle }) {
 
 /** /services/bundles: pay-to-start bundles by business type (29 Nov 2026). */
 export function BundlesIndex() {
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Services", item: `${SITE_URL}/services` },
+        { "@type": "ListItem", position: 2, name: "Starter packs", item: `${SITE_URL}/services/bundles` },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "OfferCatalog",
+      name: "Business starter packs",
+      itemListElement: BUNDLES.map((b) => ({
+        "@type": "Offer",
+        name: b.name,
+        price: bundlePrice(b),
+        priceCurrency: "NGN",
+        url: `${SITE_URL}/services/bundles/${b.slug}`,
+      })),
+    },
+  ];
   return (
     <div className="min-h-screen bg-background">
+      <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       <Header />
       <main className="pt-20">
         <section className="px-4 py-12">
@@ -91,8 +115,29 @@ export function BundleDetail() {
     );
   }
   const items = bundleServices(b);
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Services", item: `${SITE_URL}/services` },
+        { "@type": "ListItem", position: 2, name: "Starter packs", item: `${SITE_URL}/services/bundles` },
+        { "@type": "ListItem", position: 3, name: b.name, item: `${SITE_URL}/services/bundles/${b.slug}` },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: b.name,
+      description: b.summary,
+      provider: { "@type": "Organization", name: "Tech Faculty NG", url: SITE_URL },
+      areaServed: { "@type": "Country", name: "Nigeria" },
+      offers: { "@type": "Offer", price: bundlePrice(b), priceCurrency: "NGN", url: `${SITE_URL}/services/bundles/${b.slug}` },
+    },
+  ];
   return (
     <div className="min-h-screen bg-background">
+      <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       <Header />
       <main className="pt-20">
         <section className="px-4 py-12">

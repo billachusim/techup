@@ -26,6 +26,7 @@ import { HOW_IT_WORKS, SERVICE_FAQS } from "@/components/services/serviceCopy";
 import { SITE_URL } from "@/lib/seo";
 import { naira } from "@/lib/fees";
 import { talentWhatsAppUrl } from "@/lib/talent";
+import { BUNDLES, bundlePrice } from "@/data/bundles";
 import {
   businessPrice,
   getService,
@@ -241,6 +242,28 @@ const ServiceDetail = () => {
             </ul>
           </div>
         </section>
+
+        {BUNDLES.some((b) => b.services.includes(svc.slug)) && (
+          <section className="pb-12">
+            <div className={PAGE_CONTAINER}>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {BUNDLES.filter((b) => b.services.includes(svc.slug)).slice(0, 2).map((b) => (
+                  <Link
+                    key={b.slug}
+                    to={`/services/bundles/${b.slug}`}
+                    className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:bg-accent"
+                  >
+                    <span className="min-w-0">
+                      <span className="block text-xs font-semibold uppercase tracking-wide text-link">Also in a starter pack</span>
+                      <span className="block text-sm font-semibold">{b.name}</span>
+                    </span>
+                    <span className="shrink-0 text-sm font-bold">{naira(bundlePrice(b))}</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         <section className="border-y border-border bg-muted/30 py-16 sm:py-20">
           <div className={PAGE_CONTAINER}>

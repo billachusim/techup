@@ -29,6 +29,10 @@ export const PRICE_TIERS: Record<
 /** Openings per side hustle; shown on the talent side. */
 export const OPENINGS_PER_SERVICE = 50;
 
+/** The public label (Bill, 29 Nov 2026): pages, llms.txt and the blog say "107" even as the
+ * internal list grows. Use SERVICES.length for real counts (prices, tests, MCP totals). */
+export const PUBLIC_SERVICE_COUNT = 107;
+
 export type ServiceCategory = {
   slug: string;
   name: string;

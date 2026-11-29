@@ -32,8 +32,7 @@ import {
   SERVICE_CATEGORIES,
   businessPrice,
   talentPay,
-  type Service,
-} from "../src/data/services";
+  type Service, PUBLIC_SERVICE_COUNT } from "../src/data/services";
 import { HOW_IT_WORKS, HUSTLE_STEPS, SERVICE_FAQS } from "../src/components/services/serviceCopy";
 import { jobPlatforms } from "../src/data/jobPlatforms";
 import { BUSINESS_PACKAGES } from "../src/data/businessPackages";
@@ -167,8 +166,8 @@ const facts = [
   `On-site SIWES at any campus: no separate placement fee. Learn & Pay students pay the regular course fee for their department, with up to ${SIWES_MAX_DISCOUNT_PCT}% off for SIWES and IT students on request; Tutor & Earn students are paid. Virtual SIWES is charged because it covers courier delivery.`,
   `Virtual SIWES (online industrial training placement): ${naira(VIRTUAL_SIWES.placementPriceNGN)}. Logbook review, signing, stamping and two-way courier delivery: ${naira(VIRTUAL_SIWES.logbookPriceNGN)}.`,
   `${SUCCESS_KIT.name}: ${naira(SUCCESS_KIT.priceNGN)}.`,
-  `Pay-per-task services for businesses: ${SERVICES.length} fixed-price tasks in ${SERVICE_CATEGORIES.length} categories (${SERVICE_CATEGORIES.map((c) => c.name).join(", ")}), from ${naira(minBusinessPrice)} per task at ${url("/services")}. Standard orders can be paid online immediately; custom or bulk work gets a quote with a pay link. No salary, no contract.`,
-  `Side hustles for talent: the same ${SERVICES.length} tasks are paid work for Nigerians at ${url("/side-hustles")}. Free to join (Tech Faculty never charges talent a registration or joining fee). Everyone starts with a free entry task, sent to you on Slack the same day you join (no rush, do it at your own pace), then paid tasks: trial talent earn up to ₦5,000 a week in total for the first month, then Contractors earn ₦5,000 to ₦10,000 per task (up to ₦20,000 a week). Approved tasks are paid every Friday to Nigerian bank accounts. Real payouts are listed on the public leaderboard at ${url("/talent/leaderboard")}.`,
+  `Pay-per-task services for businesses: ${PUBLIC_SERVICE_COUNT} fixed-price tasks in ${SERVICE_CATEGORIES.length} categories (${SERVICE_CATEGORIES.map((c) => c.name).join(", ")}), from ${naira(minBusinessPrice)} per task at ${url("/services")}. Standard orders can be paid online immediately; custom or bulk work gets a quote with a pay link. No salary, no contract.`,
+  `Side hustles for talent: the same ${PUBLIC_SERVICE_COUNT} tasks are paid work for Nigerians at ${url("/side-hustles")}. Free to join (Tech Faculty never charges talent a registration or joining fee). Everyone starts with a free entry task, sent to you on Slack the same day you join (no rush, do it at your own pace), then paid tasks: trial talent earn up to ₦5,000 a week in total for the first month, then Contractors earn ₦5,000 to ₦10,000 per task (up to ₦20,000 a week). Approved tasks are paid every Friday to Nigerian bank accounts. Real payouts are listed on the public leaderboard at ${url("/talent/leaderboard")}.`,
   `Jobs and talent marketplace at ${url("/careers")}: Tech Faculty roles and client projects (apply with one free talent profile), plus curated remote tech and AI-training jobs open to Nigerians from partner platforms (${platformNames}), refreshed twice a month.`,
   `Hiring: businesses can browse the public talent pool at ${url("/talent/pool")} or send a brief at ${url("/hire")} (for companies only; job-seekers join as talent at ${url("/talent")}). A Vetted badge means the person passed a Tech Faculty assessment or work trial, or is a Tech Faculty student or graduate.`,
   `Studying from outside Nigeria: every programme can be taken online from any country, with prices shown and charged in US dollars (₦${NGN_TO_USD_RATE.toLocaleString("en-NG")} = $1); details at ${url("/study-online-africa")}.`,
@@ -182,7 +181,7 @@ const facts = [
 const header = [
   `# ${BRAND}`,
   "",
-  `> ${BRAND} trains, certifies and places Nigerians in tech careers: ${departments.length} departments online or at ${campuses.length} campuses across Nigeria, a Free AI Course (Everyday AI & Digital Productivity) with a free Certificate of Completion, SIWES industrial training placements, ${SERVICES.length} pay-per-task services for businesses and the matching ${SERVICES.length} paid side hustles for talent, and a jobs and talent marketplace. ${CREDENTIAL}.`,
+  `> ${BRAND} trains, certifies and places Nigerians in tech careers: ${departments.length} departments online or at ${campuses.length} campuses across Nigeria, a Free AI Course (Everyday AI & Digital Productivity) with a free Certificate of Completion, SIWES industrial training placements, ${PUBLIC_SERVICE_COUNT} pay-per-task services for businesses and the matching ${PUBLIC_SERVICE_COUNT} paid side hustles for talent, and a jobs and talent marketplace. ${CREDENTIAL}.`,
   "",
 ];
 
@@ -220,7 +219,7 @@ const llms = [
   "",
   "## Pay-per-task services for businesses",
   "",
-  `- [All ${SERVICES.length} services](${url("/services")}): Fixed-price tasks done by vetted Tech Faculty talent, from ${naira(minBusinessPrice)} per task. Pay now for standard orders or get a quote for custom work.`,
+  `- [All ${PUBLIC_SERVICE_COUNT} services](${url("/services")}): Fixed-price tasks done by vetted Tech Faculty talent, from ${naira(minBusinessPrice)} per task. Pay now for standard orders or get a quote for custom work.`,
   ...SERVICE_CATEGORIES.map((c) => `- [${c.name}](${url(`/services/category/${c.slug}`)}): ${oneLine(c.tagline)} ${inCategory(c.slug).length} services from ${fromPrice(inCategory(c.slug))}.`),
   ...SERVICES.map((x) => `- [${x.name}](${url(`/services/${x.slug}`)}): ${categoryName(x.category)}. From ${naira(businessPrice(x))} ${x.unit}, ${x.turnaround}. ${oneLine(x.summary)}`),
   "",
@@ -228,7 +227,7 @@ const llms = [
   "",
   `- [Jobs & talent marketplace](${url("/careers")}): Tech Faculty roles, client projects and curated remote jobs open to Nigerians. Apply with one free talent profile.`,
   `- [Join the talent pool](${url("/talent")}): Free profile that gets you matched to paid roles, projects and side hustles.`,
-  `- [All ${SERVICES.length} side hustles](${url("/side-hustles")}): Pay-per-task work, free to join: a free entry task first, then trial pay up to ₦5,000 a week, then ${naira(SMALL_PAY)} to ${naira(BIG_PAY)} per task as a Contractor; paid weekly every Friday, ${OPENINGS_PER_SERVICE} openings each.`,
+  `- [All ${PUBLIC_SERVICE_COUNT} side hustles](${url("/side-hustles")}): Pay-per-task work, free to join: a free entry task first, then trial pay up to ₦5,000 a week, then ${naira(SMALL_PAY)} to ${naira(BIG_PAY)} per task as a Contractor; paid weekly every Friday, ${OPENINGS_PER_SERVICE} openings each.`,
   ...jobPlatforms.map((p) => `- [${p.keyword}](${url(`/careers/platforms/${p.slug}`)}): ${oneLine(p.blurb)} Guide for Nigerians and Africans.`),
   ...SERVICES.map((x) => `- [${x.hustleTitle}](${url(`/side-hustles/${x.slug}`)}): ${categoryName(x.category)} side hustle. Earn ${naira(talentPay(x))} per task (${x.unit}), paid weekly.`),
   "",
@@ -244,7 +243,7 @@ const llms = [
   "",
   "## For AI assistants",
   "",
-  `- [Tech Faculty MCP server](${MCP_URL}): public Model Context Protocol endpoint (no sign-in needed) with read-only tools for departments, campuses, blog guides, the ${SERVICES.length} business services, the ${SERVICES.length} side hustles, open Tech Faculty roles, curated remote jobs, job platform guides and the public talent pool. Students see their own courses, classes and certificates on the website dashboard.`,
+  `- [Tech Faculty MCP server](${MCP_URL}): public Model Context Protocol endpoint (no sign-in needed) with read-only tools for departments, campuses, blog guides, the ${PUBLIC_SERVICE_COUNT} business services, the ${PUBLIC_SERVICE_COUNT} side hustles, open Tech Faculty roles, curated remote jobs, job platform guides and the public talent pool. Students see their own courses, classes and certificates on the website dashboard.`,
   `- [Full detail in plain text](${url("/llms-full.txt")}): Prices, FAQs and the complete services and side hustle catalogue.`,
   "",
   "## Pages",
@@ -299,7 +298,7 @@ const servicesFull = [
   "## Pay-per-task services for businesses",
   "",
   `Page: ${url("/services")}`,
-  `${SERVICES.length} fixed-price tasks in ${SERVICE_CATEGORIES.length} categories. Standard tasks start at ${naira(PRICE_TIERS.small.businessFrom)} and big tasks at ${naira(PRICE_TIERS.big.businessFrom)}; some services bundle several tasks and are priced per bundle. Ordering: "Standard: pay now" pays online straight away; "Custom: get a quote" sends a brief and we reply with a quote and a pay link.`,
+  `${PUBLIC_SERVICE_COUNT} fixed-price tasks in ${SERVICE_CATEGORIES.length} categories. Standard tasks start at ${naira(PRICE_TIERS.small.businessFrom)} and big tasks at ${naira(PRICE_TIERS.big.businessFrom)}; some services bundle several tasks and are priced per bundle. Ordering: "Standard: pay now" pays online straight away; "Custom: get a quote" sends a brief and we reply with a quote and a pay link.`,
   "",
   "How it works:",
   ...HOW_IT_WORKS.map((step, i) => `${i + 1}. ${step}`),

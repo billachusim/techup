@@ -162,7 +162,7 @@ const Business = () => {
                     <Button className="w-full"><MessageCircle className="mr-2" size={18} /> Talk to us on WhatsApp</Button>
                   </a>
                   <p className="text-center text-xs text-muted-foreground">
-                    <Link to="/services" className="text-link hover:underline">See all our services</Link>
+                    <Link to="/services" className="text-link hover:underline">See all 107 services</Link>
                   </p>
                 </div>
               ) : (

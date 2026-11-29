@@ -5,8 +5,7 @@ import {
   SERVICES,
   SERVICE_CATEGORIES,
   businessPrice,
-  servicesInCategory,
-} from "./services";
+  servicesInCategory, PUBLIC_SERVICE_COUNT } from "./services";
 
 /**
  * One guide per service category, plus a side-hustle guide. The opening and the
@@ -271,10 +270,10 @@ const sideHustlePost = (): BlogPost => {
   }).join("\n\n");
   return {
     slug: "pay-per-task-side-hustles-nigeria",
-    title: `${SERVICES.length} Pay-per-Task Side Hustles in Nigeria That Pay Weekly`,
+    title: `${PUBLIC_SERVICE_COUNT} Pay-per-Task Side Hustles in Nigeria That Pay Weekly`,
     seoTitle: "Pay-per-Task Side Hustles in Nigeria, Paid Weekly",
     description: `Earn ${naira(PRICE_TIERS.small.talentPay)} to ${naira(PRICE_TIERS.big.talentPay)} per task doing small jobs for real Nigerian businesses: video editing, flyers, app testing, data entry and more. Paid weekly.`,
-    content: `# ${SERVICES.length} Pay-per-Task Side Hustles in Nigeria That Pay Weekly
+    content: `# ${PUBLIC_SERVICE_COUNT} Pay-per-Task Side Hustles in Nigeria That Pay Weekly
 
 *By Bill Achusim · Published Nov 15, 2026*
 

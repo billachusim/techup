@@ -5,7 +5,7 @@ import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/gadgets/$category/$brand/$model")({
   loader: async ({ params }) => {
-    const { fetchGadgetRows, summarise } = await import("@/lib/gadgets");
+    const { fetchGadgetRows, gadgetDisplayName, summarise } = await import("@/lib/gadgets");
     try {
       const rows = await fetchGadgetRows({ category: params.category, brand: params.brand, slug: params.model });
       if (!rows.length) return null;
@@ -13,7 +13,7 @@ export const Route = createFileRoute("/gadgets/$category/$brand/$model")({
       const related = summarise(await fetchGadgetRows({ category: params.category, brand: params.brand }))
         .filter((x) => x.slug !== params.model)
         .slice(0, 6);
-      return { rows, related, title: `${s.brand} ${s.model}`, low: s.low, high: s.high, checkedAt: s.checkedAt };
+      return { rows, related, title: gadgetDisplayName(s), low: s.low, high: s.high, checkedAt: s.checkedAt };
     } catch {
       return undefined;
     }
@@ -23,7 +23,7 @@ export const Route = createFileRoute("/gadgets/$category/$brand/$model")({
     return pageHead({
       title: loaderData ? `${loaderData.title} Price in Nigeria Today (${niceDate(loaderData.checkedAt)})` : "Gadget Not Found",
       description: loaderData
-        ? `${loaderData.title} price in Nigeria: ${naira(loaderData.low)} to ${naira(loaderData.high)}, new and UK-used, checked ${niceDate(loaderData.checkedAt)}. Buy it verified with a live video check.`.slice(0, 160)
+        ? `${loaderData.title} price in Nigeria: ${naira(loaderData.low)} to ${naira(loaderData.high)} by condition and storage, checked ${niceDate(loaderData.checkedAt)}. See the source and verification status.`.slice(0, 160)
         : "We don't have a checked price for this model yet.",
       path: `/gadgets/${params.category}/${params.brand}/${params.model}`,
       ogCategory: "Gadget prices in Nigeria",

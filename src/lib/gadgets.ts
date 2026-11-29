@@ -15,7 +15,15 @@ export type GadgetCategory = (typeof GADGET_CATEGORIES)[number]["slug"];
 export const categoryLabel = (slug: string) => GADGET_CATEGORIES.find((c) => c.slug === slug)?.label ?? slug;
 export const isGadgetCategory = (slug: string): slug is GadgetCategory => GADGET_CATEGORIES.some((c) => c.slug === slug);
 
-export const CONDITION_LABEL: Record<string, string> = { new: "New", uk_used: "UK-used", ng_used: "Nigerian-used" };
+export const CONDITION_LABEL: Record<string, string> = {
+  new: "New",
+  uk_used: "UK-used",
+  ng_used: "Nigerian-used",
+  refurbished: "Refurbished",
+};
+
+export type GadgetVerificationStatus = "online_unverified" | "verified";
+export type GadgetCondition = "new" | "uk_used" | "ng_used" | "refurbished";
 
 export type GadgetRow = {
   id: string;
@@ -25,12 +33,14 @@ export type GadgetRow = {
   model: string;
   slug: string;
   variant: string | null;
-  condition: "new" | "uk_used" | "ng_used";
+  condition: GadgetCondition;
   price_low: number;
   price_high: number;
   checked_at: string;
   checked_by: string | null;
   source: string;
+  source_url: string | null;
+  verification_status: GadgetVerificationStatus;
   specs: string[];
   notes: string | null;
 };
@@ -46,6 +56,9 @@ export type GadgetSummary = {
   checkedAt: string;
   offers: number;
   path: string;
+  source: string;
+  sourceUrl: string | null;
+  verificationStatus: GadgetVerificationStatus;
 };
 
 /** Service fee for verified buying: ₦5,000 under ₦300k, ₦10,000 from ₦300k to ₦1M. */
@@ -57,7 +70,21 @@ export const VERIFIED_FEES = [
 export const gadgetPath = (r: { category: string; brand_slug?: string; brandSlug?: string; slug: string }) =>
   `/gadgets/${r.category}/${r.brand_slug ?? r.brandSlug}/${r.slug}`;
 
-const COLUMNS = "id, category, brand, brand_slug, model, slug, variant, condition, price_low, price_high, checked_at, checked_by, source, specs, notes";
+export const gadgetDisplayName = (r: { brand: string; model: string }) =>
+  r.model.toLowerCase().startsWith(`${r.brand.toLowerCase()} `) ? r.model : `${r.brand} ${r.model}`;
+
+export const gadgetSourceLabel = (source: string) => {
+  if (source === "computer_village") return "Computer Village";
+  const store = source.replace(/^online:/, "");
+  return store ? store.charAt(0).toUpperCase() + store.slice(1) : source;
+};
+
+export const gadgetVerificationLabel = (status: GadgetVerificationStatus, source: string) => {
+  if (status === "online_unverified") return "Online price, not yet verified";
+  return source === "computer_village" ? "Verified at Computer Village" : "Verified";
+};
+
+const COLUMNS = "id, category, brand, brand_slug, model, slug, variant, condition, price_low, price_high, checked_at, checked_by, source, source_url, verification_status, specs, notes";
 
 export async function fetchGadgetRows(filter: { category?: string; brand?: string; slug?: string } = {}): Promise<GadgetRow[]> {
   const supabase = await getSupabase();
@@ -90,11 +117,19 @@ export function summarise(rows: GadgetRow[]): GadgetSummary[] {
         checkedAt: r.checked_at,
         offers: 1,
         path: gadgetPath(r),
+        source: r.source,
+        sourceUrl: r.source_url,
+        verificationStatus: r.verification_status,
       });
     } else {
       s.low = Math.min(s.low, r.price_low);
       s.high = Math.max(s.high, r.price_high);
-      if (r.checked_at > s.checkedAt) s.checkedAt = r.checked_at;
+      if (r.checked_at > s.checkedAt) {
+        s.checkedAt = r.checked_at;
+        s.source = r.source;
+        s.sourceUrl = r.source_url;
+      }
+      if (r.verification_status === "online_unverified") s.verificationStatus = "online_unverified";
       s.offers++;
     }
   }

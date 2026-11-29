@@ -18,7 +18,7 @@ export const Route = createFileRoute("/gadgets/$category/$brand/")({
     return pageHead({
       title: loaderData ? `${brand} Prices in Nigeria Today` : "Brand Not Found",
       description: loaderData
-        ? `${brand} prices in Nigeria today by model, new and UK-used, each with the date it was checked.`
+        ? `${brand} prices in Nigeria today by model and condition, each with its source, check date and verification status.`
         : "No prices for this brand yet.",
       path: `/gadgets/${params.category}/${params.brand}`,
       ogCategory: "Gadget prices in Nigeria",

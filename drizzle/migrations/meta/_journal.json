@@ -568,6 +568,27 @@
       "when": 1795960158698,
       "tag": "0080_gadget_prices",
       "breakpoints": true
+    },
+    {
+      "idx": 81,
+      "version": "7",
+      "when": 1795983387857,
+      "tag": "0081_gadget_online_price_verification_seed",
+      "breakpoints": true
+    },
+    {
+      "idx": 82,
+      "version": "7",
+      "when": 1795983551088,
+      "tag": "0082_gadget_public_active_price_read",
+      "breakpoints": true
+    },
+    {
+      "idx": 83,
+      "version": "7",
+      "when": 1795983559259,
+      "tag": "0083_gadget_admin_write_policies",
+      "breakpoints": true
     }
   ]
 }

@@ -377,7 +377,7 @@
       {
         "name": "list_gadgets",
         "title": "List gadget prices in Nigeria",
-        "description": "List phones, laptops, power banks or accessories with today's price range in Nigeria (NGN) and the date each price was checked at Computer Village or a trusted online store, from techfaculty.ng/gadgets. Only real, dated checks are returned.",
+        "description": "List phones, laptops, power banks or accessories with today's price range in Nigeria (NGN), source, check date and online/runner verification status, from techfaculty.ng/gadgets. Only real, dated checks are returned.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
@@ -416,7 +416,7 @@
       {
         "name": "get_gadget_price",
         "title": "Get a gadget's price in Nigeria today",
-        "description": "Today's price in Nigeria (NGN) for one phone, laptop or power bank model, by condition (new, UK-used, Nigerian-used) and storage, with the source and the date each price was checked, from techfaculty.ng/gadgets.",
+        "description": "Today's price in Nigeria (NGN) for one phone, laptop, power bank or accessory model, by condition (new, UK-used, Nigerian-used or refurbished) and storage, with the source, check date and online/runner verification status, from techfaculty.ng/gadgets.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,

@@ -84,7 +84,61 @@
 
 - [All 107 services](https://techfaculty.ng/services): Fixed-price tasks done by vetted Tech Faculty talent, from ₦7,500 per task. Pay now for standard orders or get a quote for custom work.
 - [Business starter packs](https://techfaculty.ng/services/bundles): Pay-to-start packs by business type (salon, shop, restaurant, school, clinic): three services each, one price, pay online.
-- [Gadget prices in Nigeria](https://techfaculty.ng/gadgets): Real, dated prices for phones, laptops, power banks and accessories, checked at Computer Village (Lagos) and trusted online stores; each model page shows new and UK-used ranges, the source and the check date. [Buy verified](https://techfaculty.ng/gadgets/buy-verified): we buy from Computer Village for you after a live video check (IMEI, locks, battery), fee ₦5,000 under ₦300,000 and ₦10,000 up to ₦1,000,000. [How we check](https://techfaculty.ng/gadgets/how-we-check).
+- [Gadget prices in Nigeria](https://techfaculty.ng/gadgets): Real, dated prices for phones, laptops, power banks and accessories, checked at Computer Village (Lagos) and trusted online stores. Every model shows its condition and storage ranges, source, check date and verification status. Online prices remain unverified until a runner or price checker confirms them. [Buy verified](https://techfaculty.ng/gadgets/buy-verified): we buy from Computer Village for you after a live video check (IMEI, locks, battery), fee ₦5,000 under ₦300,000 and ₦10,000 up to ₦1,000,000. [How we check](https://techfaculty.ng/gadgets/how-we-check).
+  - [Asus Vivobook 14 (Ryzen AI 7 445)](https://techfaculty.ng/gadgets/laptops/asus/vivobook-14-ryzen-ai-7): ₦996,300; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [Dell Latitude 7300](https://techfaculty.ng/gadgets/laptops/dell/latitude-7300): ₦420,000; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [Dell Latitude 7490](https://techfaculty.ng/gadgets/laptops/dell/latitude-7490): ₦400,000–₦520,000; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [HP Chromebook 11 G4](https://techfaculty.ng/gadgets/laptops/hp/chromebook-11-g4): ₦97,000; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [HP EliteBook 840 G5](https://techfaculty.ng/gadgets/laptops/hp/elitebook-840-g5): ₦420,000–₦490,000; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [HP EliteBook 840 G6](https://techfaculty.ng/gadgets/laptops/hp/elitebook-840-g6): ₦420,000–₦500,000; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [HP EliteBook 840 G7](https://techfaculty.ng/gadgets/laptops/hp/elitebook-840-g7): ₦510,000–₦590,000; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [HP EliteBook 840 G8](https://techfaculty.ng/gadgets/laptops/hp/elitebook-840-g8): ₦700,000; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [HP Stream 11](https://techfaculty.ng/gadgets/laptops/hp/stream-11): ₦145,000–₦190,000; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [Infinix Hot 70](https://techfaculty.ng/gadgets/phones/infinix/hot-70): ₦233,688; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [Infinix Smart 20](https://techfaculty.ng/gadgets/phones/infinix/smart-20): ₦161,368; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [Infinix Smart 20 HD](https://techfaculty.ng/gadgets/phones/infinix/smart-20-hd): ₦151,368; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [iPhone 11](https://techfaculty.ng/gadgets/phones/iphone/iphone-11): ₦332,328; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [iPhone 12](https://techfaculty.ng/gadgets/phones/iphone/iphone-12): ₦362,257; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [iPhone 12 Pro](https://techfaculty.ng/gadgets/phones/iphone/iphone-12-pro): ₦433,440; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [iPhone 13](https://techfaculty.ng/gadgets/phones/iphone/iphone-13): ₦433,882–₦570,000; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [iPhone 14](https://techfaculty.ng/gadgets/phones/iphone/iphone-14): ₦650,000; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [iPhone 14 Pro](https://techfaculty.ng/gadgets/phones/iphone/iphone-14-pro): ₦626,000–₦860,000; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [iPhone 14 Pro Max](https://techfaculty.ng/gadgets/phones/iphone/iphone-14-pro-max): ₦637,000–₦1,080,000; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [iPhone 15](https://techfaculty.ng/gadgets/phones/iphone/iphone-15): ₦830,000–₦880,000; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [iPhone 15 Pro](https://techfaculty.ng/gadgets/phones/iphone/iphone-15-pro): ₦1,020,000; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [iPhone 15 Pro Max](https://techfaculty.ng/gadgets/phones/iphone/iphone-15-pro-max): ₦1,347,000–₦1,375,000; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [iPhone 16 Plus](https://techfaculty.ng/gadgets/phones/iphone/iphone-16-plus): ₦1,270,000–₦1,560,000; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [iPhone 16 Pro Max](https://techfaculty.ng/gadgets/phones/iphone/iphone-16-pro-max): ₦2,030,000; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [iPhone 17](https://techfaculty.ng/gadgets/phones/iphone/iphone-17): ₦1,648,972; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [iPhone Air](https://techfaculty.ng/gadgets/phones/iphone/iphone-air): ₦1,425,750; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [itel Power 80](https://techfaculty.ng/gadgets/phones/itel/power-80): ₦196,750; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [itel Smart Watch Fit O20](https://techfaculty.ng/gadgets/accessories/itel/itel-watch-o20): ₦12,990; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [Oale P50000 50000mAh](https://techfaculty.ng/gadgets/power-banks/oale/oale-p50000): ₦28,739; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [Oppo Reno 15F 5G](https://techfaculty.ng/gadgets/phones/oppo/reno-15f-5g): ₦718,999; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [Oraimo Massive Ultra 30000mAh](https://techfaculty.ng/gadgets/power-banks/oraimo/massive-ultra-30000): ₦29,990; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [Oraimo PowerNova QF1 27000mAh](https://techfaculty.ng/gadgets/power-banks/oraimo/powernova-qf1): ₦25,000–₦29,999; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [Oraimo SpaceBuds Lite](https://techfaculty.ng/gadgets/accessories/oraimo/spacebuds-lite): ₦14,500–₦14,590; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [Oraimo SpaceBuds Neo](https://techfaculty.ng/gadgets/accessories/oraimo/spacebuds-neo): ₦13,500–₦16,399; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [Oraimo SpaceBuds Pro](https://techfaculty.ng/gadgets/accessories/oraimo/spacebuds-pro): ₦117,600; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [Oraimo Traveler 12 Byte 20000mAh](https://techfaculty.ng/gadgets/power-banks/oraimo/traveler-12-byte): ₦13,500; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [Oraimo Traveler 15 20000mAh](https://techfaculty.ng/gadgets/power-banks/oraimo/traveler-15): ₦15,999–₦18,600; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [Oraimo Watch 6](https://techfaculty.ng/gadgets/accessories/oraimo/oraimo-watch-6): ₦26,400–₦26,500; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [Redmi Poco C71](https://techfaculty.ng/gadgets/phones/redmi/poco-c71): ₦139,999; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [Redmi Poco C85](https://techfaculty.ng/gadgets/phones/redmi/poco-c85): ₦205,999; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [Redmi Poco M7](https://techfaculty.ng/gadgets/phones/redmi/poco-m7): ₦225,015; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [Redmi 15C](https://techfaculty.ng/gadgets/phones/redmi/redmi-15c): ₦169,999–₦222,999; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [Redmi A7](https://techfaculty.ng/gadgets/phones/redmi/redmi-a7): ₦139,900–₦142,899; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [Redmi A7 Pro](https://techfaculty.ng/gadgets/phones/redmi/redmi-a7-pro): ₦169,925; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [Redmi Note 17](https://techfaculty.ng/gadgets/phones/redmi/redmi-note-17): ₦356,999; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [Samsung Galaxy A07](https://techfaculty.ng/gadgets/phones/samsung/galaxy-a07): ₦159,997–₦209,778; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [Samsung Galaxy A07s](https://techfaculty.ng/gadgets/phones/samsung/galaxy-a07s): ₦159,999–₦169,999; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [Samsung Galaxy A17 5G](https://techfaculty.ng/gadgets/phones/samsung/galaxy-a17-5g): ₦264,999; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [Samsung Galaxy A26 5G](https://techfaculty.ng/gadgets/phones/samsung/galaxy-a26-5g): ₦470,466; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [Samsung Galaxy A37](https://techfaculty.ng/gadgets/phones/samsung/galaxy-a37): ₦445,785; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [Samsung Galaxy A57 5G](https://techfaculty.ng/gadgets/phones/samsung/galaxy-a57-5g): ₦519,697; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [Tecno Pop 20](https://techfaculty.ng/gadgets/phones/tecno/pop-20): ₦151,099–₦151,699; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [Tecno Pop 20C](https://techfaculty.ng/gadgets/phones/tecno/pop-20c): ₦158,211; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
+  - [Vivo V70 FE](https://techfaculty.ng/gadgets/phones/vivo/v70-fe): ₦649,800–₦749,800; Online price, not yet verified; Source: Jumia; Checked 29 Nov 2026.
 - [Content & Creative](https://techfaculty.ng/services/category/content-creative): Videos, designs and photos for your business, paid per piece. 19 services from ₦7,500.
 - [Marketing & Social Media](https://techfaculty.ng/services/category/marketing-social-media): Social media, SEO articles and WhatsApp marketing, paid per task. 19 services from ₦7,500.
 - [Field Sales & Reps](https://techfaculty.ng/services/category/field-sales): Door-to-door marketing, flyers, leads and surveys on the ground. 12 services from ₦7,500.
@@ -359,6 +413,8 @@
 - [Staff Training Packages for Businesses](https://techfaculty.ng/business-partnerships): Staff training packages for Nigerian businesses: AI for teams, digital skills, data and reporting, cybersecurity awareness. Request a quote from Tech Faculty NG, licensed by FMSTI through NBTI.
 - [Tech Faculty Certified: Online Skills Test & Certificate](https://techfaculty.ng/certified): Prove your skills with a 20-question online test in AI productivity, programming, digital marketing or cybersecurity. Pass and get a verifiable Tech Faculty certificate for ₦3,500.
 - [Tech Events in Nigeria 2026: AI & Data](https://techfaculty.ng/events): Find upcoming tech events in Nigeria and Africa: AI and data conferences, developer meetups, hackathons, cybersecurity workshops, remote work summits and free online webinars, updated twice a month.
+- [Buy a Phone or Laptop from Computer Village, Verified](https://techfaculty.ng/gadgets/buy-verified): We buy your phone or laptop from Computer Village for you and check it live on video (IMEI, locks, battery, seal) before we pay the shop. Fee from ₦5,000, delivery anywhere in Nigeria.
+- [How We Check Gadget Prices in Nigeria](https://techfaculty.ng/gadgets/how-we-check): How Tech Faculty checks phone and laptop prices at Computer Village and online stores, with a source and date on every price. No paid placements.
 - [Build Apps with Lovable](https://techfaculty.ng/lovable): Tech Faculty recommends Lovable — the AI platform we use to build production web apps. Describe what you want, ship in minutes.
 - [Student Outcomes](https://techfaculty.ng/outcomes): How Tech Faculty NG counts its 6,000+ students trained and 75% employed within six months, with live Talent Pool numbers, Google reviews and certificate checks.
 - [Nigerian Tech Salaries 2026: Sourced Pay by Role](https://techfaculty.ng/reports/nigeria-tech-salaries): Sourced 2026 report on Nigerian tech pay: monthly naira ranges for 65 roles, the minimum wage gap, what startups pay senior hires, a free CSV and how to cite it.

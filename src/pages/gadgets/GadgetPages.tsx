@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/accordion";
 import GadgetShell from "./GadgetShell";
 import PriceTable from "./PriceTable";
+import { SourceLink, VerificationBadge } from "./PriceVerification";
 import BuyVerifiedCard from "./BuyVerifiedCard";
 import {
   CONDITION_LABEL,
@@ -18,6 +19,7 @@ import {
   VERIFIED_FEES,
   addDays,
   categoryLabel,
+  gadgetDisplayName,
   naira,
   niceDate,
   summarise,
@@ -240,10 +242,11 @@ export function GadgetModel({
   const s = summarise(rows)[0];
   const first = rows[0];
   const latest = s.checkedAt;
+  const displayName = gadgetDisplayName(s);
   const faqs = [
     {
       q: `How much is the ${s.brand} ${s.model} in Nigeria today?`,
-      a: `As of ${niceDate(latest)}, the ${s.model} sells for ${naira(s.low)} to ${naira(s.high)} depending on condition and storage. New, UK-used and Nigerian-used prices are listed above with the date each was checked.`,
+      a: `As of ${niceDate(latest)}, the ${s.model} sells for ${naira(s.low)} to ${naira(s.high)} depending on condition and storage. New, UK-used, Nigerian-used and refurbished prices are listed above with the source, verification status and date each was checked.`,
     },
     {
       q: `Where can I buy a genuine ${s.model} in Lagos?`,
@@ -261,7 +264,7 @@ export function GadgetModel({
   const productLd = {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: `${s.brand} ${s.model}`,
+    name: displayName,
     brand: { "@type": "Brand", name: s.brand },
     category: categoryLabel(s.category),
     offers: {
@@ -296,7 +299,7 @@ export function GadgetModel({
       jsonLd={[productLd, faqLd]}
     >
       <h1 className="max-w-4xl text-balance text-3xl font-extrabold sm:text-5xl">
-        {s.brand} {s.model} price in Nigeria today
+        {displayName} price in Nigeria today
       </h1>
       <div className="mt-7 rounded-2xl border border-primary/30 bg-primary/5 p-5 sm:p-8">
         <p className="text-xl font-bold leading-relaxed sm:text-3xl">
@@ -304,16 +307,20 @@ export function GadgetModel({
             {naira(s.low)} – {naira(s.high)}
           </span>
           <span className="mt-2 block text-sm font-normal text-muted-foreground">
-            · last checked {niceDate(latest)}
+            Last checked {niceDate(latest)}
           </span>
         </p>
+        <div className="mt-4 flex flex-col items-start gap-2">
+          <VerificationBadge status={s.verificationStatus} source={s.source} />
+          <SourceLink source={s.source} sourceUrl={s.sourceUrl} />
+        </div>
       </div>
       <div
         className="mt-8 max-w-full overflow-auto rounded-2xl border border-border bg-card shadow-sm lg:max-h-[560px]"
         tabIndex={0}
         aria-label={`${s.model} prices`}
       >
-        <table className="w-full min-w-[520px] text-sm">
+        <table className="w-full min-w-[760px] text-sm">
           <thead className="text-left text-xs uppercase text-muted-foreground">
             <tr>
               <th
@@ -358,24 +365,30 @@ export function GadgetModel({
                   {CONDITION_LABEL[r.condition] ?? r.condition}
                 </td>
                 <td className="px-5 py-4">{r.variant ?? "—"}</td>
-                <td className="px-5 py-4 whitespace-nowrap font-medium">
-                  {r.price_low === r.price_high
-                    ? naira(r.price_low)
-                    : `${naira(r.price_low)} – ${naira(r.price_high)}`}
+                <td className="px-5 py-4 align-top font-medium">
+                  <div className="whitespace-nowrap">
+                    {r.price_low === r.price_high
+                      ? naira(r.price_low)
+                      : `${naira(r.price_low)} – ${naira(r.price_high)}`}
+                  </div>
+                  <div className="mt-2">
+                    <VerificationBadge status={r.verification_status} source={r.source} />
+                  </div>
                 </td>
                 <td className="px-5 py-4 whitespace-nowrap text-muted-foreground">
                   {niceDate(r.checked_at)}
                 </td>
-                <td className="px-5 py-4 text-muted-foreground">
-                  {r.source
-                    .replace(/^online:/, "Online: ")
-                    .replace("computer_village", "Computer Village")}
+                <td className="px-5 py-4 align-top text-muted-foreground">
+                  <SourceLink source={r.source} sourceUrl={r.source_url} />
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+      <p className="mt-3 max-w-4xl text-sm leading-relaxed text-muted-foreground">
+        Online prices are copied from public store listings on the date shown. Our Lagos runner and price checkers confirm them in shops; confirmed prices show a green Verified badge.
+      </p>
       <div className="mt-10 grid auto-rows-fr gap-4 lg:grid-cols-2">
         {first.specs?.length > 0 && (
           <div className={card}>
@@ -387,7 +400,7 @@ export function GadgetModel({
             </ul>
           </div>
         )}
-        <BuyVerifiedCard item={`${s.brand} ${s.model}`} />
+        <BuyVerifiedCard item={displayName} />
       </div>
       <h2 className="mt-12 text-2xl font-bold sm:mt-16 sm:text-3xl">
         Questions
@@ -509,12 +522,13 @@ export function HowWeCheck() {
         <p>
           A Tech Faculty runner visits shops at Computer Village, Ikeja and
           records the asking price for each model, storage and condition (new,
-          UK-used, Nigerian-used).
+          UK-used, Nigerian-used or refurbished).
         </p>
         <p>
           Our team also checks trusted online stores such as Jumia, Slot and
           others. Every price on this site shows its source and the date it was
-          checked.
+          checked. Online prices stay labelled “Online price, not yet verified”
+          until our runner or price checkers confirm them in shops.
         </p>
         <p>
           We only list a model after at least one real check, and we never take

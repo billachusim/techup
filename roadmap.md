@@ -1,5 +1,13 @@
 # Roadmap
 
+## Gadget online-price verification and seed catalogue (29 Nov 2026)
+- [x] Add online-verification status, source links and refurbished condition to gadget price data.
+- [x] Insert the 70 supplied Jumia rows exactly, then verify active row and per-category model counts.
+- [x] Show verification, source and checked date on every gadget price surface; add the model-page explanation.
+- [x] Add Verified and source URL controls to /admin/gadgets while preserving admin-only writes.
+- [x] Include gadget models and verification status in generated AI discovery files and both public gadget tools.
+- [x] Test verification rules, regenerate discovery files, inspect desktop/mobile flows and save the changes.
+
 ## Gadget operations and premium pages (29 Nov 2026)
 - [x] Apply PR #256 gadget prices migration exactly; verify table, policies and grants.
 - [x] Redeploy repository sitemap and mcp functions unchanged.

@@ -17,7 +17,7 @@ export const Route = createFileRoute("/gadgets/$category/")({
     return pageHead({
       title: loaderData ? `${label} Prices in Nigeria Today` : "Category Not Found",
       description: loaderData
-        ? `Today's ${label.toLowerCase()} prices in Nigeria by brand and model, new and UK-used, with the date each price was checked at Computer Village and online stores.`
+        ? `Today's ${label.toLowerCase()} prices in Nigeria by brand, model and condition, with the source, check date and verification status for every price.`
         : "This category is not available.",
       path: `/gadgets/${params.category}`,
       ogCategory: "Gadget prices in Nigeria",

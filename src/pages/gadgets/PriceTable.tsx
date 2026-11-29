@@ -1,5 +1,6 @@
 import { Link } from "@/lib/router-compat";
 import { naira, niceDate, type GadgetSummary } from "@/lib/gadgets";
+import { SourceLink, VerificationBadge } from "./PriceVerification";
 
 /** Plain, fast table of models with price ranges and last-checked dates. */
 export default function PriceTable({
@@ -23,7 +24,7 @@ export default function PriceTable({
       tabIndex={0}
       aria-label="Gadget price ranges"
     >
-      <table className="w-full min-w-[520px] text-sm">
+      <table className="w-full min-w-[760px] text-sm">
         <thead className="text-left text-xs uppercase text-muted-foreground">
           <tr>
             {showBrand && (
@@ -50,7 +51,7 @@ export default function PriceTable({
               scope="col"
               className="bg-secondary px-5 py-4 font-semibold lg:sticky lg:top-0 lg:z-10"
             >
-              Last checked
+              Source and last checked
             </th>
           </tr>
         </thead>
@@ -60,8 +61,8 @@ export default function PriceTable({
               key={r.path}
               className="border-t border-border transition-colors hover:bg-muted/40"
             >
-              {showBrand && <td className="px-5 py-4">{r.brand}</td>}
-              <td className="px-5 py-4 font-medium">
+              {showBrand && <td className="px-5 py-4 align-top">{r.brand}</td>}
+              <td className="px-5 py-4 align-top font-medium">
                 <Link
                   to={r.path}
                   className="inline-flex min-h-11 items-center text-link hover:underline"
@@ -69,13 +70,23 @@ export default function PriceTable({
                   {r.model}
                 </Link>
               </td>
-              <td className="px-5 py-4 whitespace-nowrap">
-                {r.low === r.high
-                  ? naira(r.low)
-                  : `${naira(r.low)} – ${naira(r.high)}`}
+              <td className="px-5 py-4 align-top">
+                <div className="whitespace-nowrap font-medium">
+                  {r.low === r.high
+                    ? naira(r.low)
+                    : `${naira(r.low)} – ${naira(r.high)}`}
+                </div>
+                <div className="mt-2">
+                  <VerificationBadge status={r.verificationStatus} source={r.source} />
+                </div>
               </td>
-              <td className="px-5 py-4 whitespace-nowrap text-muted-foreground">
-                {niceDate(r.checkedAt)}
+              <td className="px-5 py-4 align-top">
+                <div className="flex flex-col items-start gap-1">
+                  <SourceLink source={r.source} sourceUrl={r.sourceUrl} />
+                  <span className="whitespace-nowrap text-xs text-muted-foreground">
+                    Checked {niceDate(r.checkedAt)}
+                  </span>
+                </div>
               </td>
             </tr>
           ))}

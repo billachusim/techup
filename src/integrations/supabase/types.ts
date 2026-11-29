@@ -1339,9 +1339,11 @@ export type Database = {
           price_low: number
           slug: string
           source: string
+          source_url: string | null
           specs: string[]
           updated_at: string
           variant: string | null
+          verification_status: string
         }
         Insert: {
           active?: boolean
@@ -1360,9 +1362,11 @@ export type Database = {
           price_low: number
           slug: string
           source: string
+          source_url?: string | null
           specs?: string[]
           updated_at?: string
           variant?: string | null
+          verification_status?: string
         }
         Update: {
           active?: boolean
@@ -1381,9 +1385,11 @@ export type Database = {
           price_low?: number
           slug?: string
           source?: string
+          source_url?: string | null
           specs?: string[]
           updated_at?: string
           variant?: string | null
+          verification_status?: string
         }
         Relationships: []
       }

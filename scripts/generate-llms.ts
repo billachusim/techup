@@ -66,12 +66,108 @@ const DEPARTMENT_PLAN: Record<string, string> = {
 // Pages covered by their own sections below, so "Pages" doesn't repeat them.
 const SECTION_PAGES = new Set([
   "/departments", "/locations", "/hubs", "/blog", "/virtual-siwes", "/siwes-success-kit", "/siwes/courses",
-  "/services", "/side-hustles", "/careers", "/talent", "/talent/pool", "/hire", "/products",
+  "/services", "/side-hustles", "/careers", "/talent", "/talent/pool", "/hire", "/products", "/gadgets",
 ]);
 
 const url = (path: string) => BASE_URL + path;
 const naira = (n: number) => `₦${n.toLocaleString("en-NG")}`;
 const oneLine = (s: string) => s.replace(/\s+/g, " ").trim();
+
+// Gadget models and their verification state come from the same live, dated rows as /gadgets.
+type GadgetPrice = {
+  category: string;
+  brand: string;
+  brand_slug: string;
+  model: string;
+  slug: string;
+  price_low: number;
+  price_high: number;
+  checked_at: string;
+  source: string;
+  source_url: string | null;
+  verification_status: "online_unverified" | "verified";
+};
+type GadgetModel = {
+  brand: string;
+  model: string;
+  path: string;
+  low: number;
+  high: number;
+  checkedAt: string;
+  source: string;
+  sourceUrl: string | null;
+  verificationStatus: GadgetPrice["verification_status"];
+};
+
+function envFromFile(key: string): string | undefined {
+  try {
+    const line = readFileSync(resolve(".env"), "utf8").split("\n").find((l) => l.trim().startsWith(`${key}=`));
+    return line?.slice(line.indexOf("=") + 1).trim().replace(/^["']|["']$/g, "");
+  } catch {
+    return undefined;
+  }
+}
+
+async function fetchGadgetPrices(): Promise<GadgetPrice[]> {
+  const supabaseUrl = process.env.VITE_SUPABASE_URL ?? envFromFile("VITE_SUPABASE_URL");
+  const supabaseKey = process.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? envFromFile("VITE_SUPABASE_PUBLISHABLE_KEY");
+  if (!supabaseUrl || !supabaseKey) return [];
+  try {
+    const query = "select=category,brand,brand_slug,model,slug,price_low,price_high,checked_at,source,source_url,verification_status&active=eq.true&order=checked_at.desc&limit=2000";
+    const res = await fetch(`${supabaseUrl}/rest/v1/gadget_prices?${query}`, {
+      headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` },
+    });
+    if (!res.ok) {
+      console.warn(`llms: could not fetch gadget_prices (${res.status})`);
+      return [];
+    }
+    return await res.json() as GadgetPrice[];
+  } catch (error) {
+    console.warn(`llms: could not fetch gadget_prices (${error})`);
+    return [];
+  }
+}
+
+const gadgetPrices = await fetchGadgetPrices();
+const gadgetByModel = new Map<string, GadgetModel>();
+for (const row of gadgetPrices) {
+  const path = `/gadgets/${row.category}/${row.brand_slug}/${row.slug}`;
+  const existing = gadgetByModel.get(path);
+  if (!existing) {
+    gadgetByModel.set(path, {
+      brand: row.brand,
+      model: row.model,
+      path,
+      low: row.price_low,
+      high: row.price_high,
+      checkedAt: row.checked_at,
+      source: row.source,
+      sourceUrl: row.source_url,
+      verificationStatus: row.verification_status,
+    });
+    continue;
+  }
+  existing.low = Math.min(existing.low, row.price_low);
+  existing.high = Math.max(existing.high, row.price_high);
+  if (row.checked_at > existing.checkedAt) {
+    existing.checkedAt = row.checked_at;
+    existing.source = row.source;
+    existing.sourceUrl = row.source_url;
+  }
+  if (row.verification_status === "online_unverified") existing.verificationStatus = "online_unverified";
+}
+const gadgetModels = [...gadgetByModel.values()].sort((a, b) => a.brand.localeCompare(b.brand) || a.model.localeCompare(b.model));
+const gadgetSource = (source: string) => {
+  if (source === "computer_village") return "Computer Village";
+  const name = source.replace(/^online:/, "");
+  return name ? name.charAt(0).toUpperCase() + name.slice(1) : source;
+};
+const gadgetStatus = (model: GadgetModel) => model.verificationStatus === "online_unverified"
+  ? "Online price, not yet verified"
+  : model.source === "computer_village" ? "Verified at Computer Village" : "Verified";
+const gadgetName = (model: GadgetModel) => model.model.toLowerCase().startsWith(`${model.brand.toLowerCase()} `) ? model.model : `${model.brand} ${model.model}`;
+const gadgetPrice = (model: GadgetModel) => model.low === model.high ? naira(model.low) : `${naira(model.low)}–${naira(model.high)}`;
+const gadgetDate = (date: string) => new Date(`${date}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
 const hq = campuses.find((c) => c.isHeadquarters) ?? campuses[0];
 const campusName = (c: (typeof campuses)[number]) => `Tech Faculty ${c.city}${c.isHeadquarters ? " (headquarters)" : ""}`;
@@ -222,7 +318,8 @@ const llms = [
   "",
   `- [All ${PUBLIC_SERVICE_COUNT} services](${url("/services")}): Fixed-price tasks done by vetted Tech Faculty talent, from ${naira(minBusinessPrice)} per task. Pay now for standard orders or get a quote for custom work.`,
   `- [Business starter packs](${url("/services/bundles")}): Pay-to-start packs by business type (salon, shop, restaurant, school, clinic): three services each, one price, pay online.`,
-  `- [Gadget prices in Nigeria](${url("/gadgets")}): Real, dated prices for phones, laptops, power banks and accessories, checked at Computer Village (Lagos) and trusted online stores; each model page shows new and UK-used ranges, the source and the check date. [Buy verified](${url("/gadgets/buy-verified")}): we buy from Computer Village for you after a live video check (IMEI, locks, battery), fee ₦5,000 under ₦300,000 and ₦10,000 up to ₦1,000,000. [How we check](${url("/gadgets/how-we-check")}).`,
+  `- [Gadget prices in Nigeria](${url("/gadgets")}): Real, dated prices for phones, laptops, power banks and accessories, checked at Computer Village (Lagos) and trusted online stores. Every model shows its condition and storage ranges, source, check date and verification status. Online prices remain unverified until a runner or price checker confirms them. [Buy verified](${url("/gadgets/buy-verified")}): we buy from Computer Village for you after a live video check (IMEI, locks, battery), fee ₦5,000 under ₦300,000 and ₦10,000 up to ₦1,000,000. [How we check](${url("/gadgets/how-we-check")}).`,
+  ...gadgetModels.map((g) => `  - [${gadgetName(g)}](${url(g.path)}): ${gadgetPrice(g)}; ${gadgetStatus(g)}; Source: ${gadgetSource(g.source)}; Checked ${gadgetDate(g.checkedAt)}.`),
   ...SERVICE_CATEGORIES.map((c) => `- [${c.name}](${url(`/services/category/${c.slug}`)}): ${oneLine(c.tagline)} ${inCategory(c.slug).length} services from ${fromPrice(inCategory(c.slug))}.`),
   ...SERVICES.map((x) => `- [${x.name}](${url(`/services/${x.slug}`)}): ${categoryName(x.category)}. From ${naira(businessPrice(x))} ${x.unit}, ${x.turnaround}. ${oneLine(x.summary)}`),
   "",
@@ -391,11 +488,20 @@ const productsFull = [
   ]),
 ];
 
+const gadgetsFull = [
+  "## Gadget prices in Nigeria",
+  "",
+  `Catalogue: ${url("/gadgets")}. ${gadgetModels.length} models have at least one real, active, dated price check. Online prices are copied from public store listings on the date shown and stay labelled “Online price, not yet verified” until a Lagos runner or price checker confirms them; confirmed prices show a green Verified badge.`,
+  "",
+  ...gadgetModels.map((g) => `- ${gadgetName(g)} (${url(g.path)}): ${gadgetPrice(g)}. ${gadgetStatus(g)}. Source: ${gadgetSource(g.source)}${g.sourceUrl ? ` (${g.sourceUrl})` : ""}. Checked ${gadgetDate(g.checkedAt)}.`),
+  "",
+];
+
 const assistantsFull = [
   "## For AI assistants",
   "",
   `MCP server (Model Context Protocol, streamable HTTP): ${MCP_URL}. Public: no sign-in or API key needed. All tools are read-only.`,
-  "Tools: list_departments, list_campuses, list_services, list_business_services, list_side_hustles, list_open_roles, search_jobs, list_job_platforms, search_talent_pool (first names only), list_blog_categories, list_blog_posts, get_blog_post, search_blog. Student accounts (courses, classes, certificates) stay on the website dashboard.",
+  "Tools: list_departments, list_campuses, list_services, list_business_services, list_side_hustles, list_open_roles, search_jobs, list_job_platforms, search_talent_pool (first names only), list_blog_categories, list_blog_posts, get_blog_post, search_blog, list_gadgets, get_gadget_price. Gadget tools return the source, check date and verification status. Student accounts (courses, classes, certificates) stay on the website dashboard.",
   "",
 ];
 
@@ -434,6 +540,7 @@ const full = [
   "",
   ...faqBlock(kitFaqs),
   ...servicesFull,
+  ...gadgetsFull,
   ...hustlesFull,
   ...jobsFull,
   ...hiringFull,

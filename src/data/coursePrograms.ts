@@ -127,7 +127,7 @@ export function findProgram(planOrDepartment?: string | null): CourseProgram {
 export const SLACK_WORKSPACE_URL = "https://tech-faculty.slack.com";
 
 /** One-click Slack workspace invite for new students. */
-export const SLACK_JOIN_URL = "https://join.slack.com/t/tech-faculty/shared_invite/zt-4amaqqq6t-gxhTsCM~GunqRgjqHLzxtQ";
+export const SLACK_JOIN_URL = "https://join.slack.com/t/tech-faculty/shared_invite/zt-4ioicz439-tHZMGIud3RItEiBSvFEMYg";
 
 /** Direct link to a student's course cohort channel. */
 export const slackChannelUrl = (channelId?: string | null) =>

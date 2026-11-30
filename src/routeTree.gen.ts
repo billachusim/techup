@@ -31,6 +31,7 @@ import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as SaveContactRouteImport } from './routes/save-contact'
 import { Route as SchoolCollaborationsRouteImport } from './routes/school-collaborations'
 import { Route as SiwesSuccessKitRouteImport } from './routes/siwes-success-kit'
+import { Route as SlackRouteImport } from './routes/slack'
 import { Route as StudyOnlineAfricaRouteImport } from './routes/study-online-africa'
 import { Route as TechRouteImport } from './routes/tech'
 import { Route as TechStoreRouteImport } from './routes/tech-store'
@@ -241,6 +242,11 @@ const SchoolCollaborationsRoute = SchoolCollaborationsRouteImport.update({
 const SiwesSuccessKitRoute = SiwesSuccessKitRouteImport.update({
   id: '/siwes-success-kit',
   path: '/siwes-success-kit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SlackRoute = SlackRouteImport.update({
+  id: '/slack',
+  path: '/slack',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StudyOnlineAfricaRoute = StudyOnlineAfricaRouteImport.update({
@@ -782,6 +788,7 @@ export interface FileRoutesByFullPath {
   '/save-contact': typeof SaveContactRoute
   '/school-collaborations': typeof SchoolCollaborationsRoute
   '/siwes-success-kit': typeof SiwesSuccessKitRoute
+  '/slack': typeof SlackRoute
   '/study-online-africa': typeof StudyOnlineAfricaRoute
   '/tech': typeof TechRoute
   '/tech-store': typeof TechStoreRoute
@@ -907,6 +914,7 @@ export interface FileRoutesByTo {
   '/save-contact': typeof SaveContactRoute
   '/school-collaborations': typeof SchoolCollaborationsRoute
   '/siwes-success-kit': typeof SiwesSuccessKitRoute
+  '/slack': typeof SlackRoute
   '/study-online-africa': typeof StudyOnlineAfricaRoute
   '/tech': typeof TechRoute
   '/tech-store': typeof TechStoreRoute
@@ -1033,6 +1041,7 @@ export interface FileRoutesById {
   '/save-contact': typeof SaveContactRoute
   '/school-collaborations': typeof SchoolCollaborationsRoute
   '/siwes-success-kit': typeof SiwesSuccessKitRoute
+  '/slack': typeof SlackRoute
   '/study-online-africa': typeof StudyOnlineAfricaRoute
   '/tech': typeof TechRoute
   '/tech-store': typeof TechStoreRoute
@@ -1160,6 +1169,7 @@ export interface FileRouteTypes {
     | '/save-contact'
     | '/school-collaborations'
     | '/siwes-success-kit'
+    | '/slack'
     | '/study-online-africa'
     | '/tech'
     | '/tech-store'
@@ -1285,6 +1295,7 @@ export interface FileRouteTypes {
     | '/save-contact'
     | '/school-collaborations'
     | '/siwes-success-kit'
+    | '/slack'
     | '/study-online-africa'
     | '/tech'
     | '/tech-store'
@@ -1410,6 +1421,7 @@ export interface FileRouteTypes {
     | '/save-contact'
     | '/school-collaborations'
     | '/siwes-success-kit'
+    | '/slack'
     | '/study-online-africa'
     | '/tech'
     | '/tech-store'
@@ -1536,6 +1548,7 @@ export interface RootRouteChildren {
   SaveContactRoute: typeof SaveContactRoute
   SchoolCollaborationsRoute: typeof SchoolCollaborationsRoute
   SiwesSuccessKitRoute: typeof SiwesSuccessKitRoute
+  SlackRoute: typeof SlackRoute
   StudyOnlineAfricaRoute: typeof StudyOnlineAfricaRoute
   TechRoute: typeof TechRoute
   TechStoreRoute: typeof TechStoreRoute
@@ -1788,6 +1801,13 @@ declare module '@tanstack/react-router' {
       path: '/siwes-success-kit'
       fullPath: '/siwes-success-kit'
       preLoaderRoute: typeof SiwesSuccessKitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/slack': {
+      id: '/slack'
+      path: '/slack'
+      fullPath: '/slack'
+      preLoaderRoute: typeof SlackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/study-online-africa': {
@@ -2563,6 +2583,7 @@ const rootRouteChildren: RootRouteChildren = {
   SaveContactRoute: SaveContactRoute,
   SchoolCollaborationsRoute: SchoolCollaborationsRoute,
   SiwesSuccessKitRoute: SiwesSuccessKitRoute,
+  SlackRoute: SlackRoute,
   StudyOnlineAfricaRoute: StudyOnlineAfricaRoute,
   TechRoute: TechRoute,
   TechStoreRoute: TechStoreRoute,

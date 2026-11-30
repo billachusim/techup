@@ -1,4 +1,4 @@
-import { SLACK_JOIN_URL } from "@/data/coursePrograms";
+import { SLACK_LINK } from "@/data/coursePrograms";
 import { talentIdFor } from "@/lib/talent";
 import { useCallback, useEffect, useState } from "react";
 import { CheckCircle2, Circle, ClipboardList, Loader2, MessageCircle, Slack } from "lucide-react";
@@ -162,7 +162,7 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
                     )}
                     <p className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg bg-muted/50 p-3">
                       <Slack size={14} className="text-primary" /> Submit your work in Slack (DM) with your Talent ID {talentIdFor(profileId)}, that is a must.{" "}
-                      <a href={SLACK_JOIN_URL} target="_blank" rel="noopener noreferrer" className="text-link hover:underline">Not on Slack yet? Join here</a>.
+                      <a href={SLACK_LINK} target="_blank" rel="noopener noreferrer" className="text-link hover:underline">Not on Slack yet? Join here</a>.
                       <MessageCircle size={14} className="text-primary" /> Also send a copy on WhatsApp.
                     </p>
                   </div>

@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { findProgram, SLACK_WORKSPACE_URL, SLACK_JOIN_URL } from "@/data/coursePrograms";
+import { findProgram, SLACK_WORKSPACE_URL, SLACK_LINK } from "@/data/coursePrograms";
 import { accessEnrollment, awaitingPayment } from "../../supabase/functions/_shared/enrollment-access.ts";
 
 /**
@@ -18,7 +18,7 @@ export const onboardStudent = createServerFn({ method: "POST" })
       .eq("id", context.userId)
       .maybeSingle();
 
-    if (!profile) return { ok: false as const, notes: ["Profile not found"], joinUrl: SLACK_JOIN_URL };
+    if (!profile) return { ok: false as const, notes: ["Profile not found"], joinUrl: SLACK_LINK };
 
     // The class group follows the plan the student has access to, so an
     // unpaid plan doesn't open its cohort channel or send its welcome email.
@@ -31,14 +31,14 @@ export const onboardStudent = createServerFn({ method: "POST" })
       : { data: null };
     const access = accessEnrollment(enrollments);
     if (!access && awaitingPayment(enrollments)) {
-      return { ok: false as const, notes: ["Your payment hasn't been confirmed yet. Your class group opens once it is."], joinUrl: SLACK_JOIN_URL };
+      return { ok: false as const, notes: ["Your payment hasn't been confirmed yet. Your class group opens once it is."], joinUrl: SLACK_LINK };
     }
 
     // Class channels are for enrolled students only (Bill, 28 Nov 2026). Someone
     // with no course enrolment, such as a talent who only built a profile, must
     // never be added to a course channel or get a class welcome.
     if (!access) {
-      return { ok: false as const, notes: ["Class groups open once you enrol in a course."], joinUrl: SLACK_JOIN_URL };
+      return { ok: false as const, notes: ["Class groups open once you enrol in a course."], joinUrl: SLACK_LINK };
     }
 
     const program = findProgram(access.plan_name);
@@ -103,7 +103,7 @@ export const onboardStudent = createServerFn({ method: "POST" })
             facultyId: profile.faculty_id,
             programme: program.title,
             channel: channelName ?? program.channel,
-            slackUrl: SLACK_JOIN_URL,
+            slackUrl: SLACK_LINK,
             learningMode: profile.learning_mode,
           },
           idempotencyKey: `student-welcome-${profile.id}-${profile.faculty_id ?? "none"}`,
@@ -124,7 +124,7 @@ export const onboardStudent = createServerFn({ method: "POST" })
       channelName: channelName ?? program.channel,
       channelId,
       slackLinked: !!slackUserId,
-      joinUrl: SLACK_JOIN_URL,
+      joinUrl: SLACK_LINK,
       notes,
     };
   });

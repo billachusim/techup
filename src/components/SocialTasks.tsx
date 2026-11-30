@@ -3,7 +3,7 @@ import { BadgeCheck, Check, ExternalLink, Megaphone, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { supabase } from "@/integrations/supabase/client";
 import { reviewLinkFor } from "@/lib/review-location";
-import { SLACK_JOIN_URL } from "@/data/coursePrograms";
+import { SLACK_LINK } from "@/data/coursePrograms";
 
 /**
  * Good standing checklist (Bill, 26 Nov 2026; talent also "Join our Slack" from 28 Nov): expected of every talent, student and
@@ -112,7 +112,7 @@ const SocialTasks = ({ audience, showReview = true }: { audience: "talent" | "st
   const slackItem: Item = {
     id: "slack",
     label: "Join our Slack",
-    href: SLACK_JOIN_URL,
+    href: SLACK_LINK,
     note:
       audience === "talent"
         ? `Join with ${slack?.email ?? "your profile email"} so we add you automatically. Tasks come there and you submit your work there.`

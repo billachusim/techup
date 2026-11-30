@@ -24,7 +24,7 @@ import { applyWhatsAppMessage, talentIdFor, talentWhatsAppUrl, displayRoleTitle,
   type TalentProfile,
 } from "@/lib/talent";
 
-import { SLACK_JOIN_URL } from "@/data/coursePrograms";
+import { SLACK_LINK } from "@/data/coursePrograms";
 import JoinSlackCard from "@/components/talent/JoinSlackCard";
 const SocialTasks = lazy(() => import("@/components/SocialTasks"));
 const TalentTasks = lazy(() => import("@/components/talent/TalentTasks"));
@@ -244,7 +244,7 @@ const TalentDashboard = () => {
                   Tap below, sign up with <span className="font-medium text-foreground">{profile.email ?? "your profile email"}</span>, and we add you automatically.
                   It works in your browser too, no download needed.
                 </p>
-                <a href={SLACK_JOIN_URL} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block">
+                <a href={SLACK_LINK} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block">
                   <Button className="min-h-11">Join Slack</Button>
                 </a>
               </div>

@@ -129,6 +129,10 @@ export const SLACK_WORKSPACE_URL = "https://tech-faculty.slack.com";
 /** One-click Slack workspace invite for new students. */
 export const SLACK_JOIN_URL = "https://join.slack.com/t/tech-faculty/shared_invite/zt-4ioicz439-tHZMGIud3RItEiBSvFEMYg";
 
+/** Our own short link to the current invite (src/routes/slack.ts redirects to SLACK_JOIN_URL).
+ * Use this in emails and buttons, so the next expiry is a one-line change. */
+export const SLACK_LINK = "https://techfaculty.ng/slack";
+
 /** Direct link to a student's course cohort channel. */
 export const slackChannelUrl = (channelId?: string | null) =>
   channelId ? `${SLACK_WORKSPACE_URL}/archives/${channelId}` : null;

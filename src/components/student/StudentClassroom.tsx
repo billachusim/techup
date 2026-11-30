@@ -11,7 +11,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { onboardStudent, notifyStudentWork } from "@/lib/student-onboarding.functions";
 import { requestAiWorkReview } from "@/lib/student-review.functions";
-import { findProgram, SLACK_JOIN_URL, slackChannelUrl } from "@/data/coursePrograms";
+import { findProgram, SLACK_LINK, slackChannelUrl } from "@/data/coursePrograms";
 
 interface Props {
   facultyId?: string | null;
@@ -56,7 +56,7 @@ export const StudentClassroom = ({ facultyId, department, courseName, classNumbe
   const [channelName, setChannelName] = useState<string>(program.channel);
   const [channelId, setChannelId] = useState<string | null>(null);
   const [slackLinked, setSlackLinked] = useState<boolean | null>(null);
-  const [joinUrl, setJoinUrl] = useState<string>(SLACK_JOIN_URL);
+  const [joinUrl, setJoinUrl] = useState<string>(SLACK_LINK);
   const [connecting, setConnecting] = useState(false);
   const [items, setItems] = useState<Deliverable[]>([]);
   const [title, setTitle] = useState("");

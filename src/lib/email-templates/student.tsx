@@ -45,6 +45,17 @@ const StudentWelcome = ({ name, facultyId, programme, channel, slackUrl, learnin
   </Layout>
 )
 
+// 1b. Student: one-off new Slack link (old invite expired, 30 Nov 2026)
+const StudentSlackNewLink = ({ name, email, slackUrl }: { name?: string; email?: string; slackUrl?: string }) => (
+  <Layout preview="Our Slack link has changed" title="Our Slack link has changed" cta="Join Slack" href={slackUrl ?? `${SITE}/slack`}>
+    <Text style={text}>{hi(name)}</Text>
+    <Text style={text}><b>Our Slack link has changed: the old one expired, so here is the new one.</b></Text>
+    <Text style={text}>Please join with <b>{email ?? 'the email on your profile'}</b>, the same address you used on Tech Faculty, so we can add you to your class group automatically.</Text>
+    <Text style={muted}>Already joined with another email? Reply to this email and we will link it.</Text>
+  </Layout>
+)
+export const studentSlackNewLink = { component: StudentSlackNewLink, subject: 'New link: join the Tech Faculty Slack', displayName: 'Student: new Slack link', previewData: { name: 'Ada Obi', email: 'ada@example.com', slackUrl: 'https://techfaculty.ng/slack' } } satisfies TemplateEntry
+
 // 2. Student: next class unlocked
 const ClassUnlocked = ({ name, classTitle, programme, classNumber, date }: { name?: string; classTitle?: string; programme?: string; classNumber?: number; date?: string }) => (
   <Layout preview={`Next class: ${classTitle ?? 'your next topic'}`} title="Your next class is ready" cta="Open your class" href={`${SITE}/dashboard`}>

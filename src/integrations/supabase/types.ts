@@ -2243,6 +2243,27 @@ export type Database = {
         }
         Relationships: []
       }
+      slack_newlink_sends: {
+        Row: {
+          email: string
+          kind: string
+          recipient_id: string
+          sent_at: string
+        }
+        Insert: {
+          email: string
+          kind: string
+          recipient_id: string
+          sent_at?: string
+        }
+        Update: {
+          email?: string
+          kind?: string
+          recipient_id?: string
+          sent_at?: string
+        }
+        Relationships: []
+      }
       slack_welcome_dms: {
         Row: {
           sent_at: string

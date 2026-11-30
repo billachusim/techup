@@ -143,10 +143,10 @@ export async function sendMatchEmail(matchId: string): Promise<void> {
   if (m.status === "declined" && !m.trial_started_at) return;
   const status = m.status === "declined" ? "trial_declined" : m.status;
   const r = m.talent_roles;
-  const { SLACK_JOIN_URL } = await import("@/data/coursePrograms");
+  const { SLACK_LINK } = await import("@/data/coursePrograms");
   const { HR_REPLY_TO } = await import("@/lib/hr-api-rules");
   // Talent not yet in the workspace can't be added to the pool, so the email carries the join link.
-  const slackUrl = m.talent_profiles.slack_user_id ? null : SLACK_JOIN_URL;
+  const slackUrl = m.talent_profiles.slack_user_id ? null : SLACK_LINK;
   // Bill, 27 Nov 2026: the email lists the same free entry tasks as the Slack DM and the dashboard.
   let entryTasks: { id: string; title: string; doneWhen: string | null }[] | undefined;
   if (status === "approved" || status === "trial") {

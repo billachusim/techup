@@ -23,7 +23,10 @@ export const Route = createFileRoute("/api/talent-slack-sync")({
           await import("@/lib/talent-slack-pool.server");
         const started = Date.now();
         try {
-          const result = await syncTalentPool();
+          // One-off new-Slack-link resend (30 Nov 2026) goes first; it ends itself once everyone has it.
+          const { resendSlackNewLink } = await import("@/lib/slack-newlink-resend.server");
+          const newLink = await resendSlackNewLink().catch((e) => ({ error: (e as Error).message }));
+          const result = { ...(await syncTalentPool()), newLink };
           await supabaseAdmin.from("scheduled_job_runs").insert({
             job: "talent-slack-sync",
             trigger: "cron",

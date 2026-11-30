@@ -119,3 +119,5 @@
 ## AI-first wording (Nov 2026)
 - [x] Rename visible "Free Bootcamp" copy to "Free AI Course" (keep links, blogs, Meta templates)
 - [x] Build-in-public portfolio guide for students
+
+- [ ] Admin-only /admin/slack-newlink list of new-Slack-link recipients (no export)

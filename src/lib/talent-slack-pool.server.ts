@@ -30,7 +30,7 @@ export async function syncTalentPool(limit = 60, budgetMs = 40_000): Promise<Tal
   } = await import("@/lib/slack.server");
   const { sendTemplateEmail } =
     await import("@/lib/email-templates/send-email");
-  const { SLACK_JOIN_URL } = await import("@/data/coursePrograms");
+  const { SLACK_LINK } = await import("@/data/coursePrograms");
   const { HR_REPLY_TO } = await import("@/lib/hr-api-rules");
 
   const { data, error } = await supabaseAdmin
@@ -113,7 +113,7 @@ export async function syncTalentPool(limit = 60, budgetMs = 40_000): Promise<Tal
         templateData: {
           name: p.full_name,
           email: p.email,
-          slackUrl: SLACK_JOIN_URL,
+          slackUrl: SLACK_LINK,
           reminder: count > 0,
         },
         idempotencyKey: `talent-slack-invite-${p.id}-${count + 1}`,

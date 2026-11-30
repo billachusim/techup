@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Slack } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { SLACK_JOIN_URL } from "@/data/coursePrograms";
+import { SLACK_LINK } from "@/data/coursePrograms";
 
 type SlackState = { email: string | null; joined: boolean };
 
@@ -36,7 +36,7 @@ export default function JoinSlackCard({ reason = "tasks" }: { reason?: "tasks" |
 
   return (
     <a
-      href={SLACK_JOIN_URL}
+      href={SLACK_LINK}
       target="_blank"
       rel="noopener noreferrer"
       className="grid min-h-11 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border border-primary/40 bg-primary/5 p-4 shadow-sm transition-colors hover:bg-primary/10"

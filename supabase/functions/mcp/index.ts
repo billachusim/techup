@@ -8413,6 +8413,15 @@ import { defineTool as defineTool13 } from "npm:@lovable.dev/mcp-js@0.22.2";
 import { z as z8 } from "npm:zod@^3.25.76";
 var MAX_RESULTS = 5;
 var MAX_SKILLS = 5;
+var WINDOW_MS = 6e4;
+var MAX_CALLS_PER_WINDOW = 20;
+var calls = [];
+function overQuota(now = Date.now()) {
+  while (calls.length && now - calls[0] > WINDOW_MS) calls.shift();
+  if (calls.length >= MAX_CALLS_PER_WINDOW) return true;
+  calls.push(now);
+  return false;
+}
 var search_talent_pool_default = defineTool13({
   name: "search_talent_pool",
   title: "Search the talent pool",
@@ -8423,6 +8432,7 @@ var search_talent_pool_default = defineTool13({
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: async ({ query, vettedOnly }) => {
+    if (overQuota()) return toolError("Too many talent searches right now. Please try again in a minute, or browse https://techfaculty.ng/talent/pool.");
     const supabase = publicClient();
     if (!supabase) return toolError("The talent pool is unavailable right now. See https://techfaculty.ng/talent/pool.");
     const { data, error } = await supabase.rpc("list_public_talent");
@@ -8433,7 +8443,6 @@ var search_talent_pool_default = defineTool13({
     const talent = found.slice(0, MAX_RESULTS).map((t) => ({
       firstName: (t.full_name ?? "").trim().split(/\s+/)[0] ?? "",
       headline: t.headline ?? "",
-      country: t.country ?? "",
       topSkills: [...t.skills ?? [], ...t.tools ?? []].slice(0, MAX_SKILLS),
       vetted: Boolean(t.is_vetted),
       profileUrl: `${SITE}/talent/pool/${t.id}`

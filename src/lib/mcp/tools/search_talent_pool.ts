@@ -18,6 +18,16 @@ type TalentRow = {
 // and experience, hours, availability, work mode and city are never returned here.
 const MAX_RESULTS = 5;
 const MAX_SKILLS = 5;
+// Per-instance quota so the tool can't be used to bulk-scrape the directory.
+const WINDOW_MS = 60_000;
+const MAX_CALLS_PER_WINDOW = 20;
+const calls: number[] = [];
+function overQuota(now = Date.now()) {
+  while (calls.length && now - calls[0]! > WINDOW_MS) calls.shift();
+  if (calls.length >= MAX_CALLS_PER_WINDOW) return true;
+  calls.push(now);
+  return false;
+}
 
 export default defineTool({
   name: "search_talent_pool",
@@ -30,6 +40,7 @@ export default defineTool({
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: async ({ query, vettedOnly }) => {
+    if (overQuota()) return toolError("Too many talent searches right now. Please try again in a minute, or browse https://techfaculty.ng/talent/pool.");
     const supabase = publicClient();
     if (!supabase) return toolError("The talent pool is unavailable right now. See https://techfaculty.ng/talent/pool.");
     const { data, error } = await supabase.rpc("list_public_talent");
@@ -40,7 +51,6 @@ export default defineTool({
     const talent = found.slice(0, MAX_RESULTS).map((t) => ({
       firstName: (t.full_name ?? "").trim().split(/\s+/)[0] ?? "",
       headline: t.headline ?? "",
-      country: t.country ?? "",
       topSkills: [...(t.skills ?? []), ...(t.tools ?? [])].slice(0, MAX_SKILLS),
       vetted: Boolean(t.is_vetted),
       profileUrl: `${SITE}/talent/pool/${t.id}`,

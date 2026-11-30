@@ -7,9 +7,12 @@ async function assertStaff(ctx: { supabase: any; userId: string }) {
   if (!data) throw new Error("Staff only");
 }
 
+const STAFF_SENDS_PER_HOUR = 60;
+const TEXTS_PER_CONTACT_PER_HOUR = 10;
+
 const SendInput = z.object({
   to: z.string().min(6).max(20),
-  text: z.string().trim().min(1).max(4096).optional(),
+  text: z.string().trim().min(1).max(1600).optional(),
   template: z.object({
     name: z.string().min(1).max(512),
     language: z.string().min(2).max(15),
@@ -30,7 +33,29 @@ export const sendWhatsAppMessage = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const db = supabaseAdmin as any;
+    // Security (30 Nov 2026): cap each staff member's sends so one account can't mass-message.
+    const hourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+    const { count: recentSends } = await db
+      .from("whatsapp_messages")
+      .select("id", { count: "exact", head: true })
+      .eq("direction", "outbound")
+      .eq("sent_by", context.userId)
+      .gte("created_at", hourAgo);
+    if ((recentSends ?? 0) >= STAFF_SENDS_PER_HOUR) {
+      return { ok: false as const, error: "You've reached the hourly WhatsApp send limit. Please try again later." };
+    }
     if (data.text) {
+      // Same number may only get a few free-text messages per hour from staff.
+      const { count: toThis } = await db
+        .from("whatsapp_messages")
+        .select("id", { count: "exact", head: true })
+        .eq("direction", "outbound")
+        .eq("contact_phone", to)
+        .not("sent_by", "is", null)
+        .gte("created_at", hourAgo);
+      if ((toThis ?? 0) >= TEXTS_PER_CONTACT_PER_HOUR) {
+        return { ok: false as const, error: "Too many messages to this contact in the last hour. Please wait for their reply." };
+      }
       const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
       const { data: inbound } = await db
         .from("whatsapp_messages")

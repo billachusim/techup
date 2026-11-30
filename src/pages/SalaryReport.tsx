@@ -91,9 +91,9 @@ const schema = {
     {
       "@type": "Dataset",
       "@id": `${pageUrl}#dataset`,
-      name: "Nigerian tech pay ranges by role, 2026",
+      name: "Nigerian tech salary ranges by role, 2026",
       description:
-        "10th and 90th percentile gross monthly pay in naira for 65 information technology roles in Nigeria, compiled by Tech Faculty NG from Paylab's published pay data, with the source URL and retrieval date on every row.",
+        "10th and 90th percentile gross monthly salaries in naira for 65 information technology roles in Nigeria, compiled by Tech Faculty NG from Paylab's published salary data, with the source URL and retrieval date on every row.",
       url: pageUrl,
       creator: {
         "@type": "Organization",
@@ -104,8 +104,8 @@ const schema = {
       isAccessibleForFree: true,
       keywords: [
         "Nigeria",
-        "tech pay",
-        "software engineer pay Nigeria",
+        "tech salaries",
+        "software engineer salary Nigeria",
         "IT pay",
         "naira",
       ],
@@ -114,8 +114,8 @@ const schema = {
       dateModified: REPORT.modified,
       isBasedOn: [SOURCES.paylabIt.url],
       variableMeasured: [
-        "Gross monthly pay, 10th percentile (NGN)",
-        "Gross monthly pay, 90th percentile (NGN)",
+        "Gross monthly salary, 10th percentile (NGN)",
+        "Gross monthly salary, 90th percentile (NGN)",
       ],
       distribution: {
         "@type": "DataDownload",
@@ -195,7 +195,7 @@ const AdvertisedPay = () => {
         <Link to="/careers" className="text-link hover:underline">
           careers page
         </Link>{" "}
-        that state pay. The midpoint of each advertised range is used, and
+        that state a salary. The midpoint of each advertised range is used, and
         yearly naira figures are divided by 12. Most ads do not state pay, so
         this is a small, changing sample, not a survey.
       </p>
@@ -230,7 +230,7 @@ const SalaryReport = () => (
           </p>
 
           <p className="text-lg leading-relaxed mb-8">
-            Most pay figures shared about Nigerian tech jobs have no source.
+            Most salary figures shared about Nigerian tech jobs have no source.
             This report puts the published numbers in one place, with a link for
             every figure, so students, employers and journalists can check them.
             All pay is gross per month, in naira, for roles based in Nigeria.
@@ -479,7 +479,7 @@ const SalaryReport = () => (
             <ul className="list-disc pl-6 space-y-3 leading-relaxed text-muted-foreground">
               <li>
                 Role ranges are copied as published by Paylab, which collects
-                pay from employees who fill in its pay survey and removes
+                pay from employees who fill in its salary survey and removes
                 extreme and duplicate entries. Figures are gross monthly pay
                 including bonuses. We did not adjust them.
               </li>

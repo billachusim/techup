@@ -31,7 +31,7 @@ export default defineTool({
   name: "search_jobs",
   title: "Search remote tech jobs",
   description:
-    "Search curated remote tech, AI-training and Nigerian jobs listed on the Tech Faculty careers board (refreshed twice a month), with pay where known and the job page link.",
+    "Search curated remote tech, AI-training and Nigerian jobs listed on the Tech Faculty careers board (refreshed twice a month), with salary where known and the job page link.",
   inputSchema: {
     query: z.string().max(100).optional().describe("Words to match in the job title, company, platform or tags, e.g. 'data annotation' or 'python'."),
     remoteOnly: z.boolean().optional().describe("Only remote jobs."),

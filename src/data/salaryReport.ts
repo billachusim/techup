@@ -8,7 +8,7 @@ export const SALARY_REPORT_PATH = "/reports/nigeria-tech-salaries";
 export const SALARY_REPORT_CSV = "/data/nigeria-tech-salaries-2026.csv";
 
 export const REPORT = {
-  title: "Nigerian Tech Pay 2026: What 65 Tech Roles Pay",
+  title: "Nigerian Tech Salaries 2026: What 65 Tech Roles Pay",
   published: "2026-10-25",
   modified: "2026-10-25",
   retrieved: "25 October 2026",
@@ -25,21 +25,21 @@ export type Source = {
 export const SOURCES = {
   paylabIt: {
     id: "paylab-it",
-    name: "Pay data for Information Technology, Nigeria",
+    name: "Salary data for Information Technology, Nigeria",
     publisher: "Paylab",
     url: "https://www.paylab.com/ng/salaryinfo/information-technology?lang=en",
     note: "Self-reported gross monthly pay including bonuses, from employees in Nigeria, with extreme and duplicate entries removed by Paylab. Ranges are the 10th to 90th percentile. Paylab does not publish a sample size for the category or a collection period.",
   },
   paylabSwe: {
     id: "paylab-swe",
-    name: "Software Engineer pay, Nigeria",
+    name: "Software Engineer salary, Nigeria",
     publisher: "Paylab",
     url: "https://www.paylab.com/ng/salaryinfo/information-technology/software-engineer?lang=en",
     note: "Based on 28 verified respondents.",
   },
   paylabDevops: {
     id: "paylab-devops",
-    name: "DevOps Engineer pay, Nigeria",
+    name: "DevOps Engineer salary, Nigeria",
     publisher: "Paylab",
     url: "https://www.paylab.com/ng/salaryinfo/information-technology/devops-engineer?lang=en",
     note: "Paylab says fewer than 20 verified respondents.",

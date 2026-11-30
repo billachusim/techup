@@ -34,10 +34,10 @@ const GUIDES: Record<string, Guide> = {
       "How to Hire a Video Editor or Designer in Nigeria Without Hiring Anyone",
     seoTitle: "Hire a Video Editor in Nigeria, Pay per Video",
     description:
-      "Get AI videos, Reels edits, flyers and logos for your Nigerian business and pay per piece, not a salary. Prices, how it works and what to send.",
+      "Get AI videos, Reels edits, flyers and logos for your Nigerian business and pay per piece, not a retainer. Prices, how it works and what to send.",
     tag: "Startups & Business",
     opening:
-      "Most small businesses in Nigeria need fresh videos and designs every week, but a full-time video editor or graphic designer is a salary many cannot carry. The fix is simple: pay per piece. You send a brief, a vetted creator makes the video or design, and you pay only for what is delivered.",
+      "Most small businesses in Nigeria need fresh videos and designs every week, but a full-time video editor or graphic designer is a recurring cost many cannot carry. The fix is simple: pay per piece. You send a brief, a vetted creator makes the video or design, and you pay only for what is delivered.",
     whenItFits: [
       "You post on Instagram, TikTok or WhatsApp Status every week",
       "You run promos and need flyers fast",
@@ -234,7 +234,7 @@ Every service on this page is also a [pay-per-task side hustle](/side-hustles). 
 ## Frequently asked questions
 
 ### Do I need to sign a contract?
-No. You pay per task. There is no salary, retainer or monthly contract.
+No. You pay per task. There is no retainer or monthly contract.
 
 ### Who does the work?
 Trained and vetted Tech Faculty talent, checked by a Tech Faculty manager before anything reaches you.
@@ -279,7 +279,7 @@ const sideHustlePost = (): BlogPost => {
 
 **Short answer:** Tech Faculty pays ${naira(PRICE_TIERS.small.talentPay)} per small task and ${naira(PRICE_TIERS.big.talentPay)} per big task for work ordered by real small businesses, paid every week. There are ${SERVICES.length} side hustles with ${OPENINGS_PER_SERVICE} openings each, and you can start by joining the free [talent pool](/talent).
 
-Learning a skill is the easy part now. Getting paid for it is harder: salaried jobs are scarce, and freelancing platforms are crowded. Small businesses, meanwhile, need small jobs done every week and would rather pay per task than hire. We sit in the middle: businesses order [services](/services), and trained talent does the work.
+Learning a skill is the easy part now. Getting paid for it is harder: full-time jobs are scarce, and freelancing platforms are crowded. Small businesses, meanwhile, need small jobs done every week and would rather pay per task than hire. We sit in the middle: businesses order [services](/services), and trained talent does the work.
 
 ## How it works
 

@@ -206,7 +206,9 @@ const Services = () => {
           )}
         </section>
 
-        {!cat && <div className={`${PAGE_CONTAINER} pb-12 sm:pb-16`}><TalentBoard variant="filtered" /></div>}
+        <div className={`${PAGE_CONTAINER} pb-12 sm:pb-16`}>
+          <TalentBoard variant="filtered" {...(cat ? { filter: `family:${cat.slug}` } : {})} />
+        </div>
 
         <section
           id="service-list"

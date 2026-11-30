@@ -1,5 +1,7 @@
 import { notifyMarketplaceEvent } from "@/lib/marketplace-emails.functions";
 import LeaderboardLink from "@/components/talent/LeaderboardLink";
+import TalentBoard from "@/components/TalentBoard";
+import { getServiceCategory } from "@/data/services";
 import { Link, useNavigate, useParams } from "@/lib/router-compat";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -221,6 +223,9 @@ const TalentRoleDetail = () => {
   }
 
   const canonical = `https://techfaculty.ng/talent/roles/${role.slug}`;
+  const sideHustleFamily = role.slug.startsWith("side-hustles-")
+    ? getServiceCategory(role.slug.slice("side-hustles-".length))
+    : undefined;
 
   return (
     <div className="min-h-screen bg-background">
@@ -411,6 +416,12 @@ const TalentRoleDetail = () => {
               </div>
             )}
           </section>
+
+          {sideHustleFamily && (
+            <div className="my-12">
+              <TalentBoard variant="filtered" filter={`family:${sideHustleFamily.slug}`} />
+            </div>
+          )}
 
           {mine?.matched && (
             <section className="mt-12 rounded-2xl border border-primary/40 bg-primary/5 p-5 shadow-sm sm:p-8">

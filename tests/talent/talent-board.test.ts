@@ -290,6 +290,29 @@ describe("strict offer matching", () => {
     const task = "ADM-01 competitor price sheet, GBP setup, 15 providers + WRI-01 Mobile App Testing post ideas";
     for (const slug of ["google-business-profile-setup", "mobile-app-testing", "copywriting", "online-research"]) expect(matchesTalentWork(slug, category, task)).toBe(false);
   });
+  it("builds every family as the strict union of its offers without counting shared work twice", () => {
+    const claims = [
+      { talent_profile_id: "one", task_id: "write", task_title: "Copywriting", status: "claimed", claimed_at: "2026-11-29T12:00:00Z" },
+      { talent_profile_id: "two", task_id: "gbp", task_title: "Google Business Profile setup", status: "submitted", claimed_at: "2026-11-29T12:00:00Z" },
+      { talent_profile_id: "three", task_id: "video", task_title: "AI video", status: "claimed", claimed_at: "2026-11-29T12:00:00Z" },
+    ];
+    const data = buildTalentBoard([
+      row({ task: "Writing", amount: 9000 }),
+      row({ payee: "Ada", task: "Google listings setup", amount: 7000 }),
+      row({ payee: "Josiah", task: "AI video", amount: 5000 }),
+    ], "2026-11-29", null, claims, SERVICES);
+    expect(Object.keys(data.familyActivity).sort()).toEqual([...new Set(SERVICES.map((s) => s.category))].sort());
+    expect(selectWorkActivity(data, "family:marketing-social-media")).toMatchObject({ matched: true, matchedRows: 2, peoplePaid: 2, totalEarned: 16000, workingNow: 2, activeTasks: 2 });
+    expect(selectWorkActivity(data, "family:marketing-social-media").rows.map((r) => r.taskType).sort()).toEqual(["Google listings", "Writing"]);
+    expect(selectWorkActivity(data, "family:content-creative")).toMatchObject({ matched: true, matchedRows: 1, totalEarned: 5000, workingNow: 1, activeTasks: 1 });
+    expect(data.allTimeTotal).toBe(21000);
+  });
+  it("does not borrow another family's payouts or active claims", () => {
+    const data = buildTalentBoard([row({ task: "Writing" })], "2026-11-29", null, [
+      { talent_profile_id: "one", task_id: "write", task_title: "Copywriting", status: "claimed", claimed_at: "2026-11-29T12:00:00Z" },
+    ], SERVICES);
+    expect(selectWorkActivity(data, "family:content-creative")).toMatchObject({ matched: false, rows: [], totalEarned: 0, workingNow: 0, activeTasks: 0 });
+  });
   it("GBP projects only matching payouts and matching distinct active people/tasks", () => {
     const claims = [
       { talent_profile_id: "one", task_id: "gbp", task_title: "Google Business Profile setup", status: "claimed", claimed_at: "2026-11-29T12:00:00Z" },

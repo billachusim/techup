@@ -62,7 +62,7 @@ const DepartmentsIndex = () => {
                 Our <span className="text-gradient">Departments</span>
               </>
             }
-            description="Ten departments, one philosophy: AI for everything. Every programme runs online, hybrid, or on campus inside a Technology Incubation Centre, and every graduate leaves with projects, a verifiable certificate, and access to our jobs board. Pick a department to see the full curriculum, tools, salaries, and how to join."
+            description="Ten departments, one philosophy: AI for everything. Every programme runs online, hybrid, or on campus inside a Technology Incubation Centre, and every graduate leaves with projects, a verifiable certificate, and access to our jobs board. Pick a department to see the full curriculum, tools, pay ranges, and how to join."
           />
         </section>
 

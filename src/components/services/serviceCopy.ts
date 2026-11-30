@@ -4,7 +4,7 @@ export const HOW_IT_WORKS = [
   "Send a brief with what you need and how many.",
   "We confirm the price and assign a vetted Tech Faculty talent, usually within one working day.",
   "Work is delivered through WhatsApp, email or a shared channel, and you ask for changes there.",
-  "You pay per task delivered. Order more next week, or stop. No salary, no contract.",
+  "You pay per task delivered. Order more next week, or stop. No retainer, no contract.",
 ];
 
 export const SERVICE_FAQS = [

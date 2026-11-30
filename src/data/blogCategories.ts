@@ -44,7 +44,7 @@ export const blogCategories: BlogCategory[] = [
     description:
       "Learn web and software development in Nigeria. Roadmaps, framework comparisons, and career guides for React, Node, Python, and mobile developers.",
     intro:
-      "Web and software development is one of the highest-paying skill paths in Nigeria. This category brings together coding roadmaps, framework comparisons, and project tutorials — from your first HTML page to deploying full-stack React apps. We focus on the tools Nigerian employers actually hire for (React, Node.js, Python, mobile), and the realistic timelines, salaries, and portfolio projects that get juniors hired.",
+      "Web and software development is one of the highest-paying skill paths in Nigeria. This category brings together coding roadmaps, framework comparisons, and project tutorials — from your first HTML page to deploying full-stack React apps. We focus on the tools Nigerian employers actually hire for (React, Node.js, Python, mobile), and the realistic timelines, pay ranges, and portfolio projects that get juniors hired.",
     keywords: [
       "web development Nigeria",
       "software developer Nigeria",
@@ -60,7 +60,7 @@ export const blogCategories: BlogCategory[] = [
     description:
       "Data analytics and data science for Nigeria. Power BI, Tableau, Python, SQL, Excel — career paths, tool comparisons, and bootcamp guides.",
     intro:
-      "Every Nigerian company that collects data needs people who can read it. This category covers the tools and career paths inside data analytics and data science — Power BI, Tableau, Looker, Excel, SQL, and Python. Expect framework comparisons, salary benchmarks, hands-on dashboard tutorials, and clear-eyed bootcamp guides written for Nigerian and African analysts moving from beginner to hireable.",
+      "Every Nigerian company that collects data needs people who can read it. This category covers the tools and career paths inside data analytics and data science — Power BI, Tableau, Looker, Excel, SQL, and Python. Expect framework comparisons, pay benchmarks, hands-on dashboard tutorials, and clear-eyed bootcamp guides written for Nigerian and African analysts moving from beginner to hireable.",
     keywords: [
       "data analytics Nigeria",
       "data science Nigeria",
@@ -88,15 +88,15 @@ export const blogCategories: BlogCategory[] = [
   {
     slug: "tech-careers",
     name: "Tech Careers",
-    title: "Tech Careers in Nigeria — Jobs, Salaries & Career Guides | Tech Faculty NG",
+    title: "Tech Careers in Nigeria — Jobs, Pay & Career Guides | Tech Faculty NG",
     description:
-      "Tech careers in Nigeria: salaries, how to get hired, remote-work routes, switching from non-tech, and step-by-step roadmaps for Nigerian professionals.",
+      "Tech careers in Nigeria: pay ranges, how to get hired, remote-work routes, switching from non-tech, and step-by-step roadmaps for Nigerian professionals.",
     intro:
-      "How do you actually get a tech job in Nigeria — and once you do, how do you grow into a senior salary? This category covers the career side of tech: salary benchmarks, hiring trends, remote-work routes, CV and portfolio tactics, and switching into tech from non-tech backgrounds. Honest, Nigeria-specific advice for students, jobseekers, and mid-career professionals planning the next move.",
+      "How do you actually get a tech job in Nigeria — and once you do, how do you grow into senior pay? This category covers the career side of tech: pay benchmarks, hiring trends, remote-work routes, CV and portfolio tactics, and switching into tech from non-tech backgrounds. Honest, Nigeria-specific advice for students, jobseekers, and mid-career professionals planning the next move.",
     keywords: [
       "tech jobs Nigeria",
       "tech career Nigeria",
-      "tech salary Nigeria",
+      "tech pay Nigeria",
       "remote tech jobs",
       "switch to tech Nigeria",
     ],

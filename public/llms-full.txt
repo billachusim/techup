@@ -18,7 +18,7 @@ Short version with links: https://techfaculty.ng/llms.txt
 - On-site SIWES at any campus: no separate placement fee. Learn & Pay students pay the regular course fee for their department, with up to 50% off for SIWES and IT students on request; Tutor & Earn students are paid. Virtual SIWES is charged because it covers courier delivery.
 - Virtual SIWES (online industrial training placement): ₦45,000. Logbook review, signing, stamping and two-way courier delivery: ₦15,000.
 - SIWES Success Kit: ₦4,500.
-- Pay-per-task services for businesses: 107 fixed-price tasks in 8 categories (Content & Creative, Marketing & Social Media, Field Sales & Reps, Web & Development, Testing & QA, Cybersecurity, AI & Automation, Admin & Virtual Assistance), from ₦7,500 per task at https://techfaculty.ng/services. Standard orders can be paid online immediately; custom or bulk work gets a quote with a pay link. No salary, no contract.
+- Pay-per-task services for businesses: 107 fixed-price tasks in 8 categories (Content & Creative, Marketing & Social Media, Field Sales & Reps, Web & Development, Testing & QA, Cybersecurity, AI & Automation, Admin & Virtual Assistance), from ₦7,500 per task at https://techfaculty.ng/services. Standard orders can be paid online immediately; custom or bulk work gets a quote with a pay link. No retainer, no contract.
 - Side hustles for talent: the same 107 tasks are paid work for Nigerians at https://techfaculty.ng/side-hustles. Free to join (Tech Faculty never charges talent a registration or joining fee). Everyone starts with a free entry task, sent to you on Slack the same day you join (no rush, do it at your own pace), then paid tasks: trial talent earn up to ₦5,000 a week in total for the first month, then Contractors earn ₦5,000 to ₦10,000 per task (up to ₦20,000 a week). Approved tasks are paid every Friday to Nigerian bank accounts. Real payouts are listed on the public leaderboard at https://techfaculty.ng/talent/leaderboard.
 - Jobs and talent marketplace at https://techfaculty.ng/careers: Tech Faculty roles and client projects (apply with one free talent profile), plus curated remote tech and AI-training jobs open to Nigerians from partner platforms (Micro1, Ask Ethos, Atlas Capture, Mercor, Outlier, Handshake AI, Alignerr, Toloka, Turing), refreshed twice a month.
 - Hiring: businesses can browse the public talent pool at https://techfaculty.ng/talent/pool or send a brief at https://techfaculty.ng/hire (for companies only; job-seekers join as talent at https://techfaculty.ng/talent). A Vetted badge means the person passed a Tech Faculty assessment or work trial, or is a Tech Faculty student or graduate.
@@ -63,7 +63,7 @@ Web development is still the fastest route from beginner to paid work in Nigeria
 Curriculum: HTML, CSS & Responsive Layouts; JavaScript & TypeScript Fundamentals; React & Next.js; Node.js, Express & REST APIs; Databases, Auth & Deployment; AI-Assisted Development Workflows; Capstone: Ship a Production App.
 Tools: React, Next.js, TypeScript, Node.js, Tailwind CSS, Git & GitHub, Supabase, Vercel.
 Who it is for: Complete beginners who want a first tech skill; Students and NYSC members building a portfolio; Designers moving into front-end engineering; Business owners who want to build their own products.
-Career outcomes (Nigerian salary bands): Junior Front-End Developer ₦250,000 – ₦450,000 / month; Full-Stack Developer ₦500,000 – ₦1,200,000 / month; Remote Contract Developer $1,500 – $4,000 / month.
+Career outcomes (Nigerian pay bands): Junior Front-End Developer ₦250,000 – ₦450,000 / month; Full-Stack Developer ₦500,000 – ₦1,200,000 / month; Remote Contract Developer $1,500 – $4,000 / month.
 
 Q: Do I need a laptop to join the Web Development department?
 A: Yes. A laptop with at least 8GB RAM is recommended, because you will run a code editor, a browser and a local server together. Our tech store sells tested student laptops with three months of hardware support, and on-campus students can use centre workstations during class hours.
@@ -84,7 +84,7 @@ Nigeria is a mobile-first market, and the developers who can ship a working app 
 Curriculum: Mobile UI Fundamentals & Design Systems; React Native & Expo; Flutter & Dart; iOS Development with Swift (Foundations); Android Development with Kotlin (Foundations); Payments, Push Notifications & Offline Sync; App Store & Google Play Publishing.
 Tools: React Native, Expo, Flutter, Dart, Swift, Kotlin, Firebase, Figma.
 Who it is for: Web developers adding mobile to their stack; Founders who want to launch their own app; Students targeting product engineering roles; Freelancers serving Nigerian SMEs.
-Career outcomes (Nigerian salary bands): Junior Mobile Developer ₦300,000 – ₦500,000 / month; Senior Mobile Engineer ₦700,000 – ₦1,500,000 / month; Freelance App Builder ₦400,000 – ₦2,000,000 per project.
+Career outcomes (Nigerian pay bands): Junior Mobile Developer ₦300,000 – ₦500,000 / month; Senior Mobile Engineer ₦700,000 – ₦1,500,000 / month; Freelance App Builder ₦400,000 – ₦2,000,000 per project.
 
 Q: Can I build iPhone apps without a Mac?
 A: Yes, for learning and testing. We use Expo's cloud build service, so students on Windows laptops can produce iOS builds without owning a Mac. A Mac only becomes necessary for advanced native Swift work, which comes late in the 14 to 18 week Mobile App Development programme.
@@ -105,7 +105,7 @@ Every Nigerian bank, hospital, retailer and government agency now collects more 
 Curriculum: Excel for Analysts & Data Cleaning; SQL & Database Management; Data Visualisation with Power BI; Tableau & Looker Studio; Python for Data Analysis (pandas, NumPy); Statistics & Experiment Design; Machine Learning Fundamentals; Capstone: End-to-End Analytics Project.
 Tools: Excel, SQL, Power BI, Tableau, Looker Studio, Python, pandas, scikit-learn.
 Who it is for: Graduates switching from non-tech backgrounds; Accountants, auditors and operations staff; Business owners who want data-led decisions; Students targeting analyst and BI roles.
-Career outcomes (Nigerian salary bands): Junior Data Analyst ₦250,000 – ₦450,000 / month; Business Intelligence Analyst ₦500,000 – ₦900,000 / month; Data Scientist ₦800,000 – ₦2,000,000 / month.
+Career outcomes (Nigerian pay bands): Junior Data Analyst ₦250,000 – ₦450,000 / month; Business Intelligence Analyst ₦500,000 – ₦900,000 / month; Data Scientist ₦800,000 – ₦2,000,000 / month.
 
 Q: Do I need to be good at mathematics?
 A: No. Secondary-school mathematics is enough to start the Data Science & Analytics programme. We teach the statistics you need module by module over 12 to 16 weeks, applied to real Nigerian datasets rather than as theory, so you learn each method by answering a business question with it.
@@ -126,7 +126,7 @@ Nigerian fintechs, banks and public agencies are hiring defenders faster than sc
 Curriculum: Networking & Operating System Security; Threat Landscape & Security Operations (SOC); Ethical Hacking & Penetration Testing; Digital Forensics & Incident Response; Cloud & Application Security; NDPR, ISO 27001 & Compliance; Certification Prep (CompTIA Security+, CEH).
 Tools: Kali Linux, Wireshark, Burp Suite, Splunk, Nmap, Metasploit, Microsoft Defender.
 Who it is for: IT support staff moving into security; Computer science and engineering graduates; Compliance and risk officers in fintech; Career switchers targeting remote SOC roles.
-Career outcomes (Nigerian salary bands): SOC Analyst (Tier 1) ₦350,000 – ₦600,000 / month; Penetration Tester ₦700,000 – ₦1,500,000 / month; Security / GRC Consultant ₦900,000 – ₦2,500,000 / month.
+Career outcomes (Nigerian pay bands): SOC Analyst (Tier 1) ₦350,000 – ₦600,000 / month; Penetration Tester ₦700,000 – ₦1,500,000 / month; Security / GRC Consultant ₦900,000 – ₦2,500,000 / month.
 
 Q: Do I need a computer science degree?
 A: No. Most of our cybersecurity graduates come from other disciplines. What matters is completing the hands-on labs in the 16 to 20 week programme and explaining your findings clearly in writing. Employers hiring for security operations roles care more about what you can do and document than about your degree.
@@ -147,7 +147,7 @@ AI is the centre of gravity for everything we teach. This department moves you f
 Curriculum: Python & Mathematics for AI; Classical Machine Learning; Deep Learning with PyTorch & TensorFlow; Natural Language Processing; Computer Vision; Generative AI, RAG & Vector Databases; AI Agents & Automation; Model Deployment, Evaluation & Cost Control.
 Tools: Python, PyTorch, TensorFlow, Hugging Face, LangChain, pgvector, FastAPI, Docker.
 Who it is for: Developers adding AI to their skill set; Data analysts moving into machine learning; Founders building AI products; Researchers and postgraduate students.
-Career outcomes (Nigerian salary bands): Machine Learning Engineer ₦700,000 – ₦1,800,000 / month; AI Application Developer ₦500,000 – ₦1,200,000 / month; Remote AI Trainer / Evaluator $15 – $60 / hour.
+Career outcomes (Nigerian pay bands): Machine Learning Engineer ₦700,000 – ₦1,800,000 / month; AI Application Developer ₦500,000 – ₦1,200,000 / month; Remote AI Trainer / Evaluator $15 – $60 / hour.
 
 Q: Do I need a powerful computer or GPU?
 A: No. We run heavy model training in Google Colab and other cloud notebooks, so any laptop with a stable browser and internet connection is enough for the AI & Machine Learning programme. An older laptop or a power cut will not stop your training jobs, because they run in the cloud.
@@ -166,7 +166,7 @@ You do not need to become a programmer to benefit from AI. This department is fo
 Curriculum: Computer & Internet Basics; Email, Documents & Microsoft Office; AI Tools for Everyday Work; ChatGPT & AI Assistants for Business; Online Safety, Privacy & Scam Awareness; Digital Communication & Social Presence.
 Tools: Windows, Google Workspace, Microsoft Office, ChatGPT, Gemini, Canva.
 Who it is for: Adults new to computers; Traders and small business owners; Teachers and civil servants; Parents and retirees getting online.
-Career outcomes (Nigerian salary bands): Confident everyday computer user Foundation for any tech track; AI-assisted admin & office support ₦120,000 – ₦300,000 / month; Small business owner using AI daily Direct time and cost savings.
+Career outcomes (Nigerian pay bands): Confident everyday computer user Foundation for any tech track; AI-assisted admin & office support ₦120,000 – ₦300,000 / month; Small business owner using AI daily Direct time and cost savings.
 
 Q: I have never used a computer. Can I still join?
 A: Yes. Basic Internet & AI Studies is built for people who have never used a computer. We start from switching the machine on, then move through the internet, email, documents and everyday AI tools like ChatGPT. Classes are short, run online or at any of our centres, and the programme is free.
@@ -184,7 +184,7 @@ Marketing is the skill that pays for itself fastest, because the first client ca
 Curriculum: Marketing Strategy & Brand Positioning; Content Creation & Short-Form Video; Photography, Editing & Graphic Basics; SEO & AI Search Visibility; Meta, Google & TikTok Advertising; Email & WhatsApp Marketing; AI Tools for Marketers; Analytics, Reporting & Growth.
 Tools: Meta Ads Manager, Google Ads, Google Analytics, Canva, CapCut, Mailchimp, ChatGPT.
 Who it is for: Business owners marketing their own brand; Aspiring social media managers; Content creators monetising an audience; Corporate staff moving into marketing.
-Career outcomes (Nigerian salary bands): Social Media Manager ₦200,000 – ₦450,000 / month; Performance Marketer ₦400,000 – ₦900,000 / month; Freelance Marketing Consultant ₦150,000 – ₦600,000 per client.
+Career outcomes (Nigerian pay bands): Social Media Manager ₦200,000 – ₦450,000 / month; Performance Marketer ₦400,000 – ₦900,000 / month; Freelance Marketing Consultant ₦150,000 – ₦600,000 per client.
 
 Q: Do I need an ad budget to learn paid advertising?
 A: No, you can start without one. We run shared classroom campaigns on Meta Ads Manager and Google Ads, so you practise on live data before spending your own money. A small personal test budget helps once you run your own ads, and you learn to keep that spending small and measurable.
@@ -205,7 +205,7 @@ Good design is why one product gets used and an identical one gets ignored. This
 Curriculum: Design Fundamentals: Typography, Colour & Layout; Graphic Design with Adobe Photoshop & Illustrator; Brand Identity & Print Design; UI Design with Figma; UX Research, Wireframing & Usability Testing; Design Systems & Prototyping; Portfolio & Case Study Writing.
 Tools: Figma, Adobe Photoshop, Adobe Illustrator, Canva, Framer, Notion.
 Who it is for: Creatives turning talent into a career; Developers who want to design their own products; Marketers producing their own assets; Freelancers raising their rates.
-Career outcomes (Nigerian salary bands): Junior Graphic Designer ₦180,000 – ₦400,000 / month; Product / UI Designer ₦450,000 – ₦1,100,000 / month; Freelance Designer ₦100,000 – ₦800,000 per project.
+Career outcomes (Nigerian pay bands): Junior Graphic Designer ₦180,000 – ₦400,000 / month; Product / UI Designer ₦450,000 – ₦1,100,000 / month; Freelance Designer ₦100,000 – ₦800,000 per project.
 
 Q: Do I need to be good at drawing?
 A: No. Digital design is about hierarchy, spacing, colour and clarity, and those are skills you learn by practice rather than talent for drawing. Drawing is a bonus in the Design department, not a requirement. Most of the work happens in Figma and Adobe tools, where layout matters far more than illustration.
@@ -221,12 +221,12 @@ Price: 6 modules totalling ₦103,500 online. Students pay per module, and an or
 Modules: AWS Fundamentals ₦18,000; Azure Basics ₦18,000; GCP Essentials ₦18,000; Kubernetes & Docker ₦22,500; CI/CD Pipelines ₦15,000; Cloud Certifications ₦12,000.
 Optional add-ons: Job Placement Support ₦15,000; Internship Access ₦12,000; Mentor Network Access ₦18,000; Industry Certification Prep ₦22,500; Tech Faculty Certificate free.
 
-Cloud and DevOps skills carry some of the highest salaries in Nigerian tech and travel well into remote contracts. This department is lab-heavy from day one: you provision real infrastructure, containerise applications, build CI/CD pipelines, script with Terraform, and learn the cost discipline that keeps a startup's bill survivable. Certification preparation for AWS and Azure associate-level exams runs alongside the build work.
+Cloud and DevOps skills carry some of the highest pay in Nigerian tech and travel well into remote contracts. This department is lab-heavy from day one: you provision real infrastructure, containerise applications, build CI/CD pipelines, script with Terraform, and learn the cost discipline that keeps a startup's bill survivable. Certification preparation for AWS and Azure associate-level exams runs alongside the build work.
 
 Curriculum: Linux & Networking for Cloud; AWS Core Services; Microsoft Azure Administration; Google Cloud Platform Essentials; Docker & Kubernetes; CI/CD Pipelines & Infrastructure as Code; Cloud Security, Monitoring & Cost Optimisation.
 Tools: AWS, Azure, Google Cloud, Docker, Kubernetes, Terraform, GitHub Actions, Linux.
 Who it is for: Developers moving into platform engineering; System and network administrators; Graduates targeting high-paying remote roles; Startup engineers owning infrastructure.
-Career outcomes (Nigerian salary bands): Cloud Support Engineer ₦400,000 – ₦700,000 / month; DevOps Engineer ₦800,000 – ₦2,000,000 / month; Cloud Architect ₦1,500,000+ / month.
+Career outcomes (Nigerian pay bands): Cloud Support Engineer ₦400,000 – ₦700,000 / month; DevOps Engineer ₦800,000 – ₦2,000,000 / month; Cloud Architect ₦1,500,000+ / month.
 
 Q: Are cloud lab costs expensive?
 A: No. We work inside the free tiers of AWS, Azure and Google Cloud and teach budget alerts, so most learners spend little or nothing on infrastructure during the 14 to 18 week Cloud Computing programme. You learn to set a spending limit on every account before you launch anything on it.
@@ -245,7 +245,7 @@ Hardware skills are scarce in Nigeria and increasingly valuable as manufacturing
 Curriculum: Electronics & Circuit Fundamentals; Arduino & Embedded C; Raspberry Pi & Python Control; Sensors, Actuators & Motor Control; IoT Systems Design & Cloud Dashboards; Edge AI on Devices; Capstone Automation Project.
 Tools: Arduino, Raspberry Pi, ESP32, Python, C/C++, MQTT, Fusion 360.
 Who it is for: Engineering students and technicians; Secondary-school science enthusiasts; Agritech and energy innovators; Makers building physical products.
-Career outcomes (Nigerian salary bands): IoT / Embedded Developer ₦400,000 – ₦900,000 / month; Automation Technician ₦250,000 – ₦600,000 / month; Hardware Product Builder Project and contract based.
+Career outcomes (Nigerian pay bands): IoT / Embedded Developer ₦400,000 – ₦900,000 / month; Automation Technician ₦250,000 – ₦600,000 / month; Hardware Product Builder Project and contract based.
 
 Q: Do I need to buy my own components?
 A: No. Our centres provide shared lab components for classwork, so you can complete the Robotics & IoT programme without buying anything. If you want to keep building at home, starter kits are available at member pricing in the Tech Faculty tech store, which also supplies robotics kits to schools in bulk.
@@ -324,7 +324,7 @@ How it works:
 1. Send a brief with what you need and how many.
 2. We confirm the price and assign a vetted Tech Faculty talent, usually within one working day.
 3. Work is delivered through WhatsApp, email or a shared channel, and you ask for changes there.
-4. You pay per task delivered. Order more next week, or stop. No salary, no contract.
+4. You pay per task delivered. Order more next week, or stop. No retainer, no contract.
 
 Q: How do I pay?
 A: By bank transfer or card after we confirm your order. Weekly orders can be paid once a week.
@@ -338,7 +338,7 @@ A: The listed price is where a standard task starts. Bigger or rush jobs are quo
 ### Content & Creative (19 services)
 
 Page: https://techfaculty.ng/services/category/content-creative
-Get AI videos, short-form edits, flyers, logos and product photos without hiring a designer or video editor full time. Send a brief, we assign a vetted Tech Faculty creator, and you pay per piece delivered. Order one video this week and ten next week: no salary, no contract.
+Get AI videos, short-form edits, flyers, logos and product photos without hiring a designer or video editor full time. Send a brief, we assign a vetted Tech Faculty creator, and you pay per piece delivered. Order one video this week and ten next week: no retainer, no contract.
 
 - AI Video Creation (https://techfaculty.ng/services/ai-video-creation): Short AI-generated videos for ads, product launches, WhatsApp status and social media, with voiceover, captions and your logo. For: Shops, brands, schools, churches and online sellers who need regular video content. Price: from ₦7,500 per video. Turnaround: 2 working days. Delivered: One 15 to 60 second video; AI voiceover or music; Captions and your logo; Vertical and square versions; One round of changes.
   Q: Do I need to send footage? A: No. Send your product photos, logo and what the video should say. The creator builds the video with AI tools and stock footage.
@@ -517,7 +517,7 @@ Put AI to work in your business without a tech team. We set up AI assistants, ch
 ### Admin & Virtual Assistance (10 services)
 
 Page: https://techfaculty.ng/services/category/admin-support
-Hand off the small admin jobs that eat your day: customer replies, inbox clean-up, transcription, research, bookkeeping entries, CV screening and more. A vetted Tech Faculty virtual assistant does each task, and you pay per task or per hour block, with no salary or contract.
+Hand off the small admin jobs that eat your day: customer replies, inbox clean-up, transcription, research, bookkeeping entries, CV screening and more. A vetted Tech Faculty virtual assistant does each task, and you pay per task or per hour block, with no retainer or long-term contract.
 
 - Virtual Assistant (3-Hour Block) (https://techfaculty.ng/services/virtual-assistant-hourly): A virtual assistant handles your emails, scheduling, research, data entry or follow-ups for three focused hours. For: Busy owners and managers. Price: from ₦7,500 per 3-hour block. Turnaround: Same or next working day. Delivered: 3 hours of assigned tasks; End-of-block report; Shared task list.
 - Customer Support Replies (https://techfaculty.ng/services/customer-support-replies): Your customer messages on WhatsApp, Instagram or email answered politely during business hours. For: Businesses with more messages than time. Price: from ₦7,500 per day of coverage. Turnaround: Starts within 2 working days. Delivered: Messages answered 9am to 5pm; Hard cases flagged to you; Daily summary.
@@ -579,7 +579,7 @@ Catalogue: https://techfaculty.ng/gadgets. 54 models have at least one real, act
 - Redmi A7 (https://techfaculty.ng/gadgets/phones/redmi/redmi-a7): ₦139,900–₦142,899. Online price, not yet verified. Source: Jumia (https://www.jumia.com.ng/xiaomi-redmi-a7-6.88-3gb-ram64gb-rom-android-15-sky-blue-419687129.html). Checked 29 Nov 2026.
 - Redmi A7 Pro (https://techfaculty.ng/gadgets/phones/redmi/redmi-a7-pro): ₦169,925. Online price, not yet verified. Source: Jumia (https://www.jumia.com.ng/xiaomi-redmi-a7-pro-6.9-4gb-ram128gb-rom-black-419842276.html). Checked 29 Nov 2026.
 - Redmi Note 17 (https://techfaculty.ng/gadgets/phones/redmi/redmi-note-17): ₦356,999. Online price, not yet verified. Source: Jumia (https://www.jumia.com.ng/xiaomi-redmi-note-17-6.99-6gb-128gb-dual-sim-7700mah-fhd-amoled-display-black-420386249.html). Checked 29 Nov 2026.
-- Samsung Galaxy A07 (https://techfaculty.ng/gadgets/phones/samsung/galaxy-a07): ₦159,997–₦209,778. Online price, not yet verified. Source: Jumia (https://www.jumia.com.ng/samsung-galaxy-a07-6.7-4gb-ram64gbgb-rom-black-418658117.html). Checked 29 Nov 2026.
+- Samsung Galaxy A07 (https://techfaculty.ng/gadgets/phones/samsung/galaxy-a07): ₦159,997–₦209,778. Online price, not yet verified. Source: Jumia (https://www.jumia.com.ng/samsung-galaxy-a07-6.7-4gb-ram128gb-rom-black-418658149.html). Checked 29 Nov 2026.
 - Samsung Galaxy A07s (https://techfaculty.ng/gadgets/phones/samsung/galaxy-a07s): ₦159,999–₦169,999. Online price, not yet verified. Source: Jumia (https://www.jumia.com.ng/samsung-galaxy-a07s-4g-6.7-4gb-ram-64gb-rom-dual-sim-black-420426599.html). Checked 29 Nov 2026.
 - Samsung Galaxy A17 5G (https://techfaculty.ng/gadgets/phones/samsung/galaxy-a17-5g): ₦264,999. Online price, not yet verified. Source: Jumia (https://www.jumia.com.ng/samsung-galaxy-a17-6.7-hd-5g-4gb-ram128gb-rom-android-14-blue-420374921.html). Checked 29 Nov 2026.
 - Samsung Galaxy A26 5G (https://techfaculty.ng/gadgets/phones/samsung/galaxy-a26-5g): ₦470,466. Online price, not yet verified. Source: Jumia (https://www.jumia.com.ng/samsung-galaxy-a26-5g-6.7-8gb-ram-256gb-rom-android-15-dual-sim-black-418151141.html). Checked 29 Nov 2026.
@@ -1273,7 +1273,7 @@ A: Yes. During school holidays we run teen tracks in Digital Creation, Coding, A
 - Build Apps with Lovable (https://techfaculty.ng/lovable): Tech Faculty recommends Lovable — the AI platform we use to build production web apps. Describe what you want, ship in minutes.
 - Student Outcomes (https://techfaculty.ng/outcomes): How Tech Faculty NG counts its 6,000+ students trained and 75% employed within six months, with live Talent Pool numbers, Google reviews and certificate checks.
 - Software Products (https://techfaculty.ng/products): Mobile and web apps by Tech Faculty: Dear Claire, Alter Ego, Eavesdrop, AI Clopedia, ExamsAi.ng (JAMB/WAEC AI coach), SkillFlow, UnilagLife, Pet Care Card, Baby Care Cards, Plant Care Cards and AutoPR.
-- Nigerian Tech Salaries 2026: Sourced Pay by Role (https://techfaculty.ng/reports/nigeria-tech-salaries): Sourced 2026 report on Nigerian tech pay: monthly naira ranges for 65 roles, the minimum wage gap, what startups pay senior hires, a free CSV and how to cite it.
+- Nigerian Tech Pay 2026: Sourced Pay by Role (https://techfaculty.ng/reports/nigeria-tech-salaries): Sourced 2026 report on Nigerian tech pay: monthly naira ranges for 65 roles, the minimum wage gap, what startups pay senior hires, a free CSV and how to cite it.
 - University Bootcamps & School Partnerships (https://techfaculty.ng/school-collaborations): Bring tech bootcamps to your campus. Tech Faculty NG partners with universities for Python, AI, Data Science training and student certification programs. Licensed by FMSTI via NBTI.
 - Pay-per-Task Services for Small Businesses in Nigeria (https://techfaculty.ng/services): 100+ pay-per-task services for Nigerian small businesses: AI videos, social media, field reps, websites, app testing and cybersecurity. No hiring, pay per task.
 - Business Starter Packs in Nigeria (https://techfaculty.ng/services/bundles): Pay-to-start packs for Nigerian businesses: three services your business needs first (Google listing, WhatsApp, flyers, videos), one price, done by vetted Tech Faculty talent.

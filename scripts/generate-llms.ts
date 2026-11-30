@@ -263,7 +263,7 @@ const facts = [
   `On-site SIWES at any campus: no separate placement fee. Learn & Pay students pay the regular course fee for their department, with up to ${SIWES_MAX_DISCOUNT_PCT}% off for SIWES and IT students on request; Tutor & Earn students are paid. Virtual SIWES is charged because it covers courier delivery.`,
   `Virtual SIWES (online industrial training placement): ${naira(VIRTUAL_SIWES.placementPriceNGN)}. Logbook review, signing, stamping and two-way courier delivery: ${naira(VIRTUAL_SIWES.logbookPriceNGN)}.`,
   `${SUCCESS_KIT.name}: ${naira(SUCCESS_KIT.priceNGN)}.`,
-  `Pay-per-task services for businesses: ${PUBLIC_SERVICE_COUNT} fixed-price tasks in ${SERVICE_CATEGORIES.length} categories (${SERVICE_CATEGORIES.map((c) => c.name).join(", ")}), from ${naira(minBusinessPrice)} per task at ${url("/services")}. Standard orders can be paid online immediately; custom or bulk work gets a quote with a pay link. No salary, no contract.`,
+  `Pay-per-task services for businesses: ${PUBLIC_SERVICE_COUNT} fixed-price tasks in ${SERVICE_CATEGORIES.length} categories (${SERVICE_CATEGORIES.map((c) => c.name).join(", ")}), from ${naira(minBusinessPrice)} per task at ${url("/services")}. Standard orders can be paid online immediately; custom or bulk work gets a quote with a pay link. No retainer, no contract.`,
   `Side hustles for talent: the same ${PUBLIC_SERVICE_COUNT} tasks are paid work for Nigerians at ${url("/side-hustles")}. Free to join (Tech Faculty never charges talent a registration or joining fee). Everyone starts with a free entry task, sent to you on Slack the same day you join (no rush, do it at your own pace), then paid tasks: trial talent earn up to ₦5,000 a week in total for the first month, then Contractors earn ₦5,000 to ₦10,000 per task (up to ₦20,000 a week). Approved tasks are paid every Friday to Nigerian bank accounts. Real payouts are listed on the public leaderboard at ${url("/talent/leaderboard")}.`,
   `Jobs and talent marketplace at ${url("/careers")}: Tech Faculty roles and client projects (apply with one free talent profile), plus curated remote tech and AI-training jobs open to Nigerians from partner platforms (${platformNames}), refreshed twice a month.`,
   `Hiring: businesses can browse the public talent pool at ${url("/talent/pool")} or send a brief at ${url("/hire")} (for companies only; job-seekers join as talent at ${url("/talent")}). A Vetted badge means the person passed a Tech Faculty assessment or work trial, or is a Tech Faculty student or graduate.`,
@@ -388,7 +388,7 @@ const departmentSection = (d: Department) => {
     `Curriculum: ${d.courses.join("; ")}.`,
     `Tools: ${d.tools.join(", ")}.`,
     `Who it is for: ${d.audience.join("; ")}.`,
-    `Career outcomes (Nigerian salary bands): ${d.outcomes.map((o) => `${o.role} ${o.salary}`).join("; ")}.`,
+    `Career outcomes (Nigerian pay bands): ${d.outcomes.map((o) => `${o.role} ${o.salary}`).join("; ")}.`,
     "",
     ...faqBlock(d.faqs),
   ];

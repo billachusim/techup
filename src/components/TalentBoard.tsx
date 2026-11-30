@@ -7,6 +7,7 @@ import { talentBoardQuery } from "@/lib/talent-board.query";
 import { lagosDay, payoutDayLabel, selectWorkActivity, talentLevelLabel, talentNaira, talentStripText, talentWorkingLine, talentWorkingSuffix, workNameFromSlug, workTypeLabel, type TalentPayment } from "@/lib/talent-board";
 
 type TalentBoardProps = { variant: "full" | "filtered" | "strip"; filter?: string };
+/** filter is one strict offer slug, or family:<category> for the union of that family's offers. */
 const boardFrame = "mx-auto flex h-[480px] w-full max-w-2xl flex-col border-y border-border py-5 text-left sm:h-[460px]";
 
 function Loading({ variant }: TalentBoardProps) {
@@ -77,7 +78,9 @@ function Board({ variant, filter }: TalentBoardProps) {
   const workingNow = isFiltered ? selected.workingNow : data.workingNow;
   const activeTasks = isFiltered ? selected.activeTasks : data.activeTasks;
   const workSuffix = isFiltered && filter
-    ? talentWorkingSuffix(workingNow, activeTasks, [workNameFromSlug(filter), selected.workType ? workTypeLabel(selected.workType) : null])
+    ? talentWorkingSuffix(workingNow, activeTasks, filter.startsWith("family:")
+      ? [workNameFromSlug(filter)]
+      : [workNameFromSlug(filter), selected.workType ? workTypeLabel(selected.workType) : null])
     : null;
   const workingLine = talentWorkingLine(workingNow, activeTasks, workSuffix);
   const updatedDay = data.lastUpdated ? lagosDay(new Date(data.lastUpdated)) : null;
@@ -93,7 +96,10 @@ function Board({ variant, filter }: TalentBoardProps) {
           <Banknote size={16} className="shrink-0" /><span key={index} className="min-w-0 truncate motion-safe:animate-in motion-safe:fade-in">{talentStripText(row)}</span><ArrowUpRight size={14} className="shrink-0" />
         </Link>
       </div>}
-      <Link to="/talent" className="inline-flex min-h-8 items-center gap-1 font-semibold text-link hover:text-link-hover">Be the first talent paid for this work <ArrowUpRight size={14} /></Link>
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+        <Link to="/talent" className="inline-flex min-h-8 items-center gap-1 font-semibold text-link hover:text-link-hover">Be the first talent paid for this work <ArrowUpRight size={14} /></Link>
+        <Link to="/talent" className="inline-flex min-h-8 items-center gap-1 text-xs font-semibold text-link hover:text-link-hover">See all talents <ArrowUpRight size={14} /></Link>
+      </div>
     </section>;
   }
   return <section aria-labelledby={headingId} data-talent-board={variant} className={boardFrame}>

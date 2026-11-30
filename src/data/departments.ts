@@ -41,7 +41,7 @@ export interface Department {
   tools: string[];
   /** Who the department is for */
   audience: string[];
-  /** Career outcomes with Nigerian salary bands */
+  /** Career outcomes with Nigerian pay bands; the property name is internal data shape. */
   outcomes: { role: string; salary: string }[];
   faqs: DepartmentFaq[];
   enrollment: string;
@@ -552,7 +552,7 @@ export const departments: Department[] = [
       "Kubernetes training Nigeria",
     ],
     intro:
-      "Cloud and DevOps skills carry some of the highest salaries in Nigerian tech and travel well into remote contracts. This department is lab-heavy from day one: you provision real infrastructure, containerise applications, build CI/CD pipelines, script with Terraform, and learn the cost discipline that keeps a startup's bill survivable. Certification preparation for AWS and Azure associate-level exams runs alongside the build work.",
+      "Cloud and DevOps skills carry some of the highest pay in Nigerian tech and travel well into remote contracts. This department is lab-heavy from day one: you provision real infrastructure, containerise applications, build CI/CD pipelines, script with Terraform, and learn the cost discipline that keeps a startup's bill survivable. Certification preparation for AWS and Azure associate-level exams runs alongside the build work.",
     courses: [
       "Linux & Networking for Cloud",
       "AWS Core Services",

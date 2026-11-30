@@ -211,7 +211,7 @@ const Footer = () => {
                 Student Outcomes
               </Link>
               <Link to="/reports/nigeria-tech-salaries" className={linkClass}>
-                Tech Salary Report
+                Tech Pay Report
               </Link>
               <Link to="/blog" className={linkClass}>
                 Blog

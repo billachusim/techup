@@ -72,7 +72,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     name: "Content & Creative",
     tagline: "Videos, designs and photos for your business, paid per piece.",
     intro:
-      "Get AI videos, short-form edits, flyers, logos and product photos without hiring a designer or video editor full time. Send a brief, we assign a vetted Tech Faculty creator, and you pay per piece delivered. Order one video this week and ten next week: no salary, no contract.",
+      "Get AI videos, short-form edits, flyers, logos and product photos without hiring a designer or video editor full time. Send a brief, we assign a vetted Tech Faculty creator, and you pay per piece delivered. Order one video this week and ten next week: no retainer, no contract.",
     blogSlug: "hire-video-editor-nigeria-pay-per-video",
   },
   {
@@ -133,7 +133,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     tagline:
       "Virtual assistants, customer support, transcription and research, per task.",
     intro:
-      "Hand off the small admin jobs that eat your day: customer replies, inbox clean-up, transcription, research, bookkeeping entries, CV screening and more. A vetted Tech Faculty virtual assistant does each task, and you pay per task or per hour block, with no salary or contract.",
+      "Hand off the small admin jobs that eat your day: customer replies, inbox clean-up, transcription, research, bookkeeping entries, CV screening and more. A vetted Tech Faculty virtual assistant does each task, and you pay per task or per hour block, with no retainer or long-term contract.",
     blogSlug: "virtual-assistant-services-nigeria-pay-per-task",
   },
 ];

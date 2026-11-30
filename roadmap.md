@@ -1,5 +1,10 @@
 # Roadmap
 
+## Talent family boards and public pay language
+- [x] Add the same filtered TalentBoard to all eight service-family pages and all eight existing side-hustle family role pages, using each family's strict union without duplicate payouts or claims.
+- [x] Remove salary wording from all visitor-facing copy and metadata while preserving routes, URLs, internal field names and every pay figure; regenerate llms files from source.
+- [x] Add family-union and public-language regression tests; 143 tests pass and all 16 family pages verified at 360px and 1280px with live matched totals, correct empty states and no overflow.
+
 ## Strict Talent board work matching
 - [x] Explicitly map all 108 shared service/side-hustle slugs; match private task/category text with word boundaries, exclude contextual mentions and unsplittable mixed work, and keep claim counts work-specific.
 - [x] Replace unrelated filtered lists with a labelled site-wide strip and first-talent invitation; 129 Talent tests pass, including GBP-versus-Writing and real caption/video mentions.

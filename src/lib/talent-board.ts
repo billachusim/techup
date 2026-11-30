@@ -13,6 +13,7 @@ export type TalentBoardData = {
   activity: WorkActivity[]; peoplePaid: number; totalEarned: number; workingNow: number | null; activeTasks: number | null;
   filterTypes: Record<string, WorkType | null>;
   filteredActivity: Record<string, WorkActivity & { matchedRows: number }>;
+  familyActivity: Record<string, WorkActivity & { matchedRows: number }>;
 };
 export type BoardSourceRow = {
   payee: string | null; category: string | null; task: string; amount: number;
@@ -145,7 +146,8 @@ export function talentWorkingLine(people: number | null, tasks: number | null, s
 
 /** Human name for a filtered board's own work, from the page's real slug. */
 export function workNameFromSlug(slug: string | undefined): string | null {
-  const words = (slug ?? "").split(/[-_\s]+/).filter(Boolean);
+  const offerOrFamily = slug?.startsWith("family:") ? slug.slice("family:".length) : slug;
+  const words = (offerOrFamily ?? "").split(/[-_\s]+/).filter(Boolean);
   if (!words.length) return null;
   const acronym = /^(?:seo|qa|ai|ui|ux|it|uk|us|pdf|api|crm|saas)$/i;
   const text = words.map((w, i) => (acronym.test(w) ? w.toUpperCase() : i === 0 ? w.charAt(0).toLocaleUpperCase("en-NG") + w.slice(1).toLocaleLowerCase("en-NG") : w.toLocaleLowerCase("en-NG"))).join(" ");
@@ -252,6 +254,32 @@ export function buildTalentBoard(source: BoardSourceRow[], today: string, lastUp
       activeTasks: workers ? distinctActiveTasks(workers) : null,
     }];
   }));
+  const familyOffers = new Map<string, string[]>();
+  for (const offer of filters) {
+    if (!offer.slug || !offer.category) continue;
+    const slugs = familyOffers.get(offer.category) ?? [];
+    if (!slugs.includes(offer.slug)) slugs.push(offer.slug);
+    familyOffers.set(offer.category, slugs);
+  }
+  // A family is the strict union of its offers. Filter source rows once so shared
+  // work types never duplicate a payout, a person, a task or a naira in the totals.
+  const familyActivity = Object.fromEntries([...familyOffers].map(([family, slugs]) => {
+    const matchingSlug = (category: string | null | undefined, task: string) => slugs.find((slug) => matchesTalentWork(slug, category, task));
+    const mine = monthly.filter((r) => Boolean(matchingSlug(r.category, r.task)));
+    const workers = active?.filter((c) => Boolean(matchingSlug(c.family, c.task_title)));
+    return [family, {
+      workType: "task" as WorkType,
+      rows: groupPayoutRows(mine, "revenue", (row) => {
+        const rule = matchingSlug(row.category, row.task);
+        return rule ? TALENT_WORK_LABELS[TALENT_WORK_BY_SLUG[rule]] : friendlyTaskType(row.category, row.task);
+      }).slice(0, 5),
+      matchedRows: mine.length,
+      peoplePaid: new Set(mine.map(personKey)).size,
+      totalEarned: mine.reduce((sum, r) => sum + Number(r.amount), 0),
+      workingNow: workers ? new Set(workers.map((c) => c.talent_profile_id)).size : null,
+      activeTasks: workers ? distinctActiveTasks(workers) : null,
+    }];
+  }));
   return {
     today, lastUpdated,
     cycleTotal: eligible.filter((r) => r.status === "approved").reduce((sum, r) => sum + Number(r.amount), 0),
@@ -259,7 +287,7 @@ export function buildTalentBoard(source: BoardSourceRow[], today: string, lastUp
     allTimeTotal: eligible.reduce((sum, r) => sum + Number(r.amount), 0),
     allTimePeople: new Set(eligible.map((r) => `${talentFirstName(r.payee)}|${payeeLabel(r.payee).trim().toLocaleLowerCase("en-NG")}`)).size,
     filterTypes: Object.fromEntries(filters.flatMap((work) => work.slug ? [[work.slug, workTypeForPage(work)]] : [])),
-    activity, filteredActivity,
+    activity, filteredActivity, familyActivity,
     peoplePaid: new Set(monthly.map(personKey)).size,
     totalEarned: monthly.reduce((sum, r) => sum + Number(r.amount), 0),
     workingNow: active ? new Set(active.map((c) => c.talent_profile_id)).size : null,
@@ -273,6 +301,11 @@ export function buildTalentBoard(source: BoardSourceRow[], today: string, lastUp
 }
 
 export function selectWorkActivity(data: TalentBoardData, work?: WorkContext | string) {
+  if (typeof work === "string" && work.startsWith("family:")) {
+    const match = data.familyActivity[work.slice("family:".length)];
+    if (match) return { ...match, matched: match.matchedRows > 0 };
+    return { matched: false, workType: null, rows: [], matchedRows: 0, peoplePaid: 0, totalEarned: 0, workingNow: null, activeTasks: null };
+  }
   const slug = typeof work === "string" ? work : work?.slug;
   const workType = workTypeForPage(slug ? { slug } : undefined);
   const match = slug ? data.filteredActivity[slug] : null;

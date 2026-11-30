@@ -1,4 +1,7 @@
+import { useState } from "react";
 import { Link, useParams } from "@/lib/router-compat";
+import FamilyFilterBar, { useFamilyParam } from "@/components/FamilyFilterBar";
+import { familyCounts, itemMatches } from "@/lib/family-filter";
 import LeaderboardLink from "@/components/talent/LeaderboardLink";
 import TalentBoard from "@/components/TalentBoard";
 import {
@@ -394,7 +397,15 @@ const HustleDetail = ({ slug }: { slug: string }) => {
   );
 };
 
-const HustleIndex = () => (
+const HUSTLE_FAMILY_SLUGS = SERVICE_CATEGORIES.map((c) => c.slug);
+
+const HustleIndex = () => {
+  const [q, setQ] = useState("");
+  const [family, setFamily] = useFamilyParam(HUSTLE_FAMILY_SLUGS);
+  const listed = SERVICE_CATEGORIES.flatMap((c) => servicesInCategory(c.slug));
+  const counts = familyCounts(listed);
+  const visible = new Set(listed.filter((x) => itemMatches({ ...x, name: `${x.name} ${x.hustleTitle}` }, family, q)).map((x) => x.slug));
+  return (
   <>
     <script type="application/ld+json">
       {JSON.stringify(talentFaqJsonLd())}
@@ -467,8 +478,21 @@ const HustleIndex = () => (
 
     <section id="side-hustle-list" className="scroll-mt-24 py-16 sm:py-20">
       <div className={`${PAGE_CONTAINER} space-y-12`}>
+        <FamilyFilterBar
+          label="Filter side hustles by family"
+          families={SERVICE_CATEGORIES.map((c) => ({ slug: c.slug, name: c.name, count: counts[c.slug] ?? 0 }))}
+          total={listed.length}
+          value={family}
+          onChange={setFamily}
+          query={q}
+          onQuery={setQ}
+          placeholder="Search side hustles: video, flyers, testing…"
+        />
+        {visible.size === 0 && (
+          <p className="text-sm text-muted-foreground">No side hustle matches that search yet. Try another word.</p>
+        )}
         {SERVICE_CATEGORIES.map((category) => (
-          <div key={category.slug}>
+          <div key={category.slug} hidden={!servicesInCategory(category.slug).some((x) => visible.has(x.slug))}>
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-2xl font-bold tracking-tight">
                 {category.name}
@@ -482,7 +506,9 @@ const HustleIndex = () => (
             </div>
             <div className="grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {servicesInCategory(category.slug).map((service) => (
-                <HustleCard key={service.slug} service={service} />
+                <div key={service.slug} className="contents" hidden={!visible.has(service.slug)}>
+                  <HustleCard service={service} />
+                </div>
               ))}
             </div>
           </div>
@@ -500,7 +526,8 @@ const HustleIndex = () => (
       </div>
     </section>
   </>
-);
+  );
+};
 
 /** /side-hustles and /side-hustles/$slug. */
 const SideHustles = () => {

@@ -1,4 +1,6 @@
 import { useMemo, useState } from "react";
+import FamilyFilterBar, { useFamilyParam } from "@/components/FamilyFilterBar";
+import { familyCounts, itemMatches } from "@/lib/family-filter";
 import { Link, useParams } from "@/lib/router-compat";
 import { ArrowRight, CheckCircle2, Search } from "lucide-react";
 import Header from "@/components/Header";
@@ -9,7 +11,6 @@ import ServiceBriefForm from "@/components/services/ServiceBriefForm";
 import VisitorStateLine from "@/components/VisitorStateLine";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { HOW_IT_WORKS } from "@/components/services/serviceCopy";
 import { SITE_URL } from "@/lib/seo";
 import { naira } from "@/lib/fees";
@@ -22,6 +23,9 @@ import {
   servicesInCategory,
   type Service,
 } from "@/data/services";
+
+const FAMILY_SLUGS = SERVICE_CATEGORIES.map((c) => c.slug);
+const COUNTS = familyCounts(SERVICES);
 
 const PAGE_CONTAINER = "mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8";
 
@@ -67,15 +71,11 @@ const Services = () => {
   const cat = slug ? getServiceCategory(slug) : undefined;
   const [q, setQ] = useState("");
 
-  const filtered = useMemo(() => {
-    const term = q.trim().toLowerCase();
-    if (!term) return null;
-    return SERVICES.filter((s) =>
-      `${s.name} ${s.summary} ${s.keywords.join(" ")}`
-        .toLowerCase()
-        .includes(term),
-    );
-  }, [q]);
+  const [family, setFamily] = useFamilyParam(FAMILY_SLUGS);
+  const visible = useMemo(
+    () => new Set(SERVICES.filter((s) => itemMatches(s, family, q)).map((s) => s.slug)),
+    [family, q],
+  );
 
   if (slug && !cat) return <NotFound />;
 
@@ -216,35 +216,28 @@ const Services = () => {
         >
           <div className={`${PAGE_CONTAINER} space-y-12`}>
             {!cat && (
-              <div className="relative mx-auto max-w-md">
-                <Search
-                  size={17}
-                  className="absolute left-4 top-3.5 text-muted-foreground"
-                />
-                <Input
-                  className="h-12 rounded-xl bg-card pl-11 shadow-sm"
-                  placeholder="Search services: video, flyers, pen test…"
-                  value={q}
-                  onChange={(e) => setQ(e.target.value)}
-                />
-              </div>
+              <FamilyFilterBar
+                label="Filter services by family"
+                families={SERVICE_CATEGORIES.map((c) => ({ slug: c.slug, name: c.name, count: COUNTS[c.slug] ?? 0 }))}
+                total={SERVICES.length}
+                value={family}
+                onChange={setFamily}
+                query={q}
+                onQuery={setQ}
+                placeholder="Search services: video, flyers, pen test…"
+              />
             )}
 
-            {filtered ? (
-              <div className="grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {filtered.map((s) => (
-                  <ServiceCard key={s.slug} s={s} />
-                ))}
-                {filtered.length === 0 && (
-                  <p className="text-sm text-muted-foreground sm:col-span-2 lg:col-span-3">
-                    No match. Send a brief anyway and we will tell you if we can
-                    do it.
-                  </p>
-                )}
-              </div>
-            ) : (
-              (cat ? [cat] : SERVICE_CATEGORIES).map((c) => (
-                <div key={c.slug}>
+            {!cat && visible.size === 0 && (
+              <p className="text-sm text-muted-foreground">
+                No match. Send a brief anyway and we will tell you if we can
+                do it.
+              </p>
+            )}
+            {(cat ? [cat] : SERVICE_CATEGORIES).map((c) => {
+                const shown = cat ? servicesInCategory(c.slug) : servicesInCategory(c.slug).filter((s) => visible.has(s.slug));
+                return (
+                <div key={c.slug} hidden={!cat && shown.length === 0}>
                   <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
                     <h2 className="text-2xl font-bold tracking-tight">
                       {c.name}
@@ -265,12 +258,14 @@ const Services = () => {
                   )}
                   <div className="grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     {servicesInCategory(c.slug).map((s) => (
-                      <ServiceCard key={s.slug} s={s} />
+                      <div key={s.slug} className="contents" hidden={!cat && !visible.has(s.slug)}>
+                        <ServiceCard s={s} />
+                      </div>
                     ))}
                   </div>
                 </div>
-              ))
-            )}
+                );
+              })}
 
             <div className="rounded-2xl border border-border bg-muted/30 p-6 text-center text-sm leading-relaxed shadow-sm">
               Looking for paid work instead? Every service here is also a{" "}

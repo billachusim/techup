@@ -1,4 +1,5 @@
 import { isPeoplePayRow, payeeLabel } from "@/lib/talent-payouts";
+import { getServiceCategory } from "@/data/services";
 import { matchesTalentWork, TALENT_WORK_BY_SLUG, TALENT_WORK_LABELS } from "@/lib/talent-work-matching";
 
 export const TALENT_LEVELS = ["Trial", "Contractor", "Pro", "Expert", "Specialist"] as const;
@@ -42,8 +43,13 @@ export function talentStripText(row: TalentPayment): string {
 
 /** Never publish a contact value masquerading as a payee name. */
 export function talentFirstName(payee: string | null | undefined): string {
-  const first = payeeLabel(payee).split(/\s+/)[0] ?? "";
-  if (!/^[\p{L}][\p{L}'’-]*$/u.test(first)) return "Talent";
+  const label = payeeLabel(payee);
+  const realWord = (w: string) => /^[\p{L}][\p{L}'’-]*$/u.test(w) && [...w].length > 1;
+  // Skip initials ("O.B", "A.", single letters); use the next real word, else a bracketed nickname.
+  const outside = label.split(/\s+/).filter(Boolean);
+  const inside = [...(payee ?? "").split("/")[0].matchAll(/\(([^)]*)\)/g)].flatMap((m) => (m[1] ?? "").split(/[\s,]+/));
+  const first = outside.find(realWord) ?? inside.find((w) => realWord(w) && !/^(?:trial|contract(?:or)?|pro|expert|specialist|design|writing|video|talent)$/i.test(w));
+  if (!first) return "Talent";
   return first.charAt(0).toLocaleUpperCase("en-NG") + first.slice(1).toLocaleLowerCase("en-NG");
 }
 
@@ -146,6 +152,10 @@ export function talentWorkingLine(people: number | null, tasks: number | null, s
 
 /** Human name for a filtered board's own work, from the page's real slug. */
 export function workNameFromSlug(slug: string | undefined): string | null {
+  if (slug?.startsWith("family:")) {
+    const family = getServiceCategory(slug.slice("family:".length));
+    if (family) return family.name;
+  }
   const offerOrFamily = slug?.startsWith("family:") ? slug.slice("family:".length) : slug;
   const words = (offerOrFamily ?? "").split(/[-_\s]+/).filter(Boolean);
   if (!words.length) return null;

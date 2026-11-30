@@ -9,6 +9,13 @@ const row = (extra: Partial<BoardSourceRow> = {}): BoardSourceRow => ({ payee: "
 describe("public Talent board", () => {
   it("publishes a capitalised first word, never surnames or contact details", () => {
     expect(talentFirstName("CHIOMA Okeke (REP01, Lagos)")).toBe("Chioma");
+    expect(talentFirstName("O.B Ellis (Ola) (trial, design)")).toBe("Ellis");
+    expect(talentFirstName("O.B (Ola)")).toBe("Ola");
+    expect(talentFirstName("chibuike Alexander (TF7756EB75)")).toBe("Chibuike");
+    expect(talentFirstName("kaylee")).toBe("Kaylee");
+    expect(talentFirstName("A. ?")).toBe("Talent");
+    expect(workNameFromSlug("family:content-creative")).toBe("Content & Creative");
+    expect(workNameFromSlug("family:testing-qa")).toBe("Testing & QA");
     expect(talentFirstName("jennifer / Other Name")).toBe("Jennifer");
     expect(talentFirstName("person@example.com")).toBe("Talent");
     expect(talentFirstName("2348068597140")).toBe("Talent");

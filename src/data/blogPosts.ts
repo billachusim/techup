@@ -501,7 +501,7 @@ Automate the ones that are high-volume, low-judgement and text-based. Anything r
 
 ## What it costs in naira
 
-Budget realistically. A small business running a WhatsApp AI agent, automated reporting and content assistance typically spends between ₦40,000 and ₦150,000 per month on tools and messaging fees, plus a one-off setup of ₦250,000 to ₦1,500,000 depending on complexity. Compare that to the pay for the role you are freeing up, not to zero.
+Budget realistically. A small business running a WhatsApp AI agent, automated reporting and content assistance typically spends between ₦40,000 and ₦150,000 per month on tools and messaging fees, plus a one-off setup of ₦250,000 to ₦1,500,000 depending on complexity. Compare that to the salary of the role you are freeing up, not to zero.
 
 ## A four-week rollout
 
@@ -585,7 +585,7 @@ Ask five Nigerian developers what a website costs and you will get five answers 
 
 If your budget is under ₦300,000 and your needs are simple, learning to build it is often the better investment — you keep the skill and can update the site forever. A motivated beginner can ship a professional business site within twelve weeks of focused training.
 
-That is precisely what our Web Development department covers: HTML, CSS, JavaScript, React and Next.js, deployment, and the AI-assisted workflows that let one person do the work of a small agency. Learn the curriculum, tools and pay outcomes on the department page, or join the community and ask us what your specific project should cost.`,
+That is precisely what our Web Development department covers: HTML, CSS, JavaScript, React and Next.js, deployment, and the AI-assisted workflows that let one person do the work of a small agency. Learn the curriculum, tools and salary outcomes on the department page, or join the community and ask us what your specific project should cost.`,
     date: "2026-08-14",
     author: "Bill Achusim",
     tags: ["Web & Software Development", "Web Development", "Freelancing", "Pricing"],
@@ -653,7 +653,7 @@ Every project needs four things: the business question in one sentence, the data
 
 Nigerian public data is often incomplete. Say so. A section explaining what you cleaned, what you dropped, and what you could not verify signals more seniority than a flawless-looking chart.
 
-Our Data Science & Analytics department builds these exact projects with review from working analysts, covering Excel, SQL, Power BI, Tableau and Python across 12 to 16 weeks. See the full curriculum and pay bands on the department page.`,
+Our Data Science & Analytics department builds these exact projects with review from working analysts, covering Excel, SQL, Power BI, Tableau and Python across 12 to 16 weeks. See the full curriculum and salary bands on the department page.`,
     date: "2026-08-14",
     author: "Bill Achusim",
     tags: ["Data & Analytics", "Data Analytics", "Portfolio", "Power BI"],
@@ -976,7 +976,7 @@ Join the community to ask about the next cohort in your city.`,
   {
     slug: "how-to-learn-ai-in-nigeria-2026-roadmap",
     title: "How to Learn AI in Nigeria (2026 Roadmap): Zero to Job-Ready",
-    description: "A practical 2026 roadmap for learning AI in Nigeria — tools, timelines, pay ranges, and the exact projects that get juniors hired at Nigerian and remote firms.",
+    description: "A practical 2026 roadmap for learning AI in Nigeria — tools, timelines, salary ranges, and the exact projects that get juniors hired at Nigerian and remote firms.",
     content: `# How to Learn AI in Nigeria (2026 Roadmap): From Zero to Job-Ready
 
 *By Bill Achusim · Jul 12, 2026*
@@ -1028,7 +1028,7 @@ Forget MNIST. Build:
 
 Deploy them. Write a Medium or Dev.to post per project. Link everything from a clean GitHub README.
 
-## Pay expectations in Nigeria (2026)
+## Salary expectations in Nigeria (2026)
 
 - Junior ML/AI engineer: ₦350k–₦700k/month
 - Mid-level: ₦900k–₦1.8M/month, often paid in USD by remote-first firms
@@ -1050,9 +1050,9 @@ Our **16-week AI & Machine Learning Bootcamp** compresses this entire roadmap in
   },
   {
     slug: "react-developer-salary-nigeria-2026",
-    title: "React Developer Pay in Nigeria 2026: Junior to Senior",
-    description: "Real 2026 React developer pay data in Nigeria — junior, mid, senior, and remote USD pay bands, plus what actually moves you up each tier.",
-    content: `# React Developer Pay in Nigeria 2026: Junior to Senior Benchmarks
+    title: "React Developer Salary in Nigeria 2026: Junior to Senior",
+    description: "Real 2026 React developer salary data in Nigeria — junior, mid, senior, and remote USD pay bands, plus what actually moves you up each tier.",
+    content: `# React Developer Salary in Nigeria 2026: Junior to Senior Benchmarks
 
 *By Bill Achusim · Jul 10, 2026*
 
@@ -1119,19 +1119,19 @@ With the naira hovering around ₦1,400–₦1,600/USD, remote work in USD is ro
 Our **Web Development Bootcamp** goes from HTML to production-ready React + TypeScript + Next.js with real Nigerian client projects. See the [web development bootcamp curriculum](https://techfaculty.ng/blog/web-development-bootcamp-what-you-learn) or [enroll here](https://techfaculty.ng/).`,
     date: "2026-07-08",
     author: "Bill Achusim",
-    tags: ["Web & Software Development","React developer pay Nigeria","frontend pay Nigeria","remote React jobs","Nigeria tech pay"],
+    tags: ["Web & Software Development","React developer salary Nigeria","frontend salary Nigeria","remote React jobs","Nigeria tech salary"],
     readTime: 7
   },
   {
     slug: "cybersecurity-salary-nigeria-2026",
-    title: "Cybersecurity Pay Nigeria: 2026 Entry to Senior Guide",
-    seoTitle: "Cyber Security Pay in Nigeria 2026: ₦450k to ₦2M a Month",
-    description: "Cyber security pay in Nigeria 2026: analysts earn ₦450k–₦900k a month, seniors ₦1.5M–₦2M. Pay by role, and how to train for your first SOC job.",
-    content: `# Cybersecurity Pay in Nigeria 2026: SOC, Pentest & GRC Pay by Level
+    title: "Cybersecurity Salary Nigeria: 2026 Entry to Senior Guide",
+    seoTitle: "Cyber Security Salary in Nigeria 2026: ₦450k to ₦2M a Month",
+    description: "Cyber security salary in Nigeria 2026: analysts earn ₦450k–₦900k a month, seniors ₦1.5M–₦2M. Pay by role, and how to train for your first SOC job.",
+    content: `# Cybersecurity Salary in Nigeria 2026: SOC, Pentest & GRC Pay by Level
 
 *By Bill Achusim · Published Jul 2, 2026 · Last updated Oct 25, 2026*
 
-**Short answer:** A mid-level cybersecurity analyst in Nigeria typically earns about **₦450,000 to ₦900,000 a month**, and a senior analyst about **₦1.5 million to ₦2 million a month**, according to TechCabal's most recent (2025) pay reporting. Entry-level SOC roles pay less, and specialist or leadership roles (penetration testing leads, heads of compliance, cloud security) can pay well above these figures, especially at banks, fintechs and companies hiring remotely in dollars.
+**Short answer:** A mid-level cybersecurity analyst in Nigeria typically earns about **₦450,000 to ₦900,000 a month**, and a senior analyst about **₦1.5 million to ₦2 million a month**, according to TechCabal's most recent (2025) salary reporting. Entry-level SOC roles pay less, and specialist or leadership roles (penetration testing leads, heads of compliance, cloud security) can pay well above these figures, especially at banks, fintechs and companies hiring remotely in dollars.
 
 "Cybersecurity" is not one job. It covers at least six careers with very different pay. Below is what each pays, where the figures come from, and what employers screen for.
 
@@ -1195,7 +1195,7 @@ A computer science degree helps but is rarely the deciding factor. Demonstrable 
 ## Frequently asked questions
 
 ### How much does a cybersecurity analyst earn in Nigeria?
-A mid-level analyst typically earns ₦450,000 to ₦900,000 a month and a senior analyst ₦1.5 million to ₦2 million a month, according to TechCabal's 2025 pay reporting. Entry-level pay is lower and specialist roles can pay more.
+A mid-level analyst typically earns ₦450,000 to ₦900,000 a month and a senior analyst ₦1.5 million to ₦2 million a month, according to TechCabal's 2025 salary reporting. Entry-level pay is lower and specialist roles can pay more.
 
 ### Which cybersecurity job pays the most in Nigeria?
 Leadership and specialist roles pay the most: heads of security or compliance at large banks, senior penetration testers and cloud security engineers, particularly in remote roles paid in dollars.
@@ -1211,11 +1211,11 @@ The Nigeria Data Protection Act 2023 is now the main law, and the Nigeria Data P
 
 ## How to start
 
-Our [Cybersecurity department](/departments/cybersecurity) takes beginners through networking, threat detection, ethical hacking, incident response and NDPR and ISO 27001 compliance in 16 to 20 weeks, with Security+ and CEH preparation and labs in tools such as Splunk, Wireshark and Burp Suite. For the step-by-step route into a first role, read [how to become a SOC analyst in Nigeria](/blog/become-soc-analyst-nigeria-2026-roadmap), and compare pay across the industry in our [tech pay guide](/blog/tech-salaries-nigeria-2026-junior-mid-senior).`,
+Our [Cybersecurity department](/departments/cybersecurity) takes beginners through networking, threat detection, ethical hacking, incident response and NDPR and ISO 27001 compliance in 16 to 20 weeks, with Security+ and CEH preparation and labs in tools such as Splunk, Wireshark and Burp Suite. For the step-by-step route into a first role, read [how to become a SOC analyst in Nigeria](/blog/become-soc-analyst-nigeria-2026-roadmap), and compare pay across the industry in our [tech salaries guide](/blog/tech-salaries-nigeria-2026-junior-mid-senior).`,
     date: "2026-06-30",
     updated: "2026-10-25",
     author: "Bill Achusim",
-    tags: ["Cybersecurity","cybersecurity pay Nigeria","SOC analyst Nigeria","pentester Nigeria","NDPR compliance"],
+    tags: ["Cybersecurity","cybersecurity salary Nigeria","SOC analyst Nigeria","pentester Nigeria","NDPR compliance"],
     readTime: 7
   },
   {
@@ -1293,7 +1293,7 @@ File. It's cheap insurance for future visa applications and mortgages.
 
 1. Applying with a Gmail address named "kingchidera2007"
 2. Take-home submitted zipped without a README
-3. Asking about pay in the first message
+3. Asking about salary in the first message
 4. Video calls with terrible audio — buy a ₦25k mic
 5. Not turning on the camera because "network"
 6. Claiming "senior" with 2 years of experience — foreign hiring managers will smell it in 5 minutes
@@ -1409,7 +1409,7 @@ Read [everything you need to know about SIWES](/blog/everything-you-need-to-know
   {
     slug: "how-to-hire-developers-in-nigeria-2026",
     title: "How to Hire Developers in Nigeria (2026): Rates & Vetting",
-    description: "A founder's guide to hiring developers in Nigeria in 2026 — real pay rates, how to vet, contract structures, retention, and the pitfalls that burn budgets.",
+    description: "A founder's guide to hiring developers in Nigeria in 2026 — real salary rates, how to vet, contract structures, retention, and the pitfalls that burn budgets.",
     content: `# How to Hire Developers in Nigeria (2026): Rates, Vetting & Retention
 
 *By Bill Achusim · Jun 22, 2026*
@@ -1477,7 +1477,7 @@ The reasons we hear most often from developers who change jobs, roughly in this 
 4. **Bad manager**
 5. **Relocation / study abroad**
 
-Pay is rarely #1. It's growth. Fix that and you'll keep senior Nigerian devs for 4+ years.
+Salary is rarely #1. It's growth. Fix that and you'll keep senior Nigerian devs for 4+ years.
 
 ## Pitfalls that burn foreign founders
 
@@ -1743,7 +1743,7 @@ Join tech communities in your city and online. Our [city-by-city guide to tech h
 
 ## Step 5: Apply Strategically
 
-Don't just spray and pray. Target companies that hire junior developers and tailor each application to the role. If remote work is the goal, follow our [remote tech job playbook](/blog/how-to-get-remote-tech-job-from-nigeria-2026). For realistic pay at each level, see [tech pay in Nigeria](/blog/tech-salaries-nigeria-2026-junior-mid-senior).
+Don't just spray and pray. Target companies that hire junior developers and tailor each application to the role. If remote work is the goal, follow our [remote tech job playbook](/blog/how-to-get-remote-tech-job-from-nigeria-2026). For realistic pay at each level, see [tech salaries in Nigeria](/blog/tech-salaries-nigeria-2026-junior-mid-senior).
 
 ## The Bottom Line
 
@@ -1941,7 +1941,7 @@ Android apps, iOS apps, cross-platform mobile applications.
 |--------|---------|------------|
 | Job availability | Higher | Growing |
 | Entry barrier | Lower | Higher |
-| Pay range | ₦1.2M - ₦8M | ₦1.5M - ₦10M |
+| Salary range | ₦1.2M - ₦8M | ₦1.5M - ₦10M |
 | Freelance potential | Excellent | Good |
 | Learning time | 4-6 months | 6-8 months |
 
@@ -2349,7 +2349,7 @@ Generative AI in Nigeria is not the future — it's the present. The cost of ado
   {
     slug: "full-stack-web-development-nigeria-roadmap-2026",
     title: "Full-Stack Web Development in Nigeria: Roadmap from Zero to Hired in 2026",
-    description: "Full-stack web development roadmap for Nigeria in 2026. Stack picks, realistic timeline, portfolio projects, pay expectations, and how to land your first role.",
+    description: "Full-stack web development roadmap for Nigeria in 2026. Stack picks, realistic timeline, portfolio projects, salary expectations, and how to land your first role.",
     content: `# Full-Stack Web Development in Nigeria: Roadmap from Zero to Hired in 2026
 
 *By Bill Achusim · Apr 11, 2026*
@@ -2402,7 +2402,7 @@ Three good projects beat thirty to-do apps. Aim for variety:
 
 For each one, write a clean README, deploy it publicly, and record a 90-second Loom walkthrough.
 
-## Pay expectations in Nigeria in 2026
+## Salary expectations in Nigeria in 2026
 
 Rough monthly ranges for full-stack roles based in Nigeria (local employer, naira):
 
@@ -2479,7 +2479,7 @@ Looking at Nigerian job boards in 2026:
 - **Tableau** appears mostly in multinationals and a handful of Lagos startups.
 - **Looker Studio** rarely appears as a stand-alone requirement, but is widely used inside startups for marketing and product dashboards.
 
-If your goal is to land a full-time analyst role in Nigeria, the order of priority is clear: Power BI first.
+If your goal is to land a salaried analyst role in Nigeria, the order of priority is clear: Power BI first.
 
 ## Cost — what you'll actually pay in naira
 
@@ -2523,7 +2523,7 @@ Don't just rebuild the demo files. Use local data:
 2. **Lagos traffic or transport dashboard** — shows you can think about geography and time series.
 3. **A small business sales dashboard** for a hypothetical Nigerian SME — shows you understand business questions, not just charts.
 
-## Pay expectations for Nigerian analysts
+## Salary expectations for Nigerian analysts
 
 In 2026:
 
@@ -2557,7 +2557,7 @@ In 2026, Power BI is the most pragmatic first BI tool for a Nigerian analyst. Ad
   {
     slug: "cyber-security-bootcamp-nigeria-16-weeks",
     title: "Cyber Security Bootcamp Nigeria: What You'll Learn in 16 Weeks (2026)",
-    description: "What you'll learn in a 16-week cyber security bootcamp in Nigeria. Curriculum, tools, certifications, job paths, and pay ranges for 2026.",
+    description: "What you'll learn in a 16-week cyber security bootcamp in Nigeria. Curriculum, tools, certifications, job paths, and salary ranges for 2026.",
     content: `# Cyber Security Bootcamp Nigeria: What You'll Learn in 16 Weeks (2026)
 
 *By Bill Achusim · Apr 9, 2026*
@@ -2572,7 +2572,7 @@ Three forces are pushing demand in Nigeria right now:
 2. **Fintech expansion** — every payment startup needs SOC analysts, security engineers, and compliance staff.
 3. **Rising threats** — phishing, business-email-compromise, and ransomware against Nigerian businesses keep climbing.
 
-Result: more roles, less competition than in web development, and starting pay that is often higher.
+Result: more roles, less competition than in web development, and starting salaries that are often higher.
 
 ## Who a cyber bootcamp is for
 
@@ -2666,7 +2666,7 @@ Common first roles in Nigeria for fresh cyber graduates:
 - **GRC / Compliance Analyst** — NDPR, ISO, audit support
 - **Security Engineer (Junior)** — IAM, cloud security, tooling
 
-## Pay ranges in Nigeria (2026)
+## Salary ranges in Nigeria (2026)
 
 - **Junior (0–1 year):** ₦450,000 – ₦900,000/month
 - **Mid (2–4 years):** ₦1,000,000 – ₦2,500,000/month
@@ -2699,10 +2699,10 @@ Cyber security is one of the highest-leverage paths a Nigerian can pick in 2026 
   },
   {
     slug: "tech-salaries-nigeria-2026-junior-mid-senior",
-    title: "Tech Pay in Nigeria 2026: Junior, Mid, and Senior Pay Benchmarks",
-    seoTitle: "Tech Pay Nigeria 2026: Junior to Senior | Tech Faculty NG",
+    title: "Tech Salaries in Nigeria 2026: Junior, Mid, and Senior Pay Benchmarks",
+    seoTitle: "Tech Salaries Nigeria 2026: Junior to Senior | Tech Faculty NG",
     description: "Junior developers earn ₦300k–₦600k a month; senior PMs pass ₦7M. 2026 Nigerian pay for dev, data, cyber, design, PM and DevOps, plus remote USD rates.",
-    content: `# Tech Pay in Nigeria 2026: Junior, Mid, and Senior Pay Benchmarks
+    content: `# Tech Salaries in Nigeria 2026: Junior, Mid, and Senior Pay Benchmarks
 
 *By Bill Achusim · Apr 8, 2026*
 
@@ -2712,7 +2712,7 @@ All figures are gross monthly, in naira, for Nigeria-based roles unless noted. R
 
 ## What the survey data says
 
-Self-reported pay across the whole market is lower than the bands below. In [our Nigerian tech pay report](/reports/nigeria-tech-salaries), which cites Paylab's Nigeria survey (retrieved October 2026), the middle 80% of earners (10th to 90th percentile) take home roughly:
+Self-reported pay across the whole market is lower than the bands below. In [our Nigerian tech salary report](/reports/nigeria-tech-salaries), which cites Paylab's Nigeria survey (retrieved October 2026), the middle 80% of earners (10th to 90th percentile) take home roughly:
 
 | Role | Monthly pay (₦) |
 |---|---|
@@ -2782,7 +2782,7 @@ Cyber is one of the highest-paid junior tech bands in Nigeria right now.
 - **Mid PM:** ₦1,500,000 – ₦3,000,000
 - **Senior PM / group PM:** ₦3,500,000 – ₦7,000,000+
 
-PM pay skews high because few Nigerian PMs have 5+ years of real experience.
+PM salaries skew high because few Nigerian PMs have 5+ years of real experience.
 
 ## DevOps / SRE / cloud
 
@@ -2826,11 +2826,11 @@ Whether you're aiming for a junior role in Lagos or a remote senior role paid in
 
 Tech pay in Nigeria is rising, but unevenly. The biggest premium in 2026 goes to people who can ship in production, communicate clearly, and pick high-demand sub-fields like data engineering, cyber, DevOps, and senior product. Pick your sub-field intentionally, build evidence employers can verify, and negotiate from the band — not from fear.
 
-*Looking to hit the next pay band? Browse our **bootcamps and career tracks** built around the roles in this article.*`,
+*Looking to hit the next salary band? Browse our **bootcamps and career tracks** built around the roles in this article.*`,
     date: "2026-04-08",
     updated: "2026-10-25",
     author: "Bill Achusim",
-    tags: ["Tech Careers","tech pay Nigeria","developer pay Nigeria","remote tech jobs","Lagos tech pay","negotiation tech"],
+    tags: ["Tech Careers","tech salary Nigeria","developer salary Nigeria","remote tech jobs","Lagos tech salary","negotiation tech"],
     readTime: 11
   },
   {
@@ -3183,14 +3183,14 @@ Two and a half months is enough time to scroll through every social-media app on
   {
     slug: "data-analytics-and-visualization-bootcamp-nigeria-2026-guide",
     title: "Data Analytics and Visualization Bootcamp Nigeria — 2026 Complete Guide",
-    description: "The complete 2026 guide to a data analytics and visualization bootcamp in Nigeria. Curriculum, tools (Excel, SQL, Power BI, Tableau, Python), pay ranges, and how to get hired.",
+    description: "The complete 2026 guide to a data analytics and visualization bootcamp in Nigeria. Curriculum, tools (Excel, SQL, Power BI, Tableau, Python), salaries, and how to get hired.",
     content: `# Data Analytics and Visualization Bootcamp Nigeria — 2026 Complete Guide
 
 *By Bill Achusim · Jun 29, 2026*
 
 Every Nigerian company that collects data — banks, fintechs, hospitals, supermarkets, logistics firms, government MDAs — needs people who can turn rows of numbers into clear charts and confident decisions. That is the job of a **data analyst**, and the fastest route into it is a structured **data analytics and visualization bootcamp**.
 
-This guide explains exactly what a modern data analytics and visualization bootcamp in Nigeria covers, the tools you will learn, realistic pay expectations, and how to choose a program that actually gets you hired.
+This guide explains exactly what a modern data analytics and visualization bootcamp in Nigeria covers, the tools you will learn, realistic salary expectations, and how to choose a program that actually gets you hired.
 
 ## What is data analytics and visualization?
 
@@ -3202,7 +3202,7 @@ This guide explains exactly what a modern data analytics and visualization bootc
 
 - **Every sector is hiring.** Fintech, banking, telecoms, FMCG, health, e-commerce, NGOs, and the public sector all advertise data analyst roles weekly on LinkedIn, MyJobMag, and Jobberman.
 - **Remote-friendly.** Analysts working from Lagos, Nnewi, or Enugu serve clients in the UK, US, and EU. Tools, files, and dashboards travel over the internet.
-- **Strong entry pay.** Junior data analysts in Nigeria typically earn ₦250,000–₦450,000/month; mid-level ₦600,000–₦1,200,000; senior and remote-international roles regularly clear ₦2,000,000+.
+- **Strong entry salaries.** Junior data analysts in Nigeria typically earn ₦250,000–₦450,000/month; mid-level ₦600,000–₦1,200,000; senior and remote-international roles regularly clear ₦2,000,000+.
 - **Short learning curve.** Unlike software engineering, you can become hireable in 12–16 weeks of focused training.
 
 ## Curriculum: what a strong bootcamp covers
@@ -3353,7 +3353,7 @@ Not a single tool — a glue layer. Automate flows like "new Paystack payment �
 
 ## 10. Tech Faculty AI Assistant
 
-Our own AI assistant, trained on Nigerian tech-education, careers, and SIWES data. Ask it about pay bands, course choices, or how to apply to our bootcamp — free at [techfaculty.ng](https://techfaculty.ng).
+Our own AI assistant, trained on Nigerian tech-education, careers, and SIWES data. Ask it about salary bands, course choices, or how to apply to our bootcamp — free at [techfaculty.ng](https://techfaculty.ng).
 
 ---
 
@@ -3376,7 +3376,7 @@ AI adoption in Nigeria is a compounding advantage. Start now, however small.
   {
     slug: "react-vs-nextjs-nigerian-developers-2026",
     title: "React vs Next.js in 2026: Which Should Nigerian Developers Learn First?",
-    description: "React or Next.js first? A Nigeria-focused 2026 comparison of learning curve, jobs, pay ranges, hosting costs, and portfolio impact for junior developers.",
+    description: "React or Next.js first? A Nigeria-focused 2026 comparison of learning curve, jobs, salaries, hosting costs, and portfolio impact for junior developers.",
     content: `# React vs Next.js in 2026: Which Should Nigerian Developers Learn First?
 
 *By Tech Faculty NG · July 11, 2026*
@@ -3427,7 +3427,7 @@ Next.js is a **framework built on top of React**. It bundles routing, server-sid
 
 ---
 
-## Jobs & pay in Nigeria (2026)
+## Jobs & salaries in Nigeria (2026)
 
 | Role | React only | Next.js (React + framework) |
 |---|---|---|
@@ -3465,7 +3465,7 @@ Whatever you pick, keep shipping. Nigerian employers hire developers who have de
   {
     slug: "sql-vs-python-data-analysts-nigeria-2026",
     title: "SQL vs Python for Nigerian Data Analysts: Which to Learn First in 2026",
-    description: "SQL or Python first? A 2026 guide for Nigerian data analysts covering job demand, pay impact, difficulty, and a 90-day plan to master both.",
+    description: "SQL or Python first? A 2026 guide for Nigerian data analysts covering job demand, salary impact, difficulty, and a 90-day plan to master both.",
     content: `# SQL vs Python for Nigerian Data Analysts: Which to Learn First in 2026
 
 *By Tech Faculty NG · July 11, 2026*
@@ -3503,7 +3503,7 @@ Nigerian mid-level analysts (₦900k+ monthly) almost always know Python.
 
 ---
 
-## Nigerian pay impact (2026)
+## Nigerian salary impact (2026)
 
 | Level | SQL only | SQL + Python |
 |---|---|---|
@@ -3548,9 +3548,9 @@ Learn SQL to get hired. Learn Python to get promoted. Do both, and Nigerian comp
   },
   {
     slug: "become-soc-analyst-nigeria-2026-roadmap",
-    title: "How to Become a SOC Analyst in Nigeria (2026 Roadmap & Pay Guide)",
-    description: "Step-by-step 2026 roadmap to becoming a SOC analyst in Nigeria — skills, certifications worth the money, pay ranges, and how to land your first role.",
-    content: `# How to Become a SOC Analyst in Nigeria (2026 Roadmap & Pay Guide)
+    title: "How to Become a SOC Analyst in Nigeria (2026 Roadmap & Salary Guide)",
+    description: "Step-by-step 2026 roadmap to becoming a SOC analyst in Nigeria — skills, certifications worth the money, salaries, and how to land your first role.",
+    content: `# How to Become a SOC Analyst in Nigeria (2026 Roadmap & Salary Guide)
 
 *By Tech Faculty NG · July 11, 2026*
 
@@ -3601,7 +3601,7 @@ It is a shift-based role in most Nigerian banks and MSSPs — expect night rotat
 
 ---
 
-## Nigerian SOC analyst pay (2026)
+## Nigerian SOC analyst salaries (2026)
 
 - **Entry SOC Analyst (L1):** ₦350k – ₦700k / month
 - **L2 Analyst / Threat Hunter:** ₦900k – ₦1.6M

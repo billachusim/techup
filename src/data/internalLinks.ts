@@ -18,12 +18,12 @@ export const DEPARTMENT_GUIDES: Record<string, Array<{ slug: string; label: stri
   "web-development": [
     { slug: "full-stack-web-development-nigeria-roadmap-2026", label: "Full-stack web development roadmap for Nigeria" },
     { slug: "react-vs-nextjs-nigerian-developers-2026", label: "React vs Next.js: which to learn first" },
-    { slug: "react-developer-salary-nigeria-2026", label: "React developer pay in Nigeria" },
+    { slug: "react-developer-salary-nigeria-2026", label: "React developer salaries in Nigeria" },
   ],
   "mobile-app-development": [
     { slug: "web-development-vs-mobile-development-which-path", label: "Web vs mobile development: choosing a path" },
     { slug: "how-to-get-remote-tech-job-from-nigeria-2026", label: "How to get a remote tech job from Nigeria" },
-    { slug: "tech-salaries-nigeria-2026-junior-mid-senior", label: "Nigerian tech pay from junior to senior" },
+    { slug: "tech-salaries-nigeria-2026-junior-mid-senior", label: "Nigerian tech salaries from junior to senior" },
   ],
   "data-science-analytics": [
     { slug: "data-analytics-and-visualization-bootcamp-nigeria-2026-guide", label: "Data analytics and visualisation bootcamp guide" },
@@ -33,7 +33,7 @@ export const DEPARTMENT_GUIDES: Record<string, Array<{ slug: string; label: stri
   cybersecurity: [
     { slug: "cyber-security-bootcamp-nigeria-16-weeks", label: "What a 16-week cybersecurity bootcamp covers" },
     { slug: "become-soc-analyst-nigeria-2026-roadmap", label: "How to become a SOC analyst in Nigeria" },
-    { slug: "cybersecurity-salary-nigeria-2026", label: "Cybersecurity pay in Nigeria" },
+    { slug: "cybersecurity-salary-nigeria-2026", label: "Cybersecurity salaries in Nigeria" },
   ],
   "ai-machine-learning": [
     { slug: "how-to-learn-ai-in-nigeria-2026-roadmap", label: "How to learn AI in Nigeria: a roadmap" },
@@ -58,7 +58,7 @@ export const DEPARTMENT_GUIDES: Record<string, Array<{ slug: string; label: stri
   "cloud-computing": [
     { slug: "full-stack-web-development-nigeria-roadmap-2026", label: "Full-stack web development roadmap for Nigeria" },
     { slug: "how-to-get-remote-tech-job-from-nigeria-2026", label: "How to get a remote tech job from Nigeria" },
-    { slug: "tech-salaries-nigeria-2026-junior-mid-senior", label: "Nigerian tech pay from junior to senior" },
+    { slug: "tech-salaries-nigeria-2026-junior-mid-senior", label: "Nigerian tech salaries from junior to senior" },
   ],
   "robotics-iot": [
     { slug: "best-tech-skills-for-nigerian-teenagers-2026", label: "The best tech skills for Nigerian teenagers" },

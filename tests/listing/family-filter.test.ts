@@ -21,3 +21,11 @@ describe("family chip filter", () => {
     expect(familyCounts(items)).toEqual({ "content-creative": 1, "testing-qa": 1 });
   });
 });
+
+describe("family chip labels", () => {
+  it("uses short labels and falls back to the full name", async () => {
+    const { familyShortLabel } = await import("@/lib/family-filter");
+    expect(familyShortLabel("testing-qa", "Testing & QA")).toBe("Testing");
+    expect(familyShortLabel("new-family", "New Family")).toBe("New Family");
+  });
+});

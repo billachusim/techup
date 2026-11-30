@@ -492,7 +492,7 @@ const HustleIndex = () => {
           <p className="text-sm text-muted-foreground">No side hustle matches that search yet. Try another word.</p>
         )}
         {SERVICE_CATEGORIES.map((category) => (
-          <div key={category.slug} hidden={!servicesInCategory(category.slug).some((x) => visible.has(x.slug))}>
+          <div key={`${category.slug}|${family ?? ""}`} className="animate-in fade-in duration-200" hidden={!servicesInCategory(category.slug).some((x) => visible.has(x.slug))}>
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-2xl font-bold tracking-tight">
                 {category.name}

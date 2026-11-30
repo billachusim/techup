@@ -18,3 +18,17 @@ export function familyCounts(items: readonly FamilyItem[]): Record<string, numbe
   for (const i of items) counts[i.category] = (counts[i.category] ?? 0) + 1;
   return counts;
 }
+
+/** One- or two-word chip labels per family; the full family name goes in aria-label/title. */
+export const FAMILY_SHORT_LABELS: Record<string, string> = {
+  "content-creative": "Creative",
+  "marketing-social-media": "Marketing",
+  "field-sales": "Field sales",
+  "web-development": "Web",
+  "testing-qa": "Testing",
+  cybersecurity: "Security",
+  "ai-automation": "AI",
+  "admin-support": "Admin",
+};
+
+export const familyShortLabel = (slug: string, fullName: string) => FAMILY_SHORT_LABELS[slug] ?? fullName;

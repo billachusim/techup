@@ -237,7 +237,7 @@ const Services = () => {
             {(cat ? [cat] : SERVICE_CATEGORIES).map((c) => {
                 const shown = cat ? servicesInCategory(c.slug) : servicesInCategory(c.slug).filter((s) => visible.has(s.slug));
                 return (
-                <div key={c.slug} hidden={!cat && shown.length === 0}>
+                <div key={`${c.slug}|${family ?? ""}`} className="animate-in fade-in duration-200" hidden={!cat && shown.length === 0}>
                   <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
                     <h2 className="text-2xl font-bold tracking-tight">
                       {c.name}

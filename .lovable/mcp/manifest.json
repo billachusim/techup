@@ -297,7 +297,7 @@
       {
         "name": "search_jobs",
         "title": "Search remote tech jobs",
-        "description": "Search curated remote tech, AI-training and Nigerian jobs listed on the Tech Faculty careers board (refreshed twice a month), with salary where known and the job page link.",
+        "description": "Search curated remote tech, AI-training and Nigerian jobs listed on the Tech Faculty careers board (refreshed twice a month), with pay where known and the job page link.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,

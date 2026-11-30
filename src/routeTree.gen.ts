@@ -50,6 +50,7 @@ import { Route as AdminLookupRouteImport } from './routes/admin.lookup'
 import { Route as AdminReferralsRouteImport } from './routes/admin.referrals'
 import { Route as AdminRepsRouteImport } from './routes/admin.reps'
 import { Route as AdminSlackRouteImport } from './routes/admin.slack'
+import { Route as AdminSlackPendingRouteImport } from './routes/admin.slack-pending'
 import { Route as AdminStudentsRouteImport } from './routes/admin.students'
 import { Route as AdminTalentRouteImport } from './routes/admin.talent'
 import { Route as AdminWhatsappRouteImport } from './routes/admin.whatsapp'
@@ -338,6 +339,11 @@ const AdminRepsRoute = AdminRepsRouteImport.update({
 const AdminSlackRoute = AdminSlackRouteImport.update({
   id: '/admin/slack',
   path: '/admin/slack',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminSlackPendingRoute = AdminSlackPendingRouteImport.update({
+  id: '/admin/slack-pending',
+  path: '/admin/slack-pending',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminStudentsRoute = AdminStudentsRouteImport.update({
@@ -806,6 +812,7 @@ export interface FileRoutesByFullPath {
   '/admin/referrals': typeof AdminReferralsRoute
   '/admin/reps': typeof AdminRepsRoute
   '/admin/slack': typeof AdminSlackRoute
+  '/admin/slack-pending': typeof AdminSlackPendingRoute
   '/admin/students': typeof AdminStudentsRoute
   '/admin/talent': typeof AdminTalentRoute
   '/admin/whatsapp': typeof AdminWhatsappRoute
@@ -932,6 +939,7 @@ export interface FileRoutesByTo {
   '/admin/referrals': typeof AdminReferralsRoute
   '/admin/reps': typeof AdminRepsRoute
   '/admin/slack': typeof AdminSlackRoute
+  '/admin/slack-pending': typeof AdminSlackPendingRoute
   '/admin/students': typeof AdminStudentsRoute
   '/admin/talent': typeof AdminTalentRoute
   '/admin/whatsapp': typeof AdminWhatsappRoute
@@ -1059,6 +1067,7 @@ export interface FileRoutesById {
   '/admin/referrals': typeof AdminReferralsRoute
   '/admin/reps': typeof AdminRepsRoute
   '/admin/slack': typeof AdminSlackRoute
+  '/admin/slack-pending': typeof AdminSlackPendingRoute
   '/admin/students': typeof AdminStudentsRoute
   '/admin/talent': typeof AdminTalentRoute
   '/admin/whatsapp': typeof AdminWhatsappRoute
@@ -1187,6 +1196,7 @@ export interface FileRouteTypes {
     | '/admin/referrals'
     | '/admin/reps'
     | '/admin/slack'
+    | '/admin/slack-pending'
     | '/admin/students'
     | '/admin/talent'
     | '/admin/whatsapp'
@@ -1313,6 +1323,7 @@ export interface FileRouteTypes {
     | '/admin/referrals'
     | '/admin/reps'
     | '/admin/slack'
+    | '/admin/slack-pending'
     | '/admin/students'
     | '/admin/talent'
     | '/admin/whatsapp'
@@ -1439,6 +1450,7 @@ export interface FileRouteTypes {
     | '/admin/referrals'
     | '/admin/reps'
     | '/admin/slack'
+    | '/admin/slack-pending'
     | '/admin/students'
     | '/admin/talent'
     | '/admin/whatsapp'
@@ -1566,6 +1578,7 @@ export interface RootRouteChildren {
   AdminReferralsRoute: typeof AdminReferralsRoute
   AdminRepsRoute: typeof AdminRepsRoute
   AdminSlackRoute: typeof AdminSlackRoute
+  AdminSlackPendingRoute: typeof AdminSlackPendingRoute
   AdminStudentsRoute: typeof AdminStudentsRoute
   AdminTalentRoute: typeof AdminTalentRoute
   AdminWhatsappRoute: typeof AdminWhatsappRoute
@@ -1934,6 +1947,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/slack'
       fullPath: '/admin/slack'
       preLoaderRoute: typeof AdminSlackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/slack-pending': {
+      id: '/admin/slack-pending'
+      path: '/admin/slack-pending'
+      fullPath: '/admin/slack-pending'
+      preLoaderRoute: typeof AdminSlackPendingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/students': {
@@ -2602,6 +2622,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminReferralsRoute: AdminReferralsRoute,
   AdminRepsRoute: AdminRepsRoute,
   AdminSlackRoute: AdminSlackRoute,
+  AdminSlackPendingRoute: AdminSlackPendingRoute,
   AdminStudentsRoute: AdminStudentsRoute,
   AdminTalentRoute: AdminTalentRoute,
   AdminWhatsappRoute: AdminWhatsappRoute,

@@ -38,34 +38,32 @@ type Props = {
 /** Sticky family chip strip (3-column grid on phones, one row on desktop) plus search. */
 export default function FamilyFilterBar({ families, total, value, onChange, query, onQuery, placeholder, label }: Props) {
   const barRef = useRef<HTMLDivElement>(null);
-  const slimRef = useRef<HTMLDivElement>(null);
-  const [gridGone, setGridGone] = useState(false);
-  // The site header hides on scroll down, so pinned bars follow its real bottom edge instead of a fixed offset.
+  const [stuck, setStuck] = useState(false);
+  // Follow the auto-hiding site header: stick under it while it shows, flush at the top while it hides,
+  // animating `top` with the header's own 300ms timing. `top` only moves a stuck bar, so nothing shifts in flow.
   useEffect(() => {
-    let frame = 0;
-    const place = () => {
-      frame = 0;
-      const header = document.querySelector("header");
-      const top = `${Math.max(0, header ? header.getBoundingClientRect().bottom : 0)}px`;
-      if (barRef.current) barRef.current.style.setProperty("--filter-top", top);
-      if (slimRef.current) slimRef.current.style.top = top;
-      const bar = barRef.current;
-      if (bar) setGridGone(bar.getBoundingClientRect().bottom < (header ? header.getBoundingClientRect().bottom : 0));
-    };
-    const onScroll = () => { if (!frame) frame = requestAnimationFrame(place); };
-    place();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    // Header slides in/out over 300ms; re-place after it settles.
-    const timer = window.setInterval(onScroll, 350);
-    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); window.clearInterval(timer); if (frame) cancelAnimationFrame(frame); };
-  }, []);
-  const active = families.find((f) => f.slug === value);
-  const backToGrid = () => {
     const bar = barRef.current;
+    const header = document.querySelector("header");
     if (!bar) return;
-    window.scrollTo({ top: window.scrollY + bar.getBoundingClientRect().top - 72, behavior: "smooth" });
-  };
+    const sync = () => {
+      const shown = !header || !header.classList.contains("-translate-y-full");
+      bar.style.top = shown && header ? `${header.offsetHeight}px` : "0px";
+    };
+    sync();
+    const mo = header ? new MutationObserver(sync) : null;
+    if (header) mo?.observe(header, { attributes: true, attributeFilter: ["class"] });
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        setStuck(bar.getBoundingClientRect().top <= parseFloat(bar.style.top || "0") + 1 && window.scrollY > 0);
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { mo?.disconnect(); window.removeEventListener("scroll", onScroll); if (frame) cancelAnimationFrame(frame); };
+  }, []);
   const pick = (slug: string | null) => {
     const bar = barRef.current;
     const anchor = bar?.parentElement;
@@ -102,10 +100,9 @@ export default function FamilyFilterBar({ families, total, value, onChange, quer
     );
   };
   return (
-    <>
-    <div ref={barRef} role="group" aria-label={label} className="relative z-30 -mx-4 border-b border-border bg-background px-4 py-2.5 sm:-mx-6 sm:px-6 lg:sticky lg:top-(--filter-top,4rem) lg:-mx-8 lg:px-8 lg:shadow-sm">
-      <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:gap-4">
-        <div className="relative grid min-w-0 grid-cols-3 gap-1.5 sm:flex sm:flex-wrap lg:flex-1 lg:flex-nowrap lg:gap-1">
+    <div ref={barRef} role="group" aria-label={label} className={`sticky top-16 z-40 -mx-4 border-b border-border bg-background px-4 py-2 transition-[top,box-shadow] duration-300 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 ${stuck ? "shadow-sm" : ""}`}>
+      <div className="flex flex-col gap-1.5 lg:flex-row lg:items-center lg:gap-4">
+        <div className="relative grid min-w-0 grid-cols-3 gap-1 sm:flex sm:flex-wrap lg:flex-1 lg:flex-nowrap lg:gap-1">
           {chip(null, "All", "All", total)}
           {families.map((f) => chip(f.slug, familyShortLabel(f.slug, f.name), f.name, f.count))}
         </div>
@@ -122,21 +119,5 @@ export default function FamilyFilterBar({ families, total, value, onChange, quer
         </div>
       </div>
     </div>
-    {gridGone && (
-      <div
-        ref={slimRef}
-        className="fixed inset-x-0 z-40 flex h-12 items-center gap-2 border-b border-border bg-background px-4 shadow-sm lg:hidden"
-        style={{ top: "4rem" }}
-      >
-        <span className="inline-flex h-9 min-w-0 items-center gap-1.5 truncate rounded-full bg-primary px-3 text-xs font-semibold text-primary-foreground" title={active?.name ?? "All"}>
-          <span className="truncate">{active ? familyShortLabel(active.slug, active.name) : "All"} · {active ? active.count : total}</span>
-        </span>
-        {query.trim() && <span className="min-w-0 truncate text-xs text-muted-foreground">“{query.trim()}”</span>}
-        <button type="button" onClick={backToGrid} className="ml-auto inline-flex min-h-11 shrink-0 items-center rounded-full border border-border bg-card px-4 text-xs font-semibold hover:bg-muted">
-          Change
-        </button>
-      </div>
-    )}
-    </>
   );
 }

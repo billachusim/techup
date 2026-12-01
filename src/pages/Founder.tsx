@@ -26,7 +26,7 @@ const Founder = () => {
       ...authorSchema,
       alternateName: "Mr. Bill",
       description:
-        "Nnamdi Bill Achusim, popularly known as Mr. Bill, is an architect, programmer and the founder of Tech Faculty NG, an AI-powered tech education platform licensed through NBTI. He founded it in 2022 at the Digital Village in Nnewi, Anambra State, holds a master's degree in Systems Engineering from the University of Lagos, remains its lead technical developer, and created the consumer apps Dear Claire, Eavesdrop, Ai Clopedia and Exams AI.",
+        "Nnamdi Bill Achusim, popularly known as Mr. Bill, is an architect, programmer and the founder of Tech Faculty NG, an AI-powered tech education platform licensed through NBTI. He founded it in 2022 at the Digital Village in Nnewi, Anambra State, holds a master's degree in Systems Engineering from the University of Lagos, remains its lead technical developer, and created the consumer apps Dear Claire, Eavesdrop, Ai Clopedia and Exams AI. He loves to write about tech advancement, careers, AI automation and building businesses in Nigeria.",
       knowsAbout: [
         "Software engineering",
         "Software architecture",
@@ -115,6 +115,10 @@ const Founder = () => {
               and talent network. He is also the creator of a growing family of
               consumer apps, including Dear Claire, an anonymous companion app,
               alongside Eavesdrop, Ai Clopedia and Exams AI.
+            </p>
+            <p>
+              Mr. Bill loves to write about tech advancement, careers, AI
+              automation and building businesses in Nigeria.
             </p>
           </div>
           <p className="mt-6 text-sm">

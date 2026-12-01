@@ -2,11 +2,13 @@ import type { BlogPost } from '@/types/blog';
 import cityBlogPosts from './cityBlogPosts';
 import servicesBlogPosts from './servicesBlogPosts';
 import serviceGuidePosts from './serviceGuidePosts';
+import serviceGuidePosts2 from './serviceGuidePosts2';
 
 const blogPosts: BlogPost[] = [
   ...cityBlogPosts,
   ...servicesBlogPosts,
   ...serviceGuidePosts,
+  ...serviceGuidePosts2,
   {
     slug: "google-play-12-testers-14-days-nigeria",
     title: "Google Play's 12 Testers for 14 Days Rule: How Nigerian Developers Pass Closed Testing",

@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/hooks/use-toast";
 import { getSupabase } from "@/integrations/supabase/lazy";
 import { talentWhatsAppUrl } from "@/lib/talent";
+import { NO_DISCOUNT_SERVICES } from "@/data/services";
 import { notifyHiringRequest } from "@/lib/public-requests.functions";
 import { trackLead } from "@/lib/analytics";
 import { naira } from "@/lib/fees";
@@ -78,7 +79,7 @@ const ServiceBriefForm = ({ slug, serviceName, priceFrom, unit }: Props) => {
     Math.max(1, Math.floor(Number(form.quantity) || 1)),
   );
   const total = priceFrom ? priceFrom * qty : 0;
-  const first20 = form.promo.trim().toUpperCase() === "FIRST20";
+  const first20 = form.promo.trim().toUpperCase() === "FIRST20" && !(slug && NO_DISCOUNT_SERVICES.has(slug));
   const waMessage = `Hello Tech Faculty, I want to order ${form.task || serviceName || "a pay-per-task service"}${form.company ? ` for ${form.company}` : ""}.${first20 ? " I'd like to use code FIRST20 for 20% off my first order." : ""}`;
 
   const submit = async (e: React.FormEvent) => {

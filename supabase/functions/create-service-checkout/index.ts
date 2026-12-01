@@ -62,7 +62,9 @@ serve(async (req) => {
 
     // FIRST20 (28 Nov 2026): 20% off a business's first order, once per business. "First" means
     // no paid order yet from the same phone number (any format) and no paid business record.
-    if (String(promo ?? "").trim().toUpperCase() === "FIRST20") {
+    // Bill, 1 Dec 2026: app publishing is never discounted below N50,000 (mirrors NO_DISCOUNT_SERVICES).
+    const NO_DISCOUNT = new Set(["app-store-publishing"]);
+    if (String(promo ?? "").trim().toUpperCase() === "FIRST20" && !NO_DISCOUNT.has(String(slug))) {
       const key = (p: string | null | undefined) => {
         const d = String(p ?? "").replace(/\D/g, "");
         if (/^0[789][01]\d{8}$/.test(d)) return "234" + d.slice(1);

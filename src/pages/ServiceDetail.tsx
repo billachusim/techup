@@ -33,6 +33,7 @@ import {
   getService,
   getServiceCategory,
   servicesInCategory,
+  NO_DISCOUNT_SERVICES,
 } from "@/data/services";
 
 const PAGE_CONTAINER = "mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8";
@@ -206,11 +207,13 @@ const ServiceDetail = () => {
                   <CheckCircle2 className="shrink-0 text-link" size={17} />
                   Pay per task, no contract
                 </span>
-                <span className="inline-flex items-center gap-2">
-                  <BadgePercent className="shrink-0 text-link" size={17} />
-                  First order 20% off with{" "}
-                  <strong className="text-foreground">FIRST20</strong>
-                </span>
+                {!NO_DISCOUNT_SERVICES.has(svc.slug) && (
+                  <span className="inline-flex items-center gap-2">
+                    <BadgePercent className="shrink-0 text-link" size={17} />
+                    First order 20% off with{" "}
+                    <strong className="text-foreground">FIRST20</strong>
+                  </span>
+                )}
               </div>
             </div>
           </div>

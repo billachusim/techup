@@ -33,6 +33,10 @@ export const OPENINGS_PER_SERVICE = 50;
  * internal list grows. Use SERVICES.length for real counts (prices, tests, MCP totals). */
 export const PUBLIC_SERVICE_COUNT = 107;
 
+/** Services no promo code may discount (Bill, 1 Dec 2026: app publishing never below N50,000).
+ * Mirrored in supabase/functions/create-service-checkout. */
+export const NO_DISCOUNT_SERVICES = new Set(["app-store-publishing"]);
+
 export type ServiceCategory = {
   slug: string;
   name: string;
@@ -2032,6 +2036,22 @@ const ROWS: Record<string, Row[]> = {
       ["publish app on Play Store Nigeria", "App Store submission help"],
       "App Publishing Assistant",
       ["Has published apps", "Knows store policies"],
+      // Bill, 1 Dec 2026: from N50,000, and no discount code takes it below that.
+      50000,
+    ],
+    [
+      "app-code-review",
+      "Code Review Before Store Publishing",
+      "big",
+      "per app",
+      "A senior developer reviews your app's code before submission: crashes, store-policy problems, security issues and anything that would get it rejected.",
+      "Founders about to publish an app.",
+      ["Code and build review", "List of fixes before submission", "Store-policy check"],
+      "3 working days",
+      ["app code review Nigeria", "review my app before Play Store"],
+      "App Code Reviewer",
+      ["Has published apps", "Can read Flutter, React Native or native code"],
+      25000,
     ],
     [
       "mvp-prototype",

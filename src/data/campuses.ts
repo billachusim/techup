@@ -36,7 +36,7 @@ export interface Campus {
   nearbyInstitutions: string[];
 }
 
-export const campuses: Campus[] = [
+const CAMPUS_LIST: Campus[] = [
   {
     id: "hq-nnewi", slug: "nnewi", shortVenue: "the Technology Incubation Centre, Nnewi", tagline: "Headquarters and South-East zonal base — full-time labs, mentors and exam venue.", intro: "Nnewi is where Tech Faculty began, and our headquarters sits inside the Technology Incubation Centre that also serves as the South-East zonal headquarters of the Technology Incubation Centre network. Nnewi's manufacturing and auto-parts economy gives our students something rare: local businesses that need automation, dashboards and online storefronts immediately. Every department runs here in person, alongside teen holiday bootcamps, SIWES placements and the community meetups that draw builders from across Anambra State.", sectors: ["manufacturing and auto-parts", "trading and distribution", "logistics", "healthcare"], nearbyInstitutions: ["Nnamdi Azikiwe University", "Chukwuemeka Odumegwu Ojukwu University", "Federal Polytechnic Oko", "Nnewi campus institutions"],
     name: "Nnewi Tech Faculty (Tech Hub)",
@@ -77,6 +77,28 @@ export const campuses: Campus[] = [
   { id: "ilorin", slug: "ilorin", shortVenue: "the Technology Incubation Centre, Ilorin", tagline: "Kwara State campus bridging the North-Central and South-West.", intro: "Ilorin sits between two regions and draws students from both. Our campus inside the Technology Incubation Centre, Ilorin runs strong web development and data analytics cohorts, with a heavy SIWES intake from Kwara's universities and polytechnics. Cybersecurity is growing quickly here as the state's institutions formalise data protection practice.", sectors: ["education", "public sector", "agro-processing", "trading"], nearbyInstitutions: ["University of Ilorin", "Kwara State University", "Kwara State Polytechnic", "Federal Polytechnic Offa"], name: "Ilorin Tech Faculty", city: "Ilorin", state: "Kwara", zone: "North-Central", address: "Technology Incubation Centre, GSS Roundabout, Old Jebba Road, Ilorin, Kwara State", lat: 8.5373356, lng: 4.5443923 },
   { id: "akure", slug: "akure", shortVenue: "the Technology Incubation Centre, Akure", tagline: "Ondo State campus with an engineering and robotics leaning.", intro: "Akure's engineering culture shows in what students ask for: robotics, embedded systems and hardware-adjacent projects alongside the software tracks. Our campus inside the Technology Incubation Centre, Akure runs Robotics & IoT with lab components, plus the full software, data and design departments, and takes SIWES students from Ondo institutions each session.", sectors: ["engineering and manufacturing", "agriculture", "education", "public sector"], nearbyInstitutions: ["Federal University of Technology Akure", "Adekunle Ajasin University", "Rufus Giwa Polytechnic", "Federal College of Agriculture Akure"], name: "Akure Tech Faculty", city: "Akure", state: "Ondo", zone: "South-West", address: "Technology Incubation Centre, Ondo State Industrial Park, Ilesha/Owo Expressway, Akure, Ondo State", lat: 7.2815805, lng: 5.1879159 },
 ];
+
+/** Centre WhatsApp groups for physical students (Bill/GM, 1 Dec 2026). A physical student joins
+ * the community, then their centre group, then their department group. Centres not listed fall
+ * back to the main community. */
+const CENTRE_WHATSAPP_GROUPS: Record<string, string> = {
+  nnewi: "https://chat.whatsapp.com/BcjPQ3j7TyI6Zb2jdSWvNV",
+  onitsha: "https://chat.whatsapp.com/G2MukrO2BhQLfAp7B0To26",
+  awka: "https://chat.whatsapp.com/IEv3edEWgsd5aLLSrx7WN1",
+  owerri: "https://chat.whatsapp.com/EusfFT7J9Nh9i7qL84slNh",
+  enugu: "https://chat.whatsapp.com/L6DDxqRbb4E02Y4rFQntvc",
+  abuja: "https://chat.whatsapp.com/ER778iEOv7B3Hs1i9Fiqot",
+  lagos: "https://chat.whatsapp.com/IOyOmdX4V3xBYmnxgO2Vqf",
+  ibadan: "https://chat.whatsapp.com/HIsl7aEJdD62C381a9QcBG",
+  kano: "https://chat.whatsapp.com/KoHXcoaD0RT1R1raMooEzI",
+  uyo: "https://chat.whatsapp.com/GHBMOl5xzm82k757J9tv7v",
+  "port-harcourt": "https://chat.whatsapp.com/BCGyXExdTMpL0QdkgJMvMq",
+};
+
+export const campuses: Campus[] = CAMPUS_LIST.map((c) => ({
+  ...c,
+  whatsappGroupUrl: c.whatsappGroupUrl ?? CENTRE_WHATSAPP_GROUPS[c.slug],
+}));
 
 export const zones: CampusZone[] = [
   "South-East",

@@ -364,7 +364,7 @@ const TalentLeaderboard = () => {
               </ul>
             ) : (
               <p className="mt-2 text-sm text-muted-foreground">
-                The first monthly winners go up on 1 December. The top 3 each month get ₦10,000, ₦7,000 and ₦5,000.
+                Each month's top 3 talents are listed here and get the Top 3 badge. Cash rewards come from task milestones: the more approved tasks, the bigger the bonus.
               </p>
             )}
           </div>

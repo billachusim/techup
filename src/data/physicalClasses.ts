@@ -40,3 +40,7 @@ const BY_DEPARTMENT: Record<string, string> = {
 
 export const physicalForDepartment = (slug: string): PhysicalClass | undefined =>
   PHYSICAL_CLASSES.find((c) => c.course === BY_DEPARTMENT[slug]);
+
+/** The department page a physical class belongs to (for its WhatsApp group). */
+export const departmentSlugForCourse = (course: string): string | undefined =>
+  Object.entries(BY_DEPARTMENT).find(([, c]) => c === course)?.[0];

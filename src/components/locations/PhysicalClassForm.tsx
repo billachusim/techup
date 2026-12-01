@@ -15,6 +15,7 @@ export default function PhysicalClassForm({ campusSlug, city }: { campusSlug: st
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState<string | null>(null);
   const [groupUrl, setGroupUrl] = useState<string | null>(null);
+  const [deptGroupUrl, setDeptGroupUrl] = useState<string | null>(null);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -28,6 +29,7 @@ export default function PhysicalClassForm({ campusSlug, city }: { campusSlug: st
         return;
       }
       setGroupUrl(res.groupUrl);
+      setDeptGroupUrl(res.deptGroupUrl ?? null);
       setStatus("done");
     } catch {
       setError("We couldn't save that. Please try again, or message us on WhatsApp.");
@@ -44,7 +46,12 @@ export default function PhysicalClassForm({ campusSlug, city }: { campusSlug: st
         </p>
         {groupUrl && (
           <Button asChild className="min-h-11 w-full">
-            <a href={groupUrl} target="_blank" rel="noopener noreferrer"><MessageCircle className="mr-2" size={16} /> Join our WhatsApp group</a>
+            <a href={groupUrl} target="_blank" rel="noopener noreferrer"><MessageCircle className="mr-2" size={16} /> Join the {city} WhatsApp group</a>
+          </Button>
+        )}
+        {deptGroupUrl && (
+          <Button asChild variant="outline" className="min-h-11 w-full">
+            <a href={deptGroupUrl} target="_blank" rel="noopener noreferrer"><MessageCircle className="mr-2" size={16} /> Join your course group</a>
           </Button>
         )}
       </div>

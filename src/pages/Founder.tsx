@@ -103,7 +103,8 @@ const Founder = () => {
               South-East Nigeria should not have to move to Lagos to be taken
               seriously. Under his leadership, the school has grown into a
               train, certify and employ ecosystem, licensed by the Federal
-              Ministry of Science, Technology and Innovation through NBTI, with
+              Ministry of Science, Technology and Innovation through NBTI in 22
+              locations, with
               a Talent Pool that connects graduates to paid work and a growing
               services arm that helps small businesses and solo founders get
               online, get found and grow.

@@ -6,6 +6,124 @@ const blogPosts: BlogPost[] = [
   ...cityBlogPosts,
   ...servicesBlogPosts,
   {
+    slug: "google-play-12-testers-14-days-nigeria",
+    title: "Google Play's 12 Testers for 14 Days Rule: How Nigerian Developers Pass Closed Testing",
+    seoTitle: "Google Play 12 Testers for 14 Days: How to Pass | Tech Faculty NG",
+    description: "New Google Play developer accounts must run a closed test with 12 testers for 14 days before going public. What the rule asks, why apps fail it, and how to get real testers in Nigeria.",
+    content: `# Google Play's 12 Testers for 14 Days Rule: How Nigerian Developers Pass Closed Testing
+
+*By Bill Achusim · Published Dec 1, 2026*
+
+**Short answer:** if your Google Play developer account is a new personal account, Google will not let you publish your app to everyone until you have run a closed test with at least **12 testers who stay opted in for at least 14 days in a row**. After that you apply for production access and answer a few questions about the test. Most Nigerian solo developers get stuck on finding 12 real people who will actually install and use the app for two weeks.
+
+## What Google actually asks for
+
+- A **closed testing track** with your app uploaded to it.
+- At least **12 testers** opted in through your testing link (they need a Google account and an Android phone).
+- Those testers must stay opted in for **14 days without a break**. If people drop out and your count falls below 12, the clock is not on your side.
+- Then you **apply for production access** in Play Console and describe how you tested, what feedback you got and what you changed.
+
+Organisation accounts (registered companies with a D-U-N-S number) are treated differently, so check your own Play Console. This rule mostly hits individual developers and new founders.
+
+## Why apps fail it
+
+1. **Friends who opt in and forget.** Google looks for real engagement. Ten cousins who installed once on day one is weak evidence.
+2. **Testers dropping out.** Someone uninstalls on day 9, your count falls to 11, and you lose time.
+3. **No feedback to show.** The production-access form asks what testers told you and what you fixed. "Nothing" is a bad answer.
+4. **iPhone-only friends.** Closed testing on Play needs Android phones.
+
+## How to pass, step by step
+
+1. Upload your app to a **closed testing** track and create the testing link.
+2. Get **at least 14 testers**, not 12, so one or two drop-outs do not break your count.
+3. Ask each tester to **use the app every day** for a few minutes and to send written feedback twice in the two weeks.
+4. **Fix one or two things** testers reported and push an update during the test. This gives you a real story for the form.
+5. On day 15, **apply for production access** and describe the test honestly: who tested, how often, what they found and what you changed.
+
+## Where to find real testers in Nigeria
+
+You can ask friends, post in developer groups, or swap testing with other developers. If you want it done properly, our **[Play Store Closed Testing service](/services/play-store-closed-testing)** supplies 12 real Android testers who stay opted in for 14 days, use your app daily and send written feedback, with a production-access checklist at the end. For one-off feedback outside the 14-day rule, see our **[Beta Tester Group](/services/beta-tester-group)** and **[Mobile App Testing](/services/mobile-app-testing)**.
+
+When you are ready to go live, we can also handle **[App Store & Play Store Publishing](/services/app-store-publishing)**, a **[code review before you submit](/services/app-code-review)** and **[App Store Optimisation](/services/app-store-optimisation)** so people find the app.
+
+## Frequently asked questions
+
+### Do the 12 testers need to be in Nigeria?
+No. They need a Google account, an Android phone and access to your testing link. Our testers are in Nigeria, which also helps if your users are Nigerian.
+
+### Can I use the same 12 testers for my next app?
+Google looks at real use of each app. Fresh, active testers per app are the safest route.
+
+### How long does the whole thing take?
+At least 14 days of testing, plus the time Google takes to review your production-access request, usually a few days.
+
+## Next step
+
+Order **[Play Store Closed Testing](/services/play-store-closed-testing)** or [message us on WhatsApp](https://wa.me/2348068597140?text=Hello%20Tech%20Faculty%2C%20I%20need%2012%20testers%20for%2014%20days%20on%20Google%20Play.) with your app name and testing link.`,
+    date: "2026-12-01",
+    author: "Bill Achusim",
+    tags: ["Startups & Business", "Google Play 12 testers 14 days", "Play Store closed testing", "publish app on Play Store Nigeria", "app testers Nigeria"],
+    readTime: 6,
+  },
+  {
+    slug: "first-10-paying-customers-nigeria-solo-founder",
+    title: "How to Get Your First 10 Paying Customers in Nigeria as a Solo Founder",
+    seoTitle: "Get Your First 10 Paying Customers in Nigeria | Tech Faculty NG",
+    description: "A practical playbook for Nigerian solo founders and small businesses: find 50 likely buyers, reach them on WhatsApp and phone, follow up, and turn the first ten into paying customers.",
+    content: `# How to Get Your First 10 Paying Customers in Nigeria as a Solo Founder
+
+*By Bill Achusim · Published Dec 1, 2026*
+
+**Short answer:** your first ten customers almost never come from ads. They come from a short list of people who already have the problem you solve, reached one by one, followed up politely, and given a clear way to pay. Make a list of 50, talk to all 50, and aim to close ten.
+
+## Step 1: Write down who has the problem today
+
+Not "everyone". One kind of person or business you can name, for example "salons in Lekki that take bookings on WhatsApp" or "secondary schools in Onitsha that print results by hand". If you cannot picture where to find them, the group is too wide.
+
+## Step 2: Build a list of 50 real names
+
+Google Maps, Instagram and Facebook pages, WhatsApp groups you are already in, trade associations, markets and plazas near you. For each one, write the name, the contact person, a phone or WhatsApp number and one line about why they might need you.
+
+## Step 3: Reach them one by one
+
+Send a short, personal message, not a broadcast. Say who you are in one line, what you noticed about their business, and one question. For example: "Good afternoon. I saw your salon takes bookings on Instagram DMs. Do you lose bookings when you are busy?" Calls work well in Nigeria too; a short call often beats ten messages.
+
+## Step 4: Follow up twice
+
+Most replies come after the second or third touch. Follow up after two days and again after a week, each time with something useful: a price, a sample, a short video.
+
+## Step 5: Make paying easy
+
+Have a clear price, a bank transfer account in your business name, and if you can, a payment link. People who are ready to pay should not have to ask how. Our **[Online Payment Setup](/services/payment-setup)** service gets Paystack or Flutterwave links working in two days.
+
+## Step 6: Ask the first ten for referrals
+
+Once someone pays and is happy, ask who else they know with the same problem. A simple **[referral programme](/services/referral-programme-setup)** turns this into a habit.
+
+## If you would rather have help
+
+Our **[First 10 Customers Sprint](/services/first-customers-sprint)** does steps 2 to 4 for you: we find 50 likely buyers, reach them by phone and WhatsApp with your offer, follow up, and hand you the people who said yes or want to talk. Many founders pair it with **[Lead Generation](/services/lead-generation)**, a **[launch kit](/services/app-launch-kit)** or a **[business plan](/services/business-plan-writing)** for funding.
+
+## Frequently asked questions
+
+### Should I run ads first?
+Only after you have a few paying customers and know what they say about you. Ads before that usually burn money learning what ten conversations would have taught you for free.
+
+### How many messages is too many?
+Two follow-ups is polite. Stop if someone says no or asks you to stop.
+
+### Does this work for apps?
+Yes. Replace "pay" with "sign up and use it this week", and ask the first users what almost made them leave.
+
+## Next step
+
+Start your list today, or order the **[First 10 Customers Sprint](/services/first-customers-sprint)** and [tell us on WhatsApp](https://wa.me/2348068597140?text=Hello%20Tech%20Faculty%2C%20I%20want%20help%20getting%20my%20first%20paying%20customers.) what you sell and who buys it.`,
+    date: "2026-12-01",
+    author: "Bill Achusim",
+    tags: ["Startups & Business", "how to get first customers Nigeria", "customer acquisition for startups", "solo founder Nigeria", "small business Nigeria"],
+    readTime: 6,
+  },
+  {
     slug: "tech-course-fees-nigeria-2026",
     title: "How Much Do Tech Courses Cost in Nigeria in 2026? Real Naira Prices",
     seoTitle: "Tech Course Fees in Nigeria 2026: Naira Prices | Tech Faculty NG",

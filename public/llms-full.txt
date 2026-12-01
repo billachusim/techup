@@ -367,7 +367,7 @@ Get AI videos, short-form edits, flyers, logos and product photos without hiring
 - AI Avatar Spokesperson Videos (https://techfaculty.ng/services/ai-avatar-videos): A realistic AI presenter reads your script in English or Pidgin, for training, ads and announcements. For: Schools, businesses and trainers who need many videos fast. Price: from ₦7,500 per video. Turnaround: 1 working day. Delivered: One avatar video up to 2 minutes; Captions; Your logo and colours.
 - WhatsApp Status Video Pack (https://techfaculty.ng/services/whatsapp-status-videos): Three short vertical videos made for WhatsApp Status and Stories, with text and music. For: Shops and service businesses that sell on WhatsApp. Price: from ₦7,500 per pack of 3. Turnaround: 1 working day. Delivered: 3 videos up to 30 seconds; Text overlays; Music.
 
-### Marketing & Social Media (19 services)
+### Marketing & Social Media (20 services)
 
 Page: https://techfaculty.ng/services/category/marketing-social-media
 Keep your business visible online without a marketing hire. We run your social pages week by week, write SEO articles, set up your Google Business Profile and WhatsApp catalogue, and audit your search ranking. Every job is a fixed task with a fixed price, done by trained Tech Faculty talent.
@@ -387,6 +387,7 @@ Keep your business visible online without a marketing hire. We run your social p
   Q: Will you fix the problems too? A: We can. Fixes are ordered as separate tasks, so you choose what to do first.
 - Business Online Diagnosis (https://techfaculty.ng/services/business-online-diagnosis): A full check of why your business is struggling online: Facebook and Instagram pages (including suspensions and restrictions), Google Business Profile, Google Ads and WhatsApp. You get a clear report of what is wrong and a step-by-step fix plan. For: Businesses whose pages keep getting restricted or suspended, or whose online sales have dropped. Price: from ₦50,000 per business. Turnaround: 3-5 working days after access is shared. Delivered: Review of your Facebook/Instagram pages, Google Business Profile, Google Ads and WhatsApp (through manager access, never your passwords); Report of what is causing the problems; Step-by-step fix plan with prices for any work you want us to do.
   Q: Do you need my passwords? A: No. You add us as a manager or user on your pages and accounts. You stay the owner and can remove us at any time.
+- Referral Programme Setup (https://techfaculty.ng/services/referral-programme-setup): Turn happy customers into new ones: we design a simple referral offer, the codes or links, the WhatsApp and social posts to launch it, and a sheet to track who brought whom. For: Shops, apps and service businesses with some customers already. Price: from ₦25,000 per business. Turnaround: 3 working days. Delivered: Referral offer and rules; Codes or links; Launch posts and tracking sheet.
 - Facebook & Instagram Ads Setup (https://techfaculty.ng/services/facebook-instagram-ads): We set up a targeted Meta ads campaign with audience, creatives and tracking, and hand you a simple report after a week. For: Businesses ready to spend on ads. Price: from ₦15,000 per campaign. Turnaround: 2 working days. Delivered: Campaign and audience setup; Two ad creatives; Pixel or WhatsApp tracking; Week-one report.
 - Google Ads Setup (https://techfaculty.ng/services/google-ads-setup): A Google Search or Maps ads campaign for the keywords your customers type, with conversion tracking. For: Service businesses, schools and clinics. Price: from ₦15,000 per campaign. Turnaround: 3 working days. Delivered: Keyword research; Campaign and ads setup; Conversion tracking; Week-one report.
 - TikTok Account Management (Weekly) (https://techfaculty.ng/services/tiktok-account-growth): Trend-aware TikTok content posted for you each week, with captions, sounds and comment replies. For: Brands targeting young Nigerian customers. Price: from ₦15,000 per week. Turnaround: Starts within 3 working days. Delivered: 5 TikToks for the week; Trend and sound research; Comment replies; Weekly report.
@@ -400,7 +401,7 @@ Keep your business visible online without a marketing hire. We run your social p
 - Backlink & Guest Post Outreach (https://techfaculty.ng/services/backlink-outreach): Honest outreach to relevant websites for guest posts and mentions that build your Google authority. For: Businesses investing in SEO. Price: from ₦45,000 per 3 placements. Turnaround: 10 working days. Delivered: Prospect list; Outreach emails; 3 live placements.
 - Bulk SMS Campaign Setup (https://techfaculty.ng/services/sms-marketing-campaign): A compliant bulk SMS campaign written and scheduled to your opted-in customers. For: Shops, schools and churches with customer lists. Price: from ₦7,500 per campaign. Turnaround: 1 working day. Delivered: Message written; Sender ID and list setup; Delivery report.
 
-### Field Sales & Reps (12 services)
+### Field Sales & Reps (13 services)
 
 Page: https://techfaculty.ng/services/category/field-sales
 Need people on the street? Our field reps visit shops, share flyers, collect leads and run market surveys in your city, and you pay per batch of visits or responses. It is the same rep network we use for our own products, so every visit is logged and checked.
@@ -415,6 +416,7 @@ Need people on the street? Our field reps visit shops, share flyers, collect lea
   Q: Can you write the questions? A: Yes. Tell us what you want to learn and we draft a short questionnaire for your approval.
 - Mystery Shopping (https://techfaculty.ng/services/mystery-shopping): A trained shopper visits or calls your branch as a normal customer and reports honestly on service, cleanliness, wait time and sales skill. For: Shops, restaurants, hotels, pharmacies, banks and multi-branch businesses. Price: from ₦7,500 per visit. Turnaround: 2 working days. Delivered: One visit or call; Scored checklist; Photos where allowed; Written notes within 24 hours.
   Q: Is the report shared publicly? A: No. Reports go only to you. This is private feedback, not public reviews.
+- First 10 Customers Sprint (https://techfaculty.ng/services/first-customers-sprint): For founders who have built something and need paying customers. We find 50 likely buyers, reach them by phone and WhatsApp with your offer, follow up, and hand you the ones who said yes or want to talk. For: Solo founders and new small businesses. Price: from ₦50,000 per sprint. Turnaround: 7 to 10 working days. Delivered: 50 likely buyers found and contacted; Follow-ups and replies logged; List of interested people to close.
 - Product Sampling & Demos (https://techfaculty.ng/services/product-sampling): Brand reps hand out samples and demo your product at markets, supermarkets, campuses and events. For: FMCG, food, drinks and beauty brands. Price: from ₦15,000 per 4-hour shift. Turnaround: Booked within 5 working days. Delivered: One rep for 4 hours; Samples handed out and counted; Photos and customer feedback.
 - Retail Shelf Audit (https://techfaculty.ng/services/retail-shelf-audit): Reps check your product on shop shelves: price, stock, placement and competitor activity, with photos. For: Product brands and distributors. Price: from ₦7,500 per 5 stores. Turnaround: 3 working days. Delivered: 5 store visits; Checklist and photos; Summary sheet.
 - Merchandising Visits (https://techfaculty.ng/services/merchandising): Reps arrange your products, posters and display materials in shops for better visibility. For: FMCG brands and distributors. Price: from ₦7,500 per 5 stores. Turnaround: 3 working days. Delivered: 5 store visits; Products arranged and posters placed; Before and after photos.
@@ -423,7 +425,7 @@ Need people on the street? Our field reps visit shops, share flyers, collect lea
 - Telemarketing & Sales Calls (https://techfaculty.ng/services/sales-calls-telemarketing): Polite, scripted calls to your leads to qualify interest, book visits or follow up quotes. For: B2B sellers, schools and service businesses. Price: from ₦7,500 per 30 calls. Turnaround: 2 working days. Delivered: 30 calls made; Outcome logged per call; Hot leads flagged.
 - Address & Business Verification Visits (https://techfaculty.ng/services/delivery-verification): A rep visits addresses to confirm a business or customer exists, with photos and GPS location. For: Lenders, logistics and marketplaces. Price: from ₦7,500 per 5 addresses. Turnaround: 3 working days. Delivered: 5 addresses visited; Photo and GPS proof; Short notes.
 
-### Web & Development (18 services)
+### Web & Development (21 services)
 
 Page: https://techfaculty.ng/services/category/web-development
 Small tech jobs should not need a developer on payroll. We review your website, fix bugs, build landing pages with modern AI tools, update WordPress sites and clean up spreadsheets and data, all priced per task. One-off or every week, you only pay for what is delivered.
@@ -441,6 +443,9 @@ Small tech jobs should not need a developer on payroll. We review your website, 
   Q: Is my data kept private? A: Yes. Workers only see the sheet for your task, and access is removed when it is done.
 - Spreadsheet Dashboard & Automation (https://techfaculty.ng/services/spreadsheet-automation): Turn your sales, stock or school records into a sheet that calculates itself, with a simple dashboard you can read at a glance. For: Owners who track the business in spreadsheets. Price: from ₦15,000 per sheet. Turnaround: 3 working days. Delivered: Formulas and validation; Dashboard tab with charts; Short how-to video.
   Q: Excel or Google Sheets? A: Either. Google Sheets is easier to share with staff.
+- Online Payment Setup (Paystack / Flutterwave) (https://techfaculty.ng/services/payment-setup): Start taking card, transfer and USSD payments online: we set up your Paystack or Flutterwave account details, payment links or a checkout on your website, and test a real payment. For: Small businesses and solo sellers. Price: from ₦15,000 per business. Turnaround: 2 working days. Delivered: Payment links or website checkout; Test payment; Short how-to for your team.
+- App Store Optimisation (ASO) (https://techfaculty.ng/services/app-store-optimisation): Get your app found: we rewrite your Play Store or App Store title, short and full description and screenshot text around the words your users search for. For: App founders with a live or soon-to-launch app. Price: from ₦25,000 per store. Turnaround: 3 working days. Delivered: Keyword list; New title and descriptions; Screenshot captions.
+- App or Product Launch Kit (https://techfaculty.ng/services/app-launch-kit): Everything to launch well: a waitlist or launch page, launch posts for WhatsApp, LinkedIn and X, and a Product Hunt listing prepared for launch day. For: Founders launching an app, SaaS or digital product. Price: from ₦30,000 per launch. Turnaround: 5 working days. Delivered: Waitlist or launch page; Launch posts pack; Product Hunt listing draft.
 - Small Business Website (5 Pages) (https://techfaculty.ng/services/business-website-build): A fast, mobile-first website for your business with WhatsApp, Google Maps and contact forms, built with modern AI tools. For: Businesses without a website or with an outdated one. Price: from ₦120,000 per website. Turnaround: 7 working days. Delivered: Up to 5 pages; WhatsApp, map and contact form; Basic SEO and analytics; Training video.
 - Online Store Setup (https://techfaculty.ng/services/ecommerce-store-setup): An online store with products, payments (Paystack or Flutterwave) and delivery options, ready to sell. For: Shops and brands moving online. Price: from ₦150,000 per store. Turnaround: 7 working days. Delivered: Store with up to 30 products; Payment gateway connected; Delivery and order emails.
 - Website Speed Optimisation (https://techfaculty.ng/services/website-speed-optimisation): Your slow website made faster on Nigerian mobile networks: image compression, caching and clean-up. For: Sites that take long to load. Price: from ₦15,000 per website. Turnaround: 3 working days. Delivered: Speed test before and after; Images and scripts optimised; Caching set up.
@@ -454,7 +459,7 @@ Small tech jobs should not need a developer on payroll. We review your website, 
 - Simple CRM in Google Sheets (https://techfaculty.ng/services/google-sheets-crm): A ready-to-use customer tracker with follow-up reminders, built in Google Sheets for your team. For: Small sales teams and service businesses. Price: from ₦15,000 per CRM. Turnaround: 3 working days. Delivered: Customer and deal tabs; Follow-up reminders; How-to video.
 - Data Analysis Report (https://techfaculty.ng/services/data-analysis-report): Your sales, survey or operations data analysed with clear charts and three things to act on. For: Owners and managers with data but no analyst. Price: from ₦15,000 per report. Turnaround: 4 working days. Delivered: Cleaned data; Charts and dashboard; Findings summary.
 
-### Testing & QA (11 services)
+### Testing & QA (12 services)
 
 Page: https://techfaculty.ng/services/category/testing-qa
 Find the problems before your customers do. Tech Faculty testers try your app, website or service on real Nigerian phones and networks, write clear bug reports and tell you what confused them. Pay per test session, per release or per group of testers.
@@ -469,6 +474,7 @@ Find the problems before your customers do. Tech Faculty testers try your app, w
   Q: Are these public reviews? A: No. This is private feedback for you only. We never write or pay for public reviews.
 - Online Service Check (https://techfaculty.ng/services/online-service-check): We try your online ordering, booking, support chat or payment flow as a customer and report how it went. For: Businesses that sell or book online. Price: from ₦7,500 per check. Turnaround: 1 working day. Delivered: One full customer journey; Timings and screenshots; What worked and what did not.
   Q: Will you make a real purchase? A: Only if you ask and cover the purchase cost. Otherwise we stop before payment.
+- Play Store Closed Testing (12 Testers, 14 Days) (https://techfaculty.ng/services/play-store-closed-testing): Google now asks new developer accounts for 12 testers on a closed test for 14 days before an app can go public. We supply 12 real Android testers who stay opted in and use your app daily, with feedback you can act on. For: Solo developers and founders with a new Google Play account. Price: from ₦60,000 per app. Turnaround: 14 days from your testing link. Delivered: 12 real testers opted in for 14 days; Daily use and written feedback; Production-access checklist.
 - Payment Flow Testing (https://techfaculty.ng/services/payment-flow-testing): Testers try your checkout with cards, transfers and USSD on real Nigerian banks and networks. For: E-commerce sites and fintech apps. Price: from ₦7,500 per test session. Turnaround: 1 working day. Delivered: Payment paths tested; Failures with screenshots; Bank and network notes.
 - Website Accessibility Check (https://techfaculty.ng/services/accessibility-check): Check that people with poor sight, older users and screen reader users can use your website, with fixes listed. For: Schools, government suppliers and serious brands. Price: from ₦15,000 per website. Turnaround: 3 working days. Delivered: Key pages checked; Issues with severity; Fix list.
 - Device Compatibility Testing (https://techfaculty.ng/services/device-compatibility-testing): Your app or site tested on 5 popular phones and browsers in Nigeria (Tecno, Infinix, Samsung, iPhone). For: App and website owners. Price: from ₦15,000 per 5 devices. Turnaround: 2 working days. Delivered: 5 device test reports; Screenshots of issues; Summary table.
@@ -515,11 +521,12 @@ Put AI to work in your business without a tech team. We set up AI assistants, ch
 - AI-Powered Content Calendar (https://techfaculty.ng/services/ai-content-calendar): A month of post ideas, captions and hashtags for your business, generated with AI and edited by a person. For: Owners who don't know what to post. Price: from ₦7,500 per month plan. Turnaround: 1 working day. Delivered: 30 post ideas with captions; Hashtag sets; Posting schedule.
 - AI Phone Answering Setup (https://techfaculty.ng/services/ai-voice-assistant): An AI voice assistant that answers calls, shares opening hours and prices, and takes messages. For: Clinics, hotels and service businesses that miss calls. Price: from ₦50,000 per business. Turnaround: 5 working days. Delivered: Voice assistant configured; Your info and greeting; Call summary emails.
 
-### Admin & Virtual Assistance (10 services)
+### Admin & Virtual Assistance (11 services)
 
 Page: https://techfaculty.ng/services/category/admin-support
 Hand off the small admin jobs that eat your day: customer replies, inbox clean-up, transcription, research, bookkeeping entries, CV screening and more. A vetted Tech Faculty virtual assistant does each task, and you pay per task or per hour block, with no retainer or long-term contract.
 
+- Business Plan Writing (https://techfaculty.ng/services/business-plan-writing): A clear business plan for your bank, grant, investor or your own direction: market, customers, money plan and next 12 months, written from a short interview with you. For: Small businesses and founders applying for loans, grants or investment. Price: from ₦50,000 per plan. Turnaround: 7 working days. Delivered: Full business plan (Word/PDF); 12-month money plan; One round of changes.
 - Virtual Assistant (3-Hour Block) (https://techfaculty.ng/services/virtual-assistant-hourly): A virtual assistant handles your emails, scheduling, research, data entry or follow-ups for three focused hours. For: Busy owners and managers. Price: from ₦7,500 per 3-hour block. Turnaround: Same or next working day. Delivered: 3 hours of assigned tasks; End-of-block report; Shared task list.
 - Customer Support Replies (https://techfaculty.ng/services/customer-support-replies): Your customer messages on WhatsApp, Instagram or email answered politely during business hours. For: Businesses with more messages than time. Price: from ₦7,500 per day of coverage. Turnaround: Starts within 2 working days. Delivered: Messages answered 9am to 5pm; Hard cases flagged to you; Daily summary.
 - Transcription (https://techfaculty.ng/services/transcription): Interviews, meetings, sermons or lectures typed accurately, with speaker names and timestamps. For: Researchers, churches, journalists and trainers. Price: from ₦7,500 per 30 minutes of audio. Turnaround: 2 working days. Delivered: Typed transcript; Speaker labels; Timestamps.
@@ -632,6 +639,7 @@ How to start:
 - WhatsApp Business Setup Assistant (https://techfaculty.ng/side-hustles/whatsapp-business-catalogue-setup): ₦10,000 per task (per business). Needs: Knows WhatsApp Business well; Neat with product photos and prices.
 - SEO Analyst (https://techfaculty.ng/side-hustles/seo-audit): ₦10,000 per task (per website). Needs: Search Console and keyword tool experience; A sample audit.
 - Online Presence Analyst (https://techfaculty.ng/side-hustles/business-online-diagnosis): ₦10,000 per task (per business). Needs: Experience with Meta Business Suite; Clear written reports.
+- Referral Programme Builder (https://techfaculty.ng/side-hustles/referral-programme-setup): ₦5,000 per task (per business). Needs: Marketing sense; Comfortable with Google Sheets.
 - Meta Ads Specialist (https://techfaculty.ng/side-hustles/facebook-instagram-ads): ₦10,000 per task (per campaign). Needs: Has run Meta ad campaigns; Results screenshots.
 - Google Ads Specialist (https://techfaculty.ng/side-hustles/google-ads-setup): ₦10,000 per task (per campaign). Needs: Google Ads experience; Certification a plus.
 - TikTok Content Manager (https://techfaculty.ng/side-hustles/tiktok-account-growth): ₦10,000 per task (per week). Needs: Active TikTok user; Video editing basics.
@@ -652,6 +660,7 @@ How to start:
 - Lead Researcher (https://techfaculty.ng/side-hustles/lead-generation): ₦10,000 per task (per 50 verified leads). Needs: Good with Google Maps and spreadsheets; Careful with details.
 - Survey Field Agent (https://techfaculty.ng/side-hustles/market-survey): ₦10,000 per task (per 50 responses). Needs: Polite and patient with strangers; Smartphone for Google Forms.
 - Mystery Shopper (https://techfaculty.ng/side-hustles/mystery-shopping): ₦5,000 per task (per visit). Needs: Observant and honest; Good written English.
+- Startup Sales Rep (https://techfaculty.ng/side-hustles/first-customers-sprint): ₦10,000 per task (per sprint). Needs: Confident on phone and WhatsApp; Honest, no pushy selling.
 - Brand Activation Rep (https://techfaculty.ng/side-hustles/product-sampling): ₦10,000 per task (per 4-hour shift). Needs: Friendly and energetic; Lives in the target city.
 - Retail Auditor (https://techfaculty.ng/side-hustles/retail-shelf-audit): ₦5,000 per task (per 5 stores). Needs: Lives near target stores; Smartphone for photos.
 - Merchandiser (https://techfaculty.ng/side-hustles/merchandising): ₦5,000 per task (per 5 stores). Needs: Neat and reliable; Lives near target stores.
@@ -668,6 +677,9 @@ How to start:
 - WordPress Assistant (https://techfaculty.ng/side-hustles/wordpress-updates): ₦5,000 per task (per task). Needs: Comfortable in WordPress admin; Careful, follows instructions.
 - Data Entry Assistant (https://techfaculty.ng/side-hustles/data-entry-spreadsheet): ₦5,000 per task (per 300 rows). Needs: Fast, accurate typing; Google Sheets or Excel.
 - Spreadsheet Analyst (https://techfaculty.ng/side-hustles/spreadsheet-automation): ₦10,000 per task (per sheet). Needs: Advanced formulas (XLOOKUP, QUERY, pivot tables); A dashboard sample.
+- Payment Setup Assistant (https://techfaculty.ng/side-hustles/payment-setup): ₦5,000 per task (per business). Needs: Has set up Paystack or Flutterwave; Careful with business details.
+- ASO Writer (https://techfaculty.ng/side-hustles/app-store-optimisation): ₦5,000 per task (per store). Needs: Understands app stores; Clear, persuasive writing.
+- Launch Marketer (https://techfaculty.ng/side-hustles/app-launch-kit): ₦10,000 per task (per launch). Needs: Has launched a product or app; Good writer.
 - Website Builder (https://techfaculty.ng/side-hustles/business-website-build): ₦10,000 per task (per website). Needs: Has built websites with code, WordPress or AI tools; Live portfolio.
 - E-commerce Store Builder (https://techfaculty.ng/side-hustles/ecommerce-store-setup): ₦10,000 per task (per store). Needs: Shopify, WooCommerce or similar; Store portfolio.
 - Web Performance Developer (https://techfaculty.ng/side-hustles/website-speed-optimisation): ₦10,000 per task (per website). Needs: Knows PageSpeed and caching; Before-and-after examples.
@@ -688,6 +700,7 @@ How to start:
 - QA Regression Tester (https://techfaculty.ng/side-hustles/release-regression-testing): ₦5,000 per task (per release). Needs: Some software testing experience; Organised and thorough.
 - User Research Interviewer (https://techfaculty.ng/side-hustles/user-feedback-interviews): ₦5,000 per task (per 3 interviews). Needs: Good listener; Clear note taker.
 - Online Service Checker (https://techfaculty.ng/side-hustles/online-service-check): ₦5,000 per task (per check). Needs: Smartphone or laptop; Honest, clear notes.
+- App Tester (Closed Testing) (https://techfaculty.ng/side-hustles/play-store-closed-testing): ₦5,000 per task (per app). Needs: Android phone; Can use the app daily for 14 days.
 - Payment Flow Tester (https://techfaculty.ng/side-hustles/payment-flow-testing): ₦5,000 per task (per test session). Needs: Smartphone with banking apps; Careful and honest.
 - Accessibility Tester (https://techfaculty.ng/side-hustles/accessibility-check): ₦5,000 per task (per website). Needs: Knows WCAG basics; Screen reader experience.
 - Device Tester (https://techfaculty.ng/side-hustles/device-compatibility-testing): ₦5,000 per task (per 5 devices). Needs: Access to several phones; Detail-minded.
@@ -723,6 +736,7 @@ How to start:
 
 ### Admin & Virtual Assistance side hustles (₦5,000 or ₦10,000 per task)
 
+- Business Plan Writer (https://techfaculty.ng/side-hustles/business-plan-writing): ₦10,000 per task (per plan). Needs: Strong writing; Understands small business numbers.
 - Virtual Assistant (https://techfaculty.ng/side-hustles/virtual-assistant-hourly): ₦5,000 per task (per 3-hour block). Needs: Organised and reliable; Google Workspace skills.
 - Customer Support Agent (https://techfaculty.ng/side-hustles/customer-support-replies): ₦5,000 per task (per day of coverage). Needs: Polite and quick typist; Good English and Pidgin.
 - Transcriber (https://techfaculty.ng/side-hustles/transcription): ₦5,000 per task (per 30 minutes of audio). Needs: Fast accurate typing; Good listening.

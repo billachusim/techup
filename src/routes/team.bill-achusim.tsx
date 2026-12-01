@@ -21,7 +21,7 @@ export const Route = createFileRoute("/team/bill-achusim")({
     pageHead({
       title: "Bill Achusim - Founder of Tech Faculty NG",
       description:
-        "Nnamdi Bill Achusim founded Tech Faculty NG in Nnewi, Anambra State, and the Nnewi Tech Meetup. He holds an MSc in Systems Engineering from the University of Lagos. His background, links and articles.",
+        "Nnamdi Bill Achusim (Mr. Bill), architect, programmer and founder of Tech Faculty NG in Nnewi. MSc Systems Engineering, UNILAG. Creator of Dear Claire and Exams AI.",
       path: "/team/bill-achusim",
       type: "profile",
     }),

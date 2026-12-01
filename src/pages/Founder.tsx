@@ -24,13 +24,16 @@ const Founder = () => {
     url: AUTHOR_URL,
     mainEntity: {
       ...authorSchema,
+      alternateName: "Mr. Bill",
       description:
-        "Founder and lead technical developer of Tech Faculty NG, a licensed tech school in Nnewi, Anambra State, Nigeria.",
+        "Nnamdi Bill Achusim, popularly known as Mr. Bill, is an architect, programmer and the founder of Tech Faculty NG, an AI-powered tech education platform licensed through NBTI. He founded it in 2022 at the Digital Village in Nnewi, Anambra State, holds a master's degree in Systems Engineering from the University of Lagos, remains its lead technical developer, and created the consumer apps Dear Claire, Eavesdrop, Ai Clopedia and Exams AI.",
       knowsAbout: [
         "Software engineering",
         "Software architecture",
         "Tech education",
         "AI automation",
+        "Architecture",
+        "Consumer apps",
       ],
       homeLocation: { "@type": "Place", name: "Nnewi, Anambra State, Nigeria" },
     },
@@ -87,23 +90,31 @@ const Founder = () => {
             className={`${PUBLIC_CARD} mt-6 space-y-4 p-5 leading-8 text-muted-foreground sm:p-8`}
           >
             <p>
-              {BLOG_AUTHOR.fullName} is a software architect and programmer who
-              founded Tech Faculty NG in 2022 at the Digital Village in Nnewi,
-              Anambra State. He holds a master's degree in Systems Engineering
-              from the University of Lagos and is still the school's lead
-              technical developer: he builds the platforms our students learn on
-              and the Talent Pool that matches graduates to paid work.
+              {BLOG_AUTHOR.fullName}, popularly known as Mr. Bill, is an
+              architect, programmer and the founder of Tech Faculty NG, an
+              AI-powered tech education platform. He brings an architect's eye
+              for structure and a builder's hands-on discipline to everything he
+              creates, from physical spaces to the digital platforms thousands
+              of young Nigerians now learn and earn on.
             </p>
             <p>
-              He started Tech Faculty NG so that young people in South-East
-              Nigeria could learn job-ready tech skills without moving to Lagos,
-              and get paid work at the end of it. That idea, train, certify and
-              employ, still runs the school, which is licensed by the Federal
-              Ministry of Science, Technology and Innovation through NBTI.
+              In 2022, at the Digital Village in Nnewi, Anambra State, Mr. Bill
+              founded Tech Faculty NG on one simple conviction: talent in
+              South-East Nigeria should not have to move to Lagos to be taken
+              seriously. Under his leadership, the school has grown into a
+              train, certify and employ ecosystem, licensed by the Federal
+              Ministry of Science, Technology and Innovation through NBTI, with
+              a Talent Pool that connects graduates to paid work and a growing
+              services arm that helps small businesses and solo founders get
+              online, get found and grow.
             </p>
             <p>
-              He is also the founder of the Nnewi Tech Meetup, and writes on
-              this site about tech careers, AI automation and hiring in Nigeria.
+              He holds a master's degree in Systems Engineering from the
+              University of Lagos and remains Tech Faculty NG's lead technical
+              developer, personally building the platforms behind its classes
+              and talent network. He is also the creator of a growing family of
+              consumer apps, including Dear Claire, an anonymous companion app,
+              alongside Eavesdrop, Ai Clopedia and Exams AI.
             </p>
           </div>
           <p className="mt-6 text-sm">

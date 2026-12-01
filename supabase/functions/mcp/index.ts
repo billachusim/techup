@@ -2911,7 +2911,23 @@ var ROWS = {
       "5 working days",
       ["publish app on Play Store Nigeria", "App Store submission help"],
       "App Publishing Assistant",
-      ["Has published apps", "Knows store policies"]
+      ["Has published apps", "Knows store policies"],
+      // Bill, 1 Dec 2026: from N50,000, and no discount code takes it below that.
+      5e4
+    ],
+    [
+      "app-code-review",
+      "Code Review Before Store Publishing",
+      "big",
+      "per app",
+      "A senior developer reviews your app's code before submission: crashes, store-policy problems, security issues and anything that would get it rejected.",
+      "Founders about to publish an app.",
+      ["Code and build review", "List of fixes before submission", "Store-policy check"],
+      "3 working days",
+      ["app code review Nigeria", "review my app before Play Store"],
+      "App Code Reviewer",
+      ["Has published apps", "Can read Flutter, React Native or native code"],
+      25e3
     ],
     [
       "mvp-prototype",

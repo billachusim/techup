@@ -162,6 +162,7 @@ export const TALENT_WORK_BY_SLUG: Record<string, TalentWorkRule> = {
   "api-integration": "api",
   "mobile-app-bug-fix": "appdev",
   "app-store-publishing": "appdev",
+  "app-code-review": "appdev",
   "mvp-prototype": "appdev",
   "data-backup-setup": "backup",
   "ai-document-processing": "documentai",

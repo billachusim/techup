@@ -1,73 +1,55 @@
-# Welcome to your Lovable project
+# Tech Faculty NG (techfaculty.ng)
 
-## Project info
+This repository holds the web platform for Tech Faculty NG, a technology training institute in Nnewi, Anambra State, with partner centres across Nigeria. We started the site in October 2025 because our students kept asking the same things on WhatsApp: what courses we run, how much they cost, where the nearest centre is, and how to pay. The site now answers those questions and handles most of the work that used to happen by hand at the front desk.
 
-**URL**: https://lovable.dev/projects/76c47128-9b89-46f8-96af-2246d242871f
+## What the platform does
 
-## How can I edit this code?
+For students, it lists our courses with prices, lets people enrol for online, physical or hybrid classes, takes payment through Flutterwave, and gives each student a dashboard with class tasks and progress. Class content is generated and scheduled by edge functions, and certificates are issued and can be verified on a public page.
 
-There are several ways of editing your application.
+For talents, it shows paid remote tasks and a leaderboard, and matches people to work based on their skills.
 
-**Use Lovable**
+For businesses, it has service pages and packages that a small business can order and pay for directly, plus a brief and quote flow for custom work.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/76c47128-9b89-46f8-96af-2246d242871f) and start prompting.
+There is also an admin area our staff use for sign-ups, certificates, class videos, earnings and activity.
 
-Changes made via Lovable will be committed automatically to this repo.
+## Tech stack
 
-**Use your preferred IDE**
+TypeScript and React 19 with TanStack Start and TanStack Router, Vite, Tailwind CSS and shadcn/ui components. Data lives in Supabase (PostgreSQL), with migrations in supabase/migrations and Drizzle for schema typing. Server-side work such as payments, webhooks, certificates, sitemap and AI class content runs as Supabase edge functions in supabase/functions. Tests use Vitest.
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Folder overview
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+src/routes and src/pages hold the pages, src/components the shared UI, src/lib the business logic, src/integrations the Supabase client, scripts the sitemap and SEO generators, and tests the unit tests.
 
-Follow these steps:
+---
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+# Setup guide
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+This guide explains how to run the Tech Faculty NG platform on a local machine for review or development.
 
-# Step 3: Install the necessary dependencies.
-npm i
+## 1. Requirements
+You need Node.js 20.19 or newer and npm. Bun is optional; the project includes a bun.lock, and the pre-build scripts call bunx, so installing Bun avoids warnings. For the backend you need access to a Supabase project, either our hosted one (by invitation) or your own for testing.
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+## 2. Install dependencies
+From the project root, run npm install. This pulls React, TanStack Start, Vite, Tailwind and the Supabase client.
+
+## 3. Environment variables
+Create a .env file in the root with at least:
+
+```
+VITE_SUPABASE_URL=your Supabase project URL
+VITE_SUPABASE_PUBLISHABLE_KEY=your Supabase publishable (anon) key
 ```
 
-**Edit a file directly in GitHub**
+Google Maps keys (VITE_LOVABLE_CONNECTOR_GOOGLE_MAPS_BROWSER_KEY and VITE_LOVABLE_CONNECTOR_GOOGLE_MAPS_TRACKING_ID) are only needed for the centre map pages. Never commit real keys.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## 4. Database
+If you use your own Supabase project, apply the SQL files in supabase/migrations in order, using the Supabase CLI (supabase db push) or the SQL editor. This creates the tables for courses, enrolments, classes, certificates, talents and orders.
 
-**Use GitHub Codespaces**
+## 5. Edge functions
+Payment, certificate, sitemap and AI content features run as edge functions in supabase/functions. Deploy them with supabase functions deploy. Payment functions need Flutterwave keys and AI functions need an OpenAI key, set as Supabase secrets, not in the repo.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## 6. Run the app
+Run npm run dev. The pre-dev step generates the sitemap and llms files, then Vite starts the app at the local address it prints.
 
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/76c47128-9b89-46f8-96af-2246d242871f) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## 7. Checks
+npm run lint runs ESLint, npm run test runs Vitest, and npm run build makes a production build.

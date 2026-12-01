@@ -56,6 +56,27 @@ const StudentSlackNewLink = ({ name, email, slackUrl }: { name?: string; email?:
 )
 export const studentSlackNewLink = { component: StudentSlackNewLink, subject: 'New link: join the Tech Faculty Slack', displayName: 'Student: new Slack link', previewData: { name: 'Ada Obi', email: 'ada@example.com', slackUrl: 'https://techfaculty.ng/slack' } } satisfies TemplateEntry
 
+// 1c. Physical classes pre-registration (Bill, 1 Dec 2026): sent by the site itself.
+const PhysicalClassRegistered = ({ name, course, centre, groupUrl, price }: { name?: string; course?: string; centre?: string; groupUrl?: string; price?: string }) => (
+  <Layout preview={`You're pre-registered for physical classes in ${centre ?? 'your centre'}`} title="You're pre-registered for physical classes" cta="Join the WhatsApp group" href={groupUrl ?? 'https://chat.whatsapp.com/C11MoicGernLS5dYqnhcbj'}>
+    <Text style={text}>{hi(name)}</Text>
+    <Text style={text}>Thank you for pre-registering for <b>{course ?? 'physical classes'}</b> at our <b>{centre ?? 'centre'}</b>{price ? ` (${price})` : ''}.</Text>
+    <Text style={text}>Our team will contact you on WhatsApp or email within one working day with the class days, your start date and how to pay. Nothing is charged online, and you can pay in two parts.</Text>
+    <Text style={text}>Please join our WhatsApp group with the button below, so you get class updates and meet your classmates.</Text>
+    <Text style={muted}>Questions? Reply to this email or message us on WhatsApp: <a href={WHATSAPP}>0806 859 7140</a>.</Text>
+  </Layout>
+)
+export const physicalClassRegistered = { component: PhysicalClassRegistered, subject: (d) => `Pre-registered: physical classes in ${d.centre ?? 'your centre'}`, displayName: 'Physical classes pre-registration (student)', previewData: { name: 'Ada Obi', course: 'Cybersecurity', centre: 'Nnewi', price: '₦300,000', groupUrl: 'https://chat.whatsapp.com/C11MoicGernLS5dYqnhcbj' } } satisfies TemplateEntry
+
+const PhysicalClassAdmin = ({ name, phone, email, course, centre }: { name?: string; phone?: string; email?: string; course?: string; centre?: string }) => (
+  <Layout preview={`New physical class pre-registration: ${centre ?? ''}`} title="New physical class pre-registration">
+    <Text style={text}><b>{name ?? 'Someone'}</b> pre-registered for <b>{course ?? 'a course'}</b> at <b>{centre ?? 'a centre'}</b>.</Text>
+    <Text style={text}>WhatsApp: {phone ?? '-'}<br />Email: {email ?? '-'}</Text>
+    <Text style={muted}>Miss Claire / students desk: contact them, add them to the centre&apos;s WhatsApp group and the community, and give the centre&apos;s lead tutor a heads-up. The lead is in /admin/leads (interest physical_class).</Text>
+  </Layout>
+)
+export const physicalClassAdmin = { component: PhysicalClassAdmin, subject: (d) => `Physical class pre-registration: ${d.centre ?? ''} (${d.course ?? ''})`, displayName: 'Physical classes pre-registration (staff)', to: 'thetechfaculty@gmail.com', previewData: { name: 'Ada Obi', phone: '+2348000000000', email: 'ada@example.com', course: 'Cybersecurity', centre: 'Nnewi' } } satisfies TemplateEntry
+
 // 2. Student: next class unlocked
 const ClassUnlocked = ({ name, classTitle, programme, classNumber, date }: { name?: string; classTitle?: string; programme?: string; classNumber?: number; date?: string }) => (
   <Layout preview={`Next class: ${classTitle ?? 'your next topic'}`} title="Your next class is ready" cta="Open your class" href={`${SITE}/dashboard`}>

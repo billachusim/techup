@@ -22,6 +22,8 @@ export interface Campus {
   profiles?: string[];
   /** URL slug used at /locations/:slug */
   slug: string;
+  /** This centre's physical-class WhatsApp group invite link (falls back to the community). */
+  whatsappGroupUrl?: string;
   /** Short venue label used in copy and metadata */
   shortVenue: string;
   /** One-line card blurb */

@@ -354,8 +354,8 @@ const DepartmentDetail = () => {
                   />
                 )}
                 <JoinWhatsAppButton
-                  url={COMMUNITY_WHATSAPP_URL}
-                  groupName="the Tech Faculty WhatsApp community"
+                  url={dept.whatsappGroupUrl ?? COMMUNITY_WHATSAPP_URL}
+                  groupName={dept.whatsappGroupUrl ? `the ${dept.title} WhatsApp group` : "the Tech Faculty WhatsApp community"}
                   captureSource={`department-footer:${dept.slug}`}
                   captureContext={dept.title}
                 >

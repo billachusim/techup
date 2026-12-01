@@ -35,7 +35,7 @@ import {
   campusProgrammes,
 } from "@/data/campusContent";
 import { getCityGuidesForCampus, getHubsForCampus } from "@/data/internalLinks";
-import LeadCaptureForm from "@/components/leads/LeadCaptureForm";
+import PhysicalClassForm from "@/components/locations/PhysicalClassForm";
 import { PHYSICAL_CLASSES, naira } from "@/data/physicalClasses";
 import {
   Breadcrumbs,
@@ -173,8 +173,8 @@ const LocationDetail = () => {
           >
             <div className="mx-auto mt-8 grid max-w-xl gap-3 sm:grid-cols-2">
               <JoinWhatsAppButton
-                url={COMMUNITY_WHATSAPP_URL}
-                groupName="the Tech Faculty WhatsApp community"
+                url={campus.whatsappGroupUrl ?? COMMUNITY_WHATSAPP_URL}
+                groupName={campus.whatsappGroupUrl ? `the Tech Faculty ${campus.city} group` : "the Tech Faculty WhatsApp community"}
                 captureSource={`location:${campus.slug}`}
                 captureContext={`${campus.city} campus`}
               >
@@ -319,18 +319,7 @@ const LocationDetail = () => {
               <CardContent className="p-5">
                 <h3 className="font-bold mb-1">Pre-register for physical classes</h3>
                 <p className="text-sm text-muted-foreground mb-4">No payment now. The {campus.city} team contacts you with class days and the start date.</p>
-                <LeadCaptureForm
-                  interest="physical_class"
-                  source={`location:${campus.slug}#physical-classes`}
-                  submitLabel="Pre-register"
-                  compact
-                  extraFields={[
-                    { id: "course", label: "Course", required: true, options: PHYSICAL_CLASSES.map((c) => c.course) },
-                    { id: "centre", label: "Centre", required: true, options: [`${campus.city} (${campus.shortVenue})`] },
-                  ]}
-                  initialExtras={{ centre: `${campus.city} (${campus.shortVenue})` }}
-                  whatsappMessage={`Hello Tech Faculty, I just pre-registered for physical classes in ${campus.city}.`}
-                />
+                <PhysicalClassForm campusSlug={campus.slug} city={campus.city} />
               </CardContent>
             </Card>
           </div>

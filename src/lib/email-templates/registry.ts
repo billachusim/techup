@@ -18,7 +18,7 @@ import {
   hrMessage,
 } from './marketplace'
 import { adminApplicationsDigest, adminMorningDigest, adminWeeklyReport, orderPaidAdmin } from './admin'
-import { studentWelcome, studentSlackNewLink, classUnlocked, studentWorkReviewed, graduateReviewRequest, certificateIssued, checkoutReminder, paymentConfirmed, orderConfirmed, classReminder, payLink, payLinkCancelled, balanceReminder, balancePaid } from './student'
+import { studentWelcome, studentSlackNewLink, physicalClassRegistered, physicalClassAdmin, classUnlocked, studentWorkReviewed, graduateReviewRequest, certificateIssued, checkoutReminder, paymentConfirmed, orderConfirmed, classReminder, payLink, payLinkCancelled, balanceReminder, balancePaid } from './student'
 
 export interface TemplateEntry {
   // Each template has its own props, so the registry can't name one props type
@@ -58,6 +58,8 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   'hr-message': hrMessage,
   'student-welcome': studentWelcome,
   'student-slack-newlink': studentSlackNewLink,
+  'physical-class-registered': physicalClassRegistered,
+  'physical-class-admin': physicalClassAdmin,
   'class-unlocked': classUnlocked,
   'class-reminder': classReminder,
   'student-work-reviewed': studentWorkReviewed,

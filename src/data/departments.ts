@@ -53,7 +53,7 @@ export interface Department {
   trending: boolean;
 }
 
-export const departments: Department[] = [
+const DEPARTMENT_LIST: Department[] = [
   {
     slug: "web-development",
     planId: "developer-pro",
@@ -652,6 +652,25 @@ export const departments: Department[] = [
     trending: false,
   },
 ];
+
+/** Department WhatsApp groups in the Tech Faculty NG community (Bill/GM, 1 Dec 2026). */
+const DEPARTMENT_WHATSAPP_GROUPS: Record<string, string> = {
+  "web-development": "https://chat.whatsapp.com/Ep5aY04J79JCpcGdEbDObA",
+  cybersecurity: "https://chat.whatsapp.com/FRG577lYXSQ0qkrPV6OEJq",
+  "mobile-app-development": "https://chat.whatsapp.com/I4SDyWwHCrBCPdE58rULjI",
+  "data-science-analytics": "https://chat.whatsapp.com/Fs3bV7EhM4v9Y2xbTrZfny",
+  "ai-machine-learning": "https://chat.whatsapp.com/Hb6OWREM7rV7yXXROOPRrv",
+  "basic-internet-ai-studies": "https://chat.whatsapp.com/BdZ07HabCzvDoXkQwvGJ0X",
+  "digital-marketing": "https://chat.whatsapp.com/BeredQKd0aw4accUnyqVnW",
+  design: "https://chat.whatsapp.com/GaVSIO37dLfKKOYQXTSH8H",
+  "cloud-computing": "https://chat.whatsapp.com/EAvMTJQ7o8KI7zKuFW1cDS",
+  "robotics-iot": "https://chat.whatsapp.com/IVwF8xjd7Ye59uXgcgY8Qx",
+};
+
+export const departments: Department[] = DEPARTMENT_LIST.map((d) => ({
+  ...d,
+  whatsappGroupUrl: d.whatsappGroupUrl ?? DEPARTMENT_WHATSAPP_GROUPS[d.slug],
+}));
 
 /** "12-16 weeks" -> "12 to 16 weeks" */
 const spokenDuration = (d: string) => d.replace(/^(\d+)-(\d+)/, "$1 to $2");

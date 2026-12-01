@@ -57,12 +57,12 @@ const StudentSlackNewLink = ({ name, email, slackUrl }: { name?: string; email?:
 export const studentSlackNewLink = { component: StudentSlackNewLink, subject: 'New link: join the Tech Faculty Slack', displayName: 'Student: new Slack link', previewData: { name: 'Ada Obi', email: 'ada@example.com', slackUrl: 'https://techfaculty.ng/slack' } } satisfies TemplateEntry
 
 // 1c. Physical classes pre-registration (Bill, 1 Dec 2026): sent by the site itself.
-const PhysicalClassRegistered = ({ name, course, centre, groupUrl, price }: { name?: string; course?: string; centre?: string; groupUrl?: string; price?: string }) => (
+const PhysicalClassRegistered = ({ name, course, centre, groupUrl, price, communityUrl, deptGroupUrl, deptName }: { name?: string; course?: string; centre?: string; groupUrl?: string; price?: string; communityUrl?: string; deptGroupUrl?: string; deptName?: string }) => (
   <Layout preview={`You're pre-registered for physical classes in ${centre ?? 'your centre'}`} title="You're pre-registered for physical classes" cta="Join the WhatsApp group" href={groupUrl ?? 'https://chat.whatsapp.com/C11MoicGernLS5dYqnhcbj'}>
     <Text style={text}>{hi(name)}</Text>
     <Text style={text}>Thank you for pre-registering for <b>{course ?? 'physical classes'}</b> at our <b>{centre ?? 'centre'}</b>{price ? ` (${price})` : ''}.</Text>
     <Text style={text}>Our team will contact you on WhatsApp or email within one working day with the class days, your start date and how to pay. Nothing is charged online, and you can pay in two parts.</Text>
-    <Text style={text}>Please join our WhatsApp group with the button below, so you get class updates and meet your classmates.</Text>
+    <Text style={text}>Please join our WhatsApp groups so you get class updates and meet your classmates: first the <a href={communityUrl ?? 'https://chat.whatsapp.com/C11MoicGernLS5dYqnhcbj'}>Tech Faculty community</a>, then your centre group (button below){deptGroupUrl ? <>, then the <a href={deptGroupUrl}>{deptName ?? 'department'} group</a></> : null}.</Text>
     <Text style={muted}>Questions? Reply to this email or message us on WhatsApp: <a href={WHATSAPP}>0806 859 7140</a>.</Text>
   </Layout>
 )

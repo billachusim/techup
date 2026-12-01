@@ -28,6 +28,10 @@ export const preRegisterPhysicalClass = createServerFn({ method: "POST" })
     if (digits.length < 10) return { ok: false as const, error: "Please enter a full WhatsApp number." };
     const email = data.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) ? data.email.toLowerCase() : null;
     const groupUrl = campus.whatsappGroupUrl ?? COMMUNITY_WHATSAPP_URL;
+    const { departments } = await import("@/data/departments");
+    const { departmentSlugForCourse } = await import("@/data/physicalClasses");
+    const dept = departments.find((d) => d.slug === departmentSlugForCourse(cls.course));
+    const deptGroupUrl = dept?.whatsappGroupUrl;
     const centre = `${campus.city} (${campus.shortVenue})`;
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -43,7 +47,7 @@ export const preRegisterPhysicalClass = createServerFn({ method: "POST" })
       .eq("source", `location:${campus.slug}#physical-classes`)
       .gte("created_at", since)
       .limit(1);
-    if (recent?.length) return { ok: true as const, groupUrl, repeat: true };
+    if (recent?.length) return { ok: true as const, groupUrl, deptGroupUrl: deptGroupUrl ?? null, repeat: true };
 
     const { data: lead, error } = await db
       .from("leads")
@@ -73,7 +77,7 @@ export const preRegisterPhysicalClass = createServerFn({ method: "POST" })
         console.error(`${template} email failed`, (e as Error).message);
       }
     };
-    if (email) await send("physical-class-registered", email, { name: data.name, course: cls.course, centre: campus.city, price: naira(cls.priceNGN), groupUrl });
+    if (email) await send("physical-class-registered", email, { name: data.name, course: cls.course, centre: campus.city, price: naira(cls.priceNGN), groupUrl, communityUrl: COMMUNITY_WHATSAPP_URL, deptGroupUrl, deptName: dept?.title });
     await send("physical-class-admin", "staff", { name: data.name, phone: data.whatsapp, email: email ?? undefined, course: cls.course, centre });
-    return { ok: true as const, groupUrl, repeat: false };
+    return { ok: true as const, groupUrl, deptGroupUrl: deptGroupUrl ?? null, repeat: false };
   });

@@ -78,7 +78,7 @@ export const SERVICE_PRICES: Record<string, ServicePrice> = {
   "website-migration": { name: "Website Migration & Hosting Move", price: 15000, unit: "per website" },
   "api-integration": { name: "Payment & API Integration", price: 30000, unit: "per integration" },
   "mobile-app-bug-fix": { name: "Mobile App Bug Fix", price: 15000, unit: "per bug" },
-  "app-store-publishing": { name: "App Store & Play Store Publishing", price: 50000, unit: "per app" },
+  "app-store-publishing": { name: "App Store & Play Store Publishing", price: 50000, unit: "per store" },
   "app-code-review": { name: "Code Review Before Store Publishing", price: 25000, unit: "per app" },
   "mvp-prototype": { name: "Clickable App Prototype", price: 40000, unit: "per prototype" },
   "google-sheets-crm": { name: "Simple CRM in Google Sheets", price: 15000, unit: "per CRM" },

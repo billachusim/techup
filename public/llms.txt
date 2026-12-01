@@ -221,7 +221,7 @@
 - [Website Migration & Hosting Move](https://techfaculty.ng/services/website-migration): Web & Development. From ₦15,000 per website, 3 working days. Move your website to better hosting or a new domain without losing pages, emails or Google ranking.
 - [Payment & API Integration](https://techfaculty.ng/services/api-integration): Web & Development. From ₦30,000 per integration, 3 to 5 working days. Connect your site or app to Paystack, Flutterwave, WhatsApp, SMS or another API.
 - [Mobile App Bug Fix](https://techfaculty.ng/services/mobile-app-bug-fix): Web & Development. From ₦15,000 per bug, 2 to 4 working days. One bug in your Flutter, React Native or native app found and fixed, tested on real phones.
-- [App Store & Play Store Publishing](https://techfaculty.ng/services/app-store-publishing): Web & Development. From ₦50,000 per app, 5 working days. We prepare your listing, screenshots and builds, and handle submission to Google Play and the App Store.
+- [App Store & Play Store Publishing](https://techfaculty.ng/services/app-store-publishing): Web & Development. From ₦50,000 per store, 5 working days. We prepare your listing, screenshots and builds, and handle submission to Google Play and the App Store.
 - [Code Review Before Store Publishing](https://techfaculty.ng/services/app-code-review): Web & Development. From ₦25,000 per app, 3 working days. A senior developer reviews your app's code before submission: crashes, store-policy problems, security issues and anything that would get it rejected.
 - [Clickable App Prototype](https://techfaculty.ng/services/mvp-prototype): Web & Development. From ₦40,000 per prototype, 5 working days. A clickable Figma prototype of your app idea, ready to show investors or test with users.
 - [Simple CRM in Google Sheets](https://techfaculty.ng/services/google-sheets-crm): Web & Development. From ₦15,000 per CRM, 3 working days. A ready-to-use customer tracker with follow-up reminders, built in Google Sheets for your team.
@@ -345,7 +345,7 @@
 - [Website Migration Specialist](https://techfaculty.ng/side-hustles/website-migration): Web & Development side hustle. Earn ₦10,000 per task (per website), paid weekly.
 - [Integration Developer](https://techfaculty.ng/side-hustles/api-integration): Web & Development side hustle. Earn ₦10,000 per task (per integration), paid weekly.
 - [Mobile App Fixer](https://techfaculty.ng/side-hustles/mobile-app-bug-fix): Web & Development side hustle. Earn ₦10,000 per task (per bug), paid weekly.
-- [App Publishing Assistant](https://techfaculty.ng/side-hustles/app-store-publishing): Web & Development side hustle. Earn ₦10,000 per task (per app), paid weekly.
+- [App Publishing Assistant](https://techfaculty.ng/side-hustles/app-store-publishing): Web & Development side hustle. Earn ₦10,000 per task (per store), paid weekly.
 - [App Code Reviewer](https://techfaculty.ng/side-hustles/app-code-review): Web & Development side hustle. Earn ₦10,000 per task (per app), paid weekly.
 - [UI/UX Designer](https://techfaculty.ng/side-hustles/mvp-prototype): Web & Development side hustle. Earn ₦10,000 per task (per prototype), paid weekly.
 - [Spreadsheet Systems Builder](https://techfaculty.ng/side-hustles/google-sheets-crm): Web & Development side hustle. Earn ₦10,000 per task (per CRM), paid weekly.

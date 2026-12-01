@@ -2900,7 +2900,7 @@ var ROWS = {
       "app-store-publishing",
       "App Store & Play Store Publishing",
       "big",
-      "per app",
+      "per store",
       "We prepare your listing, screenshots and builds, and handle submission to Google Play and the App Store.",
       "Founders with a finished app.",
       [

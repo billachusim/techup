@@ -35,6 +35,8 @@ import {
   campusProgrammes,
 } from "@/data/campusContent";
 import { getCityGuidesForCampus, getHubsForCampus } from "@/data/internalLinks";
+import LeadCaptureForm from "@/components/leads/LeadCaptureForm";
+import { PHYSICAL_CLASSES, naira } from "@/data/physicalClasses";
 import {
   Breadcrumbs,
   PUBLIC_CARD,
@@ -280,6 +282,57 @@ const LocationDetail = () => {
               className="w-full h-[380px] rounded-xl border border-border bg-muted overflow-hidden"
               ariaLabel={`Map of the Tech Faculty campus in ${campus.city}, ${campus.state} State`}
             />
+          </div>
+        </section>
+
+        {/* Physical classes (Bill, 1 Dec 2026): prices shown here, pre-register here, no online payment. */}
+        <section id="physical-classes" className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 sm:px-6 lg:px-8 mt-14">
+          <h2 className="text-2xl md:text-3xl font-bold mb-2">Physical classes in {campus.city}</h2>
+          <p className="text-muted-foreground mb-6 max-w-3xl">
+            Learn in person at {campus.shortVenue} with a tutor: on-site labs, a class group and one-on-one help when you need it.
+            Prefer to learn on your own time? Online classes start from {naira(50_000)} on the course pages.
+          </p>
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
+            <div className="min-w-0">
+              <div className="relative overflow-x-auto rounded-xl border border-border">
+                <table className="w-full text-left text-sm">
+                  <caption className="sr-only">Physical class prices in {campus.city}</caption>
+                  <thead className="bg-muted/50">
+                    <tr><th className="p-3 font-semibold">Course</th><th className="p-3 font-semibold">Length</th><th className="p-3 font-semibold text-right">Price</th></tr>
+                  </thead>
+                  <tbody>
+                    {PHYSICAL_CLASSES.map((c) => (
+                      <tr key={c.course} className="border-t border-border">
+                        <td className="p-3">{c.course}</td>
+                        <td className="p-3 whitespace-nowrap">{c.months} months</td>
+                        <td className="p-3 text-right font-semibold whitespace-nowrap">{naira(c.priceNGN)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-3 text-xs text-muted-foreground">
+                Pay in two parts if you like: half to start, half within 30 days. Every graduate gets a certificate anyone can verify.
+              </p>
+            </div>
+            <Card className={PUBLIC_CARD}>
+              <CardContent className="p-5">
+                <h3 className="font-bold mb-1">Pre-register for physical classes</h3>
+                <p className="text-sm text-muted-foreground mb-4">No payment now. The {campus.city} team contacts you with class days and the start date.</p>
+                <LeadCaptureForm
+                  interest="physical_class"
+                  source={`location:${campus.slug}#physical-classes`}
+                  submitLabel="Pre-register"
+                  compact
+                  extraFields={[
+                    { id: "course", label: "Course", required: true, options: PHYSICAL_CLASSES.map((c) => c.course) },
+                    { id: "centre", label: "Centre", required: true, options: [`${campus.city} (${campus.shortVenue})`] },
+                  ]}
+                  initialExtras={{ centre: `${campus.city} (${campus.shortVenue})` }}
+                  whatsappMessage={`Hello Tech Faculty, I just pre-registered for physical classes in ${campus.city}.`}
+                />
+              </CardContent>
+            </Card>
           </div>
         </section>
 

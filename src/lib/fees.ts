@@ -13,9 +13,8 @@ export const naira = (amount: number) => `₦${amount.toLocaleString("en-NG")}`;
 
 const modeFee = (id: string) => LEARNING_MODES.find((m) => m.id === id)?.price ?? 0;
 
-/** Extra charged on top of the online fee for each study mode. */
+/** Optional monthly tutor meetup on top of online classes (charged per month). */
 export const HYBRID_FEE = modeFee("hybrid");
-export const PHYSICAL_FEE = modeFee("physical");
 
 /** Lowest checkout amount for a pricing plan, or undefined for an unknown plan. */
 export const planMinimum = (planId: string): number | undefined =>

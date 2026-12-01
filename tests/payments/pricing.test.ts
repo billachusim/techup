@@ -58,7 +58,7 @@ describe("plan catalogue", () => {
   it("lets a student reach every paid plan's minimum", () => {
     for (const [id, plan] of paidPlans) {
       const courses = id === "custom-builder" ? ALL_COURSES : plan.courses;
-      const result = priceSelection(id, ids(courses), ids(plan.benefits), "physical");
+      const result = priceSelection(id, ids(courses), ids(plan.benefits), "hybrid");
       expect(result.ok, id).toBe(true);
     }
   });
@@ -74,7 +74,7 @@ describe("priceSelection", () => {
 
   it("charges a flat plan its fee plus the learning mode and benefits", () => {
     const result = priceSelection("developer-pro", [], ["job-placement", "internship"], "hybrid");
-    expect(result).toMatchObject({ ok: true, total: devPro.minimumAmount + 15000 + 12000 + 12000 });
+    expect(result).toMatchObject({ ok: true, total: devPro.minimumAmount + 15000 + 12000 + 22000 });
     expect(result.ok && ids(result.courses)).toEqual(ids(devPro.courses));
   });
 
@@ -94,7 +94,7 @@ describe("priceSelection", () => {
 
   it("adds up courses, benefits and the learning mode in the custom builder", () => {
     const result = priceSelection("custom-builder", ["deep-learning", "react", "aws"], ["job-placement"], "hybrid");
-    expect(result).toMatchObject({ ok: true, total: 27000 + 18000 + 18000 + 15000 + 12000 });
+    expect(result).toMatchObject({ ok: true, total: 27000 + 18000 + 18000 + 15000 + 22000 });
   });
 
   it("charges nothing extra for online-only or no learning mode", () => {

@@ -7,7 +7,7 @@
  *
  * Copy and timing live here; src/lib/lead-followups.server.ts sends them.
  */
-import { VIRTUAL_SIWES, formatNaira } from "@/data/virtualSiwes";
+import { VIRTUAL_SIWES, DOC_FEE_NOTE, formatNaira } from "@/data/virtualSiwes";
 import { SUCCESS_KIT } from "@/data/successKit";
 
 export const SITE = "https://techfaculty.ng";
@@ -79,7 +79,7 @@ const SEQUENCES: Record<string, Sequence> = {
       title: "Do your SIWES with us",
       paragraphs: [
         "If you still need somewhere to do your SIWES, Tech Faculty NG takes students on site at our campuses, and on-site placement is free.",
-        `No campus near you? Virtual SIWES gives you an official placement letter, weekly live sessions with a mentor and real project work, for a ${formatNaira(VIRTUAL_SIWES.placementPriceNGN)} placement fee.`,
+        "No campus near you? Virtual SIWES gives you an official placement letter, weekly live sessions with a mentor and real project work, and it is free too.",
       ],
       cta: "See SIWES options",
       href: `${SITE}/siwes`,
@@ -133,7 +133,7 @@ const SEQUENCES: Record<string, Sequence> = {
       title: "How on-site SIWES works",
       paragraphs: [
         "On-site SIWES at our campuses is free. You choose Learn & Pay or Tutor & Earn and work on real projects with a supervisor.",
-        `No campus near you? Virtual SIWES is the same placement online, for a ${formatNaira(VIRTUAL_SIWES.placementPriceNGN)} placement fee.`,
+        "No campus near you? Virtual SIWES is the same placement online, and it is free too.",
       ],
       cta: "See SIWES options",
       href: `${SITE}/siwes`,
@@ -150,10 +150,10 @@ const SEQUENCES: Record<string, Sequence> = {
       preview: "How to confirm your slot",
       title: "Confirm your Virtual SIWES slot",
       paragraphs: [
-        `Thanks for requesting a Virtual SIWES slot. The ${formatNaira(VIRTUAL_SIWES.placementPriceNGN)} placement fee confirms it, and your acceptance letter follows within 48 hours of payment.`,
-        "If you have not received payment details and a start date from us yet, message us on WhatsApp.",
+        "Thanks for requesting a Virtual SIWES slot. The placement is free, and your acceptance letter follows within 48 hours of confirmation.",
+        "If you have not received a start date from us yet, message us on WhatsApp.",
       ],
-      cta: "Get payment details on WhatsApp",
+      cta: "Message us on WhatsApp",
       href: WHATSAPP_URL,
     },
     {
@@ -175,8 +175,8 @@ const SEQUENCES: Record<string, Sequence> = {
       preview: "Courier pickup, review, signing and return",
       title: "We have your logbook request",
       paragraphs: [
-        `The logbook service is ${formatNaira(VIRTUAL_SIWES.logbookPriceNGN)}, and both legs of the courier are included. Turnaround is ${VIRTUAL_SIWES.turnaround}.`,
-        "If you have not received payment details and a pickup window from us yet, message us on WhatsApp.",
+        `We arrange courier pickup and return of your logbook and forms. Turnaround is ${VIRTUAL_SIWES.turnaround}. ${DOC_FEE_NOTE}`,
+        "If you have not received a pickup window from us yet, message us on WhatsApp.",
       ],
       cta: "Arrange pickup on WhatsApp",
       href: WHATSAPP_URL,

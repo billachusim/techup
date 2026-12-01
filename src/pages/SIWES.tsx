@@ -20,7 +20,7 @@ import {
   Stamp,
 } from "lucide-react";
 import LastUpdated from "@/components/LastUpdated";
-import { VIRTUAL_SIWES, formatNaira } from "@/data/virtualSiwes";
+import { DOC_FEE_NOTE, formatNaira } from "@/data/virtualSiwes";
 import { LOWEST_PAID_PLAN, SIWES_MAX_DISCOUNT_PCT } from "@/lib/fees";
 import { siwesCourses } from "@/data/siwesCourses";
 
@@ -72,7 +72,7 @@ const whatYouGet = [
 const siwesFaqs = [
   {
     q: "How much does SIWES with Tech Faculty NG cost?",
-    a: `There is no separate placement fee for on-site SIWES. On the Learn & Pay track you pay your department's regular course fee, from ${formatNaira(LOWEST_PAID_PLAN)}, and SIWES and IT students can get up to ${SIWES_MAX_DISCOUNT_PCT}% off it at checkout, so ask us on WhatsApp for your SIWES discount. Tutor & Earn pays you instead. Virtual SIWES is charged because it includes courier delivery of your logbook and kit: ${formatNaira(VIRTUAL_SIWES.placementPriceNGN)} for the full placement and ${formatNaira(VIRTUAL_SIWES.logbookPriceNGN)} for the logbook service.`,
+    a: `There is no separate placement fee for on-site SIWES. On the Learn & Pay track you pay your department's regular course fee, from ${formatNaira(LOWEST_PAID_PLAN)}, and SIWES and IT students can get up to ${SIWES_MAX_DISCOUNT_PCT}% off it at checkout, so ask us on WhatsApp for your SIWES discount. Tutor & Earn pays you instead. Virtual SIWES/IT is free too. ${DOC_FEE_NOTE}`,
   },
   {
     q: "How long is a SIWES placement at Tech Faculty NG?",
@@ -266,7 +266,7 @@ const SIWES = () => {
                   <div className="p-3 rounded-xl bg-primary/10 w-fit">
                     <Monitor className="h-5 w-5 text-primary" />
                   </div>
-                  <h3 className="font-semibold text-lg">Virtual IT placement — ₦45,000</h3>
+                  <h3 className="font-semibold text-lg">Virtual IT placement — free</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
                     Placement letter for your school, weekly live sessions, a mentor, real project
                     work, attendance records and your completion certificate — all online.
@@ -278,11 +278,11 @@ const SIWES = () => {
                   <div className="p-3 rounded-xl bg-primary/10 w-fit">
                     <Stamp className="h-5 w-5 text-primary" />
                   </div>
-                  <h3 className="font-semibold text-lg">Logbook service — ₦15,000</h3>
+                  <h3 className="font-semibold text-lg">Logbook service</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
                     We arrange courier pickup of your logbook and ITF forms, review and complete the
                     entries, sign and stamp them, then waybill everything back to you. On-site interns
-                    can use this too.
+                    can use this too. {DOC_FEE_NOTE}
                   </p>
                 </CardContent>
               </Card>

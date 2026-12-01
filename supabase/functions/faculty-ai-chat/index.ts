@@ -148,9 +148,10 @@ serve(async (req) => {
 Students can mix and match individual courses from any department to create a personalized learning path.
 
 ## Learning Modes
-- **Online Only** — Self-paced with recorded lectures (included)
-- **Hybrid** — Online + monthly physical meetups (+₦12,000)
-- **Physical Classes** — Weekly on-site classes (+₦22,500)
+- **Online classes** — Automated on the student dashboard and Slack (included in the fee)
+- **Monthly tutor meetup** — Optional add-on to online classes: ₦22,000 a month
+- **Physical classes** — Taught by a tutor at a centre; priced per centre on techfaculty.ng/locations (e.g. Cybersecurity ₦300,000 for 3 months). Not paid online: students pre-register on the centre page. Prices may vary slightly by location.
+- **SIWES/IT** — Free (on site and virtual). Remote document signing, stamping or courier may attract a small processing fee agreed in conversation; never quote a figure.
 
 ## Add-on Benefits (optional)
 - Job Placement Support — ₦15,000

@@ -236,12 +236,19 @@ export const PlanSheet = ({
                       </span>
                     </span>
                     <span className="text-sm font-semibold">
-                      {mode.price ? `+${formatPrice(mode.price)}` : "Included"}
+                      {mode.price ? `+${formatPrice(mode.price)}/month` : "Included"}
                     </span>
                   </button>
                 );
               })}
             </div>
+            <p className="text-sm text-muted-foreground">
+              Want physical classes with a tutor at a centre?{" "}
+              <a href="/locations" className="font-medium text-link underline-offset-2 hover:underline">
+                Choose your centre
+              </a>{" "}
+              to see physical class prices and pre-register.
+            </p>
           </section>
 
           {paidExtras.length > 0 && (

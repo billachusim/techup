@@ -8,7 +8,7 @@ import { ArrowRight, BookOpen, MapPin, MessageCircle } from "lucide-react";
 import { campuses } from "@/data/campuses";
 import { departments } from "@/data/departments";
 import { SIWES_COURSES_UPDATED, SIWES_GUIDES, siwesCourseGuides, siwesCourses } from "@/data/siwesCourses";
-import { VIRTUAL_SIWES, formatNaira } from "@/data/virtualSiwes";
+import { VIRTUAL_SIWES, DOC_FEE_NOTE, formatNaira } from "@/data/virtualSiwes";
 import { SIWES_MAX_DISCOUNT_PCT } from "@/lib/fees";
 
 const SITE = "https://techfaculty.ng";
@@ -182,10 +182,10 @@ const SiwesCourses = () => {
             </Card>
             <Card className="border-primary/40">
               <CardContent className="p-6 space-y-2">
-                <p className="font-semibold">Online: Virtual SIWES {formatNaira(VIRTUAL_SIWES.placementPriceNGN)}</p>
+                <p className="font-semibold">Online: Virtual SIWES, free</p>
                 <p className="text-sm text-muted-foreground">
-                  Full placement from any Nigerian city, plus {formatNaira(VIRTUAL_SIWES.logbookPriceNGN)} for logbook signing,
-                  stamping and two-way courier delivery.
+                  Full placement from any Nigerian city, with logbook signing, stamping and courier
+                  delivery. {DOC_FEE_NOTE}
                 </p>
                 <Link to="/virtual-siwes" className="text-sm text-link font-medium hover:underline inline-flex items-center gap-1">
                   How Virtual SIWES works <ArrowRight size={14} />

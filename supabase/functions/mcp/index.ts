@@ -3737,7 +3737,7 @@ var blogPosts = [
 
 *By Bill Achusim \xB7 Published Oct 8, 2026 \xB7 Last updated Oct 29, 2026*
 
-**Short answer:** At Tech Faculty NG, a tech course in 2026 costs nothing for the free online foundation bootcamp, and a full department track costs one flat fee between \u20A650,000 and \u20A6150,000, depending on the skill, with every course in the track included. Hybrid study adds \u20A612,000 and weekly physical classes add \u20A622,500. Fees elsewhere vary widely, so always compare what each fee actually includes.
+**Short answer:** At Tech Faculty NG, a tech course in 2026 costs nothing for the free online foundation bootcamp, and a full department track costs one flat fee between \u20A650,000 and \u20A6150,000, depending on the skill, with every course in the track included, as online classes. A monthly tutor meetup adds \u20A622,000 a month, and physical classes with a tutor at a centre are priced on each centre page (for example \u20A6300,000 for three months of cybersecurity). Fees elsewhere vary widely, so always compare what each fee actually includes.
 
 Most "how much is a tech course" answers online give a vague range. This page gives our own prices, as they appear on our [pricing page](/#pricing) and as our checkout charges them. We cannot speak for other schools' fees, so where we mention the wider market we tell you what to check rather than quoting numbers we cannot verify.
 
@@ -3766,7 +3766,7 @@ The Bootcamp Starter track costs \u20A60. It covers Intro to Programming, Intro 
 
 ## What changes the price
 
-**Learning mode.** Online-only study with recorded lectures adds nothing. Hybrid mode, which is online study plus monthly physical meetups, adds \u20A612,000. Physical classes, meaning weekly on-site classes at a campus, add \u20A622,500. Our [online vs physical guide](/blog/online-vs-physical-tech-bootcamp-nigeria-2026) covers which one suits you.
+**Online or physical classes.** The prices above are for online classes, which are automated on your dashboard and Slack. You can add a monthly tutor meetup at a centre for \u20A622,000 a month. Physical classes, taught by a tutor at one of our centres, are priced separately on each [centre page](/locations), for example \u20A6300,000 for three months of cybersecurity. Our [online vs physical guide](/blog/online-vs-physical-tech-bootcamp-nigeria-2026) covers which one suits you.
 
 **Optional extras.** These are not needed to finish a track and are priced separately:
 
@@ -3778,15 +3778,15 @@ The Bootcamp Starter track costs \u20A60. It covers Intro to Programming, Intro 
 - VIP Classes at a chosen location (AI track): \u20A675,000
 - Tech Faculty Certificate: included at no cost
 
-**A worked example.** A student on the web development track (\u20A650,000, all courses included) who chooses physical classes (\u20A622,500) and adds Job Placement Support (\u20A615,000) pays \u20A687,500 in total, or two payments of \u20A643,750.
+**A worked example.** A student on the web development track as online classes (\u20A650,000, all courses included) who adds Job Placement Support (\u20A615,000) pays \u20A665,000 in total, or two payments of \u20A632,500.
 
 ## SIWES and industrial training fees
 
 Computer science and ICT students on industrial training have separate options:
 
 - **On-site SIWES at our campuses:** no separate placement fee. Learn & Pay students pay the regular course fee for their department, with up to 50% off for SIWES and IT students (ask us for your SIWES discount); Tutor & Earn students are paid.
-- **Virtual IT placement:** \u20A645,000 for the full duration of the placement.
-- **Logbook review, signing, stamping and two-way courier delivery:** \u20A615,000.
+- **Virtual IT placement:** free for the full duration of the placement.
+- **Logbook review, signing and stamping:** Remote signing, stamping or courier of your documents may attract a small processing fee, agreed when we talk.
 
 Details are on the [Virtual SIWES page](/virtual-siwes), and our [SIWES guide for computer science and ICT students](/blog/siwes-computer-science-ict-students-nigeria-2026) explains how it fits your school's requirements.
 
@@ -3812,7 +3812,7 @@ At Tech Faculty NG, the data analytics and business intelligence track costs \u2
 Our cybersecurity and threat intelligence track costs \u20A6120,000 and runs for 16 to 20 weeks. It covers network security, ethical hacking, SOC operations, incident response and certification prep. See the [Cybersecurity department](/departments/cybersecurity).
 
 ### Do physical classes cost more than online classes?
-Yes. Online-only study adds nothing to the track fee, hybrid study adds \u20A612,000 and weekly physical classes add \u20A622,500.
+Yes. Online classes are the track fee above; a monthly tutor meetup adds \u20A622,000 a month; physical classes with a tutor at a centre are priced on each [centre page](/locations), from \u20A6100,000.
 
 ### Can I pay in instalments?
 Yes. Any track fee of \u20A650,000 or more can be paid in two parts: half when you enrol, which starts your classes, and the rest within 30 days from your student dashboard.
@@ -3999,7 +3999,7 @@ For how the ITF allowance works, see our [SIWES allowance guide](/blog/siwes-all
 
 Many institutions now accept remote or hybrid industrial training for computer science, IT, software engineering and data courses, as long as the host is real, relevant and supervises you properly. Online IT suits students who study far from a suitable host, who already work, or whose host fell through late.
 
-At Tech Faculty NG, the [virtual IT placement](/virtual-siwes) costs \u20A645,000 for the full duration of your training. It includes a placement letter for your school, weekly live sessions with a mentor and real project work. The logbook service costs \u20A615,000 and covers courier pickup, review, signing, stamping and return delivery from any Nigerian city.
+At Tech Faculty NG, the [virtual IT placement](/virtual-siwes) is free for the full duration of your training. It includes a placement letter for your school, weekly live sessions with a mentor and real project work. We also arrange courier pickup, review, signing, stamping and return delivery of your logbook from any Nigerian city. Remote signing, stamping or courier of your documents may attract a small processing fee, agreed when we talk.
 
 ## Doing SIWES on site with Tech Faculty NG
 
@@ -4013,7 +4013,7 @@ See the [SIWES page](/siwes) for how to apply.
 ## Frequently asked questions
 
 ### Can computer science students do SIWES online in Nigeria?
-Often, yes. Many schools accept remote or hybrid industrial training for computer science and ICT courses if the host is real, relevant and supervises you. Ask your SIWES coordinator before you apply. Tech Faculty NG's virtual IT placement costs \u20A645,000.
+Often, yes. Many schools accept remote or hybrid industrial training for computer science and ICT courses if the host is real, relevant and supervises you. Ask your SIWES coordinator before you apply. Tech Faculty NG's virtual IT placement is free.
 
 ### Is a tech training institute acceptable for SIWES?
 Usually, if it is a registered organisation that does relevant work, supervises you and signs your logbook and ITF forms. Your department makes the final decision, so confirm before you resume.
@@ -4044,7 +4044,7 @@ Talk to your SIWES coordinator, then apply on the [SIWES page](/siwes) or the [V
 
 *By Bill Achusim \xB7 Published Oct 8, 2026 \xB7 Last updated Oct 8, 2026*
 
-**Short answer:** Choose online if you are self-disciplined, have reliable power and data, and need to fit learning around work or school. Choose physical classes if you need structure, a workstation or face-to-face help. Hybrid gives you both. At Tech Faculty NG, online adds nothing to the fee, hybrid adds \u20A612,000 and physical adds \u20A622,500.
+**Short answer:** Choose online if you are self-disciplined, have reliable power and data, and need to fit learning around work or school. Choose physical classes if you need structure, a workstation or face-to-face help. A monthly tutor meetup gives you a bit of both. At Tech Faculty NG, online classes cost the track fee, a monthly tutor meetup adds \u20A622,000 a month, and physical classes with a tutor are priced on each [centre page](/locations), from \u20A6100,000.
 
 ## The three formats
 
@@ -4094,7 +4094,7 @@ At Tech Faculty NG, no. Graduates in every format receive the same Tech Faculty 
 Yes, if you are disciplined and have reliable power and internet. You get the same content without transport costs. If you have never finished an online course, hybrid or physical classes are safer.
 
 ### Are physical tech classes more expensive?
-At Tech Faculty NG, weekly physical classes add \u20A622,500 to the track fee, hybrid adds \u20A612,000 and online adds nothing. Remember to budget for transport too.
+At Tech Faculty NG, yes. Online classes cost the track fee, a monthly tutor meetup adds \u20A622,000 a month, and physical classes with a tutor are priced on each [centre page](/locations), from \u20A6100,000 (prices may vary slightly by location). Remember to budget for transport too.
 
 ### Can I switch from online to physical later?
 Ask us before you enrol. Message us on [WhatsApp](https://wa.me/2348068597140?text=Hello%20Tech%20Faculty%20NG%2C%20can%20I%20switch%20from%20online%20to%20physical%20classes%20later%3F) with your track and campus, and we will tell you what is possible for your cohort.
@@ -7622,14 +7622,14 @@ Students then travel across the country holding a logbook, or send it by bus wit
 4. Your supervisor **signs**, and the documents are **stamped** officially.
 5. We **waybill it back** to you, in time for your deadline.
 
-Both delivery legs are inside the fee, so you never travel to Nnewi. Turnaround is 5\u20137 working days from arrival at our headquarters, plus courier time each way \u2014 so book with two clear weeks before your deadline where possible.
+We arrange both delivery legs, so you never travel to Nnewi. Turnaround is 5\u20137 working days from arrival at our headquarters, plus courier time each way \u2014 so book with two clear weeks before your deadline where possible.
 
 ## What it costs
 
-- **Virtual IT placement \u2014 \u20A645,000** for the full duration of your training. Includes the acceptance and placement letter addressed to your school, weekly live sessions, a mentor in your department, real project work, attendance and supervision records, a completion certificate and a recommendation letter. Both tracks are available online: **Learn & Pay** and **Tutor & Earn** (tutor other learners and earn while completing your IT).
-- **Logbook &amp; documents service \u2014 \u20A615,000** per logbook, covering courier pickup, review, supervisor comments, official signing and stamping, ITF form sections, and the return delivery.
+- **Virtual IT placement \u2014 free** for the full duration of your training. Includes the acceptance and placement letter addressed to your school, weekly live sessions, a mentor in your department, real project work, attendance and supervision records, a completion certificate and a recommendation letter. Both tracks are available online: **Learn & Pay** and **Tutor & Earn** (tutor other learners and earn while completing your IT).
+- **Logbook &amp; documents service**, covering courier pickup, review, supervisor comments, official signing and stamping, ITF form sections, and the return delivery. Remote signing, stamping or courier of your documents may attract a small processing fee, agreed when we talk.
 
-Both fees are paid before work starts. You can pay online by card, bank transfer or USSD, or submit the form and we send bank details on WhatsApp or email. See the full breakdown on the [Virtual SIWES page](/virtual-siwes).
+Apply with the form and a coordinator confirms your slot. See the details on the [Virtual SIWES page](/virtual-siwes).
 
 ## Virtual, on-site or hybrid \u2014 which should you pick?
 
@@ -7638,7 +7638,7 @@ Both fees are paid before work starts. You can pay online by card, bank transfer
 | Best for | Students far from our centres, working or part-time students, late placements | Students who want daily in-person supervision and lab access |
 | Location | Anywhere in Nigeria | 22 cities including Nnewi, Onitsha, Owerri, Aba, Enugu, Abakaliki, Abuja |
 | Logbook | Reviewed, signed, stamped and delivered both ways | Signed and stamped in person |
-| Cost | \u20A645,000 placement + \u20A615,000 logbook service | No separate placement fee; Learn & Pay pays the course fee, up to 50% off for SIWES students |
+| Cost | Free placement (small processing fee only for remote document handling, agreed when we talk) | No separate placement fee; Learn & Pay pays the course fee, up to 50% off for SIWES students |
 
 Some students do a hybrid: online weekly work with a few on-site weeks. We write the acceptance letter to match whatever your department approved.
 

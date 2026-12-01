@@ -31,8 +31,9 @@ import {
 } from "@/data/techHubs";
 import { campuses, getCampusBySlug } from "@/data/campuses";
 import { getCityGuideForCity } from "@/data/internalLinks";
-import { VIRTUAL_SIWES } from "@/data/virtualSiwes";
-import { HYBRID_FEE, LOWEST_PAID_PLAN, PHYSICAL_FEE, naira } from "@/lib/fees";
+import { DOC_FEE_NOTE } from "@/data/virtualSiwes";
+import { HYBRID_FEE, LOWEST_PAID_PLAN, naira } from "@/lib/fees";
+import { PHYSICAL_FROM } from "@/data/physicalClasses";
 import {
   Breadcrumbs,
   PUBLIC_CARD,
@@ -62,7 +63,7 @@ const HubDetail = () => {
   const faqs = [
     {
       q: `What can I study in ${hub.city}?`,
-      a: `In ${hub.city} the course areas most commonly available are ${hub.courseAreas.join(", ")}. Tech Faculty NG teaches all of these as structured tracks with a verifiable certificate. Online study is included in the fee, hybrid adds ${naira(HYBRID_FEE)} and weekly on-site classes add ${naira(PHYSICAL_FEE)}.`,
+      a: `In ${hub.city} the course areas most commonly available are ${hub.courseAreas.join(", ")}. Tech Faculty NG teaches all of these as structured tracks with a verifiable certificate. Online classes are included in the fee, a monthly tutor meetup adds ${naira(HYBRID_FEE)} a month, and physical classes at our centres start from ${naira(PHYSICAL_FROM)}.`,
     },
     {
       q: `Is Tech Faculty the same as ${hub.name}?`,
@@ -76,7 +77,7 @@ const HubDetail = () => {
     },
     {
       q: `Can I do my SIWES or industrial training from ${hub.city}?`,
-      a: `Yes. We place SIWES students nationwide. If you cannot attend in person, Virtual SIWES costs ${naira(VIRTUAL_SIWES.placementPriceNGN)} for your full placement, with a mentor, weekly live sessions and a placement letter. Our ${naira(VIRTUAL_SIWES.logbookPriceNGN)} logbook service covers courier pickup, signing, stamping and the company sections of your ITF forms.`,
+      a: `Yes. We place SIWES students nationwide. If you cannot attend in person, Virtual SIWES is free for your full placement, with a mentor, weekly live sessions and a placement letter. We also handle courier pickup, signing, stamping and the company sections of your ITF forms. ${DOC_FEE_NOTE}`,
     },
   ];
 

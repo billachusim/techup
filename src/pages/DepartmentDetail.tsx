@@ -308,8 +308,8 @@ const DepartmentDetail = () => {
                 {dept.planId ? (
                   <>
                     <li>
-                      Press Enrol and choose online, hybrid, or on-campus study
-                      at any of our centres nationwide.
+                      Press Enrol for online classes (add a monthly tutor meetup
+                      if you like), or choose your centre for physical classes.
                     </li>
                     <li>
                       Create your free account. Your Faculty ID is issued when
@@ -332,7 +332,7 @@ const DepartmentDetail = () => {
                     </li>
                     <li>Create your account to receive a Faculty ID.</li>
                     <li>
-                      Choose online, hybrid, or on-campus study at any of our
+                      Choose online classes, or physical classes at any of our
                       centres nationwide.
                     </li>
                     <li>

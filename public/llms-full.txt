@@ -12,11 +12,11 @@ Short version with links: https://techfaculty.ng/llms.txt
 - Headquarters: Technology Incubation Center, Onitsha-Okigwe Expressway, by Area Command, Umudim, Nnewi, Anambra State.
 - Campuses: 22 centres in 19 states and the FCT (Nnewi, Awka, Onitsha, Owerri, Aba, Enugu, Abakaliki, Abuja, Lagos, Ibadan, Port Harcourt, Benin City, Kaduna, Kano, Jos, Bauchi, Makurdi, Uyo, Calabar, Sokoto, Ilorin, Akure). 20 of them operate inside NBTI Technology Incubation Centres.
 - Departments: Web Development, Mobile App Development, Data Science & Analytics, Cybersecurity, AI & Machine Learning, Basic Internet & AI Studies, Social Media & Digital Marketing, Design, Cloud Computing, Robotics & IoT.
-- Every department can be studied online, hybrid or in person.
+- Every department runs as online classes or physical classes.
 - Free starting point: Basic Internet & AI Studies (3 weeks), no fee.
-- Paid programmes are priced per module in naira and shown in US dollars outside Nigeria. Learning mode adds to the module total: online only is included, hybrid mode +₦12,000, physical classes +₦22,500.
-- On-site SIWES at any campus: no separate placement fee. Learn & Pay students pay the regular course fee for their department, with up to 50% off for SIWES and IT students on request; Tutor & Earn students are paid. Virtual SIWES is charged because it covers courier delivery.
-- Virtual SIWES (online industrial training placement): ₦45,000. Logbook review, signing, stamping and two-way courier delivery: ₦15,000.
+- Paid programmes are priced per module in naira and shown in US dollars outside Nigeria. Online classes are included; a monthly tutor meetup adds ₦22,000 a month. Physical classes with a tutor are priced per centre on https://techfaculty.ng/locations (from ₦100,000; prices may vary slightly by location) and booked through the centre, not paid online.
+- On-site SIWES at any campus: no separate placement fee. Learn & Pay students pay the regular course fee for their department, with up to 50% off for SIWES and IT students on request; Tutor & Earn students are paid. Virtual SIWES is free too.
+- Virtual SIWES (online industrial training placement): free. Remote signing, stamping or courier of your documents may attract a small processing fee, agreed when we talk.
 - SIWES Success Kit: ₦4,500.
 - Pay-per-task services for businesses: 107 fixed-price tasks in 8 categories (Content & Creative, Marketing & Social Media, Field Sales & Reps, Web & Development, Testing & QA, Cybersecurity, AI & Automation, Admin & Virtual Assistance), from ₦7,500 per task at https://techfaculty.ng/services. Standard orders can be paid online immediately; custom or bulk work gets a quote with a pay link. No retainer, no contract.
 - Side hustles for talent: the same 107 tasks are paid work for Nigerians at https://techfaculty.ng/side-hustles. Free to join (Tech Faculty never charges talent a registration or joining fee). Everyone starts with a free entry task, sent to you on Slack the same day you join (no rush, do it at your own pace), then paid tasks: trial talent earn up to ₦5,000 a week in total for the first month, then Contractors earn ₦5,000 to ₦10,000 per task (up to ₦20,000 a week). Approved tasks are paid every Friday to Nigerian bank accounts. Real payouts are listed on the public leaderboard at https://techfaculty.ng/talent/leaderboard.
@@ -33,9 +33,9 @@ Short version with links: https://techfaculty.ng/llms.txt
 
 Paid programmes are priced per module. Students choose the modules they want, a learning mode and optional add-ons; the order must reach the plan's minimum.
 
-- Online Only: included (Self-paced learning with recorded lectures).
-- Hybrid Mode: +₦12,000 (Online + Monthly physical meetups).
-- Physical Classes: +₦22,500 (Weekly on-site classes).
+- Online classes: included (Automated classes on your dashboard and Slack. Start any time.).
+- Online classes + monthly tutor meetup: +₦22,000 a month (₦22,000 a month for one meetup a month with a tutor at a centre. This pays the first month.).
+- Physical classes: priced per centre on https://techfaculty.ng/locations, from ₦100,000 (prices may vary slightly by location).
 
 - Web Development: 6 modules totalling ₦82,500 online. Students pay per module, and an order (modules, learning mode and add-ons) starts at ₦50,000.
 - Mobile App Development: 6 modules totalling ₦105,000 online. Students pay per module, and an order (modules, learning mode and add-ons) starts at ₦80,000.
@@ -256,20 +256,20 @@ A: No. We teach the C, C++ and Python you need for Arduino, ESP32 and Raspberry 
 ## Virtual SIWES
 
 Page: https://techfaculty.ng/virtual-siwes
-Placement: ₦45,000, paid before onboarding. Includes: Official acceptance and placement letter addressed to your school; Choice of Learn & Pay or Tutor & Earn — the same two tracks we run on site; Weekly live online sessions with a mentor from your department; Real client and product work, not exercises, so your logbook has something to say; Attendance and supervision records kept for your school and the ITF; Completion certificate, recommendation letter and a project portfolio link.
-Logbook service: ₦15,000. Includes: We arrange courier pickup of your logbook and ITF forms from your city; Line-by-line review of your weekly entries against the work you actually did; Guidance on documenting your supervised work: we flag thin or unclear entries for you to correct in your own words; Official signing and company stamping by your assigned supervisor; SPE-1, ITF Form 8 and place-of-attachment forms completed where applicable; Return delivery back to you — both legs of the waybill are inside the price. Turnaround: 5–7 working days from the day your logbook reaches our headquarters.
+Placement: free. Includes: Official acceptance and placement letter addressed to your school; Choice of Learn & Pay or Tutor & Earn — the same two tracks we run on site; Weekly live online sessions with a mentor from your department; Real client and product work, not exercises, so your logbook has something to say; Attendance and supervision records kept for your school and the ITF; Completion certificate, recommendation letter and a project portfolio link.
+Logbook service: Remote signing, stamping or courier of your documents may attract a small processing fee, agreed when we talk. Includes: We arrange courier pickup of your logbook and ITF forms from your city; Line-by-line review of your weekly entries against the work you actually did; Guidance on documenting your supervised work: we flag thin or unclear entries for you to correct in your own words; Official signing and company stamping by your assigned supervisor; SPE-1, ITF Form 8 and place-of-attachment forms completed where applicable; Return delivery back to you. Turnaround: 5–7 working days from the day your logbook reaches our headquarters.
 
 Q: Can I do my SIWES or IT online in Nigeria?
-A: Yes. Many institutions accept a remote or hybrid placement for Computer Science, IT, Software Engineering, Data Science and related courses, provided the host is real, registered, relevant and willing to supervise and stamp your logbook. Tech Faculty NG is licensed by the Federal Ministry of Science, Technology and Innovation through NBTI. Virtual SIWES costs ₦45,000.
+A: Yes. Many institutions accept a remote or hybrid placement for Computer Science, IT, Software Engineering, Data Science and related courses, provided the host is real, registered, relevant and willing to supervise and stamp your logbook. Tech Faculty NG is licensed by the Federal Ministry of Science, Technology and Innovation through NBTI. Virtual SIWES with Tech Faculty is free.
 
 Q: How much does Virtual SIWES cost?
-A: The virtual IT placement costs ₦45,000 for the full duration of your training, whether that is three or six months, paid before onboarding. The logbook review, signing, stamping and two-way delivery service is a separate ₦15,000. You can pay online by card, bank transfer or USSD on this page, or reserve your slot and pay by bank transfer when a coordinator sends the details.
+A: Virtual SIWES/IT with Tech Faculty is free for the full duration of your training, whether that is three or six months. Remote signing, stamping or courier of your documents may attract a small processing fee, agreed when we talk.
 
 Q: Who signs and stamps my SIWES logbook?
 A: Your assigned Tech Faculty supervisor signs your logbook, and it is stamped with our official company stamp, exactly as it would be if you sat in our Nnewi office every day. Attendance and supervision records are kept for your school and the ITF throughout your placement, so the signature reflects real supervised work.
 
 Q: How do I send my logbook for review and signing?
-A: You do not have to travel. Book the ₦15,000 logbook service and our courier partner collects your logbook and ITF forms from your address in any Nigerian city. We check your entries against your supervision records, complete our company sections of the ITF forms, sign and stamp them, then waybill everything back to you. Both the pickup and the return delivery are included in that price.
+A: You do not have to travel. Request document handling and our courier partner collects your logbook and ITF forms from your address in any Nigerian city. We check your entries against your supervision records, complete our company sections of the ITF forms, sign and stamp them, then waybill everything back to you. Remote signing, stamping or courier of your documents may attract a small processing fee, agreed when we talk.
 
 Q: How long does the logbook turnaround take?
 A: Plan for 5–7 working days from the day your logbook reaches our headquarters, plus courier time each way. If your school's submission deadline is tight, write the date on the form and we prioritise your logbook. Booking the pickup a few weeks before the end of your IT leaves room for corrections before the deadline.
@@ -1244,7 +1244,7 @@ Q: Where exactly is Tech Faculty in Nnewi?
 A: Tech Faculty Nnewi operates from Technology Incubation Center, Onitsha-Okigwe Expressway, by Area Command, Umudim, Nnewi, Anambra State, inside the Technology Incubation Centre network of the National Board for Technology Incubation, an agency of the Federal Ministry of Science, Technology and Innovation. You train in a federally-run facility rather than a private shopfront, with labs and mentors on site.
 
 Q: Can I study online instead of attending the Nnewi centre?
-A: Yes. Every Tech Faculty department can be studied online, hybrid or fully in person. Online study is included in the course fee, hybrid study with monthly meetups adds ₦12,000, and weekly on-site classes add ₦22,500. Many Nnewi students take lectures online and use the centre for labs and project reviews.
+A: Yes. Every Tech Faculty department runs as online classes or physical classes. Online classes are included in the course fee, and a monthly tutor meetup adds ₦22,000 a month. Physical classes at the Nnewi centre are priced on this page. Many Nnewi students take lectures online and use the centre for labs and project reviews.
 
 Q: Do you accept SIWES and industrial training students in Nnewi?
 A: Yes. We take SIWES and IT students each session from institutions such as Nnamdi Azikiwe University, Chukwuemeka Odumegwu Ojukwu University, on our Learn & Pay and Tutor & Earn tracks. There is no separate placement fee on site, and SIWES students can get up to 50% off Learn & Pay course fees. Virtual SIWES costs ₦45,000, and our ₦15,000 logbook service completes the company sections of your ITF SPE-1 and Form 8 if you cannot attend in person.

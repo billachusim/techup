@@ -42,7 +42,7 @@ export const LEADERBOARD_STATS = {
 };
 
 export const LEADERBOARD: LeaderboardEntry[] = [
-  { firstName: "Olisa", city: "Nnewi", step: "Trial", revenueRank: 0, tasks: 26, monthTasks: 26, track: "Field sales", lastActive: "2026-11-16", activeWeeks: ["2026-11-02", "2026-11-09", "2026-11-16"] },
+  { firstName: "Olisa", city: "Nnewi", step: "Contractor", revenueRank: 0, tasks: 26, monthTasks: 26, track: "Field sales", lastActive: "2026-11-16", activeWeeks: ["2026-11-02", "2026-11-09", "2026-11-16"] },
   { firstName: "Josiah", step: "Trial", revenueRank: 0, tasks: 1, monthTasks: 1, track: "Testing", lastActive: "2026-11-24", activeWeeks: ["2026-11-23"] },
   { firstName: "Cleopatra", city: "Awka", step: "Trial", revenueRank: 0, tasks: 1, monthTasks: 1, track: "Field sales", lastActive: "2026-11-26", activeWeeks: ["2026-11-23"] },
   { firstName: "Abdul-Ghaffur", city: "Kano", step: "Trial", revenueRank: 0, tasks: 1, monthTasks: 1, track: "Admin & VA", lastActive: "2026-11-25", activeWeeks: ["2026-11-23"] },
@@ -51,7 +51,7 @@ export const LEADERBOARD: LeaderboardEntry[] = [
   { firstName: "Jennifer", step: "Trial", revenueRank: 0, tasks: 1, monthTasks: 1, track: "Video", lastActive: "2026-11-10", activeWeeks: ["2026-11-09"] },
 ];
 
-/** Monthly winners (top 3 by the ranking rule), added after each month closes. */
+/** Monthly top 3 (recognition only, no cash prize: Bill, 1 Dec 2026), added after each month closes. */
 export const HALL_OF_FAME: { month: string; winners: string[] }[] = [];
 
 /* Daily and weekly challenges rotate automatically: see src/lib/challenges.ts. */
@@ -66,7 +66,6 @@ export const MILESTONES: { at: string; reward: string }[] = [
   { at: "10 tasks", reward: "N5,000 bonus" },
   { at: "25 tasks", reward: "N7,000 bonus + certificate of excellence" },
   { at: "50 tasks", reward: "N10,000 bonus + merch pack (T-shirt and more) + Contractor review" },
-  { at: "Top 3 each month", reward: "N10,000 / N7,000 / N5,000 bonus" },
   { at: "December", reward: "N1,500 bonus on every approved task" },
 ]
 

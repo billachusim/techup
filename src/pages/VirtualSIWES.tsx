@@ -3,7 +3,7 @@ import { Link } from "@/lib/router-compat";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CredibilityBanner from "@/components/CredibilityBanner";
-import PayOrReserve from "@/components/checkout/OrderPayForm";
+import LeadCaptureForm from "@/components/leads/LeadCaptureForm";
 import type { LeadExtraField } from "@/components/leads/LeadCaptureForm";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -27,7 +27,7 @@ import {
 import {
   VIRTUAL_SIWES,
   CITY_COUNT,
-  formatNaira,
+  DOC_FEE_NOTE,
   placementIncludes,
   logbookIncludes,
   virtualSteps,
@@ -36,7 +36,7 @@ import {
 
 const TITLE = "Virtual SIWES Nigeria — Online IT, Logbook Signed";
 const DESCRIPTION =
-  "Do your SIWES or IT online from any Nigerian city with a licensed host. We review, fill, sign and stamp your logbook, then waybill it back to you — ₦45,000 + ₦15,000.";
+  "Do your SIWES or IT online from any Nigerian city with a licensed host. We review, fill, sign and stamp your logbook, then waybill it back to you. The placement is free.";
 const URL = "https://techfaculty.ng/virtual-siwes";
 
 const VIRTUAL_IT_FIELDS: LeadExtraField[] = [
@@ -53,12 +53,8 @@ const LOGBOOK_FIELDS: LeadExtraField[] = [
 ];
 
 const VirtualSIWES = () => {
-  const placementWhatsApp = `Hello Tech Faculty, I want to do Virtual SIWES (online IT). Please send the payment details for the ${formatNaira(
-    VIRTUAL_SIWES.placementPriceNGN,
-  )} placement fee.`;
-  const logbookWhatsApp = `Hello Tech Faculty, I want to book the logbook review, signing and waybill service (${formatNaira(
-    VIRTUAL_SIWES.logbookPriceNGN,
-  )}). Please send the payment and pickup details.`;
+  const placementWhatsApp = "Hello Tech Faculty, I want to do Virtual SIWES (online IT). Please send me the next steps.";
+  const logbookWhatsApp = "Hello Tech Faculty, I need my logbook and ITF forms reviewed, signed and stamped. Please send the pickup details.";
 
   return (
     <div className="min-h-screen bg-background">
@@ -91,15 +87,7 @@ const VirtualSIWES = () => {
               {
                 "@type": "Offer",
                 name: "Virtual IT placement (full duration)",
-                price: VIRTUAL_SIWES.placementPriceNGN,
-                priceCurrency: "NGN",
-                availability: "https://schema.org/InStock",
-                url: URL,
-              },
-              {
-                "@type": "Offer",
-                name: "Logbook review, signing, stamping and two-way delivery",
-                price: VIRTUAL_SIWES.logbookPriceNGN,
+                price: 0,
                 priceCurrency: "NGN",
                 availability: "https://schema.org/InStock",
                 url: URL,
@@ -154,16 +142,15 @@ const VirtualSIWES = () => {
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Button size="lg" asChild>
                 <a href="#reserve-virtual-it">
-                  Pay for a virtual IT slot <ArrowRight className="ml-2" size={18} />
+                  Apply for a free virtual IT slot <ArrowRight className="ml-2" size={18} />
                 </a>
               </Button>
               <Button size="lg" variant="outline" asChild>
-                <a href="#logbook-service">Book logbook signing</a>
+                <a href="#logbook-service">Logbook signing</a>
               </Button>
             </div>
             <p className="text-sm text-muted-foreground">
-              Virtual IT placement {formatNaira(VIRTUAL_SIWES.placementPriceNGN)} · Logbook service{" "}
-              {formatNaira(VIRTUAL_SIWES.logbookPriceNGN)} (both waybill legs included)
+              Virtual SIWES/IT is free. {DOC_FEE_NOTE}
             </p>
           </div>
         </section>
@@ -215,12 +202,10 @@ const VirtualSIWES = () => {
         <section className="py-16 px-4 bg-muted/30">
           <div className="container mx-auto max-w-5xl">
             <h2 className="text-2xl md:text-3xl font-bold text-center mb-4">
-              What it costs and what you get
+              Free placement, and what you get
             </h2>
             <p className="text-center text-muted-foreground max-w-2xl mx-auto mb-10 text-sm md:text-base">
-              Both fees are paid before we start — the placement fee before onboarding, the logbook
-              fee before pickup. Pay online below by card, bank transfer or USSD, or reserve and we
-              send bank details on WhatsApp or email.
+              Your virtual IT placement is free for the full duration. {DOC_FEE_NOTE}
             </p>
 
             <div className="grid gap-6 md:grid-cols-2">
@@ -238,7 +223,7 @@ const VirtualSIWES = () => {
                     </div>
                   </div>
                   <p className="text-3xl font-bold">
-                    {formatNaira(VIRTUAL_SIWES.placementPriceNGN)}
+                    Free
                     <span className="text-sm font-normal text-muted-foreground">
                       {" "}
                       / full IT duration
@@ -253,7 +238,7 @@ const VirtualSIWES = () => {
                     ))}
                   </ul>
                   <Button className="w-full" asChild>
-                    <a href="#reserve-virtual-it">Pay for my slot</a>
+                    <a href="#reserve-virtual-it">Apply for my slot</a>
                   </Button>
                 </CardContent>
               </Card>
@@ -271,13 +256,7 @@ const VirtualSIWES = () => {
                       </p>
                     </div>
                   </div>
-                  <p className="text-3xl font-bold">
-                    {formatNaira(VIRTUAL_SIWES.logbookPriceNGN)}
-                    <span className="text-sm font-normal text-muted-foreground">
-                      {" "}
-                      / logbook, delivery both ways included
-                    </span>
-                  </p>
+                  <p className="text-sm text-muted-foreground">{DOC_FEE_NOTE}</p>
                   <ul className="space-y-2">
                     {logbookIncludes.map((item) => (
                       <li key={item} className="flex items-start gap-2 text-sm">
@@ -287,7 +266,7 @@ const VirtualSIWES = () => {
                     ))}
                   </ul>
                   <Button variant="outline" className="w-full" asChild>
-                    <a href="#logbook-service">Book the pickup</a>
+                    <a href="#logbook-service">Request document handling</a>
                   </Button>
                 </CardContent>
               </Card>
@@ -346,8 +325,7 @@ const VirtualSIWES = () => {
                   <Truck className="h-4 w-4 text-primary mt-0.5 shrink-0" />
                   <span>
                     <strong>Delivery both ways.</strong> Courier pickup from your city and the return
-                    waybill are inside the {formatNaira(VIRTUAL_SIWES.logbookPriceNGN)} fee — you
-                    never travel to Nnewi.
+                    waybill, so you never travel to Nnewi. {DOC_FEE_NOTE}
                   </span>
                 </p>
                 <p className="flex items-start gap-2">
@@ -384,50 +362,38 @@ const VirtualSIWES = () => {
         <section className="py-16 px-4">
           <div className="container mx-auto max-w-5xl grid gap-8 lg:grid-cols-2">
             <div id="reserve-virtual-it" className="scroll-mt-24 space-y-4">
-              <h2 className="text-2xl font-bold">Secure your virtual IT slot</h2>
+              <h2 className="text-2xl font-bold">Apply for your free virtual IT slot</h2>
               <p className="text-sm text-muted-foreground">
-                Cohorts are capped so every intern gets mentor time. Pay the{" "}
-                {formatNaira(VIRTUAL_SIWES.placementPriceNGN)} placement fee here and your slot is
-                held straight away; your acceptance letter follows within 48 hours.
+                Cohorts are capped so every intern gets mentor time. Apply here and a coordinator
+                confirms your slot; your acceptance letter follows within 48 hours.
               </p>
               <div className="rounded-lg border border-border bg-card p-5">
-                <PayOrReserve
-                  product="virtual_siwes"
-                  addOn="logbook_service"
-                  source="/virtual-siwes#pay"
+                <LeadCaptureForm
+                  interest="virtual_siwes"
+                  source="/virtual-siwes#reserve"
+                  submitLabel="Apply for my virtual IT slot"
+                  compact
+                  whatsappMessage={placementWhatsApp}
                   extraFields={VIRTUAL_IT_FIELDS}
-                  reserve={{
-                    interest: "virtual_siwes",
-                    source: "/virtual-siwes#reserve",
-                    submitLabel: "Reserve my virtual IT slot",
-                    compact: true,
-                    whatsappMessage: placementWhatsApp,
-                    extraFields: VIRTUAL_IT_FIELDS,
-                  }}
                 />
               </div>
             </div>
 
             <div id="logbook-service" className="scroll-mt-24 space-y-4">
-              <h2 className="text-2xl font-bold">Book logbook review &amp; signing</h2>
+              <h2 className="text-2xl font-bold">Logbook review &amp; signing</h2>
               <p className="text-sm text-muted-foreground">
                 For virtual interns and anyone who completed IT with us and needs their logbook
-                reviewed, signed and stamped. {formatNaira(VIRTUAL_SIWES.logbookPriceNGN)},
-                pickup and return delivery included. Pay here and we arrange the pickup on WhatsApp.
+                reviewed, signed and stamped. Leave your details and we arrange the pickup on
+                WhatsApp. {DOC_FEE_NOTE}
               </p>
               <div className="rounded-lg border border-border bg-card p-5">
-                <PayOrReserve
-                  product="logbook_service"
-                  source="/virtual-siwes#logbook-pay"
+                <LeadCaptureForm
+                  interest="logbook_service"
+                  source="/virtual-siwes#logbook"
+                  submitLabel="Request document handling"
+                  compact
+                  whatsappMessage={logbookWhatsApp}
                   extraFields={LOGBOOK_FIELDS}
-                  reserve={{
-                    interest: "logbook_service",
-                    source: "/virtual-siwes#logbook",
-                    submitLabel: "Book my logbook pickup",
-                    compact: true,
-                    whatsappMessage: logbookWhatsApp,
-                    extraFields: LOGBOOK_FIELDS,
-                  }}
                 />
               </div>
             </div>

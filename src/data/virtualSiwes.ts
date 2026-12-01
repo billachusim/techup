@@ -22,6 +22,9 @@ export const VIRTUAL_SIWES = {
 
 export const formatNaira = (amount: number) => `₦${amount.toLocaleString("en-NG")}`;
 
+/** Bill, 1 Dec 2026: SIWES/IT is free. No fee figure is published; this one line covers remote document handling. */
+export const DOC_FEE_NOTE = "Remote signing, stamping or courier of your documents may attract a small processing fee, agreed when we talk.";
+
 export const placementIncludes: string[] = [
   "Official acceptance and placement letter addressed to your school",
   "Choice of Learn & Pay or Tutor & Earn — the same two tracks we run on site",
@@ -37,7 +40,7 @@ export const logbookIncludes: string[] = [
   "Guidance on documenting your supervised work: we flag thin or unclear entries for you to correct in your own words",
   "Official signing and company stamping by your assigned supervisor",
   "SPE-1, ITF Form 8 and place-of-attachment forms completed where applicable",
-  "Return delivery back to you — both legs of the waybill are inside the price",
+  "Return delivery back to you",
 ];
 
 export const virtualSteps: { title: string; detail: string }[] = [
@@ -47,14 +50,14 @@ export const virtualSteps: { title: string; detail: string }[] = [
       "Fill the Virtual IT form below with your school, department, IT duration and preferred track. It takes under two minutes.",
   },
   {
-    title: "Pay to confirm your slot",
+    title: "Get your slot confirmed",
     detail:
-      "Pay the placement fee online by card, bank transfer or USSD through Flutterwave, or ask us for bank details on WhatsApp. Cohorts are capped, so a slot is only held once payment lands.",
+      "A coordinator confirms your slot on WhatsApp or email. The placement is free. Cohorts are capped, so apply early.",
   },
   {
     title: "Get your placement letter and onboarding",
     detail:
-      "Within 48 hours of payment you receive your acceptance letter for your school, your mentor, your schedule and your first project brief.",
+      "Within 48 hours of confirmation you receive your acceptance letter for your school, your mentor, your schedule and your first project brief.",
   },
   {
     title: "Do the work weekly, online",
@@ -76,11 +79,11 @@ export const virtualSteps: { title: string; detail: string }[] = [
 export const virtualFaqs: { q: string; a: string }[] = [
   {
     q: "Can I do my SIWES or IT online in Nigeria?",
-    a: `Yes. Many institutions accept a remote or hybrid placement for Computer Science, IT, Software Engineering, Data Science and related courses, provided the host is real, registered, relevant and willing to supervise and stamp your logbook. Tech Faculty NG is licensed by the Federal Ministry of Science, Technology and Innovation through NBTI. Virtual SIWES costs ${formatNaira(VIRTUAL_SIWES.placementPriceNGN)}.`,
+    a: `Yes. Many institutions accept a remote or hybrid placement for Computer Science, IT, Software Engineering, Data Science and related courses, provided the host is real, registered, relevant and willing to supervise and stamp your logbook. Tech Faculty NG is licensed by the Federal Ministry of Science, Technology and Innovation through NBTI. Virtual SIWES with Tech Faculty is free.`,
   },
   {
     q: "How much does Virtual SIWES cost?",
-    a: `The virtual IT placement costs ${formatNaira(VIRTUAL_SIWES.placementPriceNGN)} for the full duration of your training, whether that is three or six months, paid before onboarding. The logbook review, signing, stamping and two-way delivery service is a separate ${formatNaira(VIRTUAL_SIWES.logbookPriceNGN)}. You can pay online by card, bank transfer or USSD on this page, or reserve your slot and pay by bank transfer when a coordinator sends the details.`,
+    a: `Virtual SIWES/IT with Tech Faculty is free for the full duration of your training, whether that is three or six months. ${DOC_FEE_NOTE}`,
   },
   {
     q: "Who signs and stamps my SIWES logbook?",
@@ -88,7 +91,7 @@ export const virtualFaqs: { q: string; a: string }[] = [
   },
   {
     q: "How do I send my logbook for review and signing?",
-    a: `You do not have to travel. Book the ${formatNaira(VIRTUAL_SIWES.logbookPriceNGN)} logbook service and our courier partner collects your logbook and ITF forms from your address in any Nigerian city. We check your entries against your supervision records, complete our company sections of the ITF forms, sign and stamp them, then waybill everything back to you. Both the pickup and the return delivery are included in that price.`,
+    a: `You do not have to travel. Request document handling and our courier partner collects your logbook and ITF forms from your address in any Nigerian city. We check your entries against your supervision records, complete our company sections of the ITF forms, sign and stamp them, then waybill everything back to you. ${DOC_FEE_NOTE}`,
   },
   {
     q: "How long does the logbook turnaround take?",

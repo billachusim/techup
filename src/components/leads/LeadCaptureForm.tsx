@@ -69,15 +69,15 @@ const successCopy: Record<LeadInterest, { title: string; body: string }> = {
   },
   virtual_siwes: {
     title: "Virtual IT slot requested",
-    body: "A coordinator replies within one working day with your payment details and start date. The ₦45,000 placement fee confirms your slot — nothing is charged automatically, and your acceptance letter follows within 48 hours of payment.",
+    body: "A coordinator replies within one working day with your start date. The placement is free, and your acceptance letter follows within 48 hours of confirmation.",
   },
   physical_class: {
     title: "You're pre-registered for physical classes",
     body: "Thank you. The centre team will contact you on WhatsApp or email within one working day with class days, the start date and how to pay. Nothing is charged online.",
   },
   logbook_service: {
-    title: "Logbook pickup requested",
-    body: "We reply within one working day with payment details for the ₦15,000 service and confirm your courier pickup window. Review, signing, stamping and the return delivery are all included.",
+    title: "Document handling requested",
+    body: "We reply within one working day to arrange your courier pickup. Remote signing, stamping or courier of your documents may attract a small processing fee, agreed when we talk.",
   },
 };
 

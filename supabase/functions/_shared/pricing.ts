@@ -38,23 +38,20 @@ export interface PlanPricing {
 }
 
 export const LEARNING_MODES: LearningMode[] = [
+  // Bill, 1 Dec 2026: "Online classes" (automated, dashboard + Slack) and an optional monthly
+  // tutor meetup at a centre, N22,000 a month (first month charged here). Physical classes are
+  // NOT sold online: they are priced on the /locations pages and booked through the centre.
   {
     id: "online-only",
-    name: "Online Only",
+    name: "Online classes",
     price: 0,
-    description: "Self-paced learning with recorded lectures",
+    description: "Automated classes on your dashboard and Slack. Start any time.",
   },
   {
     id: "hybrid",
-    name: "Hybrid Mode",
-    price: 12000,
-    description: "Online + Monthly physical meetups",
-  },
-  {
-    id: "physical",
-    name: "Physical Classes",
-    price: 22500,
-    description: "Weekly on-site classes",
+    name: "Online classes + monthly tutor meetup",
+    price: 22000,
+    description: "₦22,000 a month for one meetup a month with a tutor at a centre. This pays the first month.",
   },
 ];
 

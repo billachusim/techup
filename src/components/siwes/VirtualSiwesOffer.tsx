@@ -2,7 +2,7 @@ import { Link } from "@/lib/router-compat";
 import { ArrowRight, Check, Laptop, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import LeadCaptureForm from "@/components/leads/LeadCaptureForm";
-import { VIRTUAL_SIWES, formatNaira } from "@/data/virtualSiwes";
+import { VIRTUAL_SIWES, DOC_FEE_NOTE } from "@/data/virtualSiwes";
 
 type Props = {
   /** Attribution string, usually the article slug. */
@@ -17,15 +17,13 @@ type Props = {
 };
 
 const whatsappMessage = (source: string, channel: Props["channel"] = "blog") =>
-  `Hello Tech Faculty NG, I ${channel === "blog" ? "read your article" : "saw your SIWES page"} (${source}) and I want to do Virtual SIWES (online IT). Please send me the details for the ${formatNaira(
-    VIRTUAL_SIWES.placementPriceNGN,
-  )} placement.`;
+  `Hello Tech Faculty NG, I ${channel === "blog" ? "read your article" : "saw your SIWES page"} (${source}) and I want to do Virtual SIWES (online IT). Please send me the next steps.`;
 
 const whatsappHref = (source: string, channel?: Props["channel"]) =>
   `https://wa.me/${VIRTUAL_SIWES.whatsappNumber}?text=${encodeURIComponent(whatsappMessage(source, channel))}`;
 
 const OFFER_POINTS = [
-  "Official placement letter addressed to your school within 48 hours of payment",
+  "Official placement letter addressed to your school within 48 hours of confirmation",
   "Weekly live sessions and real project work with a mentor from your department",
   "Logbook reviewed, signed and stamped, with courier pickup and return to your city",
   "Completion certificate, recommendation letter and a project portfolio link",
@@ -43,9 +41,8 @@ const VirtualSiwesOffer = ({ source, channel = "blog", variant = "full" }: Props
               NG.
             </p>
             <p className="text-sm text-muted-foreground mt-1">
-              Virtual SIWES is {formatNaira(VIRTUAL_SIWES.placementPriceNGN)}{" "}
-              for your full IT, from any Nigerian city, with your logbook signed
-              and stamped.
+              Virtual SIWES is free for your full IT, from any Nigerian city, with
+              your logbook signed and stamped.
             </p>
           </div>
         </div>
@@ -101,26 +98,16 @@ const VirtualSiwesOffer = ({ source, channel = "blog", variant = "full" }: Props
 
       <div className="rounded-lg bg-muted/50 p-4 mb-6 text-sm">
         <p>
-          <span className="font-semibold">
-            {formatNaira(VIRTUAL_SIWES.placementPriceNGN)}
-          </span>{" "}
-          for the placement, whether your IT is three or six months.{" "}
-          <span className="font-semibold">
-            {formatNaira(VIRTUAL_SIWES.logbookPriceNGN)}
-          </span>{" "}
-          for logbook review, signing, stamping and two-way waybill delivery.
+          <span className="font-semibold">Free</span> for the placement, whether
+          your IT is three or six months, online or at one of our campuses.
         </p>
-        <p className="text-muted-foreground mt-2">
-          Near one of our campuses? On-site SIWES has no placement fee. Only
-          Virtual SIWES is charged, because it covers the waybill and online
-          supervision.
-        </p>
+        <p className="text-muted-foreground mt-2">{DOC_FEE_NOTE}</p>
       </div>
 
       <div className="flex flex-col sm:flex-row gap-3">
         <Button size="lg" asChild>
           <a href="/virtual-siwes#reserve-virtual-it">
-            Pay {formatNaira(VIRTUAL_SIWES.placementPriceNGN)} online{" "}
+            Apply for a free slot{" "}
             <ArrowRight size={18} className="ml-2" />
           </a>
         </Button>
@@ -136,10 +123,9 @@ const VirtualSiwesOffer = ({ source, channel = "blog", variant = "full" }: Props
       </div>
 
       <div className="mt-6 pt-6 border-t border-border">
-        <p className="font-semibold mb-1">Or reserve now and pay by transfer</p>
+        <p className="font-semibold mb-1">Or leave your details</p>
         <p className="text-sm text-muted-foreground mb-4">
-          Leave your details and a coordinator replies with payment details and
-          your start date. Nothing is charged automatically.
+          A coordinator replies with your start date. The placement is free.
         </p>
         <LeadCaptureForm
           interest="virtual_siwes"

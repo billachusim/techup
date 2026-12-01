@@ -36,7 +36,7 @@ import {
 } from "@/data/campusContent";
 import { getCityGuidesForCampus, getHubsForCampus } from "@/data/internalLinks";
 import PhysicalClassForm from "@/components/locations/PhysicalClassForm";
-import { PHYSICAL_CLASSES, naira } from "@/data/physicalClasses";
+import { PHYSICAL_CLASSES, PRICE_VARIES_NOTE, naira } from "@/data/physicalClasses";
 import {
   Breadcrumbs,
   PUBLIC_CARD,
@@ -312,7 +312,7 @@ const LocationDetail = () => {
                 </table>
               </div>
               <p className="mt-3 text-xs text-muted-foreground">
-                Pay in two parts if you like: half to start, half within 30 days. Every graduate gets a certificate anyone can verify.
+                {PRICE_VARIES_NOTE} Pay in two parts if you like: half to start, half within 30 days. Every graduate gets a certificate anyone can verify.
               </p>
             </div>
             <Card className={PUBLIC_CARD}>

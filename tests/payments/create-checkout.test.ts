@@ -64,7 +64,7 @@ describe("create-checkout", () => {
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ url: "https://checkout.flutterwave.test/pay/abc" });
 
-    const expected = devProCourseTotal + 15000 + 12000;
+    const expected = devProCourseTotal + 15000 + 22000; // hybrid = monthly tutor meetup, N22,000
     const payment = sentToFlutterwave();
     expect(flutterwave.mock.calls[0][0]).toBe("https://api.flutterwave.com/v3/payments");
     expect(payment).toMatchObject({ amount: expected, currency: "NGN" });
@@ -75,7 +75,7 @@ describe("create-checkout", () => {
       status: "pending",
       amount_due: expected,
       currency: "NGN",
-      learning_mode: "Hybrid Mode",
+      learning_mode: "Online classes + monthly tutor meetup",
       tx_ref: payment.tx_ref,
     });
     expect(payment.tx_ref).toMatch(/^TF-TF001-/);

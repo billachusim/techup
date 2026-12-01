@@ -9,7 +9,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { AlertTriangle, ArrowLeft, ArrowRight, CheckCircle2, MessageCircle, X } from "lucide-react";
 import { departments } from "@/data/departments";
 import { SIWES_COURSES_UPDATED, SIWES_GUIDES, getSiwesCourse, siwesCourses } from "@/data/siwesCourses";
-import { VIRTUAL_SIWES, formatNaira } from "@/data/virtualSiwes";
+import { VIRTUAL_SIWES, DOC_FEE_NOTE, formatNaira } from "@/data/virtualSiwes";
 import { LOWEST_PAID_PLAN, SIWES_MAX_DISCOUNT_PCT } from "@/lib/fees";
 
 const SITE = "https://techfaculty.ng";
@@ -206,9 +206,8 @@ const SiwesCourseDetail = () => {
                 <CardContent className="p-5 space-y-2">
                   <p className="font-semibold">Online with Virtual SIWES</p>
                   <p className="text-sm text-muted-foreground">
-                    {formatNaira(VIRTUAL_SIWES.placementPriceNGN)} for your full IT, plus{" "}
-                    {formatNaira(VIRTUAL_SIWES.logbookPriceNGN)} for logbook signing, stamping and two-way courier delivery.
-                    Virtual SIWES is charged because it covers online supervision and the waybill.
+                    Free for your full IT, with online supervision, logbook signing, stamping and courier delivery.{" "}
+                    {DOC_FEE_NOTE}
                   </p>
                   <p className="text-sm text-muted-foreground">{course.virtualFit}</p>
                 </CardContent>

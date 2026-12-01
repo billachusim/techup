@@ -1,6 +1,6 @@
 import type { Campus } from "@/data/campuses";
 import { VIRTUAL_SIWES } from "@/data/virtualSiwes";
-import { HYBRID_FEE, PHYSICAL_FEE, SIWES_MAX_DISCOUNT_PCT, TEEN_HOLIDAY_FROM, naira } from "@/lib/fees";
+import { HYBRID_FEE, SIWES_MAX_DISCOUNT_PCT, TEEN_HOLIDAY_FROM, naira } from "@/lib/fees";
 
 export interface CampusFaq {
   q: string;
@@ -54,7 +54,7 @@ export function campusFaqs(c: Campus): CampusFaq[] {
     },
     {
       q: `Can I study online instead of attending the ${c.city} centre?`,
-      a: `Yes. Every Tech Faculty department can be studied online, hybrid or fully in person. Online study is included in the course fee, hybrid study with monthly meetups adds ${naira(HYBRID_FEE)}, and weekly on-site classes add ${naira(PHYSICAL_FEE)}. Many ${c.city} students take lectures online and use the centre for labs and project reviews.`,
+      a: `Yes. Every Tech Faculty department runs as online classes or physical classes. Online classes are included in the course fee, and a monthly tutor meetup adds ${naira(HYBRID_FEE)} a month. Physical classes at the ${c.city} centre are priced on this page. Many ${c.city} students take lectures online and use the centre for labs and project reviews.`,
     },
     {
       q: `Do you accept SIWES and industrial training students in ${c.city}?`,

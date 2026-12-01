@@ -19,3 +19,24 @@ export const PHYSICAL_CLASSES: PhysicalClass[] = [
 ];
 
 export const naira = (n: number) => `₦${n.toLocaleString("en-NG")}`;
+
+/** Lowest physical class price, for "from ₦…" copy. */
+export const PHYSICAL_FROM = Math.min(...PHYSICAL_CLASSES.map((c) => c.priceNGN));
+
+/** Bill, 1 Dec 2026: published prices are official; the centre confirms the final price. */
+export const PRICE_VARIES_NOTE = "Prices may vary slightly by location. Your centre confirms the final price when you talk.";
+
+/** The physical class that matches each department page (none yet for mobile and cloud). */
+const BY_DEPARTMENT: Record<string, string> = {
+  "web-development": "Fullstack Web Development",
+  "data-science-analytics": "Data Science & Analytics",
+  cybersecurity: "Cybersecurity",
+  "ai-machine-learning": "AI & Machine Learning",
+  "basic-internet-ai-studies": "Beginners Tech Bootcamp",
+  "digital-marketing": "Digital Marketing",
+  design: "UI/UX Design",
+  "robotics-iot": "Hardware & Robotics",
+};
+
+export const physicalForDepartment = (slug: string): PhysicalClass | undefined =>
+  PHYSICAL_CLASSES.find((c) => c.course === BY_DEPARTMENT[slug]);

@@ -20,11 +20,14 @@ import { siwesCourses } from "../src/data/siwesCourses";
 import { techHubs } from "../src/data/techHubs";
 import {
   VIRTUAL_SIWES,
+  DOC_FEE_NOTE,
   logbookIncludes,
   placementIncludes,
   virtualFaqs,
 } from "../src/data/virtualSiwes";
 import { LEARNING_MODES, PLAN_PRICING } from "../supabase/functions/_shared/pricing";
+import { PHYSICAL_FROM } from "../src/data/physicalClasses";
+const HYBRID_MONTHLY = LEARNING_MODES.find((m) => m.id === "hybrid")?.price ?? 0;
 import { NGN_TO_USD_RATE, SIWES_MAX_DISCOUNT_PCT } from "../src/lib/fees";
 import {
   OPENINGS_PER_SERVICE,
@@ -257,11 +260,11 @@ const facts = [
   `Headquarters: ${hq.address}.`,
   `Campuses: ${campuses.length} centres in ${states.size} states${hasFct ? " and the FCT" : ""} (${cities.join(", ")}). ${inIncubationCentres} of them operate inside NBTI Technology Incubation Centres.`,
   `Departments: ${departments.map((d) => d.title).join(", ")}.`,
-  "Every department can be studied online, hybrid or in person.",
+  "Every department runs as online classes or physical classes.",
   ...(freeDept ? [`Free starting point: ${freeDept.title} (${freeDept.duration}), no fee.`] : []),
-  `Paid programmes are priced per module in naira and shown in US dollars outside Nigeria. Learning mode adds to the module total: online only is included, ${modeSurcharges}.`,
-  `On-site SIWES at any campus: no separate placement fee. Learn & Pay students pay the regular course fee for their department, with up to ${SIWES_MAX_DISCOUNT_PCT}% off for SIWES and IT students on request; Tutor & Earn students are paid. Virtual SIWES is charged because it covers courier delivery.`,
-  `Virtual SIWES (online industrial training placement): ${naira(VIRTUAL_SIWES.placementPriceNGN)}. Logbook review, signing, stamping and two-way courier delivery: ${naira(VIRTUAL_SIWES.logbookPriceNGN)}.`,
+  `Paid programmes are priced per module in naira and shown in US dollars outside Nigeria. Online classes are included; a monthly tutor meetup adds ${naira(HYBRID_MONTHLY)} a month. Physical classes with a tutor are priced per centre on ${url("/locations")} (from ${naira(PHYSICAL_FROM)}; prices may vary slightly by location) and booked through the centre, not paid online.`,
+  `On-site SIWES at any campus: no separate placement fee. Learn & Pay students pay the regular course fee for their department, with up to ${SIWES_MAX_DISCOUNT_PCT}% off for SIWES and IT students on request; Tutor & Earn students are paid. Virtual SIWES is free too.`,
+  `Virtual SIWES (online industrial training placement): free. ${DOC_FEE_NOTE}`,
   `${SUCCESS_KIT.name}: ${naira(SUCCESS_KIT.priceNGN)}.`,
   `Pay-per-task services for businesses: ${PUBLIC_SERVICE_COUNT} fixed-price tasks in ${SERVICE_CATEGORIES.length} categories (${SERVICE_CATEGORIES.map((c) => c.name).join(", ")}), from ${naira(minBusinessPrice)} per task at ${url("/services")}. Standard orders can be paid online immediately; custom or bulk work gets a quote with a pay link. No retainer, no contract.`,
   `Side hustles for talent: the same ${PUBLIC_SERVICE_COUNT} tasks are paid work for Nigerians at ${url("/side-hustles")}. Free to join (Tech Faculty never charges talent a registration or joining fee). Everyone starts with a free entry task, sent to you on Slack the same day you join (no rush, do it at your own pace), then paid tasks: trial talent earn up to ₦5,000 a week in total for the first month, then Contractors earn ₦5,000 to ₦10,000 per task (up to ₦20,000 a week). Approved tasks are paid every Friday to Nigerian bank accounts. Real payouts are listed on the public leaderboard at ${url("/talent/leaderboard")}.`,
@@ -303,7 +306,7 @@ const llms = [
   "## SIWES and industrial training",
   "",
   `- [SIWES and IT placement](${url("/siwes")}): On site at our campuses with no separate placement fee: Learn & Pay (regular course fee, up to ${SIWES_MAX_DISCOUNT_PCT}% off for SIWES students) or Tutor & Earn (paid).`,
-  `- [Virtual SIWES](${url("/virtual-siwes")}): Online IT placement for ${naira(VIRTUAL_SIWES.placementPriceNGN)}, plus logbook review, signing, stamping and two-way delivery for ${naira(VIRTUAL_SIWES.logbookPriceNGN)}.`,
+  `- [Virtual SIWES](${url("/virtual-siwes")}): Free online IT placement, with logbook review, signing, stamping and courier delivery arranged for you.`,
   `- [${SUCCESS_KIT.name}](${url("/siwes-success-kit")}): ${SUCCESS_KIT.tagline} ${naira(SUCCESS_KIT.priceNGN)}, with a free placement checklist.`,
   `- [Build in Public guide](${url("/build-in-public")}): How students turn each class task into a public portfolio on LinkedIn, X and WhatsApp.`,
   `- [SIWES by course of study](${url("/siwes/courses")}): What a tech SIWES placement involves for students outside computer science, with projects, logbook examples and what to confirm with the SIWES coordinator.`,
@@ -519,7 +522,8 @@ const full = [
   "",
   "Paid programmes are priced per module. Students choose the modules they want, a learning mode and optional add-ons; the order must reach the plan's minimum.",
   "",
-  ...LEARNING_MODES.map((m) => `- ${m.name}: ${m.price ? `+${naira(m.price)}` : "included"} (${m.description}).`),
+  ...LEARNING_MODES.map((m) => `- ${m.name}: ${m.price ? `+${naira(m.price)} a month` : "included"} (${m.description}).`),
+  `- Physical classes: priced per centre on ${url("/locations")}, from ${naira(PHYSICAL_FROM)} (prices may vary slightly by location).`,
   "",
   ...departments.map((d) => `- ${d.title}: ${priceLine(d)}`),
   "",
@@ -529,8 +533,8 @@ const full = [
   "## Virtual SIWES",
   "",
   `Page: ${url("/virtual-siwes")}`,
-  `Placement: ${naira(VIRTUAL_SIWES.placementPriceNGN)}, paid before onboarding. Includes: ${placementIncludes.join("; ")}.`,
-  `Logbook service: ${naira(VIRTUAL_SIWES.logbookPriceNGN)}. Includes: ${logbookIncludes.join("; ")}. Turnaround: ${VIRTUAL_SIWES.turnaround}.`,
+  `Placement: free. Includes: ${placementIncludes.join("; ")}.`,
+  `Logbook service: ${DOC_FEE_NOTE} Includes: ${logbookIncludes.join("; ")}. Turnaround: ${VIRTUAL_SIWES.turnaround}.`,
   "",
   ...faqBlock(virtualFaqs),
   `## ${SUCCESS_KIT.name}`,

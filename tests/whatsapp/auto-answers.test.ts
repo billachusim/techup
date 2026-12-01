@@ -15,7 +15,8 @@ describe("decideAutoAnswer", () => {
     expect(d.reply).toContain("Web Development: from ₦50,000");
     expect(d.reply).toContain("AI & Machine Learning: from ₦150,000");
     expect(d.reply).toContain("Basic Internet & AI Studies is free");
-    expect(d.reply).toContain("₦12,000");
+    expect(d.reply).toContain("₦22,000");
+    expect(d.reply).toContain("/locations");
   });
 
   it("quotes one department when it is named", () => {
@@ -47,14 +48,16 @@ describe("decideAutoAnswer", () => {
     const d = answer("I need SIWES placement, how much?");
     expect(d.intents).toEqual(["siwes"]);
     expect(d.reply).toContain("no placement fee");
-    expect(d.reply).toContain("₦45,000");
+    expect(d.reply).toContain("free too");
+    expect(d.reply).not.toContain("₦45,000");
     expect(d.reply).toContain("Tutor & Earn");
   });
 
   it("answers virtual SIWES questions", () => {
     const d = answer("Can I do my SIWES online from home?");
     expect(d.intents).toEqual(["virtual_siwes"]);
-    expect(d.reply).toContain("₦15,000");
+    expect(d.reply).toContain("processing fee");
+    expect(d.reply).not.toContain("₦15,000");
     expect(d.reply).toContain("/virtual-siwes");
   });
 

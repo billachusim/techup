@@ -10,11 +10,11 @@
 - Headquarters: Technology Incubation Center, Onitsha-Okigwe Expressway, by Area Command, Umudim, Nnewi, Anambra State.
 - Campuses: 22 centres in 19 states and the FCT (Nnewi, Awka, Onitsha, Owerri, Aba, Enugu, Abakaliki, Abuja, Lagos, Ibadan, Port Harcourt, Benin City, Kaduna, Kano, Jos, Bauchi, Makurdi, Uyo, Calabar, Sokoto, Ilorin, Akure). 20 of them operate inside NBTI Technology Incubation Centres.
 - Departments: Web Development, Mobile App Development, Data Science & Analytics, Cybersecurity, AI & Machine Learning, Basic Internet & AI Studies, Social Media & Digital Marketing, Design, Cloud Computing, Robotics & IoT.
-- Every department can be studied online, hybrid or in person.
+- Every department runs as online classes or physical classes.
 - Free starting point: Basic Internet & AI Studies (3 weeks), no fee.
-- Paid programmes are priced per module in naira and shown in US dollars outside Nigeria. Learning mode adds to the module total: online only is included, hybrid mode +₦12,000, physical classes +₦22,500.
-- On-site SIWES at any campus: no separate placement fee. Learn & Pay students pay the regular course fee for their department, with up to 50% off for SIWES and IT students on request; Tutor & Earn students are paid. Virtual SIWES is charged because it covers courier delivery.
-- Virtual SIWES (online industrial training placement): ₦45,000. Logbook review, signing, stamping and two-way courier delivery: ₦15,000.
+- Paid programmes are priced per module in naira and shown in US dollars outside Nigeria. Online classes are included; a monthly tutor meetup adds ₦22,000 a month. Physical classes with a tutor are priced per centre on https://techfaculty.ng/locations (from ₦100,000; prices may vary slightly by location) and booked through the centre, not paid online.
+- On-site SIWES at any campus: no separate placement fee. Learn & Pay students pay the regular course fee for their department, with up to 50% off for SIWES and IT students on request; Tutor & Earn students are paid. Virtual SIWES is free too.
+- Virtual SIWES (online industrial training placement): free. Remote signing, stamping or courier of your documents may attract a small processing fee, agreed when we talk.
 - SIWES Success Kit: ₦4,500.
 - Pay-per-task services for businesses: 107 fixed-price tasks in 8 categories (Content & Creative, Marketing & Social Media, Field Sales & Reps, Web & Development, Testing & QA, Cybersecurity, AI & Automation, Admin & Virtual Assistance), from ₦7,500 per task at https://techfaculty.ng/services. Standard orders can be paid online immediately; custom or bulk work gets a quote with a pay link. No retainer, no contract.
 - Side hustles for talent: the same 107 tasks are paid work for Nigerians at https://techfaculty.ng/side-hustles. Free to join (Tech Faculty never charges talent a registration or joining fee). Everyone starts with a free entry task, sent to you on Slack the same day you join (no rush, do it at your own pace), then paid tasks: trial talent earn up to ₦5,000 a week in total for the first month, then Contractors earn ₦5,000 to ₦10,000 per task (up to ₦20,000 a week). Approved tasks are paid every Friday to Nigerian bank accounts. Real payouts are listed on the public leaderboard at https://techfaculty.ng/talent/leaderboard.
@@ -44,7 +44,7 @@
 ## SIWES and industrial training
 
 - [SIWES and IT placement](https://techfaculty.ng/siwes): On site at our campuses with no separate placement fee: Learn & Pay (regular course fee, up to 50% off for SIWES students) or Tutor & Earn (paid).
-- [Virtual SIWES](https://techfaculty.ng/virtual-siwes): Online IT placement for ₦45,000, plus logbook review, signing, stamping and two-way delivery for ₦15,000.
+- [Virtual SIWES](https://techfaculty.ng/virtual-siwes): Free online IT placement, with logbook review, signing, stamping and courier delivery arranged for you.
 - [SIWES Success Kit](https://techfaculty.ng/siwes-success-kit): Everything a Nigerian student needs to land, survive and convert a SIWES placement. ₦4,500, with a free placement checklist.
 - [Build in Public guide](https://techfaculty.ng/build-in-public): How students turn each class task into a public portfolio on LinkedIn, X and WhatsApp.
 - [SIWES by course of study](https://techfaculty.ng/siwes/courses): What a tech SIWES placement involves for students outside computer science, with projects, logbook examples and what to confirm with the SIWES coordinator.

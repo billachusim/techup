@@ -1,4 +1,5 @@
-import { HYBRID_FEE, PHYSICAL_FEE, naira, planMinimum } from "@/lib/fees";
+import { HYBRID_FEE, naira, planMinimum } from "@/lib/fees";
+import { physicalForDepartment } from "@/data/physicalClasses";
 
 /** When the department pages were last reviewed. Bump it when you edit their copy. */
 export const DEPARTMENTS_UPDATED = "2026-10-29";
@@ -655,6 +656,14 @@ export const departments: Department[] = [
 /** "12-16 weeks" -> "12 to 16 weeks" */
 const spokenDuration = (d: string) => d.replace(/^(\d+)-(\d+)/, "$1 to $2");
 
+/** Physical classes line for a department's fee answer (Bill, 1 Dec 2026). */
+const physicalSentence = (slug: string) => {
+  const p = physicalForDepartment(slug);
+  return p
+    ? `Physical classes with a tutor cost ${naira(p.priceNGN)} (${p.months} months) at our centres; choose your centre at techfaculty.ng/locations.`
+    : "Physical classes with a tutor are priced by centre; choose your centre at techfaculty.ng/locations.";
+};
+
 /** The cost-and-duration answer every department page leads its FAQ with. */
 function feeFaq(d: Department): DepartmentFaq {
   const q = `How much does the ${d.title} programme cost and how long does it take?`;
@@ -674,9 +683,10 @@ function feeFaq(d: Department): DepartmentFaq {
   }
   return {
     q,
-    a: `The ${d.title} programme takes ${weeks} and costs ${naira(min)} for online study, with every module included. Hybrid study with monthly meetups adds ${naira(HYBRID_FEE)}, and weekly on-site classes add ${naira(PHYSICAL_FEE)}. You can pay in two instalments, and graduates receive a Tech Faculty certificate that employers can verify online.`,
+    a: `The ${d.title} programme takes ${weeks} and costs ${naira(min)} for online classes, with every module included. A monthly tutor meetup adds ${naira(HYBRID_FEE)} a month. ${physicalSentence(d.slug)} You can pay in two instalments, and graduates receive a Tech Faculty certificate that employers can verify online.`,
   };
 }
+
 
 /** A department's FAQ as shown on its page and in its FAQPage markup. */
 export const departmentFaqs = (d: Department): DepartmentFaq[] => [feeFaq(d), ...d.faqs];

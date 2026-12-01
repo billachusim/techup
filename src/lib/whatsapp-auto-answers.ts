@@ -4,8 +4,9 @@
 // price or address change updates them too. Pure functions, no I/O.
 import { campuses } from "@/data/campuses";
 import { departments } from "@/data/departments";
-import { HYBRID_FEE, PHYSICAL_FEE, naira, planMinimum } from "@/lib/fees";
-import { CAMPUS_COUNT, CITY_COUNT, VIRTUAL_SIWES } from "@/data/virtualSiwes";
+import { HYBRID_FEE, naira, planMinimum } from "@/lib/fees";
+import { PHYSICAL_FROM } from "@/data/physicalClasses";
+import { CAMPUS_COUNT, CITY_COUNT, VIRTUAL_SIWES, DOC_FEE_NOTE } from "@/data/virtualSiwes";
 import { INSTALMENTS } from "../../supabase/functions/_shared/pricing.ts";
 import { PRICE_TIERS, SERVICE_CATEGORIES } from "@/data/services";
 import { SLACK_JOIN_URL } from "@/data/coursePrograms";
@@ -96,7 +97,7 @@ function departmentPrice(d: (typeof departments)[number]): string | null {
 
 function pricesAnswer(t: string): string | null {
   const named = mentionedDepartments(t);
-  const modes = `Hybrid study (online plus monthly meetups) adds ${naira(HYBRID_FEE)}, and weekly on-site classes add ${naira(PHYSICAL_FEE)}.`;
+  const modes = `These are online classes. A monthly tutor meetup adds ${naira(HYBRID_FEE)} a month. Physical classes with a tutor at a centre start from ${naira(PHYSICAL_FROM)}: choose your centre at ${SITE}/locations.`;
   if (named.length) {
     const lines = named.map(departmentPrice);
     if (lines.some((l) => l === null)) return null;
@@ -139,16 +140,16 @@ function siwesAnswer(): string {
     `On-site SIWES (IT) at any of our ${CAMPUS_COUNT} campuses has no placement fee. You choose one of two tracks:`,
     "• Learn & Pay: structured mentorship and real client projects. You pay your department's course fee, with a discount for SIWES students.\n• Tutor & Earn: for students already skilled in tech. You teach other learners and get paid during your IT.",
     "Both tracks end with a certificate and a recommendation letter. ITF accepts placements with any registered business.",
-    `Can't attend in person? Virtual SIWES is ${naira(VIRTUAL_SIWES.placementPriceNGN)}, and logbook review with courier delivery is ${naira(VIRTUAL_SIWES.logbookPriceNGN)}.`,
+    `Can't attend in person? Virtual SIWES is free too. ${DOC_FEE_NOTE}`,
     `To apply, send your full name, school, department and preferred track here. Details: ${SITE}/siwes`,
   ].join("\n\n");
 }
 
 function virtualSiwesAnswer(): string {
   return [
-    `Virtual SIWES costs ${naira(VIRTUAL_SIWES.placementPriceNGN)}. It includes your placement letter for your school, weekly live sessions with a mentor from your department, real project work, supervision records for your school and the ITF, and a completion certificate with a recommendation letter.`,
-    `Logbook review, signing and stamping is ${naira(VIRTUAL_SIWES.logbookPriceNGN)}, with courier pickup and return included. It takes ${VIRTUAL_SIWES.turnaround}.`,
-    `Apply and pay online: ${SITE}/virtual-siwes`,
+    `Virtual SIWES is free. It includes your placement letter for your school, weekly live sessions with a mentor from your department, real project work, supervision records for your school and the ITF, and a completion certificate with a recommendation letter.`,
+    `We review, sign and stamp your logbook, with courier pickup and return. It takes ${VIRTUAL_SIWES.turnaround}. ${DOC_FEE_NOTE}`,
+    `Apply online: ${SITE}/virtual-siwes`,
   ].join("\n\n");
 }
 

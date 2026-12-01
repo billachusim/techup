@@ -94,7 +94,7 @@ const Founder = () => {
               architect, programmer and the founder of Tech Faculty NG. He
               brings an architect's eye
               for structure and a builder's hands-on discipline to everything he
-              creates, from physical spaces to the digital platforms thousands
+              creates, from physical spaces to the AI-powered platforms thousands
               of young Nigerians now learn and earn on.
             </p>
             <p>

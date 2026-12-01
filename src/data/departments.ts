@@ -13,6 +13,8 @@ export interface Department {
   slug: string;
   /** Pricing plan id in supabase/functions/_shared/pricing.ts, when the department has one */
   planId?: string;
+  /** This department's WhatsApp group invite link (falls back to the community). */
+  whatsappGroupUrl?: string;
   /** ISO date this department's copy last changed, if later than DEPARTMENTS_UPDATED */
   updated?: string;
   /** Legacy id used by the homepage accordion */

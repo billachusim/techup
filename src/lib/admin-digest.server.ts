@@ -31,7 +31,7 @@ export async function runAdminDigest() {
   if (total === 0 && !held.length && !apps.total && !apps.matchTotal) return { status: "nothing_waiting" as const };
 
   const day = new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Lagos" });
-  const { error: claimed } = await supabaseAdmin.from("admin_digest_sends").insert({ sent_on: day, counts: data });
+  const { error: claimed } = await supabaseAdmin.from("admin_digest_sends").insert({ sent_on: day, counts: (data ?? {}) as NonNullable<typeof data> });
   if (claimed) return { status: "already_sent" as const, day };
   const appsClaim = apps.total || apps.matchTotal ? await claimApplicationsWindow(apps.since, apps.until, apps.total) : null;
 

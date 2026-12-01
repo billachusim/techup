@@ -244,7 +244,7 @@ async function sendOrderEmails() {
 const automationLog = (entry: { action: string; target_id: string; faculty_id: string; subject: string | null; details: Record<string, unknown> }) =>
   supabaseAdmin
     .from("admin_audit_log")
-    .insert({ ...entry, details: entry.details as Json, actor_email: "automation", target_table: "enrollments" })
+    .insert({ ...entry, details: entry.details as NonNullable<Json>, actor_email: "automation", target_table: "enrollments" })
     .then(({ error }) => {
       if (error) console.error("Couldn't write admin audit log", error.message);
     });

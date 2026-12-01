@@ -16,7 +16,8 @@ export type LeadInterest =
   | "partner_enquiry"
   | "siwes_placement"
   | "virtual_siwes"
-  | "logbook_service";
+  | "logbook_service"
+  | "physical_class";
 
 export type LeadExtraField = {
   id: string;
@@ -69,6 +70,10 @@ const successCopy: Record<LeadInterest, { title: string; body: string }> = {
   virtual_siwes: {
     title: "Virtual IT slot requested",
     body: "A coordinator replies within one working day with your payment details and start date. The ₦45,000 placement fee confirms your slot — nothing is charged automatically, and your acceptance letter follows within 48 hours of payment.",
+  },
+  physical_class: {
+    title: "You're pre-registered for physical classes",
+    body: "Thank you. The centre team will contact you on WhatsApp or email within one working day with class days, the start date and how to pay. Nothing is charged online.",
   },
   logbook_service: {
     title: "Logbook pickup requested",

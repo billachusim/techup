@@ -23,7 +23,7 @@ const faqs = [
   },
   {
     q: "How much does SIWES at Tech Faculty NG cost for my course?",
-    a: `The same for every course. On-site SIWES has no separate placement fee: on Learn & Pay you pay your department's regular course fee with up to ${SIWES_MAX_DISCOUNT_PCT}% off for SIWES students, and Tutor & Earn pays you. Virtual SIWES costs ${formatNaira(VIRTUAL_SIWES.placementPriceNGN)} for the full placement, plus ${formatNaira(VIRTUAL_SIWES.logbookPriceNGN)} for the logbook service.`,
+    a: `The same for every course. On-site SIWES has no separate placement fee: on Learn & Pay you pay your department's regular course fee with up to ${SIWES_MAX_DISCOUNT_PCT}% off for SIWES students, and Tutor & Earn pays you. Virtual SIWES is free too. ${DOC_FEE_NOTE}`,
   },
   {
     q: "My course is not listed. Can I still apply?",

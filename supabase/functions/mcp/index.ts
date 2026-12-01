@@ -55,7 +55,7 @@ var list_services_default = defineTool2({
 import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@0.22.2";
 
 // src/data/campuses.ts
-var campuses = [
+var CAMPUS_LIST = [
   {
     id: "hq-nnewi",
     slug: "nnewi",
@@ -101,6 +101,23 @@ var campuses = [
   { id: "ilorin", slug: "ilorin", shortVenue: "the Technology Incubation Centre, Ilorin", tagline: "Kwara State campus bridging the North-Central and South-West.", intro: "Ilorin sits between two regions and draws students from both. Our campus inside the Technology Incubation Centre, Ilorin runs strong web development and data analytics cohorts, with a heavy SIWES intake from Kwara's universities and polytechnics. Cybersecurity is growing quickly here as the state's institutions formalise data protection practice.", sectors: ["education", "public sector", "agro-processing", "trading"], nearbyInstitutions: ["University of Ilorin", "Kwara State University", "Kwara State Polytechnic", "Federal Polytechnic Offa"], name: "Ilorin Tech Faculty", city: "Ilorin", state: "Kwara", zone: "North-Central", address: "Technology Incubation Centre, GSS Roundabout, Old Jebba Road, Ilorin, Kwara State", lat: 8.5373356, lng: 4.5443923 },
   { id: "akure", slug: "akure", shortVenue: "the Technology Incubation Centre, Akure", tagline: "Ondo State campus with an engineering and robotics leaning.", intro: "Akure's engineering culture shows in what students ask for: robotics, embedded systems and hardware-adjacent projects alongside the software tracks. Our campus inside the Technology Incubation Centre, Akure runs Robotics & IoT with lab components, plus the full software, data and design departments, and takes SIWES students from Ondo institutions each session.", sectors: ["engineering and manufacturing", "agriculture", "education", "public sector"], nearbyInstitutions: ["Federal University of Technology Akure", "Adekunle Ajasin University", "Rufus Giwa Polytechnic", "Federal College of Agriculture Akure"], name: "Akure Tech Faculty", city: "Akure", state: "Ondo", zone: "South-West", address: "Technology Incubation Centre, Ondo State Industrial Park, Ilesha/Owo Expressway, Akure, Ondo State", lat: 7.2815805, lng: 5.1879159 }
 ];
+var CENTRE_WHATSAPP_GROUPS = {
+  nnewi: "https://chat.whatsapp.com/BcjPQ3j7TyI6Zb2jdSWvNV",
+  onitsha: "https://chat.whatsapp.com/G2MukrO2BhQLfAp7B0To26",
+  awka: "https://chat.whatsapp.com/IEv3edEWgsd5aLLSrx7WN1",
+  owerri: "https://chat.whatsapp.com/EusfFT7J9Nh9i7qL84slNh",
+  enugu: "https://chat.whatsapp.com/L6DDxqRbb4E02Y4rFQntvc",
+  abuja: "https://chat.whatsapp.com/ER778iEOv7B3Hs1i9Fiqot",
+  lagos: "https://chat.whatsapp.com/IOyOmdX4V3xBYmnxgO2Vqf",
+  ibadan: "https://chat.whatsapp.com/HIsl7aEJdD62C381a9QcBG",
+  kano: "https://chat.whatsapp.com/KoHXcoaD0RT1R1raMooEzI",
+  uyo: "https://chat.whatsapp.com/GHBMOl5xzm82k757J9tv7v",
+  "port-harcourt": "https://chat.whatsapp.com/BCGyXExdTMpL0QdkgJMvMq"
+};
+var campuses = CAMPUS_LIST.map((c) => ({
+  ...c,
+  whatsappGroupUrl: c.whatsappGroupUrl ?? CENTRE_WHATSAPP_GROUPS[c.slug]
+}));
 
 // src/lib/mcp/tools/list_campuses.ts
 var list_campuses_default = defineTool3({

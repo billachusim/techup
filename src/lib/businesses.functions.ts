@@ -66,7 +66,7 @@ export const registerBusiness = createServerFn({ method: "POST" })
       referredText = data.by;
     }
 
-    const { data: existing } = await db.from("businesses").select("id").eq("phone_key", key).maybeSingle();
+    const { data: existing } = await db.from("businesses").select("id, needs, sector").eq("phone_key", key).maybeSingle();
     if (existing) {
       // Already known (security, 29 Nov 2026): an anonymous form must not change a business it
       // can't prove it owns, so nothing on the record is updated here. Owners update through
@@ -76,8 +76,7 @@ export const registerBusiness = createServerFn({ method: "POST" })
         existed: true,
         // Not shown to an anonymous visitor: the ID would link a phone number to a record.
         businessId: null,
-        // Only what this visitor sent: stored sector/needs stay private.
-        matched: matchServices(data.sector, data.needs),
+        matched: matchServices(data.sector ?? existing.sector, data.needs.length ? data.needs : existing.needs ?? []),
       };
     }
 

@@ -49,6 +49,7 @@ import { Route as AdminLeadsRouteImport } from './routes/admin.leads'
 import { Route as AdminLookupRouteImport } from './routes/admin.lookup'
 import { Route as AdminReferralsRouteImport } from './routes/admin.referrals'
 import { Route as AdminRepsRouteImport } from './routes/admin.reps'
+import { Route as AdminServicesDemandRouteImport } from './routes/admin.services-demand'
 import { Route as AdminSlackRouteImport } from './routes/admin.slack'
 import { Route as AdminSlackPendingRouteImport } from './routes/admin.slack-pending'
 import { Route as AdminStudentsRouteImport } from './routes/admin.students'
@@ -334,6 +335,11 @@ const AdminReferralsRoute = AdminReferralsRouteImport.update({
 const AdminRepsRoute = AdminRepsRouteImport.update({
   id: '/admin/reps',
   path: '/admin/reps',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminServicesDemandRoute = AdminServicesDemandRouteImport.update({
+  id: '/admin/services-demand',
+  path: '/admin/services-demand',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminSlackRoute = AdminSlackRouteImport.update({
@@ -811,6 +817,7 @@ export interface FileRoutesByFullPath {
   '/admin/lookup': typeof AdminLookupRoute
   '/admin/referrals': typeof AdminReferralsRoute
   '/admin/reps': typeof AdminRepsRoute
+  '/admin/services-demand': typeof AdminServicesDemandRoute
   '/admin/slack': typeof AdminSlackRoute
   '/admin/slack-pending': typeof AdminSlackPendingRoute
   '/admin/students': typeof AdminStudentsRoute
@@ -938,6 +945,7 @@ export interface FileRoutesByTo {
   '/admin/lookup': typeof AdminLookupRoute
   '/admin/referrals': typeof AdminReferralsRoute
   '/admin/reps': typeof AdminRepsRoute
+  '/admin/services-demand': typeof AdminServicesDemandRoute
   '/admin/slack': typeof AdminSlackRoute
   '/admin/slack-pending': typeof AdminSlackPendingRoute
   '/admin/students': typeof AdminStudentsRoute
@@ -1066,6 +1074,7 @@ export interface FileRoutesById {
   '/admin/lookup': typeof AdminLookupRoute
   '/admin/referrals': typeof AdminReferralsRoute
   '/admin/reps': typeof AdminRepsRoute
+  '/admin/services-demand': typeof AdminServicesDemandRoute
   '/admin/slack': typeof AdminSlackRoute
   '/admin/slack-pending': typeof AdminSlackPendingRoute
   '/admin/students': typeof AdminStudentsRoute
@@ -1195,6 +1204,7 @@ export interface FileRouteTypes {
     | '/admin/lookup'
     | '/admin/referrals'
     | '/admin/reps'
+    | '/admin/services-demand'
     | '/admin/slack'
     | '/admin/slack-pending'
     | '/admin/students'
@@ -1322,6 +1332,7 @@ export interface FileRouteTypes {
     | '/admin/lookup'
     | '/admin/referrals'
     | '/admin/reps'
+    | '/admin/services-demand'
     | '/admin/slack'
     | '/admin/slack-pending'
     | '/admin/students'
@@ -1449,6 +1460,7 @@ export interface FileRouteTypes {
     | '/admin/lookup'
     | '/admin/referrals'
     | '/admin/reps'
+    | '/admin/services-demand'
     | '/admin/slack'
     | '/admin/slack-pending'
     | '/admin/students'
@@ -1577,6 +1589,7 @@ export interface RootRouteChildren {
   AdminLookupRoute: typeof AdminLookupRoute
   AdminReferralsRoute: typeof AdminReferralsRoute
   AdminRepsRoute: typeof AdminRepsRoute
+  AdminServicesDemandRoute: typeof AdminServicesDemandRoute
   AdminSlackRoute: typeof AdminSlackRoute
   AdminSlackPendingRoute: typeof AdminSlackPendingRoute
   AdminStudentsRoute: typeof AdminStudentsRoute
@@ -1940,6 +1953,13 @@ declare module '@tanstack/react-router' {
       path: '/admin/reps'
       fullPath: '/admin/reps'
       preLoaderRoute: typeof AdminRepsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/services-demand': {
+      id: '/admin/services-demand'
+      path: '/admin/services-demand'
+      fullPath: '/admin/services-demand'
+      preLoaderRoute: typeof AdminServicesDemandRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/slack': {
@@ -2621,6 +2641,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminLookupRoute: AdminLookupRoute,
   AdminReferralsRoute: AdminReferralsRoute,
   AdminRepsRoute: AdminRepsRoute,
+  AdminServicesDemandRoute: AdminServicesDemandRoute,
   AdminSlackRoute: AdminSlackRoute,
   AdminSlackPendingRoute: AdminSlackPendingRoute,
   AdminStudentsRoute: AdminStudentsRoute,

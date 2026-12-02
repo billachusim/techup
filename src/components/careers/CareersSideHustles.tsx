@@ -9,13 +9,20 @@ import { jobPlatforms } from "@/data/jobPlatforms";
 // families as small cards; outside platforms last, as smaller cards. No phone-start pitch here
 // (founder: that wording lives only where tasks already exist).
 
-export function CareersSideHustles() {
+type HustleProps = { title?: string; intro?: string; showTalentLink?: boolean };
+
+// Also used on /talent (Bill, 2 Dec 2026) with its own heading and without the link back to /talent.
+export function CareersSideHustles({
+  title = "Side hustles while you wait",
+  intro = "While you wait for a full-time role, pick a family and take on paid tasks.",
+  showTalentLink = true,
+}: HustleProps = {}) {
   return (
     <section aria-labelledby="careers-hustles-heading">
       <div className="mb-6 max-w-3xl">
-        <h2 id="careers-hustles-heading" className="text-xl font-bold md:text-2xl">Side hustles while you wait</h2>
+        <h2 id="careers-hustles-heading" className="text-xl font-bold md:text-2xl">{title}</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          While you wait for a full-time role, pick a family and take on paid tasks.
+          {intro}
         </p>
       </div>
       <div className="grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -37,9 +44,11 @@ export function CareersSideHustles() {
           );
         })}
       </div>
-      <p className="mt-4 text-sm">
-        <Link to="/talent" className="font-medium text-link hover:underline">How paid tasks work and who got paid this week</Link>
-      </p>
+      {showTalentLink && (
+        <p className="mt-4 text-sm">
+          <Link to="/talent" className="font-medium text-link hover:underline">How paid tasks work and who got paid this week</Link>
+        </p>
+      )}
     </section>
   );
 }

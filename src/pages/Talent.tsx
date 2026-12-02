@@ -11,6 +11,7 @@ import Footer from "@/components/Footer";
 import TalentNav from "@/components/talent/TalentNav";
 import { Button } from "@/components/ui/button";
 import RoleCard from "@/components/talent/RoleCard";
+import { CareersSideHustles } from "@/components/careers/CareersSideHustles";
 import { fetchPublishedRoles, isSideHustleRole } from "@/lib/talent";
 import { useUser } from "@/contexts/UserContext";
 
@@ -157,6 +158,16 @@ const Talent = () => {
                 New roles are added every week. Create your profile now so you are matched the moment one opens.
               </div>
             )}
+          </div>
+        </section>
+
+        <section className="pb-16 sm:pb-20">
+          <div className={PAGE_CONTAINER}>
+            <CareersSideHustles
+              title="Side hustles: paid tasks open now"
+              intro="Pick a family and start earning from paid tasks, paid weekly."
+              showTalentLink={false}
+            />
           </div>
         </section>
 

@@ -3,32 +3,36 @@ import { useQuery } from "@tanstack/react-query";
 import { talentBoardQuery } from "@/lib/talent-board.query";
 import { talentNaira } from "@/lib/talent-board";
 
+const count = (n: number | null | undefined) => (typeof n === "number" ? n.toLocaleString("en-NG") : "—");
+
 /**
- * One proof block (founder, 2 Dec 2026): live green numbers from the shared Talent board
- * query, no duplicated totals and no hand-updated counts. Zero or unknown figures are hidden.
+ * Four proof boxes (founder, 2 Dec 2026): the original 2×2 white cards with green numbers,
+ * all live from the shared Talent board query. No learners card here (it is in the hero),
+ * no separate counters strip, no hand-updated counts.
  */
 const ProofStrip = ({ compact = false }: { compact?: boolean }) => {
   const { data } = useQuery(talentBoardQuery);
-  const live = [
-    { key: "paid", label: "Total paid to talents", value: data?.allTimeTotal ?? null, naira: true },
-    { key: "people", label: "Talents paid so far", value: data?.allTimePeople ?? null },
-    { key: "active", label: "Active talents", value: data?.workingNow ?? null },
-    { key: "approved", label: "Tasks approved this week", value: data?.approvedThisWeek ?? null },
-  ].filter((i) => typeof i.value === "number" && i.value > 0);
-  // Learners count lives in the hero and before enrolment (founder, 2 Dec 2026), not here.
-  const items = live.map((i) => ({ key: i.key, label: i.label, value: i.naira ? talentNaira(i.value as number) : (i.value as number).toLocaleString("en-NG") }));
-  if (!items.length) return null;
+  const approved = data?.approvedThisWeek;
+  const items = [
+    { label: "total paid to talents", value: data ? talentNaira(data.allTimeTotal) : "—" },
+    { label: "talents paid so far", value: count(data?.allTimePeople) },
+    { label: "active talents", value: count(data?.workingNow) },
+    // The approval count is hidden when a payment this week hides approval dates; tasks in progress stand in.
+    typeof approved === "number" && approved > 0
+      ? { label: "tasks approved this week", value: count(approved) }
+      : { label: "tasks in progress now", value: count(data?.activeTasks) },
+  ];
   return (
     <section className={compact ? "" : "px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8"} aria-label="Proof in numbers">
       <div className={compact ? "" : "mx-auto w-full max-w-5xl"}>
-        <dl data-talent-trust-counters className="flex flex-wrap justify-center gap-x-8 gap-y-5 py-2">
+        <div data-talent-trust-counters className="grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
           {items.map((i) => (
-            <div key={i.key} className="min-w-[8rem] text-center">
-              <dt className="text-xs text-muted-foreground">{i.label}</dt>
-              <dd className="mt-1 text-2xl font-bold tabular-nums text-link sm:text-3xl">{i.value}</dd>
+            <div key={i.label} className="flex h-full flex-col justify-center rounded-2xl border border-border bg-card p-4 text-center shadow-sm">
+              <p className="text-xl font-bold tabular-nums text-link sm:text-2xl">{i.value}</p>
+              <p className="text-[11px] leading-tight text-muted-foreground sm:text-xs">{i.label}</p>
             </div>
           ))}
-        </dl>
+        </div>
         <p className="mt-4 text-center text-xs leading-relaxed text-muted-foreground">
           Live figures, updated twice daily.{" "}
           <Link to="/talent/leaderboard" className="text-link hover:underline">See who got paid</Link>

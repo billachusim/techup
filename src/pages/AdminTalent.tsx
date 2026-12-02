@@ -963,7 +963,7 @@ const AdminTalent = () => {
                     <div className="rounded-lg border border-border bg-card p-4">
                       <p className="font-medium">Side-hustle invites, last 7 days</p>
                       <p className="mb-2 text-xs text-muted-foreground">
-                        Real new profiles that named an inviter (unique phone, at least one skill). ₦1,000 per 10, inside the ₦5k weekly cap.
+                        Real new profiles that named an inviter (unique phone, at least one skill). ₦500 each once their first paid task is approved (Bill, 2 Dec 2026).
                       </p>
                       <ul className="space-y-1 text-sm">
                         {tally.map((r) => (

@@ -39,8 +39,6 @@ const TalentReferrals = () => {
   }, []);
 
   const total = data?.total ?? 0;
-  const toNext = 10 - (total % 10);
-  const earned = Math.floor(total / 10) * 1000;
   const message = `Join me on Tech Faculty and earn from small paid tasks (posting, video, research, sales and more).\n\nSign up here: ${JOIN_URL}\n\nIn the "Who invited you?" box, type: ${name || "my full name"}`;
 
   const copy = async () => {
@@ -63,7 +61,7 @@ const TalentReferrals = () => {
             <div>
               <h1 className="text-2xl font-bold sm:text-3xl">Referrals</h1>
               <p className="mt-1 text-sm text-muted-foreground">
-                Earn <strong className="text-foreground">₦1,000 for every 10 real talent signups</strong> you bring in.
+                Earn <strong className="text-foreground">₦500 for every talent you invite</strong> once their first paid task is approved.
               </p>
             </div>
 
@@ -85,16 +83,14 @@ const TalentReferrals = () => {
                     <p className="text-xs text-muted-foreground">{data.last_7_days} in the last 7 days</p>
                   </div>
                   <div className="h-full rounded-2xl border border-border bg-card p-5 shadow-sm">
-                    <p className="text-xs text-muted-foreground">Next ₦1,000</p>
-                    <p className="mt-1 text-2xl font-bold">{toNext} to go</p>
-                    <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted">
-                      <div className="h-full bg-primary" style={{ width: `${((total % 10) / 10) * 100}%` }} />
-                    </div>
+                    <p className="text-xs text-muted-foreground">Per referral</p>
+                    <p className="mt-1 text-2xl font-bold">₦500</p>
+                    <p className="text-xs text-muted-foreground">When their first paid task is approved</p>
                   </div>
                   <div className="h-full rounded-2xl border border-border bg-card p-5 shadow-sm">
                     <p className="text-xs text-muted-foreground">Earned from referrals</p>
-                    <p className="mt-1 text-2xl font-bold">₦{earned.toLocaleString("en-NG")}</p>
-                    <p className="text-xs text-muted-foreground">Paid after HR checks the signups</p>
+                    <p className="mt-1 text-sm font-medium"><Link to="/talent/earnings" className="text-link hover:underline">See your Earnings page</Link></p>
+                    <p className="text-xs text-muted-foreground">Paid with your weekly task pay</p>
                   </div>
                 </div>
 
@@ -125,8 +121,8 @@ const TalentReferrals = () => {
                   <ol className="mt-2 list-decimal space-y-1 pl-5 text-muted-foreground">
                     <li>Your friend signs up as talent at techfaculty.ng/talent/profile.</li>
                     <li>In the "Who invited you?" box they type your full name or your phone number.</li>
-                    <li>A signup counts when it is a real person with a phone number and at least one skill.</li>
-                    <li>Every 10 real signups earns ₦1,000, paid with your weekly task pay.</li>
+                    <li>They do their free entry task, then paid tasks.</li>
+                    <li>When their first paid task is approved, you earn ₦500, paid with your weekly task pay.</li>
                   </ol>
                 </div>
 

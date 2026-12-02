@@ -15,7 +15,7 @@ const ProofStrip = ({ compact = false, link = true }: { compact?: boolean; link?
   const items = [
     { label: "total paid to talents", value: data ? talentNaira(data.allTimeTotal) : "—" },
     { label: "total talents", value: count(data?.totalTalents) },
-    { label: "total talents paid", value: count(data?.allTimePeople) },
+    { label: "businesses supported", value: count(data?.businessesSupported) },
     { label: "total paid tasks approved", value: count(data?.allTimeTasks) },
   ];
   return (

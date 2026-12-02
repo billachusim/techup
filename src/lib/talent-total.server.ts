@@ -1,55 +1,41 @@
-// Total talents (founder, 2 Dec 2026): everyone who has joined as a talent, from every place
-// people sign up, counted once. Sources: talent accounts on the site and members of our Slack
-// workspace. People are matched by email (lower-cased); a record with no email counts on its own.
-// Only a number leaves this file: no names or contacts are returned.
-import { slackGet } from "@/lib/slack.server";
+// Totals for the proof boxes (founder, 2 Dec 2026). Only numbers leave this file.
+//  - Total talents: every talent account created on the site (talent_profiles). Slack is not counted.
+//  - Businesses supported: every business we have done real work for, our own brands included,
+//    each counted once: the clients below (from the Clients folders, work delivered) plus any
+//    business that reaches "paid" or "repeat" in the Businesses sheet/table.
 
-type SlackMember = { id: string; deleted?: boolean; is_bot?: boolean; is_app_user?: boolean; profile?: { email?: string } };
+/** Businesses we have delivered work for. Add a name when a new client's first task is done. */
+export const BUSINESSES_SUPPORTED = [
+  // Our own brands are clients too (founder, 2 Dec 2026).
+  "Tech Faculty", "Dear Claire", "Social Faculty", "Aboutbot", "Gadget Prices NG",
+  // External clients with delivered work.
+  "Bfine Group", "ReEngage Africa", "DatePadi", "Jennifer Spa Abuja", "Kelmoor", "Moxie Homes and Properties",
+  "Mr Cornel", "NetBeauty Africa", "Odogwu St Martin Tiling", "Robin Chuks", "Royal Eagles Tutoring", "TAS Hubs Awka",
+];
 
-/** Distinct people across the given sources. Exported for tests. */
-export function countDistinctTalents(sources: { key: string; email?: string | null }[][]): number {
-  const seen = new Set<string>();
-  for (const source of sources) {
-    for (const person of source) {
-      const email = (person.email ?? "").trim().toLowerCase();
-      seen.add(email.includes("@") ? `email:${email}` : `id:${person.key}`);
-    }
-  }
-  return seen.size;
+const key = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+/** Distinct businesses across the list and the database names. Exported for tests. */
+export function countBusinesses(listed: string[], fromDb: string[]): number {
+  return new Set([...listed, ...fromDb].map(key).filter(Boolean)).size;
 }
 
-async function slackMembers(): Promise<{ key: string; email: string | null }[]> {
-  const out: { key: string; email: string | null }[] = [];
-  let cursor = "";
-  for (let page = 0; page < 50; page++) {
-    const res = (await slackGet("users.list", { limit: "200", ...(cursor ? { cursor } : {}) })) as unknown as {
-      ok: boolean; error?: string; members?: SlackMember[]; response_metadata?: { next_cursor?: string };
-    };
-    if (!res.ok) throw new Error(`Slack users.list: ${res.error ?? "failed"}`);
-    for (const m of res.members ?? []) {
-      if (m.deleted || m.is_bot || m.is_app_user || m.id === "USLACKBOT") continue;
-      out.push({ key: `slack:${m.id}`, email: m.profile?.email ?? null });
-    }
-    cursor = res.response_metadata?.next_cursor ?? "";
-    if (!cursor) break;
-  }
-  return out;
-}
-
-export async function totalTalents(): Promise<number | null> {
+export async function proofTotals(): Promise<{ totalTalents: number | null; businessesSupported: number | null }> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const profiles: { key: string; email: string | null }[] = [];
-  for (let from = 0; ; from += 1000) {
-    const { data, error } = await supabaseAdmin.from("talent_profiles").select("id, email").order("id").range(from, from + 999);
-    if (error) throw error;
-    profiles.push(...(data ?? []).map((r) => ({ key: `profile:${r.id}`, email: r.email })));
-    if (!data || data.length < 1000) break;
-  }
-  let slack: { key: string; email: string | null }[] = [];
+  let totalTalents: number | null = null;
+  let businessesSupported: number | null = null;
   try {
-    slack = await slackMembers();
+    const { count, error } = await supabaseAdmin.from("talent_profiles").select("id", { count: "exact", head: true });
+    if (error) throw error;
+    totalTalents = count ?? null;
+  } catch { console.error("Proof totals: talent count unavailable"); }
+  try {
+    const { data, error } = await supabaseAdmin.from("businesses").select("name").in("stage", ["paid", "repeat"]).limit(5000);
+    if (error) throw error;
+    businessesSupported = countBusinesses(BUSINESSES_SUPPORTED, (data ?? []).map((r) => r.name));
   } catch {
-    console.error("Talent total: Slack members unavailable, counting site accounts only");
+    console.error("Proof totals: business count unavailable");
+    businessesSupported = countBusinesses(BUSINESSES_SUPPORTED, []);
   }
-  return countDistinctTalents([profiles, slack]);
+  return { totalTalents, businessesSupported };
 }

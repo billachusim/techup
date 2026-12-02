@@ -87,6 +87,12 @@ export const AIChatModal = ({ open, onOpenChange }: AIChatModalProps) => {
           setBlockedBySignIn(true);
           return;
         }
+        const context = (error as { context?: { json?: () => Promise<{ limitReached?: boolean }> } }).context;
+        const detail = status === 429 ? await context?.json?.().catch(() => null) : null;
+        if (detail?.limitReached) {
+          setMessages(prev => [...prev, { role: "assistant", content: "You've reached today's limit of 20 questions. Please come back tomorrow." }]);
+          return;
+        }
         throw error;
       }
 

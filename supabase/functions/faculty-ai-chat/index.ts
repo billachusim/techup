@@ -14,6 +14,8 @@ const MAX_TURNS = 20;
 // the per-network cap is generous; the site-wide cap bounds the daily spend.
 const FREE_PER_NETWORK_DAILY = 10;
 const FREE_SITE_DAILY = 300;
+// Signed-in people (Bill, 2 Dec 2026): questions per person per day, to save credits. Staff are not capped.
+const SIGNED_IN_DAILY = 20;
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -44,6 +46,23 @@ serve(async (req) => {
       auth: { persistSession: false },
     });
     const caller = await getCaller(req, admin);
+    if (caller && !caller.isStaff) {
+      const { data: allowed, error: capError } = await admin.rpc("claim_user_ai_chat", {
+        _user_id: caller.userId,
+        _daily: SIGNED_IN_DAILY,
+      });
+      // If the cap can't be checked (e.g. a database hiccup), the question still goes through.
+      if (capError) console.error("claim_user_ai_chat failed:", capError.message);
+      else if (allowed !== true) {
+        return new Response(
+          JSON.stringify({
+            error: `You've reached today's limit of ${SIGNED_IN_DAILY} questions. Please come back tomorrow.`,
+            limitReached: true,
+          }),
+          { status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+        );
+      }
+    }
     if (!caller) {
       const signIn = () =>
         new Response(JSON.stringify({ error: "Please sign in to keep chatting with Faculty AI", signInRequired: true }), {

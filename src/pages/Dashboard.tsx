@@ -135,6 +135,7 @@ const Dashboard = () => {
         "Cloud Architect": "cloud_architect",
         "Design Master": "design_master",
         "Digital Marketing Pro": "digital_marketing_pro",
+        "AI Data Training": "ai_data_training",
       };
 
       const departmentMapping: { [key: string]: string } = {
@@ -147,6 +148,7 @@ const Dashboard = () => {
         "Cloud Architect": "Cloud Computing",
         "Design Master": "UI/UX Design",
         "Digital Marketing Pro": "Digital Marketing",
+        "AI Data Training": "AI Data",
       };
 
       const dbPlanName = planMapping[enrollment?.plan_name || ""] || "free_bootcamp";

@@ -8,7 +8,7 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-type PlanKey = "free_bootcamp" | "bootcamp_starter" | "developer_pro" | "data_wizard" | "security_shield" | "ai_innovator" | "cloud_architect" | "design_master" | "digital_marketing_pro";
+type PlanKey = "free_bootcamp" | "bootcamp_starter" | "developer_pro" | "data_wizard" | "security_shield" | "ai_innovator" | "cloud_architect" | "design_master" | "digital_marketing_pro" | "ai_data_training";
 
 const planMapping: Record<string, PlanKey> = {
   "Free Bootcamp": "bootcamp_starter",
@@ -20,6 +20,7 @@ const planMapping: Record<string, PlanKey> = {
   "Cloud Architect": "cloud_architect",
   "Design Master": "design_master",
   "Digital Marketing Pro": "digital_marketing_pro",
+  "AI Data Training": "ai_data_training",
 };
 
 serve(async (req) => {
@@ -86,7 +87,8 @@ serve(async (req) => {
       "ai_innovator": "AI Innovator",
       "cloud_architect": "Cloud Architect",
       "design_master": "Design Master",
-      "digital_marketing_pro": "Digital Marketing Pro"
+      "digital_marketing_pro": "Digital Marketing Pro",
+      "ai_data_training": "AI Data Training"
     };
 
     const departmentForPlan = planDepartments[dbPlan] || "General Tech";

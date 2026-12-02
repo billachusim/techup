@@ -10,7 +10,6 @@ import {
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import TalentBoard from "@/components/TalentBoard";
-import PlatformPartners from "@/components/jobs/PlatformPartners";
 import RoleCard from "@/components/talent/RoleCard";
 import TalentNav from "@/components/talent/TalentNav";
 import { Trophy } from "lucide-react";
@@ -48,13 +47,13 @@ const steps = [
   },
   {
     icon: Sparkles,
-    title: "Receive reviewed matches",
-    body: "Our system scores suitable roles, and our team reviews every match before sharing it with you.",
+    title: "Earn while you wait",
+    body: "Do paid tasks from your phone while we look for the right role for you. Your first paid task is paid within 48 hours of approval, then every Friday.",
   },
   {
     icon: BriefcaseBusiness,
-    title: "Apply and get hired",
-    body: "Apply to Tech Faculty openings and approved client projects directly with your talent profile.",
+    title: "Get matched to full-time roles",
+    body: "When Tech Faculty or a partner company is hiring, we review matches by hand and share the roles that fit you.",
   },
 ];
 
@@ -129,7 +128,7 @@ const Careers = () => {
             "@type": "CollectionPage",
             name: "Tech Faculty Careers and Talent Marketplace",
             description:
-              "A talent marketplace matching skilled African professionals to Tech Faculty and approved client roles.",
+              "Full-time roles at Tech Faculty and partner companies, with paid weekly tasks while you wait.",
             url: "https://techfaculty.ng/careers",
             mainEntity: {
               "@type": "ItemList",
@@ -154,11 +153,11 @@ const Careers = () => {
             }
             title={
               <>
-                One profile. Real roles.{" "}
-                <span className="text-gradient">Work that matters.</span>
+                Full-time roles.{" "}
+                <span className="text-gradient">Weekly pay while you wait.</span>
               </>
             }
-            description="We connect skilled people across Nigeria and Africa with Tech Faculty openings and approved business projects. Build your profile once and get matched as new work becomes available."
+            description="Jobs at Tech Faculty and at partner companies hiring full-time. Proper roles take time, so while you wait, take on paid tasks that pay weekly, starting with a free entry task. We never charge you to join, to get tasks or to withdraw your pay."
           >
             <div className="mx-auto mt-8 grid max-w-xl gap-3 sm:grid-cols-2">
               <Button asChild size="lg" className="h-12 w-full rounded-xl">
@@ -172,7 +171,7 @@ const Careers = () => {
                 variant="outline"
                 className="h-12 w-full rounded-xl bg-background"
               >
-                <Link to="/talent/pool">Browse the talent directory</Link>
+                <Link to="/talent">See paid tasks and weekly pay</Link>
               </Button>
             </div>
             {isLoggedIn && (
@@ -257,13 +256,13 @@ const Careers = () => {
               <PublicSectionHeading
                 id="open-roles-heading"
                 title="Open roles"
-                description="Roles from Tech Faculty and businesses using our talent pipeline."
+                description="Full-time and contract roles at Tech Faculty and partner companies."
                 align="left"
               />
-              <span className="text-sm text-muted-foreground">
+              {filtered.length > 0 && <span className="text-sm text-muted-foreground">
                 {filtered.length} {filtered.length === 1 ? "role" : "roles"} ·{" "}
                 {totalOpenings} {totalOpenings === 1 ? "opening" : "openings"}
-              </span>
+              </span>}
             </div>
 
             <div className="mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_11rem_11rem_11rem]">
@@ -336,13 +335,18 @@ const Careers = () => {
             ) : (
               <div className={`${PUBLIC_CARD} p-10 text-center`}>
                 <p className="text-muted-foreground">
-                  No roles match those filters right now.
+                  {roles.length
+                    ? "No roles match those filters right now."
+                    : "No full-time openings right now. New roles are shared with talents first, so build your profile and start earning from paid tasks while you wait."}
                 </p>
-                <Link to={joinHref}>
-                  <Button className="mt-5" variant="outline">
-                    Complete my profile for future matches
-                  </Button>
-                </Link>
+                <div className="mt-5 flex flex-wrap justify-center gap-3">
+                  <Link to="/talent">
+                    <Button>Start earning from paid tasks</Button>
+                  </Link>
+                  <Link to={joinHref}>
+                    <Button variant="outline">Complete my profile for future matches</Button>
+                  </Link>
+                </div>
               </div>
             )}
           </div>
@@ -354,16 +358,14 @@ const Careers = () => {
             <Link to="/hire" className="font-medium text-link hover:underline">
               Hire talent for your business
             </Link>
-            . Job-seekers: you are in the right place, just join as talent
-            above.
+            . Looking for work now?{" "}
+            <Link to="/talent" className="font-medium text-link hover:underline">
+              Start with paid tasks
+            </Link>
+            .
           </p>
         </section>
 
-        <section className="border-t border-border py-16 sm:py-20">
-          <div className={PUBLIC_CONTAINER}>
-            <PlatformPartners />
-          </div>
-        </section>
       </main>
       <Footer />
     </div>

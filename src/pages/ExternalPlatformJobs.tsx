@@ -72,6 +72,9 @@ const ExternalPlatformJobs = () => {
             <a href={platform.signupUrl} target="_blank" rel="noopener noreferrer nofollow" className="inline-block">
               <Button size="lg" className="h-auto min-h-11 max-w-full whitespace-normal py-2.5 text-center"><UserPlus className="mr-2" size={18} /> Create a {platform.name} account <ExternalLink className="ml-2" size={16} /></Button>
             </a>
+            <p className="text-sm text-muted-foreground">
+              Waiting for approval there? <Link to="/talent" className="font-medium text-link hover:underline">Earn from Tech Faculty paid tasks</Link> in the meantime: a free entry task first, then weekly pay. We never charge you to join.
+            </p>
           </section>
 
           <section aria-labelledby="platform-jobs-heading">

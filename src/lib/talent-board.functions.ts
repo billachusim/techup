@@ -9,7 +9,7 @@ export const getTalentBoard = createServerFn({ method: "GET" }).handler(async ()
   const today = lagosDay();
   // Cloudflare Cache API, not ephemeral module memory. A day-specific key avoids stale relative dates.
   const cache = (globalThis as typeof globalThis & { caches?: CacheStorage & { default?: Cache } }).caches?.default;
-  const key = new Request(`https://techfaculty.ng/__public-cache/talent-board-v9/${today}`);
+  const key = new Request(`https://techfaculty.ng/__public-cache/talent-board-v10/${today}`);
   if (cache) {
     try {
       const hit = await cache.match(key);

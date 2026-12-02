@@ -7,20 +7,16 @@ const count = (n: number | null | undefined) => (typeof n === "number" ? n.toLoc
 
 /**
  * Four proof boxes (founder, 2 Dec 2026): the original 2×2 white cards with green numbers,
- * all live from the shared Talent board query. No learners card here (it is in the hero),
+ * all-time running totals only (no weekly or monthly figures), live from the shared Talent board query. No learners card here (it is in the hero),
  * no separate counters strip, no hand-updated counts.
  */
 const ProofStrip = ({ compact = false }: { compact?: boolean }) => {
   const { data } = useQuery(talentBoardQuery);
-  const approved = data?.approvedThisWeek;
   const items = [
     { label: "total paid to talents", value: data ? talentNaira(data.allTimeTotal) : "—" },
-    { label: "talents paid so far", value: count(data?.allTimePeople) },
-    { label: "active talents", value: count(data?.workingNow) },
-    // The approval count is hidden when a payment this week hides approval dates; tasks in progress stand in.
-    typeof approved === "number" && approved > 0
-      ? { label: "tasks approved this week", value: count(approved) }
-      : { label: "tasks in progress now", value: count(data?.activeTasks) },
+    { label: "total talents (active)", value: count(data?.workingNow) },
+    { label: "total talents paid", value: count(data?.allTimePeople) },
+    { label: "total paid tasks approved", value: count(data?.allTimeTasks) },
   ];
   return (
     <section className={compact ? "" : "px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8"} aria-label="Proof in numbers">

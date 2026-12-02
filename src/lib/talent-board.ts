@@ -12,7 +12,7 @@ export type WorkActivity = { workType: WorkType; rows: TalentPayment[]; peoplePa
 export type TalentBoardData = {
   approvedThisWeek: number | null; starterTasks: EntryTaskRow[];
   rows: TalentPayment[]; latestRows: TalentPayment[]; recentRows: TalentPayment[];
-  weeklyTotal: number; cycleTotal: number; cycleFriday: string; allTimeTotal: number; allTimePeople: number; lastUpdated: string | null; today: string;
+  weeklyTotal: number; cycleTotal: number; cycleFriday: string; allTimeTotal: number; allTimePeople: number; allTimeTasks: number; lastUpdated: string | null; today: string;
   activity: WorkActivity[]; peoplePaid: number; totalEarned: number; workingNow: number | null; activeTasks: number | null;
   filterTypes: Record<string, WorkType | null>;
   filteredActivity: Record<string, WorkActivity & { matchedRows: number }>;
@@ -298,6 +298,8 @@ export function buildTalentBoard(source: BoardSourceRow[], today: string, lastUp
     cycleTotal: eligible.filter((r) => r.status === "approved").reduce((sum, r) => sum + Number(r.amount), 0),
     cycleFriday: nextLagosFriday(today),
     allTimeTotal: eligible.reduce((sum, r) => sum + Number(r.amount), 0),
+    // Each approved or paid payout row is one task (founder, 2 Dec 2026: totals only on the homepage).
+    allTimeTasks: eligible.length,
     allTimePeople: new Set(eligible.map((r) => `${talentFirstName(r.payee)}|${payeeLabel(r.payee).trim().toLocaleLowerCase("en-NG")}`)).size,
     filterTypes: Object.fromEntries(filters.flatMap((work) => work.slug ? [[work.slug, workTypeForPage(work)]] : [])),
     activity, filteredActivity, familyActivity,

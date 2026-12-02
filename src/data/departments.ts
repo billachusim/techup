@@ -362,7 +362,7 @@ const DEPARTMENT_LIST: Department[] = [
     planId: "ai-data-training",
     updated: "2026-12-02",
     id: "ai-data",
-    title: "AI Data Training",
+    title: "AI Data",
     icon: "Database",
     category: "beginner",
     color: "hsl(280 89% 64%)",

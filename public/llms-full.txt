@@ -11,7 +11,7 @@ Short version with links: https://techfaculty.ng/llms.txt
 - Tech Faculty NG is a Nigerian technology training institute. Licensed by the Federal Ministry of Science, Technology and Innovation (FMSTI) through the National Board for Technology Incubation (NBTI).
 - Headquarters: Technology Incubation Center, Onitsha-Okigwe Expressway, by Area Command, Umudim, Nnewi, Anambra State.
 - Campuses: 22 centres in 19 states and the FCT (Nnewi, Awka, Onitsha, Owerri, Aba, Enugu, Abakaliki, Abuja, Lagos, Ibadan, Port Harcourt, Benin City, Kaduna, Kano, Jos, Bauchi, Makurdi, Uyo, Calabar, Sokoto, Ilorin, Akure). 20 of them operate inside NBTI Technology Incubation Centres.
-- Departments: Web Development, Mobile App Development, Data Science & Analytics, Cybersecurity, AI & Machine Learning, AI Data Training, Basic Internet & AI Studies, Social Media & Digital Marketing, Design, Cloud Computing, Robotics & IoT.
+- Departments: Web Development, Mobile App Development, Data Science & Analytics, Cybersecurity, AI & Machine Learning, AI Data, Basic Internet & AI Studies, Social Media & Digital Marketing, Design, Cloud Computing, Robotics & IoT.
 - Every department runs as online classes or physical classes.
 - Free starting point: Basic Internet & AI Studies (3 weeks), no fee.
 - Paid programmes are priced per module in naira and shown in US dollars outside Nigeria. Online classes are included; a monthly tutor meetup adds ₦22,000 a month. Physical classes with a tutor are priced per centre on https://techfaculty.ng/locations (from ₦100,000; prices may vary slightly by location) and booked through the centre, not paid online.
@@ -44,7 +44,7 @@ Paid programmes are priced per module. Students choose the modules they want, a 
 - Data Science & Analytics: 6 modules totalling ₦82,500 online. Students pay per module, and an order (modules, learning mode and add-ons) starts at ₦100,000.
 - Cybersecurity: 6 modules totalling ₦100,500 online. Students pay per module, and an order (modules, learning mode and add-ons) starts at ₦120,000.
 - AI & Machine Learning: 6 modules totalling ₦124,500 online. Students pay per module, and an order (modules, learning mode and add-ons) starts at ₦150,000.
-- AI Data Training: 4 modules totalling ₦50,000 online. Students pay per module, and an order (modules, learning mode and add-ons) starts at ₦50,000.
+- AI Data: 4 modules totalling ₦50,000 online. Students pay per module, and an order (modules, learning mode and add-ons) starts at ₦50,000.
 - Basic Internet & AI Studies: Free.
 - Social Media & Digital Marketing: 6 modules totalling ₦72,000 online. Students pay per module, and an order (modules, learning mode and add-ons) starts at ₦60,000.
 - Design: 6 modules totalling ₦78,000 online. Students pay per module, and an order (modules, learning mode and add-ons) starts at ₦70,000.
@@ -158,7 +158,7 @@ A: No. We run heavy model training in Google Colab and other cloud notebooks, so
 Q: Can this lead to remote AI work?
 A: Yes. Many AI & Machine Learning graduates start on AI training and evaluation platforms while they build their own projects, then move into engineering roles. Live remote and Nigerian AI roles are listed on our jobs board, and graduates can join the Tech Faculty talent pool that employers hire from.
 
-### AI Data Training
+### AI Data
 
 Page: https://techfaculty.ng/departments/ai-data-training
 Duration: 4 weeks. Level: Beginner.

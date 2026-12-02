@@ -1,5 +1,10 @@
 # Roadmap
 
+## Five talent trust guides (2 Dec 2026)
+- [x] Write five new posts (838–883 words) with accurate entry/pay rules, required links and signup endings; existing posts unchanged.
+- [x] Validate lengths, metadata and unique slugs; all 504 tests pass. Regenerate llms/sitemap; all five preview pages return 200 with correct titles and width 360, and signup ending opens /talent.
+- [x] Redeploy sitemap and mcp successfully; public MCP returns the new no-activation-fee guide and first-payment rule. Blog pages await app publication.
+
 ## Talent trust (2 Dec 2026)
 - [x] Add first-payment reassurance, three synced phone-first entry tasks and no-fee lines on /talent, /side-hustles and the talent profile signup form; retain JoinSlackCard.
 - [x] Reuse the public board read for all-time approved+paid earnings and distinct active talents; hide zero/unknown approvals rather than using a later payment timestamp. Test WhatsApp links, defaults, internal-note removal and Lagos approvals.

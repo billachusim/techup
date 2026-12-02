@@ -4,6 +4,7 @@ import servicesBlogPosts from './servicesBlogPosts';
 import serviceGuidePosts from './serviceGuidePosts';
 import serviceGuidePosts2 from './serviceGuidePosts2';
 import sideHustleGuidePosts from './sideHustleGuidePosts';
+import talentTrustPosts from './talentTrustPosts';
 
 const blogPosts: BlogPost[] = [
   ...cityBlogPosts,
@@ -11,6 +12,7 @@ const blogPosts: BlogPost[] = [
   ...serviceGuidePosts,
   ...serviceGuidePosts2,
   ...sideHustleGuidePosts,
+  ...talentTrustPosts,
   {
     slug: "google-play-12-testers-14-days-nigeria",
     title: "Google Play's 12 Testers for 14 Days Rule: How Nigerian Developers Pass Closed Testing",

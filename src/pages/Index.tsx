@@ -6,7 +6,6 @@ import HowItWorks from "@/components/HowItWorks";
 import LatestJobs from "@/components/LatestJobs";
 import ProofStrip from "@/components/ProofStrip";
 import TalentBoard from "@/components/TalentBoard";
-import { TalentTrustCounters } from "@/components/talent/TalentTrust";
 import Footer from "@/components/Footer";
 import HomeWhatsAppPrompts from "@/components/HomeWhatsAppPrompts";
 import { planMinimum } from "@/lib/fees";
@@ -133,7 +132,6 @@ const Index = () => {
         <Hero />
         <ProofStrip />
         <TalentBoard variant="strip" />
-        <TalentTrustCounters />
         <LatestJobs />
         <StatsBar />
         <Suspense fallback={null}>

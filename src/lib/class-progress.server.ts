@@ -91,13 +91,15 @@ export async function sendClassBriefing(
     .maybeSingle();
   const program = findProgram(profile?.department);
 
-  const { classVideosFor } = await import("@/lib/class-videos.server");
-  const videos = await classVideosFor({
+  const { classResourcesFor } = await import("@/lib/class-videos.server");
+  const { slackVideoLines } = await import("../../supabase/functions/_shared/class-videos.ts");
+  const resources = await classResourcesFor({
     courseId: data.courseId,
     classNumber: data.classNumber,
     classTitle: data.classTitle,
     courseName: data.courseName ?? program.title,
   });
+  const videos = slackVideoLines(resources);
   const task =
     data.courseId && data.classNumber
       ? await classTaskFor({
@@ -158,6 +160,13 @@ export async function sendClassBriefing(
           programme: program.title,
           classNumber: data.classNumber,
           date: data.date,
+          // The class group says "check your email" when there is no Slack DM,
+          // so the email carries the same videos and assignment as the DM.
+          videos: resources
+            .filter((r) => r.type === "youtube" || r.type === "drive" || r.type === "video")
+            .slice(0, 5)
+            .map((r) => ({ title: r.title, url: r.url })),
+          task,
         },
         idempotencyKey: `class-unlocked-${userId}-${data.classKey}`,
       });

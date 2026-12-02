@@ -1,7 +1,8 @@
 import { Link } from "@/lib/router-compat";
 import LeaderboardLink from "@/components/talent/LeaderboardLink";
 import TalentBoard from "@/components/TalentBoard";
-import { TalentFirstPay, TalentNoFees, TalentPhoneStart, TalentTrustCounters } from "@/components/talent/TalentTrust";
+import { TalentFirstPay, TalentNoFees, TalentPhoneStart } from "@/components/talent/TalentTrust";
+import ProofStrip from "@/components/ProofStrip";
 import JoinSlackCard from "@/components/talent/JoinSlackCard";
 import { useQuery } from "@tanstack/react-query";
 import { UserCheck, Sparkles, Briefcase, Building2, ArrowRight, ShieldCheck } from "lucide-react";
@@ -72,7 +73,7 @@ const Talent = () => {
                 to openings as they come in.
               </p>
               <div className="mt-8"><TalentBoard variant="full" /></div>
-              <TalentTrustCounters />
+              <div className="mx-auto mt-6 max-w-5xl"><ProofStrip compact /></div>
               <div className="mx-auto mt-8 grid max-w-xl grid-cols-2 gap-3">
                 <Button asChild size="lg" className="h-12 w-full px-2 text-xs sm:px-4 sm:text-sm">
                   <Link to={joinHref}>Join the talent pool</Link>

@@ -162,6 +162,13 @@ const Business = () => {
           </div>
 
           <div className="mx-auto mb-6 max-w-3xl"><TalentBoard variant="strip" /></div>
+          <p className="mx-auto mb-6 max-w-3xl text-center text-sm text-muted-foreground">
+            Building AI? See our{" "}
+            <Link to="/ai-data-services" className="font-medium text-link hover:underline">
+              AI Data Services
+            </Link>{" "}
+            for Nigerian-language data, chatbot rating and labelling teams.
+          </p>
 
           <div className="mx-auto max-w-3xl rounded-3xl border border-border bg-card p-4 shadow-sm sm:p-6 lg:p-8">
             {result ? (

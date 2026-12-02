@@ -41,6 +41,7 @@ import { HOW_IT_WORKS, HUSTLE_STEPS, SERVICE_FAQS } from "../src/components/serv
 import { jobPlatforms } from "../src/data/jobPlatforms";
 import { BUSINESS_PACKAGES } from "../src/data/businessPackages";
 import { apps } from "../src/data/apps";
+import { AI_DATA_AUDIENCE, AI_DATA_PATH, AI_DATA_PITCH, AI_DATA_QUALITY, AI_DATA_SERVICES } from "../src/data/aiDataServices";
 import { TALENT_FIRST_PAY, TALENT_NO_FEES, TALENT_PHONE_START } from "../src/lib/talent-trust";
 
 const BASE_URL = "https://techfaculty.ng";
@@ -65,6 +66,7 @@ const DEPARTMENT_PLAN: Record<string, string> = {
   "cloud-computing": "cloud-architect",
   design: "design-master",
   "digital-marketing": "digital-marketing-pro",
+  "ai-data-training": "ai-data-training",
 };
 
 // Pages covered by their own sections below, so "Pages" doesn't repeat them.
@@ -268,6 +270,7 @@ const facts = [
   `Virtual SIWES (online industrial training placement): free. ${DOC_FEE_NOTE}`,
   `${SUCCESS_KIT.name}: ${naira(SUCCESS_KIT.priceNGN)}.`,
   `Pay-per-task services for businesses: ${PUBLIC_SERVICE_COUNT} fixed-price tasks in ${SERVICE_CATEGORIES.length} categories (${SERVICE_CATEGORIES.map((c) => c.name).join(", ")}), from ${naira(minBusinessPrice)} per task at ${url("/services")}. Standard orders can be paid online immediately; custom or bulk work gets a quote with a pay link. No retainer, no contract.`,
+  `Tech Faculty AI Data (B2B) at ${url(AI_DATA_PATH)}: ${AI_DATA_PITCH} Finished, checked data and managed teams, not anonymous workers: ${AI_DATA_SERVICES.map((x) => `${x.name} (${x.pricing.toLowerCase()})`).join("; ")}. Quality: ${AI_DATA_QUALITY.map((q) => q.text).join(" ")} For ${AI_DATA_AUDIENCE.join("; ").toLowerCase()}. Request a pilot on the page or on WhatsApp +2348068597140.`,
   `Side hustles for talent: the same ${PUBLIC_SERVICE_COUNT} tasks are paid work for Nigerians at ${url("/side-hustles")}. Free to join (Tech Faculty never charges talent a registration or joining fee). Everyone starts with a free entry task, sent to you on Slack the same day you join (no rush, do it at your own pace), then paid tasks: trial talent earn up to ₦5,000 a week in total for the first month, then Contractors earn ₦5,000 to ₦10,000 per task (up to ₦20,000 a week). Approved tasks are paid every Friday to Nigerian bank accounts. Real payouts are listed on the public leaderboard at ${url("/talent/leaderboard")}.`,
   `Talent trust at ${url("/talent")}: ${TALENT_FIRST_PAY} ${TALENT_NO_FEES} ${TALENT_PHONE_START} Pick one synced starter task and submit it to WhatsApp +2348068597140.`,
   `Jobs and talent marketplace at ${url("/careers")}: Tech Faculty roles and client projects (apply with one free talent profile), plus curated remote tech and AI-training jobs open to Nigerians from partner platforms (${platformNames}), refreshed twice a month.`,
@@ -322,6 +325,7 @@ const llms = [
   "## Pay-per-task services for businesses",
   "",
   `- [All ${PUBLIC_SERVICE_COUNT} services](${url("/services")}): Fixed-price tasks done by vetted Tech Faculty talent, from ${naira(minBusinessPrice)} per task. Pay now for standard orders or get a quote for custom work.`,
+  `- [AI Data Services](${url(AI_DATA_PATH)}): ${AI_DATA_PITCH} Local-language transcription and translation, speech and text data collection, chatbot rating (RLHF) and red-teaming, labelling and local ground-truth data. Request a pilot.`,
   `- [Business starter packs](${url("/services/bundles")}): Pay-to-start packs by business type (salon, shop, restaurant, school, clinic): three services each, one price, pay online.`,
   `- [Gadget prices in Nigeria](${url("/gadgets")}): Real, dated prices for phones, laptops, power banks and accessories, checked at Computer Village (Lagos) and trusted online stores. Every model shows its condition and storage ranges, source, check date and verification status. Online prices remain unverified until a runner or price checker confirms them. [Buy verified](${url("/gadgets/buy-verified")}): we buy from Computer Village for you after a live video check (IMEI, locks, battery), fee ₦5,000 under ₦300,000 and ₦10,000 up to ₦1,000,000. [How we check](${url("/gadgets/how-we-check")}).`,
   ...gadgetModels.map((g) => `  - [${gadgetName(g)}](${url(g.path)}): ${gadgetPrice(g)}; ${gadgetStatus(g)}; Source: ${gadgetSource(g.source)}; Checked ${gadgetDate(g.checkedAt)}.`),
@@ -393,7 +397,9 @@ const departmentSection = (d: Department) => {
     `Curriculum: ${d.courses.join("; ")}.`,
     `Tools: ${d.tools.join(", ")}.`,
     `Who it is for: ${d.audience.join("; ")}.`,
-    `Career outcomes (Nigerian pay bands): ${d.outcomes.map((o) => `${o.role} ${o.salary}`).join("; ")}.`,
+    ...(d.outcomes.length
+      ? [`Career outcomes (Nigerian pay bands): ${d.outcomes.map((o) => `${o.role} ${o.salary}`).join("; ")}.`]
+      : []),
     "",
     ...faqBlock(d.faqs),
   ];

@@ -10,6 +10,7 @@ const departments = [
   { code: "cybersecurity", name: "Security Shield — Cybersecurity & Ethical Hacking", startingPriceNGN: 120000, description: "Network security, ethical hacking, SOC ops, incident response, CompTIA & CEH prep." },
   { code: "design", name: "Design Master — UI/UX Design", startingPriceNGN: 70000, description: "Design principles, Figma, Adobe Suite, product design, design systems, portfolio." },
   { code: "digital-marketing", name: "Digital Marketing Pro", startingPriceNGN: 60000, description: "Social media, content, SEO/SEM, video/photo editing, analytics & growth." },
+  { code: "ai-data-training", name: "AI Data Training", startingPriceNGN: 50000, description: "4 weeks online: data labelling, Igbo/Yoruba/Hausa/Pidgin transcription and translation, chatbot rating (RLHF) and red-teaming, Label Studio. Learn & Pay 50% applies. Passing the final test gives entry to the AI data talent track (paid tasks depend on client orders). https://techfaculty.ng/departments/ai-data-training" },
   { code: "custom", name: "Custom Program — Build Your Own Path", startingPriceNGN: 50000, description: "Mix and match individual courses from any department." },
 ];
 

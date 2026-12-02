@@ -253,6 +253,7 @@ const DepartmentDetail = () => {
           </section>
 
           {/* Outcomes */}
+          {dept.outcomes.length > 0 && (
           <section className={`${PUBLIC_CONTAINER} max-w-4xl pb-12`}>
             <div>
               <h2 className="text-2xl font-bold mb-4">
@@ -277,6 +278,7 @@ const DepartmentDetail = () => {
               </p>
             </div>
           </section>
+          )}
 
           {/* Guides */}
           {guides.length > 0 && (

@@ -203,6 +203,8 @@ Our [AI video creation side hustle](/side-hustles/ai-video-creation) uses AI too
 
 For specific openings, check [/careers](/careers). Some listings may be Tech Faculty roles and others may come from partner platforms with their own requirements and payment arrangements. Our talent pay rules below apply to assigned Tech Faculty tasks, not every external job linked from the careers page.
 
+If you want structured practice, our 4-week [AI Data Training course](/departments/ai-data-training) covers labelling, Nigerian-language transcription and chatbot rating. Passing its final test gives entry to the talent track behind [Tech Faculty AI Data Services](/ai-data-services), where paid tasks depend on client orders.
+
 ## Practise with simple, non-private material
 
 Create a small exercise using invented examples. Classify ten short customer messages by topic, write a rule for ambiguous cases and check whether you apply it consistently. Then compare two answers to a question you can independently verify. Explain which answer follows the instruction better and where evidence is missing.

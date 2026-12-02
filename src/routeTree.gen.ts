@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AiDataServicesRouteImport } from './routes/ai-data-services'
 import { Route as BuildInPublicRouteImport } from './routes/build-in-public'
 import { Route as BusinessRouteImport } from './routes/business'
 import { Route as BusinessPartnershipsRouteImport } from './routes/business-partnerships'
@@ -144,6 +145,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiDataServicesRoute = AiDataServicesRouteImport.update({
+  id: '/ai-data-services',
+  path: '/ai-data-services',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BuildInPublicRoute = BuildInPublicRouteImport.update({
@@ -780,6 +786,7 @@ const ApiPublicMcpDotwellKnownGlamaDotjsonRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/ai-data-services': typeof AiDataServicesRoute
   '/build-in-public': typeof BuildInPublicRoute
   '/business': typeof BusinessRoute
   '/business-partnerships': typeof BusinessPartnershipsRoute
@@ -908,6 +915,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/ai-data-services': typeof AiDataServicesRoute
   '/build-in-public': typeof BuildInPublicRoute
   '/business': typeof BusinessRoute
   '/business-partnerships': typeof BusinessPartnershipsRoute
@@ -1037,6 +1045,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/ai-data-services': typeof AiDataServicesRoute
   '/build-in-public': typeof BuildInPublicRoute
   '/business': typeof BusinessRoute
   '/business-partnerships': typeof BusinessPartnershipsRoute
@@ -1167,6 +1176,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/ai-data-services'
     | '/build-in-public'
     | '/business'
     | '/business-partnerships'
@@ -1295,6 +1305,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/ai-data-services'
     | '/build-in-public'
     | '/business'
     | '/business-partnerships'
@@ -1423,6 +1434,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/ai-data-services'
     | '/build-in-public'
     | '/business'
     | '/business-partnerships'
@@ -1552,6 +1564,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AiDataServicesRoute: typeof AiDataServicesRoute
   BuildInPublicRoute: typeof BuildInPublicRoute
   BusinessRoute: typeof BusinessRoute
   BusinessPartnershipsRoute: typeof BusinessPartnershipsRoute
@@ -1687,6 +1700,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-data-services': {
+      id: '/ai-data-services'
+      path: '/ai-data-services'
+      fullPath: '/ai-data-services'
+      preLoaderRoute: typeof AiDataServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/build-in-public': {
@@ -2603,6 +2623,7 @@ const ApiPublicMcpRouteWithChildren = ApiPublicMcpRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AiDataServicesRoute: AiDataServicesRoute,
   BuildInPublicRoute: BuildInPublicRoute,
   BusinessRoute: BusinessRoute,
   BusinessPartnershipsRoute: BusinessPartnershipsRoute,

@@ -125,6 +125,11 @@ const Hire = () => {
                   Browse the talent directory →
                 </Link>
               </p>
+              <p className="text-sm">
+                <Link to="/ai-data-services" className="font-medium text-link hover:underline">
+                  Need AI data teams? See AI Data Services →
+                </Link>
+              </p>
               <ul className="space-y-3">
                 {benefits.map((b) => (
                   <li key={b} className="flex gap-2.5 text-sm text-muted-foreground">

@@ -306,6 +306,7 @@ export const PLAN_NAMES: Record<string, string> = {
   "cloud-architect": "Cloud Architect",
   "design-master": "Design Master",
   "digital-marketing-pro": "Digital Marketing Pro",
+  "ai-data-training": "AI Data Training",
   "custom-builder": "Custom Program",
 };
 
@@ -702,6 +703,26 @@ export const PLAN_PRICING: Record<string, PlanPricing> = {
         name: "Tech Faculty Certificate",
         price: 0,
         description: "Official completion certificate",
+      },
+    ],
+  },
+  // Bill, 2 Dec 2026: AI Data Training, NGN 50,000 for 4 weeks online; Learn & Pay 50% applies.
+  "ai-data-training": {
+    minimumAmount: 50000,
+    flat: true,
+    courses: [
+      { id: "ai-data-foundations", name: "How AI Learns from People", price: 12500 },
+      { id: "ai-data-transcription", name: "Transcription & Translation in Nigerian Languages", price: 12500 },
+      { id: "ai-data-rlhf", name: "Chatbot Rating (RLHF) & Red-Teaming", price: 12500 },
+      { id: "ai-data-labelling", name: "Labelling Tools, Quality & Capstone", price: 12500 },
+    ],
+    learningModes: LEARNING_MODES,
+    benefits: [
+      {
+        id: "tech-certificate",
+        name: "Tech Faculty Certificate",
+        price: 0,
+        description: "Certificate on passing the final test",
       },
     ],
   },

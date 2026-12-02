@@ -357,6 +357,65 @@ const DEPARTMENT_LIST: Department[] = [
     trending: true,
   },
   {
+    // Bill, 2 Dec 2026: Tech Faculty AI Data. Never promise jobs or income here.
+    slug: "ai-data-training",
+    planId: "ai-data-training",
+    updated: "2026-12-02",
+    id: "ai-data",
+    title: "AI Data Training",
+    icon: "Database",
+    category: "beginner",
+    color: "hsl(280 89% 64%)",
+    gradient: "from-purple-500/10 to-pink-500/10",
+    tagline: "A 4-week online course that turns a smartphone-and-laptop user into a paid AI data worker.",
+    description:
+      "A 4-week online course that turns a smartphone-and-laptop user into a paid AI data worker. Graduates who pass the final test go straight into the AI data talent track.",
+    metaTitle: "AI Data Training Course Nigeria",
+    metaDescription:
+      "4-week online AI data course in Nigeria: data labelling, Igbo, Yoruba, Hausa and Pidgin transcription, chatbot rating (RLHF) and Label Studio. ₦50,000.",
+    keywords: [
+      "AI data annotation course Nigeria",
+      "data labelling training Nigeria",
+      "RLHF training Nigeria",
+      "AI training jobs course Nigeria",
+      "transcription course Igbo Yoruba Hausa",
+    ],
+    intro:
+      "A 4-week online course that turns a smartphone-and-laptop user into a paid AI data worker. You learn how AI models learn from people, then practise the real work: labelling text to a style guide, transcribing and timing Nigerian-language audio, ranking chatbot answers and writing model answers, and labelling in Label Studio. Graduates who pass the final test go straight into the AI data talent track. Paid tasks on that track depend on client orders, so we never promise a job or a fixed income.",
+    courses: [
+      "Week 1 — How AI learns from people: data, labels, guidelines, ethics and consent. Hands-on: label 50 sample texts to a real style guide.",
+      "Week 2 — Transcription and translation in Nigerian languages. Hands-on: transcribe and time 15 minutes of Igbo, Yoruba, Hausa or Pidgin audio.",
+      "Week 3 — Rating chatbots (RLHF), writing ideal answers and safe red-teaming. Hands-on: rank 40 AI answers and write 10 model answers.",
+      "Week 4 — Image and text labelling tools (Label Studio), quality and speed, and how to apply to Outlier, Appen and Mindrift. Capstone: a graded trial task.",
+    ],
+    tools: ["Label Studio", "Google Docs & Sheets", "Audio transcription tools", "Chatbot rating interfaces", "Slack"],
+    audience: [
+      "Anyone with a smartphone and a laptop who reads and writes English well",
+      "Speakers of Igbo, Yoruba, Hausa or Pidgin",
+      "Students and graduates looking for remote AI data work",
+      "Talents who want to join our AI data teams",
+    ],
+    outcomes: [],
+    faqs: [
+      {
+        q: "How is the course taught?",
+        a: "Self-paced videos on your dashboard, a weekly live class and a Slack class channel where you ask questions and share hands-on work. You receive a certificate when you pass the final test.",
+      },
+      {
+        q: "Does the course guarantee a job or income?",
+        a: "No. Passing the final test gives you entry to the Tech Faculty AI data talent track, where paid tasks depend on client orders. We also show you how to apply to platforms such as Outlier, Appen and Mindrift, which make their own decisions.",
+      },
+      {
+        q: "Can I pay in two parts?",
+        a: "Yes. Learn & Pay applies like our other courses: pay 50% to start and the balance within 30 days from your dashboard.",
+      },
+    ],
+    enrollment: "New",
+    duration: "4 weeks",
+    difficulty: "Beginner",
+    trending: true,
+  },
+  {
     slug: "basic-internet-ai-studies",
     planId: "bootcamp-starter",
     id: "basic-internet-ai",

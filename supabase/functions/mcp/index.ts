@@ -17,6 +17,7 @@ var departments = [
   { code: "cybersecurity", name: "Security Shield \u2014 Cybersecurity & Ethical Hacking", startingPriceNGN: 12e4, description: "Network security, ethical hacking, SOC ops, incident response, CompTIA & CEH prep." },
   { code: "design", name: "Design Master \u2014 UI/UX Design", startingPriceNGN: 7e4, description: "Design principles, Figma, Adobe Suite, product design, design systems, portfolio." },
   { code: "digital-marketing", name: "Digital Marketing Pro", startingPriceNGN: 6e4, description: "Social media, content, SEO/SEM, video/photo editing, analytics & growth." },
+  { code: "ai-data-training", name: "AI Data Training", startingPriceNGN: 5e4, description: "4 weeks online: data labelling, Igbo/Yoruba/Hausa/Pidgin transcription and translation, chatbot rating (RLHF) and red-teaming, Label Studio. Learn & Pay 50% applies. Passing the final test gives entry to the AI data talent track (paid tasks depend on client orders). https://techfaculty.ng/departments/ai-data-training" },
   { code: "custom", name: "Custom Program \u2014 Build Your Own Path", startingPriceNGN: 5e4, description: "Mix and match individual courses from any department." }
 ];
 var list_departments_default = defineTool({
@@ -33,16 +34,73 @@ var list_departments_default = defineTool({
 
 // src/lib/mcp/tools/list_services.ts
 import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@0.22.2";
+
+// src/data/aiDataServices.ts
+var AI_DATA_PITCH = "Vetted Nigerian AI data teams, ready for pilots now, full scale by March 2027.";
+var AI_DATA_SERVICES = [
+  {
+    name: "Local-language transcription and translation",
+    gets: "Igbo, Yoruba, Hausa, Pidgin and Nigerian-English audio typed, timed and translated to your style guide.",
+    pricing: "From $30 per audio hour"
+  },
+  {
+    name: "Speech and text data collection",
+    gets: "Recorded speakers, prompts and written samples from real Nigerians, with consent forms.",
+    pricing: "Quoted per speaker-hour or per 1,000 items"
+  },
+  {
+    name: "Chatbot rating (RLHF) and red-teaming",
+    gets: "People who rank AI answers, write ideal answers and test for unsafe or wrong local content.",
+    pricing: "From $8 per managed hour"
+  },
+  {
+    name: "Text and image labelling",
+    gets: "Sentiment, classification, entity tagging and bounding boxes in Label Studio or your own tool.",
+    pricing: "Per item or per managed hour"
+  },
+  {
+    name: "Local ground-truth data",
+    gets: "Photos and checks of shops, prices, signs and addresses across our locations.",
+    pricing: "Per verified item"
+  }
+];
+var AI_DATA_QUALITY = [
+  {
+    title: "Real identity",
+    text: "Every AI data talent has a Faculty ID, a bank account in their own name and a Slack account. No VPNs, one account per person."
+  },
+  { title: "Graded entry test", text: "A graded entry test for each skill, with a 90% pass mark." },
+  {
+    title: "Gold questions in every batch",
+    text: "Known-answer gold questions sit in every batch. A talent who drops below 90% is paused."
+  },
+  { title: "Senior re-checks", text: "A Pro or Expert talent re-checks at least 10% of every batch." },
+  { title: "Only Contract talent on client data", text: "Only Contract talent and above touch paid client data." },
+  {
+    title: "Data protection",
+    text: "An NDA for each talent, client data kept in the client's tool where possible, and nothing stored on personal phones."
+  }
+];
+
+// src/lib/mcp/tools/list_services.ts
 var services = [
   { slug: "business-partnerships", title: "Business Partnerships", description: "Corporate training, AI workshops, and business digitization programs for organizations.", url: "https://techfaculty.ng/business-partnerships" },
   { slug: "school-collaborations", title: "School Collaborations", description: "University bootcamps, curriculum integration, and student certification programs.", url: "https://techfaculty.ng/school-collaborations" },
   { slug: "events", title: "Events", description: "Community tech workshops, hackathons, speaker sessions, and networking events.", url: "https://techfaculty.ng/events" },
+  {
+    slug: "ai-data-services",
+    title: "Tech Faculty AI Data Services",
+    description: `${AI_DATA_PITCH} Finished, checked data and managed teams for AI labs, data vendors and Nigerian banks, telcos and startups. Request a pilot on the page (no online payment).`,
+    url: "https://techfaculty.ng/ai-data-services",
+    offerings: AI_DATA_SERVICES,
+    quality: AI_DATA_QUALITY.map((q) => q.text)
+  },
   { slug: "siwes", title: "SIWES / Industrial Training", description: "IT placements for university students \u2014 Learn & Pay or Tutor & Earn tracks.", url: "https://techfaculty.ng/siwes" }
 ];
 var list_services_default = defineTool2({
   name: "list_services",
   title: "List services",
-  description: "List Tech Faculty service areas beyond courses: business partnerships, school collaborations, events and SIWES. For the 107 pay-per-task business services use list_business_services.",
+  description: "List Tech Faculty service areas beyond courses: business partnerships, school collaborations, events, AI Data Services (Nigerian-language data, RLHF, labelling) and SIWES. For the 107 pay-per-task business services use list_business_services.",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: () => ({
@@ -6015,6 +6073,8 @@ Useful evidence matches the brief: an accurate visit log, permitted photographs 
 Our [AI video creation side hustle](/side-hustles/ai-video-creation) uses AI tools to produce client content. It is not automatically a data-annotation job or a position training an AI model. The distinction matters when searching: using AI to edit a video requires different evidence from reviewing hundreds of model responses against a rubric.
 
 For specific openings, check [/careers](/careers). Some listings may be Tech Faculty roles and others may come from partner platforms with their own requirements and payment arrangements. Our talent pay rules below apply to assigned Tech Faculty tasks, not every external job linked from the careers page.
+
+If you want structured practice, our 4-week [AI Data Training course](/departments/ai-data-training) covers labelling, Nigerian-language transcription and chatbot rating. Passing its final test gives entry to the talent track behind [Tech Faculty AI Data Services](/ai-data-services), where paid tasks depend on client orders.
 
 ## Practise with simple, non-private material
 

@@ -31,3 +31,4 @@
 - Password reset: Login "Forgot your password?" uses `ForgotPasswordForm` (redirect fixed to https://techfaculty.ng/reset-password, same message whether or not the email exists, to avoid account enumeration); `/reset-password` (noindex) sets the new password with `updateUser` after the recovery link signs the user in.
 - /gadgets WhatsApp links all come from `src/lib/gadget-whatsapp.ts` (tested) so product and general wording never drift.
 - Talent proof shares one component/RPC to prevent drift.
+- Tech Faculty AI Data: the B2B offer copy lives in `src/data/aiDataServices.ts`, shared by `/ai-data-services`, llms and the MCP `list_services` tool so they never drift; pilot requests are `business_briefs` tagged `ai_data` in `skills_needed` (no payment). The AI Data Training course is a normal department/plan (`ai-data-training`, /departments/ai-data-training, courses.plan_required `ai_data_training`) so checkout, Learn & Pay and Slack auto-add need no special path.

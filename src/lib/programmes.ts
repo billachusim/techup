@@ -24,6 +24,7 @@ export const PLAN_TITLES: Record<string, string> = {
   "cloud-architect": "AI for Cloud & DevOps Engineering",
   "design-master": "AI for UI/UX & Product Design",
   "digital-marketing-pro": "AI for Digital Marketing & Growth",
+  "ai-data-training": "AI Data Training",
   "custom-builder": "Custom Programme",
 };
 

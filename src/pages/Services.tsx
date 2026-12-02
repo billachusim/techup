@@ -204,6 +204,21 @@ const Services = () => {
               />
             </Link>
           )}
+          {!cat && (
+            <Link
+              to="/ai-data-services"
+              className="group mt-3 flex items-center justify-between gap-4 rounded-2xl border border-border bg-card p-5 text-sm shadow-sm transition-colors hover:border-link"
+            >
+              <span className="min-w-0 leading-relaxed text-muted-foreground">
+                <strong className="font-semibold text-foreground">New: AI Data Services.</strong>{" "}
+                Vetted Nigerian teams for transcription, chatbot rating and labelling. Request a pilot
+              </span>
+              <ArrowRight
+                className="shrink-0 text-link transition-transform group-hover:translate-x-1"
+                size={18}
+              />
+            </Link>
+          )}
         </section>
 
         <div className={`${PAGE_CONTAINER} pb-12 sm:pb-16`}>

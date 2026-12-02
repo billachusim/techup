@@ -72,6 +72,7 @@ const OG_CATEGORIES: Record<string, string> = {
   "school-collaborations": "Schools & universities",
   "business-partnerships": "Staff training",
   "build-in-public": "Student guide",
+  "ai-data-services": "Tech Faculty AI Data",
 };
 const DEFAULT_OG_CATEGORY = "Licensed by FMSTI through NBTI";
 

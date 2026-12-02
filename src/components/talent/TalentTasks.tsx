@@ -77,6 +77,8 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
   if (tasks === null) return <Loader2 className="animate-spin text-muted-foreground" />;
 
   const entryApproved = claims.some((c) => c.status === "approved" || c.status === "paid");
+  // Bill, 2 Dec 2026: once an entry task is claimed or submitted, stop offering the entry-task chooser.
+  const entryInProgress = claims.some((c) => c.is_entry && (c.status === "claimed" || c.status === "submitted"));
   const held = claims.filter((c) => c.status === "claimed" && !c.is_entry);
   const heldAny = claims.filter((c) => c.status === "claimed");
   const visibleClaims = claims.filter((c) => c.status !== "released").slice(0, 8);
@@ -205,7 +207,7 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
         </div>
       )}
 
-      {family && !entryApproved && (
+      {family && !entryApproved && !entryInProgress && (
         <div className="space-y-3">
           <div className="rounded-2xl border border-primary/50 bg-primary/5 p-4 text-sm shadow-sm">
             <p className="font-semibold">Choose a free entry task</p>

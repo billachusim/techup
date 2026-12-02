@@ -39,13 +39,18 @@ const navGroups = [
     icon: Wallet,
     items: [
       {
+        label: "Work with us (talent home)",
+        description: "Paid tasks, weekly pay and the talent ladder",
+        href: "/talent",
+      },
+      {
         label: "Paid tasks (side hustles)",
         description: "Small tasks, paid every week",
         href: "/side-hustles",
       },
       {
-        label: "Jobs and open roles",
-        description: "Remote, hybrid and on-site work",
+        label: "Full-time jobs",
+        description: "Tech Faculty and partner company roles",
         href: "/careers",
       },
       {

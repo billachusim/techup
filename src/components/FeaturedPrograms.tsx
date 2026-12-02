@@ -55,13 +55,13 @@ const programs: Program[] = [
   },
   {
     title: "Talent & Jobs Marketplace",
-    badge: "Now hiring",
+    badge: "Paid weekly",
     description:
-      "Create your talent profile, apply to open roles with one click, and get matched to real projects with Nigerian and African businesses.",
+      "Start with a free entry task, then paid tasks from your phone with weekly pay, while we match you to full-time roles as they open.",
     image: talentMarketplace,
     alt: "Tech Faculty Talent and Jobs Marketplace",
-    cta: "Browse open roles",
-    href: "/careers",
+    cta: "Join as talent",
+    href: "/talent",
   },
 ];
 

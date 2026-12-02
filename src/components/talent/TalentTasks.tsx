@@ -7,6 +7,7 @@ import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { CLAIM_STEPS, TASK_FAMILIES, ladderRank, levelPayNote, naira, normaliseStep, payFor, taskLabel, type ClaimStatus } from "@/lib/task-bank";
 import { cn } from "@/lib/utils";
+import { taskSubmissionUrl } from "@/lib/talent-trust";
 
 // task_bank / task_claims are new and not in the generated types yet.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -165,6 +166,13 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
                       <a href={SLACK_LINK} target="_blank" rel="noopener noreferrer" className="text-link hover:underline">Not on Slack yet? Join here</a>.
                       <MessageCircle size={14} className="text-primary" /> Also send a copy on WhatsApp.
                     </p>
+                    {/* Phone start (founder, 2 Dec 2026): merged into the existing task card, no new UI. */}
+                    <p className="text-muted-foreground">On your phone? Do the task now and send it on WhatsApp with the button below. We review it the same day.</p>
+                    <Button asChild size="sm" variant="outline" className="min-h-11 gap-2">
+                      <a href={taskSubmissionUrl({ id: c.task_id, title: `${c.task_title} (Talent ID ${talentIdFor(profileId)})` })} target="_blank" rel="nofollow noopener noreferrer">
+                        <MessageCircle size={16} /> Submit via WhatsApp
+                      </a>
+                    </Button>
                   </div>
                 )}
                 {c.status !== "claimed" && c.fit_score === null && (

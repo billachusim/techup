@@ -1,7 +1,7 @@
 import { Link } from "@/lib/router-compat";
 import LeaderboardLink from "@/components/talent/LeaderboardLink";
 import TalentBoard from "@/components/TalentBoard";
-import { TalentFirstPay, TalentNoFees, TalentPhoneStart } from "@/components/talent/TalentTrust";
+import { TalentFirstPay, TalentNoFees } from "@/components/talent/TalentTrust";
 import ProofStrip from "@/components/ProofStrip";
 import JoinSlackCard from "@/components/talent/JoinSlackCard";
 import { useQuery } from "@tanstack/react-query";
@@ -99,7 +99,6 @@ const Talent = () => {
           <div className="mx-auto max-w-4xl">
             <p className="text-sm leading-relaxed text-muted-foreground">Everyone starts with a free entry task. Pick one and do it at your own pace, then move on to paid tasks.</p>
             <TalentFirstPay />
-            <div className="mt-8"><TalentPhoneStart /></div>
             <div className="mt-6"><JoinSlackCard /></div>
           </div>
         </section>

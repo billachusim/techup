@@ -1,4 +1,4 @@
-import { ArrowRight, Smartphone } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { SERVICE_CATEGORIES, servicesInCategory } from "@/data/services";
@@ -6,18 +6,16 @@ import { familyShortLabel } from "@/lib/family-filter";
 import { jobPlatforms } from "@/data/jobPlatforms";
 
 // /careers (founder, 2 Dec 2026): our own jobs lead the page; below them, side hustle
-// families as small cards (start from your phone, fast first pay); outside platforms last, as small links.
+// families as small cards; outside platforms last, as smaller cards. No phone-start pitch here
+// (founder: that wording lives only where tasks already exist).
 
 export function CareersSideHustles() {
   return (
     <section aria-labelledby="careers-hustles-heading">
       <div className="mb-6 max-w-3xl">
         <h2 id="careers-hustles-heading" className="text-xl font-bold md:text-2xl">Side hustles while you wait</h2>
-        <p className="mt-2 flex gap-2 text-sm leading-relaxed text-muted-foreground">
-          <Smartphone size={18} className="mt-0.5 shrink-0 text-link" />
-          <span>
-            Start today from your phone. Everyone begins with a free entry task, then paid tasks. Your first paid task is paid within 48 hours of approval, then every Friday. We never charge you to join, to get tasks or to withdraw your pay.
-          </span>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          While you wait for a full-time role, pick a family and take on paid tasks.
         </p>
       </div>
       <div className="grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -51,13 +49,12 @@ export function CareersPlatformLinks() {
     <section aria-labelledby="external-platforms-heading">
       <h2 id="external-platforms-heading" className="text-base font-semibold">Other remote work platforms</h2>
       <p className="mt-1 text-xs text-muted-foreground">Independent platforms for extra AI and remote work. These are not Tech Faculty roles.</p>
-      <ul className="mt-3 grid grid-cols-1 gap-x-6 gap-y-1 text-sm sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
         {jobPlatforms.map((p) => (
           <li key={p.slug}>
-            <Link to={`/careers/platforms/${p.slug}`} className="inline-flex min-h-11 items-center gap-1 text-link hover:underline">
-              {p.name} jobs <ArrowRight size={12} />
+            <Link to={`/careers/platforms/${p.slug}`} title={p.blurb} className="flex min-h-11 items-center justify-between gap-1 rounded-md border border-border bg-card px-3 py-2 text-xs font-medium hover:border-link">
+              {p.name} jobs <ArrowRight size={12} className="shrink-0 text-link" />
             </Link>
-            <span className="text-xs text-muted-foreground"> · {p.blurb}</span>
           </li>
         ))}
       </ul>

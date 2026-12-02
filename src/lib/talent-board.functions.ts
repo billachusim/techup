@@ -9,7 +9,7 @@ export const getTalentBoard = createServerFn({ method: "GET" }).handler(async ()
   const today = lagosDay();
   // Cloudflare Cache API, not ephemeral module memory. A day-specific key avoids stale relative dates.
   const cache = (globalThis as typeof globalThis & { caches?: CacheStorage & { default?: Cache } }).caches?.default;
-  const key = new Request(`https://techfaculty.ng/__public-cache/talent-board-v10/${today}`);
+  const key = new Request(`https://techfaculty.ng/__public-cache/talent-board-v11/${today}`);
   if (cache) {
     try {
       const hit = await cache.match(key);
@@ -109,6 +109,12 @@ export const getTalentBoard = createServerFn({ method: "GET" }).handler(async ()
       }
       result.approvedThisWeek = approvedTasksThisWeek(approvals, today);
     } catch { console.error("Talent board task approval count unavailable"); }
+    try {
+      // A head-only count: no talent rows or contact details leave this read.
+      const { count, error: countError } = await supabaseAdmin.from("talent_profiles").select("id", { count: "exact", head: true });
+      if (countError) throw countError;
+      result.totalTalents = count ?? null;
+    } catch { console.error("Talent board talent count unavailable"); }
     if (cache) {
       try {
         await cache.put(key, new Response(JSON.stringify(result), {

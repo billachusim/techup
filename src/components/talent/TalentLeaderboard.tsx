@@ -398,7 +398,7 @@ const TalentLeaderboard = () => {
             ))}
           </ul>
           <p className="mt-3 text-xs text-muted-foreground">
-            Your free entry task is sent to you on Slack the same day you join. No rush: do it at your own pace. Paid every Friday.
+            Your free entry task is sent to you on Slack the same day you join. No rush: do it at your own pace. Your first paid task is paid within 48 hours of approval, then every Friday.
           </p>
         </div>
 

@@ -5892,7 +5892,7 @@ You can also **start from your phone** on [/talent](/talent) and submit a starte
 
 Your **first paid task is paid within 48 hours of approval**, sometimes the same day. After that, pay comes every Friday. Approval is different from simply submitting a file: your work must meet the brief and may need corrections.
 
-**We never charge you to join, to get tasks or to withdraw your pay.** New Trial talents can earn **up to \u20A65,000 a week in their first month**. At the Contractor level, shown publicly as **Contract talent**, pay is **\u20A65,000\u2013\u20A610,000 per task, up to \u20A620,000 a week**. These are limits and task rates, not an income promise. Availability, assignment and accepted work determine what you actually earn. See the [talent ladder](/talent/leaderboard).`;
+**We never charge you to join, to get tasks or to withdraw your pay.** New Trial talents can earn **up to \u20A65,000 a week**, with the first paid task paid within 48 hours of approval. At the Contractor level, shown publicly as **Contract talent**, pay is **\u20A65,000\u2013\u20A610,000 per task, up to \u20A620,000 a week**. These are limits and task rates, not an income promise. Availability, assignment and accepted work determine what you actually earn. See the [talent ladder](/talent/leaderboard).`;
 var guides2 = [
   {
     slug: "paid-online-tasks-nigeria-no-activation-fee",
@@ -5979,7 +5979,7 @@ At Tech Faculty, moving from Trial to Contract talent is about reviewed work and
     seoTitle: "Online Tasks Paying \u20A65,000+ Nigeria | Tech Faculty NG",
     description: "Understand \u20A65,000-plus online tasks in Nigeria, the skills they need and Tech Faculty's Trial and Contract talent pay limits without income promises.",
     tags: ["online tasks paying 5000 Nigeria", "paid remote tasks Nigeria", "make money online Nigeria", "freelance tasks for beginners"],
-    short: "some paid tasks can reach \u20A65,000 or more, but the rate depends on the brief and your level. At Tech Faculty, new Trial talents earn up to \u20A65,000 a week in their first month; Contract talents have \u20A65,000\u2013\u20A610,000 task rates, capped at \u20A620,000 a week. These are not promised earnings.",
+    short: "some paid tasks can reach \u20A65,000 or more, but the rate depends on the brief and your level. At Tech Faculty, new Trial talents earn up to \u20A65,000 a week, with the first paid task paid within 48 hours of approval; Contract talents have \u20A65,000\u2013\u20A610,000 task rates, capped at \u20A620,000 a week. These are not promised earnings.",
     body: `## Separate a task rate from a weekly limit
 
 A rate tells you what an accepted assigned task pays. A weekly limit tells you the maximum total at a level. Neither tells you how many tasks you will receive. Reading \u201Cup to \u20A65,000 a week\u201D as \u201C\u20A65,000 for every task\u201D creates the wrong expectation, especially during the first month.
@@ -6006,7 +6006,7 @@ Keep a record of assigned tasks, agreed rates, submissions, corrections and appr
 
 For your first week, focus on the entry assessment and practice. Task availability can change, and progression is not automatic because a calendar month has ended. Do not borrow money against work you have not received. Reliable delivery and clear communication are useful whether you stay at one level for a while or become ready for more demanding briefs.`,
     faqs: [
-      ["Will every new talent earn \u20A65,000 in week one?", "No. Trial pay is up to \u20A65,000 a week in the first month, depending on available tasks and accepted work."],
+      ["Will every new talent earn \u20A65,000 in week one?", "No. Trial pay is up to \u20A65,000 a week, depending on available tasks and accepted work. Next comes Contract talent, up to \u20A620,000 a week, once your approved work hits \u20A620,000."],
       ["Can I earn beyond the Contract talent weekly limit by doing more tasks?", "Do not assume that. The stated Contract talent limit is up to \u20A620,000 a week; clarify assignments and level rules with the team."]
     ],
     next: "Pick a skill you can practise and **[sign up as a talent at /talent](/talent)** to begin with the free entry task, not an income promise."
@@ -10810,7 +10810,7 @@ var list_side_hustles_default = defineTool9({
       total: SERVICES.length,
       matched: found.length,
       returned: sideHustles.length,
-      payment: "Paid weekly, every Friday, for every task a Tech Faculty manager approves.",
+      payment: "Your first paid task is paid within 48 hours of approval (sometimes the same day), then weekly every Friday for every task a Tech Faculty manager approves. Trial pay is up to \u20A65,000 a week; next comes Contractor, up to \u20A620,000 a week at \u20A65k\u2013\u20A610k per task, once approved work hits \u20A620,000.",
       howToApply: `Open the side hustle's applyUrl and tap Apply (free; first-timers build a talent profile once), then you get a free entry task, sent to you on Slack the same day you join (no rush, do it at your own pace), then paid tasks.`,
       sideHustles
     };

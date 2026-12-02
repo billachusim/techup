@@ -316,7 +316,7 @@ const TalentDashboard = () => {
                 {[
                   { to: "/talent/earnings", icon: Wallet, title: "Earnings", text: "Your pay, what is approved for Friday and what is paid" },
                   { to: "/talent/referrals", icon: Gift, title: "Referrals", text: "₦1,000 for every 10 real talent you invite" },
-                  { to: "/side-hustles", icon: Sparkles, title: "Find paid tasks", text: "Side hustles open now, paid weekly" },
+                  { to: "/side-hustles", icon: Sparkles, title: "Find paid tasks", text: "Side hustles open now. First pay within 48 hours, then weekly" },
                 ].map((q) => (
                   <Link key={q.to} to={q.to} className="group flex h-full min-h-11 items-start gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm transition-colors hover:border-link">
                     <q.icon size={20} className="mt-0.5 shrink-0 text-primary" />

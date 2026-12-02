@@ -45,7 +45,7 @@ export default defineTool({
       total: SERVICES.length,
       matched: found.length,
       returned: sideHustles.length,
-      payment: "Paid weekly, every Friday, for every task a Tech Faculty manager approves.",
+      payment: "Your first paid task is paid within 48 hours of approval (sometimes the same day), then weekly every Friday for every task a Tech Faculty manager approves. Trial pay is up to ₦5,000 a week; next comes Contractor, up to ₦20,000 a week at ₦5k–₦10k per task, once approved work hits ₦20,000.",
       howToApply: `Open the side hustle's applyUrl and tap Apply (free; first-timers build a talent profile once), then you get a free entry task, sent to you on Slack the same day you join (no rush, do it at your own pace), then paid tasks.`,
       sideHustles,
     };

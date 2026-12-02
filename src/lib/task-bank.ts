@@ -39,7 +39,7 @@ export const payFor = (task: { trial_pay: string | null; contractor_pay?: string
 /** The pay rule shown above the task list, by level. */
 export const levelPayNote = (step: string | null | undefined) => {
   const r = ladderRank(step);
-  if (r === 0) return "Trial pay is up to ₦5,000 a week for your first month. Every task is reviewed and paid by our rules, on Fridays.";
+  if (r === 0) return "Trial pay is up to ₦5,000 a week. Your first paid task is paid within 48 hours of approval (sometimes the same day), then weekly on Fridays. Next: Contractor, up to ₦20,000 a week at ₦5k–₦10k per task, reached when your approved work hits ₦20,000.";
   if (r === 1) return "Contractor pay: ₦5,000 to ₦10,000 per task, up to ₦20,000 a week. Every task is reviewed and paid by our rules, on Fridays.";
   return "Your level has higher-paying tasks. Every task is reviewed and paid by our rules, on Fridays.";
 };
@@ -130,6 +130,6 @@ export function entryWelcomeText(menu: EntryTaskRow[], opts: { firstName?: strin
     "Everyone starts with a free entry task, sent to you on Slack the same day you join (no rush, do it at your own pace), then paid tasks. These are the same tasks you see on your dashboard at techfaculty.ng/talent. Pick ONE:",
     menu.map((t, i) => entryTaskLine(t, i + 1)).join("\n"),
     "Send your work here in this DM (a copy on WhatsApp is fine). If you already got your entry task by email or WhatsApp, carry on and send it here. If you are here only for classes, you can ignore this.",
-    "After this, small paid tasks open up: up to N5,000 a week in total at trial stage, paid Fridays.",
+    "After this, small paid tasks open up: up to N5,000 a week in total at trial stage. Your first paid task is paid within 48 hours of approval, then weekly on Fridays. Next: Contractor, up to N20,000 a week at N5k-N10k per task, once your approved work hits N20,000.",
   ].join("\n\n");
 }

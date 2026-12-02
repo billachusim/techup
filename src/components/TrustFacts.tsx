@@ -17,7 +17,7 @@ export const TALENT_FAQS = [
   },
   {
     q: "How much and when am I paid?",
-    a: "Trial talent earn up to ₦5,000 a week in total across small tasks for the first month. After about a month (₦20,000 earned), Contractors earn ₦5,000 to ₦10,000 per task, up to ₦20,000 a week. Approved tasks are paid every Friday to your Nigerian bank account.",
+    a: "Trial pay is up to ₦5,000 a week across small tasks. Your first paid task is paid within 48 hours of approval (sometimes the same day), then weekly on Fridays to your Nigerian bank account. Next: Contractor, up to ₦20,000 a week at ₦5,000 to ₦10,000 per task, once your approved work hits ₦20,000.",
   },
   {
     q: "Is Tech Faculty real?",
@@ -28,7 +28,7 @@ export const TALENT_FAQS = [
 const TrustFacts = () => (
   <div className="rounded-xl border border-border bg-card p-5">
     <p className="flex items-center gap-2 font-semibold">
-      <ShieldCheck size={18} className="text-primary" /> Free to join · paid every Friday
+      <ShieldCheck size={18} className="text-primary" /> Free to join · first pay within 48 hours
     </p>
     <dl className="mt-3 space-y-3 text-sm">
       {TALENT_FAQS.map((f) => (

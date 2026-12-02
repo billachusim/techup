@@ -11,6 +11,7 @@ import {
   isFetchableUrl,
   pageText,
   parseReview,
+  readableProofUrl,
   type AiReview,
   type WorkForReview,
 } from "@/lib/ai-work-review";
@@ -49,7 +50,7 @@ async function fetchProof(raw: string | null): Promise<{ text: string; status: s
 async function askAi(work: WorkForReview): Promise<AiReview | null> {
   const key = process.env["LOVABLE_API_KEY"];
   if (!key) throw new Error("LOVABLE_API_KEY is not set");
-  const page = await fetchProof(work.proof_url);
+  const page = await fetchProof(readableProofUrl(work.proof_url));
   const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },

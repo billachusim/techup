@@ -4,15 +4,16 @@ import { Link } from "@/lib/router-compat";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import RoleCard from "@/components/talent/RoleCard";
-import { fetchPublishedRoles } from "@/lib/talent";
+import { fetchPublishedRoles, isSideHustleRole } from "@/lib/talent";
 import JobCard from "@/components/jobs/JobCard";
 import { fetchJobs } from "@/lib/jobs";
 import { pickGlobalJobs, pickMarketplaceRoles } from "@/lib/home-roles";
 
 const LatestJobs = () => {
   const { data: roles = [], isLoading } = useQuery({
-    queryKey: ["talent-roles-home"],
-    queryFn: () => fetchPublishedRoles(),
+    queryKey: ["talent-roles-home", "jobs-only"],
+    // Bill, 2 Dec 2026: real Tech Faculty jobs only; side hustles live on /side-hustles.
+    queryFn: () => fetchPublishedRoles().then((list) => list.filter((role) => !isSideHustleRole(role.slug))),
     staleTime: 1000 * 60 * 10,
   });
   const { data: jobs = [] } = useQuery({
@@ -38,7 +39,7 @@ const LatestJobs = () => {
             {Array.from({ length: 3 }).map((_, index) => <div key={index} className="h-56 animate-pulse rounded-2xl border border-border bg-card" />)}
           </div>
         ) : featured.length + global.length > 0 ? (
-          <div className="grid auto-rows-fr gap-4 text-left sm:grid-cols-2 lg:grid-cols-3 [&>article]:h-full [&>article]:rounded-2xl [&>article]:shadow-sm">
+          <div className="grid items-start gap-4 text-left sm:grid-cols-2 lg:grid-cols-3 [&>article]:rounded-2xl [&>article]:shadow-sm">
             {featured.map((role) => <RoleCard key={role.id} role={role} />)}
             {global.map((job) => <JobCard key={job.id} job={job} />)}
           </div>

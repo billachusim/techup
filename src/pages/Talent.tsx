@@ -11,7 +11,7 @@ import Footer from "@/components/Footer";
 import TalentNav from "@/components/talent/TalentNav";
 import { Button } from "@/components/ui/button";
 import RoleCard from "@/components/talent/RoleCard";
-import { fetchPublishedRoles } from "@/lib/talent";
+import { fetchPublishedRoles, isSideHustleRole } from "@/lib/talent";
 import { useUser } from "@/contexts/UserContext";
 
 const PAGE_CONTAINER = "mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8";
@@ -37,8 +37,9 @@ const steps = [
 const Talent = () => {
   const { isLoggedIn } = useUser();
   const { data: roles = [], isLoading } = useQuery({
-    queryKey: ["talent-roles-published"],
-    queryFn: () => fetchPublishedRoles(),
+    queryKey: ["talent-roles-published", "jobs-only"],
+    // Bill, 2 Dec 2026: real Tech Faculty jobs only; side hustles live on /side-hustles.
+    queryFn: () => fetchPublishedRoles().then((list) => list.filter((role) => !isSideHustleRole(role.slug))),
     staleTime: 1000 * 60 * 10,
   });
 
@@ -148,7 +149,7 @@ const Talent = () => {
                 ))}
               </div>
             ) : roles.length ? (
-              <div className="grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {roles.map((role) => <RoleCard key={role.id} role={role} />)}
               </div>
             ) : (

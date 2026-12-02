@@ -165,7 +165,7 @@ const ProjectWorkspace = ({ roleId, roleTitle, company, profileId, mode = "selec
         </div>
       ) : (
         <p className="text-sm text-muted-foreground">
-          Your project lead is still setting up the team space. You will see the links here as soon as they are added.
+          Your team links (group, files) will show here once your project lead adds them.
         </p>
       )}
 

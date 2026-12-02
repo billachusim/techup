@@ -99,6 +99,14 @@ export const COURSE_PROGRAMS: CourseProgram[] = [
     channelTopic: "AI for Digital Marketing & Growth — ads, content, SEO for AI search",
   },
   {
+    planId: "ai-data-training",
+    planName: "AI Data Training",
+    title: "AI Data Training",
+    department: "AI Data",
+    channel: "course-ai-data-training",
+    channelTopic: "AI Data Training: labelling, Nigerian-language transcription, chatbot rating (RLHF), paid AI data work",
+  },
+  {
     planId: "custom-builder",
     planName: "Custom Program",
     title: "AI-Powered Custom Programme",

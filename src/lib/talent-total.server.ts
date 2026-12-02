@@ -9,11 +9,11 @@
 
 /** Fallback only: the sheet tab is the real list. */
 export const BUSINESSES_SUPPORTED = [
-  // Our own brands are clients too (founder, 2 Dec 2026).
-  "Tech Faculty", "Dear Claire", "Social Faculty", "Aboutbot", "Gadget Prices NG",
-  // External clients with delivered work.
-  "Bfine Group", "ReEngage Africa", "DatePadi", "Jennifer Spa Abuja", "Kelmoor", "Moxie Homes and Properties",
-  "Mr Cornel", "NetBeauty Africa", "Odogwu St Martin Tiling", "Robin Chuks", "Royal Eagles Tutoring", "TAS Hubs Awka",
+  // Own brands (founder, 2 Dec 2026).
+  "Tech Faculty", "Dear Claire", "Social Faculty", "Aboutbot", "Gadget Prices NG", "Eavesdrop", "Ai Clopedia",
+  // Clients with delivered work (Finance Master "Businesses supported", yes rows, 2 Dec 2026).
+  "ReEngage Africa", "DatePadi", "Jennifer Spa Abuja", "Kelmoor", "Stridewell", "Moxie Homes and Properties",
+  "NetBeauty Africa", "Robin Chuks", "Royal Eagles Tutoring",
 ];
 
 const key = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -60,12 +60,12 @@ export async function proofTotals(): Promise<{ totalTalents: number | null; busi
 
 export type SupportedBusinessRow = { name?: string; kind?: string; count?: string };
 
-/** Rows the sheet marks "count" (anything but no), trimmed and deduped by name. Exported for tests. */
+/** Only rows whose "Count on website?" is yes, trimmed and deduped by name. Exported for tests. */
 export function supportedFromSheet(rows: SupportedBusinessRow[]): { name: string; kind: string }[] {
   const seen = new Map<string, { name: string; kind: string }>();
   for (const r of rows) {
     const name = String(r.name ?? "").trim();
-    if (!name || /^(n|no|false)$/i.test(String(r.count ?? "").trim())) continue;
+    if (!name || !/^(y|yes|true)$/i.test(String(r.count ?? "").trim())) continue;
     if (!seen.has(key(name))) seen.set(key(name), { name: name.slice(0, 200), kind: String(r.kind ?? "client").trim().slice(0, 40) || "client" });
   }
   return [...seen.values()];

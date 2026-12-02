@@ -21,7 +21,7 @@ describe("countTalents", () => {
 describe("supportedFromSheet", () => {
   it("keeps counted rows once and drops rows marked no", () => {
     expect(supportedFromSheet([
-      { name: "Dear Claire", kind: "own brand", count: "yes" }, { name: " dear claire ", count: "" },
+      { name: "Dear Claire", kind: "own brand", count: "yes" }, { name: " dear claire ", count: "yes" }, { name: "Blank", count: "" },
       { name: "Old Lead", count: "no" }, { name: "" },
     ])).toEqual([{ name: "Dear Claire", kind: "own brand" }]);
   });

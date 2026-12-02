@@ -195,7 +195,7 @@ const HustleDetail = ({ slug }: { slug: string }) => {
               </span>
               <span className="inline-flex items-center gap-2">
                 <CheckCircle2 className="shrink-0 text-link" size={17} />
-                Paid weekly
+                First pay within 48 hours
               </span>
               <span className="inline-flex items-center gap-2">
                 <CheckCircle2 className="shrink-0 text-link" size={17} />
@@ -438,7 +438,7 @@ const HustleIndex = () => {
             businesses: video editing, social media, flyer distribution, app
             testing, data entry, cybersecurity and more. Start with small paid
             tasks, up to {naira(5_000)} a week, then move up to {naira(5_000)}{" "}
-            to {naira(10_000)} per task as a Contractor. Paid weekly, with{" "}
+            to {naira(10_000)} per task as a Contractor (up to {naira(20_000)} a week) once your approved work hits {naira(20_000)}. Your first paid task is paid within 48 hours of approval, then weekly, with{" "}
             {OPENINGS_PER_SERVICE} openings per side hustle.
           </p>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">

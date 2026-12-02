@@ -22,6 +22,7 @@ import {
   type CampusZone,
 } from "@/data/campuses";
 import FindNearestCentre from "@/components/FindNearestCentre";
+import { naira, PHYSICAL_FROM } from "@/data/physicalClasses";
 import { useDeviceLocation } from "@/hooks/use-device-location";
 import {
   Breadcrumbs,
@@ -184,9 +185,9 @@ const Locations = () => {
         <section className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 mt-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
             <div>
-              <h2 className="text-2xl md:text-3xl font-bold">Campus locator</h2>
+              <h2 className="text-2xl md:text-3xl font-bold">Physical classes near you</h2>
               <p className="text-muted-foreground text-sm mt-1">
-                Search by city or state, or filter by geopolitical zone.
+                Physical classes start from {naira(PHYSICAL_FROM)} (prices may vary slightly by centre). Open a centre to pre-register. Search by city or state, or filter by geopolitical zone.
               </p>
             </div>
             <div className="relative w-full md:w-80">

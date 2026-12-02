@@ -57,11 +57,15 @@ export const CurrencyProvider = ({ children }: { children: ReactNode }) => {
     return Math.round(ngnAmount / NGN_TO_USD_RATE);
   };
 
+  // Naira always comes first, so search engines and AI assistants crawling from
+  // abroad quote our real naira prices; visitors outside Nigeria also see a
+  // rough dollar figure after it.
   const formatPrice = (ngnAmount: number): string => {
-    if (ngnAmount === 0) return isNigeria ? "₦0" : "$0";
-    if (isNigeria) return `₦${ngnAmount.toLocaleString()}`;
+    if (ngnAmount === 0) return "₦0";
+    const ngn = `₦${ngnAmount.toLocaleString()}`;
+    if (isNigeria) return ngn;
     const usd = Math.round(ngnAmount / NGN_TO_USD_RATE);
-    return `$${usd.toLocaleString()}`;
+    return `${ngn} (about $${usd.toLocaleString()})`;
   };
 
   const symbol = isNigeria ? "₦" : "$";

@@ -137,10 +137,10 @@ Start your list today, or order the **[First 10 Customers Sprint](/services/firs
     slug: "tech-course-fees-nigeria-2026",
     title: "How Much Do Tech Courses Cost in Nigeria in 2026? Real Naira Prices",
     seoTitle: "Tech Course Fees in Nigeria 2026: Naira Prices | Tech Faculty NG",
-    description: "What tech courses cost in Nigeria in 2026, with Tech Faculty NG's real naira prices for web, data, AI, cybersecurity, cloud, design and marketing, plus SIWES fees.",
+    description: "What tech courses cost in Nigeria in 2026, with Tech Faculty NG's real naira prices for web, data, AI, cybersecurity, cloud, design and marketing, plus free SIWES/IT.",
     content: `# How Much Do Tech Courses Cost in Nigeria in 2026? Real Naira Prices
 
-*By Bill Achusim · Published Oct 8, 2026 · Last updated Oct 29, 2026*
+*By Bill Achusim · Published Oct 8, 2026 · Last updated Dec 2, 2026*
 
 **Short answer:** At Tech Faculty NG, a tech course in 2026 costs nothing for the free online foundation bootcamp, and a full department track costs one flat fee between ₦50,000 and ₦150,000, depending on the skill, with every course in the track included, as online classes. A monthly tutor meetup adds ₦22,000 a month, and physical classes with a tutor at a centre are priced on each centre page (for example ₦300,000 for three months of cybersecurity). Fees elsewhere vary widely, so always compare what each fee actually includes.
 
@@ -226,7 +226,7 @@ Yes. Any track fee of ₦50,000 or more can be paid in two parts: half when you 
 
 Browse the [departments](/departments), pick a track, and enrol from its page or the [pricing section](/#pricing). If you are unsure which skill to choose, start with the free Bootcamp Starter.`,
     date: "2026-10-08",
-    updated: "2026-10-29",
+    updated: "2026-12-02",
     author: "Bill Achusim",
     tags: ["Tech Careers", "tech course fees Nigeria 2026", "cost of tech training Nigeria", "bootcamp prices Nigeria", "how much is a tech course in Nigeria"],
     readTime: 7,
@@ -444,19 +444,19 @@ Talk to your SIWES coordinator, then apply on the [SIWES page](/siwes) or the [V
     slug: "online-vs-physical-tech-bootcamp-nigeria-2026",
     title: "Online vs Physical Tech Bootcamps in Nigeria: Which Should You Choose in 2026?",
     seoTitle: "Online vs Physical Tech Bootcamp in Nigeria 2026 | Tech Faculty NG",
-    description: "Online, hybrid or physical tech bootcamp in Nigeria? Compare cost, discipline, power and data, networking and certificates, with Tech Faculty NG's 2026 prices.",
+    description: "Online or physical tech classes in Nigeria? Compare cost, discipline, power and data, networking and certificates, with Tech Faculty NG's 2026 prices.",
     content: `# Online vs Physical Tech Bootcamps in Nigeria: Which Should You Choose in 2026?
 
-*By Bill Achusim · Published Oct 8, 2026 · Last updated Oct 8, 2026*
+*By Bill Achusim · Published Oct 8, 2026 · Last updated Dec 2, 2026*
 
 **Short answer:** Choose online if you are self-disciplined, have reliable power and data, and need to fit learning around work or school. Choose physical classes if you need structure, a workstation or face-to-face help. A monthly tutor meetup gives you a bit of both. At Tech Faculty NG, online classes cost the track fee, a monthly tutor meetup adds ₦22,000 a month, and physical classes with a tutor are priced on each [centre page](/locations), from ₦100,000.
 
 ## The three formats
 
-| | Online | Hybrid | Physical |
+| | Online classes | Online + monthly tutor meetup | Physical classes |
 |---|---|---|---|
 | How it works | Self-paced recorded lectures | Online study plus monthly physical meetups | Weekly on-site classes at a campus |
-| Extra cost at Tech Faculty NG | ₦0 | ₦12,000 | ₦22,500 |
+| Cost at Tech Faculty NG | Online classes: the track fee | Monthly tutor meetup: ₦22,000 a month | Physical classes: from ₦100,000 |
 | Best for | Workers, distant students, disciplined self-starters | People who want flexibility and some in-person contact | Beginners, people without steady power or a laptop, people who learn best in a room |
 | Main risk | Falling behind without anyone noticing | Missing the meetups that hold you accountable | Transport time and cost |
 
@@ -477,9 +477,9 @@ These are added to the track fee for the department you choose. Full prices are 
 - **You need a routine.** A fixed weekly class is the strongest protection against quitting.
 - **You want to build a local network.** Classmates become collaborators, referrals and sometimes co-founders.
 
-## Why hybrid works for many Nigerian learners
+## Why a monthly tutor meetup works for many Nigerian learners
 
-Hybrid study gives you the flexibility of learning online with a regular in-person checkpoint. The monthly meetup is where you get unstuck, show your work and meet the people in your cohort. For many working adults it is the best balance of cost, time and support.
+Online study with a monthly tutor meetup gives you the flexibility of learning online with a regular in-person checkpoint. The monthly meetup is where you get unstuck, show your work and meet the people in your cohort. For many working adults it is the best balance of cost, time and support.
 
 ## Questions to ask before you choose
 
@@ -487,7 +487,7 @@ Hybrid study gives you the flexibility of learning online with a regular in-pers
 2. **What are power and internet like where I will study?**
 3. **Do I have a laptop with at least 8GB of RAM?** That is what we recommend for most technical tracks.
 4. **How far is the nearest campus, and what does the trip cost?** See our [campus locations](/locations).
-5. **Have I finished an online course before?** If not, consider hybrid or physical.
+5. **Have I finished an online course before?** If not, consider a monthly tutor meetup or physical classes.
 
 ## Does the format change the certificate?
 
@@ -496,7 +496,7 @@ At Tech Faculty NG, no. Graduates in every format receive the same Tech Faculty 
 ## Frequently asked questions
 
 ### Is an online tech bootcamp worth it in Nigeria?
-Yes, if you are disciplined and have reliable power and internet. You get the same content without transport costs. If you have never finished an online course, hybrid or physical classes are safer.
+Yes, if you are disciplined and have reliable power and internet. You get the same content without transport costs. If you have never finished an online course, a monthly tutor meetup or physical classes are safer.
 
 ### Are physical tech classes more expensive?
 At Tech Faculty NG, yes. Online classes cost the track fee, a monthly tutor meetup adds ₦22,000 a month, and physical classes with a tutor are priced on each [centre page](/locations), from ₦100,000 (prices may vary slightly by location). Remember to budget for transport too.
@@ -508,14 +508,15 @@ Ask us before you enrol. Message us on [WhatsApp](https://wa.me/2348068597140?te
 They accept certificates they can verify, backed by work they can see. A certificate with a public verification page and a portfolio of projects is strong evidence, whether you studied online or in person.
 
 ### Which format is best for a complete beginner?
-Physical or hybrid. Beginners benefit most from someone who can help in person. You can also try the free online Bootcamp Starter track first, or the [Basic Internet & AI Studies](/departments/basic-internet-ai-studies) department if you are new to computers.
+Physical classes, or online with a monthly tutor meetup. Beginners benefit most from someone who can help in person. You can also try the free online Bootcamp Starter track first, or the [Basic Internet & AI Studies](/departments/basic-internet-ai-studies) department if you are new to computers.
 
 ## Next step
 
-Pick a skill from the [departments](/departments), then choose online, hybrid or physical on the [pricing page](/#pricing). If you are not sure, start with the free online Bootcamp Starter and decide after the first few weeks.`,
+Pick a skill from the [departments](/departments), then choose online classes or physical classes on the [pricing page](/#pricing). If you are not sure, start with the free online Bootcamp Starter and decide after the first few weeks.`,
     date: "2026-10-08",
+    updated: "2026-12-02",
     author: "Bill Achusim",
-    tags: ["Tech Careers", "online vs physical bootcamp Nigeria", "online tech course Nigeria", "hybrid tech training Nigeria", "physical coding classes Nigeria"],
+    tags: ["Tech Careers", "online vs physical bootcamp Nigeria", "online tech course Nigeria", "physical coding classes Nigeria"],
     readTime: 6,
   },
   {

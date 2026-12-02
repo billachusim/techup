@@ -41,7 +41,7 @@ const PostInternalLinks = ({ post }: { post: BlogPost }) => {
                   </Link>
                 )),
               )}
-              , online, hybrid or in person. You can also{" "}
+              , as online classes or physical classes. You can also{" "}
               <Link to="/departments" className={linkClass}>
                 compare all Tech Faculty departments
               </Link>
@@ -53,7 +53,7 @@ const PostInternalLinks = ({ post }: { post: BlogPost }) => {
               <Link to="/departments" className={linkClass}>
                 every Tech Faculty department
               </Link>{" "}
-              to find the course that fits, online, hybrid or in person.
+              to find the course that fits, as online classes or physical classes.
             </>
           )}
         </p>

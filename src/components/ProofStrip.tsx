@@ -15,10 +15,9 @@ const ProofStrip = ({ compact = false }: { compact?: boolean }) => {
     { key: "active", label: "Active talents", value: data?.workingNow ?? null },
     { key: "approved", label: "Tasks approved this week", value: data?.approvedThisWeek ?? null },
   ].filter((i) => typeof i.value === "number" && i.value > 0);
-  const items = [
-    ...live.map((i) => ({ key: i.key, label: i.label, value: i.naira ? talentNaira(i.value as number) : (i.value as number).toLocaleString("en-NG") })),
-    { key: "learners", label: "Learners trained since 2022", value: "6,000+" },
-  ];
+  // Learners count lives in the hero and before enrolment (founder, 2 Dec 2026), not here.
+  const items = live.map((i) => ({ key: i.key, label: i.label, value: i.naira ? talentNaira(i.value as number) : (i.value as number).toLocaleString("en-NG") }));
+  if (!items.length) return null;
   return (
     <section className={compact ? "" : "px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8"} aria-label="Proof in numbers">
       <div className={compact ? "" : "mx-auto w-full max-w-5xl"}>

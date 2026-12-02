@@ -1,6 +1,6 @@
 import type { BlogPost } from "@/types/blog";
 
-type TrustGuide = {
+export type TrustGuide = {
   slug: string;
   title: string;
   seoTitle: string;
@@ -222,7 +222,7 @@ Assessments can be part of recruitment, but passing one does not establish a per
   },
 ];
 
-const talentTrustPosts: BlogPost[] = guides.map((guide) => ({
+export const trustGuideToPost = (guide: TrustGuide): BlogPost => ({
   slug: guide.slug,
   title: guide.title,
   seoTitle: guide.seoTitle,
@@ -248,6 +248,8 @@ ${guide.next}`,
   author: "Bill Achusim",
   tags: ["Tech Careers", ...guide.tags],
   readTime: 5,
-}));
+});
+
+const talentTrustPosts: BlogPost[] = guides.map(trustGuideToPost);
 
 export default talentTrustPosts;

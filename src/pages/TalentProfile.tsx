@@ -1,7 +1,7 @@
 import { DashboardSkeleton } from "@/components/PageSkeletons";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "@/lib/router-compat";
-import { Loader2, Upload, FileCheck2, ArrowLeft, Sparkles } from "lucide-react";
+import { Loader2, Upload, FileCheck2, ArrowLeft, Sparkles, ShieldCheck, Eye } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import TalentNav from "@/components/talent/TalentNav";
@@ -13,6 +13,8 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
+import { Badge } from "@/components/ui/badge";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { applyWhatsAppMessage, closeWhatsAppTab, prepareWhatsAppTab, sendToWhatsApp, SKILL_SUGGESTIONS, parseList, profileStrength } from "@/lib/talent";
@@ -71,6 +73,8 @@ const TalentProfile = () => {
   const [profileId, setProfileId] = useState<string | null>(null);
   const [facultyId, setFacultyId] = useState<string | null>(null);
   const [skillInput, setSkillInput] = useState("");
+  // Status moved here from the dashboard (Bill, 2 Dec 2026): vetting, directory listing, badges.
+  const [status, setStatus] = useState({ isVetted: false, isPublic: false, clientInterested: false, earning: false });
 
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) =>
     setForm((f) => ({ ...f, [key]: value }));
@@ -98,6 +102,18 @@ const TalentProfile = () => {
       setFacultyId(profile?.faculty_id ?? account?.faculty_id ?? null);
       if (profile) {
         setProfileId(profile.id);
+        const { data: active } = await supabase
+          .from("talent_engagements")
+          .select("id")
+          .eq("talent_profile_id", profile.id)
+          .eq("status", "active")
+          .limit(1);
+        setStatus({
+          isVetted: !!profile.is_vetted,
+          isPublic: !!profile.is_public,
+          clientInterested: !!profile.is_client_interested,
+          earning: (active ?? []).length > 0,
+        });
         setForm({
           full_name: profile.full_name ?? "",
           email: profile.email ?? auth.user.email ?? "",
@@ -139,6 +155,29 @@ const TalentProfile = () => {
       setLoading(false);
     })();
   }, [navigate]);
+
+  // One tap saves at once (no need to scroll down and press Save).
+  const setAvailabilityNow = async (availability: string) => {
+    set("availability", availability);
+    if (!profileId) return;
+    const { error } = await supabase.from("talent_profiles").update({ availability }).eq("id", profileId);
+    if (error) {
+      toast({ title: "Could not update availability", description: error.message, variant: "destructive" });
+      return;
+    }
+    toast({ title: availability === "open" ? "Marked as open to work" : "Marked as unavailable" });
+  };
+
+  const setDirectoryVisible = async (isPublic: boolean) => {
+    if (!profileId) return;
+    const { error } = await supabase.from("talent_profiles").update({ is_public: isPublic }).eq("id", profileId);
+    if (error) {
+      toast({ title: "Could not update that", description: error.message, variant: "destructive" });
+      return;
+    }
+    setStatus((s) => ({ ...s, isPublic }));
+    toast({ title: isPublic ? "Your profile is listed publicly" : "Your profile is hidden from the directory" });
+  };
 
   const strength = profileStrength({
     full_name: form.full_name,
@@ -364,7 +403,8 @@ const TalentProfile = () => {
             <SocialTasks audience="talent" />
           </div>
 
-          <div className="mt-6 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
+          <div className="mt-6 space-y-4 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
+            <div>
             <div className="mb-2 flex items-center justify-between text-sm">
               <span className="font-medium">Profile strength</span>
               <span className="text-muted-foreground">{strength}%</span>
@@ -376,8 +416,55 @@ const TalentProfile = () => {
               </p>
             ) : (
               <p className="mt-3 text-xs text-muted-foreground">
-                Your profile is approved and listed as soon as you save it. A fuller profile ranks higher in matches. You get the Vetted badge by completing your entry task and first paid tasks well; Tech Faculty students and alumni are vetted automatically and get their Faculty ID linked here.
+                Your profile is approved and listed as soon as you save it. A fuller profile ranks higher in matches.
               </p>
+            )}
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 border-t border-border pt-4 sm:grid-cols-2">
+              <div>
+                <p className="text-sm font-medium">Availability</p>
+                <Select value={form.availability} onValueChange={setAvailabilityNow}>
+                  <SelectTrigger className="mt-2 min-h-11"><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="open">Open to work</SelectItem>
+                    <SelectItem value="unavailable">Not available right now</SelectItem>
+                  </SelectContent>
+                </Select>
+                <p className="mt-2 text-xs text-muted-foreground">Only open profiles enter new matching runs.</p>
+              </div>
+              <div>
+                <p className="text-sm font-medium">Vetting</p>
+                <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
+                  <ShieldCheck size={16} className={status.isVetted ? "text-primary" : ""} />
+                  {status.isVetted ? "Vetted talent" : "Not vetted yet"}
+                </p>
+                <p className="mt-2 text-xs text-muted-foreground">
+                  {status.isVetted
+                    ? "You are prioritised for client projects."
+                    : "Complete your entry task and first paid tasks well to get the Vetted badge. Tech Faculty students and alumni are vetted automatically."}
+                </p>
+              </div>
+            </div>
+
+            {(status.clientInterested || status.earning) && (
+              <div className="flex flex-wrap gap-2 border-t border-border pt-4">
+                {status.clientInterested && <Badge>A client is interested in you</Badge>}
+                {status.earning && <Badge variant="outline">Working and earning</Badge>}
+              </div>
+            )}
+
+            {profileId && (
+              <div className="flex items-center justify-between gap-4 border-t border-border pt-4">
+                <div>
+                  <p className="flex items-center gap-2 text-sm font-medium"><Eye size={16} /> Show me in the public talent directory</p>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Businesses see your name, skills and city, never your phone, email or CV.{" "}
+                    <Link to={`/talent/pool/${profileId}`} className="text-link hover:underline">Preview my public profile</Link>
+                  </p>
+                </div>
+                <Switch checked={status.isPublic} onCheckedChange={setDirectoryVisible} aria-label="Show me in the public talent directory" />
+              </div>
             )}
           </div>
 
@@ -589,16 +676,6 @@ const TalentProfile = () => {
                     <SelectContent>
                       <SelectItem value="NGN">Naira (₦)</SelectItem>
                       <SelectItem value="USD">US Dollar ($)</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div>
-                  <Label>Availability</Label>
-                  <Select value={form.availability} onValueChange={(v) => set("availability", v)}>
-                    <SelectTrigger><SelectValue /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="open">Open to work</SelectItem>
-                      <SelectItem value="unavailable">Not available right now</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>

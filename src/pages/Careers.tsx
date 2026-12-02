@@ -37,8 +37,7 @@ import {
   EMPLOYMENT_LABEL,
   fetchPublishedRoles,
   payRank,
-  roleLocationLabel,
-} from "@/lib/talent";
+  roleLocationLabel, isSideHustleRole } from "@/lib/talent";
 
 const steps = [
   {
@@ -74,8 +73,9 @@ const Careers = () => {
   const [workplace, setWorkplace] = useState("all");
   const [category, setCategory] = useState("all");
   const { data: roles = [], isLoading } = useQuery({
-    queryKey: ["talent-roles-careers"],
-    queryFn: () => fetchPublishedRoles(),
+    queryKey: ["talent-roles-careers", "jobs-only"],
+    // Bill, 2 Dec 2026: real Tech Faculty jobs only; side hustles live on /side-hustles.
+    queryFn: () => fetchPublishedRoles().then((list) => list.filter((role) => !isSideHustleRole(role.slug))),
     staleTime: 1000 * 60 * 10,
   });
 
@@ -328,7 +328,7 @@ const Careers = () => {
                 ))}
               </div>
             ) : filtered.length ? (
-              <div className="grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {filtered.map((role) => (
                   <RoleCard key={role.id} role={role} />
                 ))}

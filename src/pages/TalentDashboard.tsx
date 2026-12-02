@@ -2,25 +2,21 @@ import { DashboardSkeleton } from "@/components/PageSkeletons";
 import { notifyMarketplaceEvent } from "@/lib/marketplace-emails.functions";
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { Link, useNavigate } from "@/lib/router-compat";
-import { Sparkles, Briefcase, Pencil, ShieldCheck, Users2, MessageCircle, Wallet, Eye, ArrowLeft, Gift } from "lucide-react";
+import { Sparkles, Briefcase, Pencil, Users2, MessageCircle, Wallet, ArrowLeft, Gift } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import TalentNav from "@/components/talent/TalentNav";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Progress } from "@/components/ui/progress";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Switch } from "@/components/ui/switch";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
-import { applyWhatsAppMessage, talentIdFor, talentWhatsAppUrl, displayRoleTitle,
+import { applyWhatsAppMessage, isSideHustleRole, talentIdFor, talentWhatsAppUrl, displayRoleTitle,
   APPLICATION_STATUS_LABEL,
   MATCH_STATUS_LABEL,
   fetchProjectGroupUrl,
   formatBudget,
   projectManagerUrl,
   workTrialText,
-  type TalentEngagement,
   type TalentProfile,
 } from "@/lib/talent";
 
@@ -62,7 +58,6 @@ const TalentDashboard = () => {
   const welcome = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("welcome") === "1";
   const [matches, setMatches] = useState<MatchRow[]>([]);
   const [applications, setApplications] = useState<ApplicationRow[]>([]);
-  const [engagements, setEngagements] = useState<(TalentEngagement & { talent_roles: { title: string } | null })[]>([]);
   const [groupUrls, setGroupUrls] = useState<Record<string, string>>({});
 
   const load = useCallback(async () => {
@@ -90,7 +85,7 @@ const TalentDashboard = () => {
 
     setProfile(p ?? null);
     if (p) {
-      const [{ data: m }, { data: a }, { data: e }] = await Promise.all([
+      const [{ data: m }, { data: a }] = await Promise.all([
         supabase
           .from("role_matches")
           .select("id, score, reason, status, role_id, trial_due_at, talent_roles(slug, title, company, summary, budget_min, budget_max, budget_currency, budget_unit, work_trial_works, work_trial_days, trial_brief)")
@@ -101,16 +96,10 @@ const TalentDashboard = () => {
           .select("id, role_id, status, created_at, talent_roles(slug, title, company)")
           .eq("talent_profile_id", p.id)
           .order("created_at", { ascending: false }),
-        supabase
-          .from("talent_engagements")
-          .select("*, talent_roles(title)")
-          .eq("talent_profile_id", p.id)
-          .order("started_on", { ascending: false }),
       ]);
       const matchRows = (m ?? []) as MatchRow[];
       setMatches(matchRows);
       setApplications((a ?? []) as ApplicationRow[]);
-      setEngagements((e ?? []) as (TalentEngagement & { talent_roles: { title: string } | null })[]);
 
       const matchedRoleIds = Array.from(
         new Set(matchRows.filter((row) => MATCHED_STATUSES.includes(row.status)).map((row) => row.role_id))
@@ -125,11 +114,15 @@ const TalentDashboard = () => {
 
   useEffect(() => { load(); }, [load]);
 
+  // Bill, 2 Dec 2026: "Your roles" and "Your applications" are for real jobs only. Side-hustle
+  // (pay-per-task) matches and applications live in the tasks section, not here.
+  const jobMatches = matches.filter((m) => !isSideHustleRole(m.talent_roles?.slug));
+  const jobApplications = applications.filter((a) => !isSideHustleRole(a.talent_roles?.slug));
   // Selected members get a workspace per project they are on.
-  const matchedRoleIds = new Set(matches.map((m) => m.role_id));
-  const otherApplications = applications.filter((a) => !matchedRoleIds.has(a.role_id));
-  const activeProjects = matches.filter((m) => ["accepted", "trial", "assessment", "interview", "hired"].includes(m.status));
-  const otherMatches = matches.filter((m) => !activeProjects.includes(m));
+  const matchedRoleIds = new Set(jobMatches.map((m) => m.role_id));
+  const otherApplications = jobApplications.filter((a) => !matchedRoleIds.has(a.role_id));
+  const activeProjects = jobMatches.filter((m) => ["accepted", "trial", "assessment", "interview", "hired"].includes(m.status));
+  const otherMatches = jobMatches.filter((m) => !activeProjects.includes(m));
 
   const respond = async (matchId: string, status: "accepted" | "declined", hasTrial = false) => {
     // On a work-trial role the database turns "accepted" into "trial" (see migration 20261109090000).
@@ -149,28 +142,6 @@ const TalentDashboard = () => {
             : "Our team will follow up with next steps.",
     });
     load();
-  };
-
-  const setAvailability = async (availability: string) => {
-    if (!profile) return;
-    const { error } = await supabase.from("talent_profiles").update({ availability }).eq("id", profile.id);
-    if (error) {
-      toast({ title: "Could not update availability", description: error.message, variant: "destructive" });
-      return;
-    }
-    setProfile({ ...profile, availability });
-    toast({ title: availability === "open" ? "Marked as open to work" : "Marked as unavailable" });
-  };
-
-  const setDirectoryVisible = async (isPublic: boolean) => {
-    if (!profile) return;
-    const { error } = await supabase.from("talent_profiles").update({ is_public: isPublic }).eq("id", profile.id);
-    if (error) {
-      toast({ title: "Could not update that", description: error.message, variant: "destructive" });
-      return;
-    }
-    setProfile({ ...profile, is_public: isPublic });
-    toast({ title: isPublic ? "Your profile is listed publicly" : "Your profile is hidden from the directory" });
   };
 
   const waHelp = applyWhatsAppMessage({
@@ -206,7 +177,7 @@ const TalentDashboard = () => {
               <h1 className="text-2xl font-bold sm:text-3xl">
                 {profile ? `Welcome, ${profile.full_name.split(" ")[0]}` : "Your talent dashboard"}
               </h1>
-              <p className="mt-1 text-muted-foreground">Your roles, applications and availability in one place.</p>
+              <p className="mt-1 text-muted-foreground">Your tasks, roles and applications in one place.</p>
               <p className="mt-1 text-sm">
                 <Link to="/talent/leaderboard" className="font-medium text-link hover:underline">
                   Climb the Talent leaderboard and unlock milestone rewards
@@ -276,42 +247,6 @@ const TalentDashboard = () => {
             </div>
           ) : (
             <>
-              <div className="grid auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-3">
-                <div className="h-full rounded-2xl border border-border bg-card p-5 shadow-sm">
-                  <p className="text-sm font-medium">Profile strength</p>
-                  <p className="mt-1 text-2xl font-bold">{profile.profile_strength}%</p>
-                  <Progress className="mt-3" value={profile.profile_strength} />
-                  {profile.profile_strength < 80 && (
-                    <Link to="/talent/profile" className="mt-3 inline-block text-xs text-link hover:underline">
-                      Complete your profile to rank higher
-                    </Link>
-                  )}
-                </div>
-                <div className="h-full rounded-2xl border border-border bg-card p-5 shadow-sm">
-                  <p className="text-sm font-medium">Availability</p>
-                  <Select value={profile.availability} onValueChange={setAvailability}>
-                    <SelectTrigger className="mt-2"><SelectValue /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="open">Open to work</SelectItem>
-                      <SelectItem value="unavailable">Not available</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <p className="mt-3 text-xs text-muted-foreground">Only open profiles enter new matching runs.</p>
-                </div>
-                <div className="h-full rounded-2xl border border-border bg-card p-5 shadow-sm">
-                  <p className="text-sm font-medium">Vetting</p>
-                  <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
-                    <ShieldCheck size={16} className={profile.is_vetted ? "text-primary" : ""} />
-                    {profile.is_vetted ? "Vetted talent" : "Not vetted yet"}
-                  </p>
-                  <p className="mt-3 text-xs text-muted-foreground">
-                    {profile.is_vetted
-                      ? "You are prioritised for client projects."
-                      : "Complete your entry task and first paid tasks well to get the Vetted badge. Tech Faculty students and alumni are vetted automatically."}
-                  </p>
-                </div>
-              </div>
-
               <div className="grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-3">
                 {[
                   { to: "/talent/earnings", icon: Wallet, title: "Earnings", text: "Your pay, what is approved for Friday and what is paid" },
@@ -344,30 +279,6 @@ const TalentDashboard = () => {
               </a>
 
               <Suspense fallback={null}><SocialTasks audience="talent" /></Suspense>
-
-              <div className="flex flex-wrap gap-2">
-                {profile.is_client_interested && <Badge>A client is interested in you</Badge>}
-                {matches.some((m) => MATCHED_STATUSES.includes(m.status)) && (
-                  <Badge variant="secondary">Matched to a project</Badge>
-                )}
-                {engagements.some((e) => e.status === "active") && <Badge variant="outline">Working and earning</Badge>}
-              </div>
-
-              <div className="rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
-                <div className="flex items-center justify-between gap-4">
-                  <div>
-                    <p className="flex items-center gap-2 text-sm font-medium"><Eye size={16} /> Show me in the public talent directory</p>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      Businesses see your name, skills and city — never your phone, email or CV.{" "}
-                      <Link to={`/talent/pool/${profile.id}`} className="text-link hover:underline">Preview my public profile</Link>
-                    </p>
-                  </div>
-                  <Switch checked={profile.is_public} onCheckedChange={setDirectoryVisible} aria-label="Show me in the public talent directory" />
-                </div>
-              </div>
-
-
-
 
               {!welcome && (
                 <Suspense fallback={<div className="h-32 animate-pulse rounded-2xl border border-border bg-card" />}>
@@ -491,7 +402,7 @@ const TalentDashboard = () => {
                   </div>
                 ) : activeProjects.length ? null : (
                   <div className="rounded-2xl border border-border bg-card p-6 text-center text-sm text-muted-foreground shadow-sm sm:p-8">
-                    No matches yet. Every new role is scored against your profile, so keep it complete and current.
+                    No job matches yet. Every new job is scored against your profile, so keep it complete and current. Side hustles you do show as tasks above.
                   </div>
                 )}
               </section>
@@ -516,8 +427,8 @@ const TalentDashboard = () => {
                   </div>
                 ) : (
                   <div className="rounded-2xl border border-border bg-card p-6 text-center text-sm text-muted-foreground shadow-sm sm:p-8">
-                    {applications.length ? "Every role you applied to is shown under Your roles above." : "You have not applied to anything yet."}{" "}
-                    <Link to="/talent" className="text-link hover:underline">Browse open roles</Link>.
+                    {jobApplications.length ? "Every job you applied to is shown under Your roles above." : "You have not applied to a job yet."}{" "}
+                    <Link to="/careers" className="text-link hover:underline">Browse open jobs</Link>.
                   </div>
                 )}
               </section>

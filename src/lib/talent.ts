@@ -380,6 +380,14 @@ export const ROLE_DISPLAY_TITLES: Record<string, string> = {
   "side-hustles-testing-qa": "Freelance QA Tester",
 };
 
+/**
+ * Side-hustle roles (pay per task or commission only) are not real Tech Faculty jobs
+ * (Bill, 2 Dec 2026). On the talent dashboard they never show under "Your roles" or
+ * "Your applications": that work lives in the tasks section.
+ */
+export const isSideHustleRole = (slug?: string | null) =>
+  !!slug && (slug.startsWith("side-hustles-") || /pay-per-task|commission/.test(slug));
+
 export const displayRoleTitle = (title: string, slug?: string | null) =>
   (slug && ROLE_DISPLAY_TITLES[slug]) ||
   title

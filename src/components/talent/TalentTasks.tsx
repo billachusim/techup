@@ -65,7 +65,7 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
       toast({ title: "Could not claim this task", description: error.message, variant: "destructive" });
       return;
     }
-    toast({ title: "Task chosen", description: "Do the work, then submit it in Slack (DM) with a copy on WhatsApp." });
+    toast({ title: "Task chosen", description: "Do the work, then submit it in Slack (DM). Trial tasks can also go on WhatsApp." });
     load();
   };
 
@@ -129,7 +129,7 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
             const t = taskById.get(c.task_id);
             const stepIndex = CLAIM_STEPS.indexOf(c.status);
             return (
-              <article key={c.id} className={cn("rounded-2xl border bg-card p-5", c.status === "claimed" ? "border-primary/50" : "border-border")}>
+              <article key={c.id} className={cn("rounded-2xl border bg-card p-5 shadow-sm", c.status === "claimed" ? "border-primary/60 shadow-md ring-1 ring-primary/20" : "border-border")}>
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="text-xs font-medium text-muted-foreground">
@@ -164,15 +164,21 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
                     <p className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg bg-muted/50 p-3">
                       <Slack size={14} className="text-primary" /> Submit your work in Slack (DM) with your Talent ID {talentIdFor(profileId)}, that is a must.{" "}
                       <a href={SLACK_LINK} target="_blank" rel="noopener noreferrer" className="text-link hover:underline">Not on Slack yet? Join here</a>.
-                      <MessageCircle size={14} className="text-primary" /> Also send a copy on WhatsApp.
                     </p>
-                    {/* Phone start (founder, 2 Dec 2026): merged into the existing task card, no new UI. */}
-                    <p className="text-muted-foreground">On your phone? Do the task now and send it on WhatsApp with the button below. We review it the same day.</p>
-                    <Button asChild size="sm" variant="outline" className="min-h-11 gap-2">
-                      <a href={taskSubmissionUrl({ id: c.task_id, title: `${c.task_title} (Talent ID ${talentIdFor(profileId)})` })} target="_blank" rel="nofollow noopener noreferrer">
-                        <MessageCircle size={16} /> Submit via WhatsApp
-                      </a>
-                    </Button>
+                    {/* Bill, 2 Dec 2026: one WhatsApp option, for Trial-level tasks only (free entry and paid).
+                        Slack is needed to move up to Contractor. */}
+                    {(c.is_entry || step === "Trial") && (
+                      <>
+                        <p className="text-muted-foreground">
+                          Trial tasks (free and paid) can also be sent on WhatsApp with the button below. We review it the same day. Join Slack soon: you need it to move up to Contractor.
+                        </p>
+                        <Button asChild size="sm" variant="outline" className="min-h-11 gap-2">
+                          <a href={taskSubmissionUrl({ id: c.task_id, title: `${c.task_title} (Talent ID ${talentIdFor(profileId)})` })} target="_blank" rel="nofollow noopener noreferrer">
+                            <MessageCircle size={16} /> Submit via WhatsApp
+                          </a>
+                        </Button>
+                      </>
+                    )}
                   </div>
                 )}
                 {c.status !== "claimed" && c.fit_score === null && (
@@ -201,10 +207,10 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
 
       {family && !entryApproved && (
         <div className="space-y-3">
-          <div className="rounded-2xl border border-primary/30 bg-primary/5 p-4 text-sm">
+          <div className="rounded-2xl border border-primary/50 bg-primary/5 p-4 text-sm shadow-sm">
             <p className="font-semibold">Choose a free entry task</p>
             <p className="mt-1 text-muted-foreground">
-              Pick one below, do it, and submit it in Slack (DM) with a copy on WhatsApp. The same tasks also come to you by Slack DM. After that, paid tasks open up for you to choose.
+              Pick one below, do it, and submit it in Slack (DM) or on WhatsApp. The same tasks also come to you by Slack DM. After that, paid tasks open up for you to choose.
             </p>
           </div>
           {entryOpen.length === 0 ? (
@@ -214,7 +220,7 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
           ) : (
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               {entryOpen.map((t) => (
-                <article key={t.id} className="flex flex-col justify-between rounded-2xl border border-border bg-card p-5">
+                <article key={t.id} className="flex flex-col justify-between rounded-2xl border border-border border-t-2 border-t-primary bg-card p-5 shadow-sm transition-shadow hover:shadow-md">
                   <div>
                     <p className="text-xs font-medium text-muted-foreground">Free entry task</p>
                     <h3 className="mt-0.5 font-semibold leading-snug">{taskLabel(t)}</h3>
@@ -246,7 +252,7 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
           ) : (
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               {open.map((t) => (
-                <article key={t.id} className="flex flex-col justify-between rounded-2xl border border-border bg-card p-5">
+                <article key={t.id} className="flex flex-col justify-between rounded-2xl border border-border border-t-2 border-t-primary bg-card p-5 shadow-sm transition-shadow hover:shadow-md">
                   <div>
                     <p className="text-xs font-medium text-muted-foreground">{t.family}</p>
                     <h3 className="mt-0.5 font-semibold leading-snug">{taskLabel(t)}</h3>

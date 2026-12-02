@@ -9,8 +9,9 @@ import {
   type TalentRole,
 } from "@/lib/talent";
 
+// Bill, 2 Dec 2026: a card is only as tall as its content; thin green top edge to match the task cards.
 const RoleCard = ({ role }: { role: TalentRole }) => (
-  <article className="group relative flex h-full flex-col justify-between rounded-2xl border border-border bg-card p-5 shadow-sm transition-colors hover:border-link">
+  <article className="group relative flex flex-col rounded-2xl border border-border border-t-2 border-t-primary bg-card p-5 shadow-sm transition-colors hover:border-link">
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-1.5">
         {roleBadges(role).map((badge) => (
@@ -59,7 +60,7 @@ const RoleCard = ({ role }: { role: TalentRole }) => (
       </div>
       {role.required_skills.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
-          {role.required_skills.slice(0, 4).map((skill) => (
+          {role.required_skills.slice(0, 3).map((skill) => (
             <span
               key={skill}
               className="rounded-full border border-border px-2.5 py-1 text-[11px] text-muted-foreground"

@@ -14,7 +14,7 @@ const ProofStrip = ({ compact = false, link = true }: { compact?: boolean; link?
   const { data } = useQuery(talentBoardQuery);
   const items = [
     { label: "total paid to talents", value: data ? talentNaira(data.allTimeTotal) : "—" },
-    { label: "total talents (active)", value: count(data?.workingNow) },
+    { label: "total talents", value: count(data?.totalTalents) },
     { label: "total talents paid", value: count(data?.allTimePeople) },
     { label: "total paid tasks approved", value: count(data?.allTimeTasks) },
   ];

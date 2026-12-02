@@ -11,6 +11,8 @@ export type WorkContext = { slug?: string; name?: string; category?: string; key
 export type WorkActivity = { workType: WorkType; rows: TalentPayment[]; peoplePaid: number; totalEarned: number; workingNow: number | null; activeTasks: number | null };
 export type TalentBoardData = {
   approvedThisWeek: number | null; starterTasks: EntryTaskRow[];
+  /** Every talent account ever created (founder, 2 Dec 2026: totals only in the proof boxes). */
+  totalTalents: number | null;
   rows: TalentPayment[]; latestRows: TalentPayment[]; recentRows: TalentPayment[];
   weeklyTotal: number; cycleTotal: number; cycleFriday: string; allTimeTotal: number; allTimePeople: number; allTimeTasks: number; lastUpdated: string | null; today: string;
   activity: WorkActivity[]; peoplePaid: number; totalEarned: number; workingNow: number | null; activeTasks: number | null;
@@ -293,7 +295,7 @@ export function buildTalentBoard(source: BoardSourceRow[], today: string, lastUp
     }];
   }));
   return {
-    approvedThisWeek: null, starterTasks: [],
+    approvedThisWeek: null, starterTasks: [], totalTalents: null,
     today, lastUpdated,
     cycleTotal: eligible.filter((r) => r.status === "approved").reduce((sum, r) => sum + Number(r.amount), 0),
     cycleFriday: nextLagosFriday(today),

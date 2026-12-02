@@ -1,6 +1,8 @@
 import { Link } from "@/lib/router-compat";
 import LeaderboardLink from "@/components/talent/LeaderboardLink";
 import TalentBoard from "@/components/TalentBoard";
+import { TalentFirstPay, TalentNoFees, TalentPhoneStart, TalentTrustCounters } from "@/components/talent/TalentTrust";
+import JoinSlackCard from "@/components/talent/JoinSlackCard";
 import { useQuery } from "@tanstack/react-query";
 import { UserCheck, Sparkles, Briefcase, Building2, ArrowRight, ShieldCheck } from "lucide-react";
 import Header from "@/components/Header";
@@ -70,6 +72,7 @@ const Talent = () => {
                 to openings as they come in.
               </p>
               <div className="mt-8"><TalentBoard variant="full" /></div>
+              <TalentTrustCounters />
               <div className="mx-auto mt-8 grid max-w-xl grid-cols-2 gap-3">
                 <Button asChild size="lg" className="h-12 w-full px-2 text-xs sm:px-4 sm:text-sm">
                   <Link to={joinHref}>Join the talent pool</Link>
@@ -82,11 +85,21 @@ const Talent = () => {
               </div>
               <div className="mt-8 flex flex-col items-center gap-4 border-t border-border pt-6">
                 <LeaderboardLink />
+                <TalentNoFees />
                 <p className="flex items-center justify-center gap-2 text-center text-xs text-muted-foreground sm:text-sm">
                   <ShieldCheck className="shrink-0 text-link" size={16} /> Free to join. Your CV and contact details are never public.
                 </p>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section className={`${PAGE_CONTAINER} pb-16 sm:pb-20`}>
+          <div className="mx-auto max-w-4xl">
+            <p className="text-sm leading-relaxed text-muted-foreground">Everyone starts with a free entry task. Pick one and do it at your own pace, then move on to paid tasks.</p>
+            <TalentFirstPay />
+            <div className="mt-8"><TalentPhoneStart /></div>
+            <div className="mt-6"><JoinSlackCard /></div>
           </div>
         </section>
 

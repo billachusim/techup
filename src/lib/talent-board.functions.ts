@@ -1,12 +1,15 @@
 import { createServerFn } from "@tanstack/react-start";
 import { buildTalentBoard, lagosDay, offsetDay, type ActiveClaim, type BoardSourceRow, type TalentBoardData } from "@/lib/talent-board";
+import { entryTaskMenu, type EntryTaskRow } from "@/lib/task-bank";
+import { approvedTasksThisWeek, publicStarterTask } from "@/lib/talent-trust";
+import { lagosWeek } from "@/lib/talent-board";
 
 /** Public endpoint: only the explicitly projected, contact-free DTO leaves this handler. */
 export const getTalentBoard = createServerFn({ method: "GET" }).handler(async (): Promise<TalentBoardData> => {
   const today = lagosDay();
   // Cloudflare Cache API, not ephemeral module memory. A day-specific key avoids stale relative dates.
   const cache = (globalThis as typeof globalThis & { caches?: CacheStorage & { default?: Cache } }).caches?.default;
-  const key = new Request(`https://techfaculty.ng/__public-cache/talent-board-v8/${today}`);
+  const key = new Request(`https://techfaculty.ng/__public-cache/talent-board-v9/${today}`);
   if (cache) {
     try {
       const hit = await cache.match(key);
@@ -78,6 +81,34 @@ export const getTalentBoard = createServerFn({ method: "GET" }).handler(async ()
     // Send only public service keys and fixed work-type buckets, not the full service catalogue.
     const { SERVICES } = await import("@/data/services");
     const result = buildTalentBoard(rows, today, latest?.synced_at ?? null, claims, SERVICES);
+    // Only synced, public task instructions are exposed; no claims or contacts leave this read.
+    try {
+      const tasks: EntryTaskRow[] = [];
+      for (let from = 0; ; from += 500) {
+        const { data, error: taskError } = await supabaseAdmin.from("task_bank")
+          .select("id, family, title, done_when, use_as, status, sort")
+          .ilike("status", "live%").order("sort").order("id").range(from, from + 499);
+        if (taskError) throw taskError;
+        tasks.push(...(data ?? []));
+        if (!data || data.length < 500) break;
+      }
+      result.starterTasks = entryTaskMenu(tasks).slice(0, 3).map(publicStarterTask);
+    } catch { console.error("Talent board starter tasks unavailable"); }
+    try {
+      const { start, end } = lagosWeek(today);
+      const approvals: { id: string; status: string; status_at: string }[] = [];
+      for (let from = 0; ; from += 500) {
+        const { data, error: approvalError } = await supabaseAdmin.from("task_claims")
+          .select("id, status, status_at").in("status", ["approved", "paid"])
+          .gte("status_at", `${start}T00:00:00+01:00`)
+          .lt("status_at", `${offsetDay(end, 1)}T00:00:00+01:00`)
+          .order("id").range(from, from + 499);
+        if (approvalError) throw approvalError;
+        approvals.push(...(data ?? []));
+        if (!data || data.length < 500) break;
+      }
+      result.approvedThisWeek = approvedTasksThisWeek(approvals, today);
+    } catch { console.error("Talent board task approval count unavailable"); }
     if (cache) {
       try {
         await cache.put(key, new Response(JSON.stringify(result), {

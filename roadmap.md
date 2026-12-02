@@ -1,5 +1,10 @@
 # Roadmap
 
+## Talent trust (2 Dec 2026)
+- [x] Add first-payment reassurance, three synced phone-first entry tasks and no-fee lines on /talent, /side-hustles and the talent profile signup form; retain JoinSlackCard.
+- [x] Reuse the public board read for all-time approved+paid earnings and distinct active talents; hide zero/unknown approvals rather than using a later payment timestamp. Test WhatsApp links, defaults, internal-note removal and Lagos approvals.
+- [x] Regenerate llms; verify live /talent, / and /side-hustles at 360px and 1280px, plus signed-in profile at 360px. Live counters: ₦119,600 and 99 active talents; three correct WhatsApp links open in new tabs without sending. Metadata, prices and routes unchanged.
+
 ## Talent family boards and public pay language
 - [x] Add the same filtered TalentBoard to all eight service-family pages and all eight existing side-hustle family role pages, using each family's strict union without duplicate payouts or claims.
 - [x] Remove salary wording from all visitor-facing copy and metadata while preserving routes, URLs, internal field names and every pay figure; regenerate llms files from source.

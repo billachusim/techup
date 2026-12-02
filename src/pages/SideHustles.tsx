@@ -4,6 +4,7 @@ import FamilyFilterBar, { useFamilyParam } from "@/components/FamilyFilterBar";
 import { familyCounts, itemMatches } from "@/lib/family-filter";
 import LeaderboardLink from "@/components/talent/LeaderboardLink";
 import TalentBoard from "@/components/TalentBoard";
+import { TalentNoFees } from "@/components/talent/TalentTrust";
 import {
   ArrowRight,
   Check,
@@ -459,6 +460,7 @@ const HustleIndex = () => {
             </Badge>
           </div>
           <div className="mt-8 border-t border-border pt-6">
+            <div className="mb-4"><TalentNoFees /></div>
             <LeaderboardLink />
           </div>
         </div>

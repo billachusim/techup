@@ -5,6 +5,7 @@ import { Loader2, Upload, FileCheck2, ArrowLeft, Sparkles } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import TalentNav from "@/components/talent/TalentNav";
+import { TalentNoFees } from "@/components/talent/TalentTrust";
 import { CertificationEditor, EducationEditor, ExperienceEditor } from "@/components/talent/ProfileSections";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -353,6 +354,7 @@ const TalentProfile = () => {
           </Link>
 
           <h1 className="text-2xl font-bold sm:text-3xl">Your talent profile</h1>
+          <div className="mt-3"><TalentNoFees /></div>
           <p className="mt-2 text-muted-foreground">
             Only your name, city and skills are shown to hiring teams we match you with. Your CV and contact details stay private
             until you are shortlisted.

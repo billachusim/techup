@@ -1,6 +1,7 @@
 import { isPeoplePayRow, payeeLabel } from "@/lib/talent-payouts";
 import { getServiceCategory } from "@/data/services";
 import { matchesTalentWork, TALENT_WORK_BY_SLUG, TALENT_WORK_LABELS } from "@/lib/talent-work-matching";
+import type { EntryTaskRow } from "@/lib/task-bank";
 
 export const TALENT_LEVELS = ["Trial", "Contractor", "Pro", "Expert", "Specialist"] as const;
 export type TalentLevel = (typeof TALENT_LEVELS)[number];
@@ -9,6 +10,7 @@ export type WorkType = "google" | "leads" | "business" | "sales" | "social" | "v
 export type WorkContext = { slug?: string; name?: string; category?: string; keywords?: string[] };
 export type WorkActivity = { workType: WorkType; rows: TalentPayment[]; peoplePaid: number; totalEarned: number; workingNow: number | null; activeTasks: number | null };
 export type TalentBoardData = {
+  approvedThisWeek: number | null; starterTasks: EntryTaskRow[];
   rows: TalentPayment[]; latestRows: TalentPayment[]; recentRows: TalentPayment[];
   weeklyTotal: number; cycleTotal: number; cycleFriday: string; allTimeTotal: number; allTimePeople: number; lastUpdated: string | null; today: string;
   activity: WorkActivity[]; peoplePaid: number; totalEarned: number; workingNow: number | null; activeTasks: number | null;
@@ -291,6 +293,7 @@ export function buildTalentBoard(source: BoardSourceRow[], today: string, lastUp
     }];
   }));
   return {
+    approvedThisWeek: null, starterTasks: [],
     today, lastUpdated,
     cycleTotal: eligible.filter((r) => r.status === "approved").reduce((sum, r) => sum + Number(r.amount), 0),
     cycleFriday: nextLagosFriday(today),

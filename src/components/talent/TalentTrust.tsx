@@ -4,8 +4,7 @@ import { Banknote, MessageCircle, ShieldCheck, Smartphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { talentBoardQuery } from "@/lib/talent-board.query";
-import { talentNaira } from "@/lib/talent-board";
-import { TALENT_FIRST_PAY, TALENT_NO_FEES, TALENT_PHONE_START, taskSubmissionUrl, visibleTrustCounters } from "@/lib/talent-trust";
+import { TALENT_FIRST_PAY, TALENT_NO_FEES, TALENT_PHONE_START, taskSubmissionUrl } from "@/lib/talent-trust";
 
 export function TalentNoFees() {
   return <p className="flex items-start justify-center gap-2 text-sm leading-relaxed text-muted-foreground"><ShieldCheck size={18} className="mt-0.5 shrink-0 text-link" /><span>{TALENT_NO_FEES}</span></p>;
@@ -13,19 +12,6 @@ export function TalentNoFees() {
 
 export function TalentFirstPay() {
   return <div className="mt-4 flex items-start gap-3 rounded-lg border border-primary/30 bg-primary/10 p-4 text-left"><Banknote size={22} className="mt-0.5 shrink-0 text-link" /><p className="text-sm font-medium leading-relaxed">{TALENT_FIRST_PAY}</p></div>;
-}
-
-function Counters() {
-  const { data } = useSuspenseQuery(talentBoardQuery);
-  const counters = visibleTrustCounters(data);
-  if (!counters.length) return null;
-  return <dl data-talent-trust-counters className="mx-auto flex max-w-6xl flex-wrap justify-center gap-x-8 gap-y-4 px-4 py-5 sm:px-6">
-    {counters.map((counter) => <div key={counter.key} className="min-w-0 text-center"><dt className="text-xs text-muted-foreground">{counter.label}</dt><dd className="mt-1 text-xl font-bold tabular-nums text-link sm:text-2xl">{counter.key === "paid" ? talentNaira(counter.value) : counter.value.toLocaleString("en-NG")}</dd></div>)}
-  </dl>;
-}
-
-export function TalentTrustCounters() {
-  return <Suspense fallback={<div className="flex min-h-24 flex-wrap justify-center gap-8 py-5">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-12 w-28" />)}</div>}><Counters /></Suspense>;
 }
 
 function PhoneTasks() {

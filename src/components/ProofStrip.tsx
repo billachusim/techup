@@ -8,9 +8,9 @@ const count = (n: number | null | undefined) => (typeof n === "number" ? n.toLoc
 /**
  * Four proof boxes (founder, 2 Dec 2026): the original 2×2 white cards with green numbers,
  * all-time running totals only (no weekly or monthly figures), live from the shared Talent board query. No learners card here (it is in the hero),
- * no separate counters strip, no hand-updated counts.
+ * no separate counters strip, no hand-updated counts. The one stats block for every page that shows payout totals.
  */
-const ProofStrip = ({ compact = false }: { compact?: boolean }) => {
+const ProofStrip = ({ compact = false, link = true }: { compact?: boolean; link?: boolean }) => {
   const { data } = useQuery(talentBoardQuery);
   const items = [
     { label: "total paid to talents", value: data ? talentNaira(data.allTimeTotal) : "—" },
@@ -30,8 +30,8 @@ const ProofStrip = ({ compact = false }: { compact?: boolean }) => {
           ))}
         </div>
         <p className="mt-4 text-center text-xs leading-relaxed text-muted-foreground">
-          Live figures, updated twice daily.{" "}
-          <Link to="/talent/leaderboard" className="text-link hover:underline">See who got paid</Link>
+          Live figures, updated twice daily.
+          {link && <>{" "}<Link to="/talent/leaderboard" className="text-link hover:underline">See who got paid</Link></>}
         </p>
       </div>
     </section>

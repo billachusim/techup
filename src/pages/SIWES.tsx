@@ -25,7 +25,7 @@ import { LOWEST_PAID_PLAN, SIWES_MAX_DISCOUNT_PCT } from "@/lib/fees";
 import { siwesCourses } from "@/data/siwesCourses";
 
 /** When this page's copy last changed. Bump it when you edit the page. */
-const SIWES_UPDATED = "2026-10-25";
+const SIWES_UPDATED = "2026-12-02";
 
 const tracks = [
   {
@@ -142,13 +142,13 @@ const SIWES = () => {
               SIWES / Industrial Training
             </div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-              Do Your <span className="text-gradient">IT</span> With Tech Faculty NG
+              Do Your <span className="text-gradient">SIWES/IT</span> Free With Tech Faculty NG
             </h1>
             <VisitorStateLine className="-mt-3 mb-6">{(st) => `SIWES placements for students in ${st}`}</VisitorStateLine>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
               Over 120 university students have completed their SIWES/IT placement with us since 2022.
               Our program is regulated under Federal Ministry of Education policies.
-              No separate placement fee on site. Choose Learn &amp; Pay or Tutor &amp; Earn — either way, you leave with real skills, a certificate, and industry connections.
+              Your placement is free. Choose Learn &amp; Pay or Tutor &amp; Earn — either way, you leave with real skills, a certificate, and industry connections.
             </p>
             <LastUpdated date={SIWES_UPDATED} className="-mt-4 mb-8" />
             <FindNearestCentre className="mx-auto mb-8 max-w-xl text-left" />

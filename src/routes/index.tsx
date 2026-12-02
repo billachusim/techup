@@ -11,11 +11,11 @@ export const Route = createFileRoute("/")({
     pageHead({
       title: "Tech Training in Nigeria",
       description:
-        "Licensed by FMSTI through NBTI. Coding, data, AI and cybersecurity from ₦50,000; 6,000+ trained, 75% employed. 22 campuses or online, free on-site SIWES.",
+        "Licensed by FMSTI through NBTI. Online classes from ₦50,000 or Physical classes at 22 centres. 6,000+ trained, 75% employed. Free SIWES/IT.",
       path: "/",
       ogTitle: "Get trained, certified and employed in tech",
       ogSubtitle:
-        "Coding, data, AI and cybersecurity from ₦50,000. 6,000+ trained, 75% employed. 22 campuses across Nigeria or online.",
+        "Online classes from ₦50,000 or Physical classes at 22 centres. 6,000+ trained, 75% employed.",
     }),
   component: Index,
 });

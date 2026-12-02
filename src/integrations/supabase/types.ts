@@ -2458,6 +2458,25 @@ export type Database = {
           },
         ]
       }
+      supported_businesses: {
+        Row: {
+          kind: string
+          name: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          kind?: string
+          name: string
+          updated_at?: string
+        }
+        Update: {
+          kind?: string
+          name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       talent_applications: {
         Row: {
           created_at: string

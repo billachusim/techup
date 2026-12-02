@@ -1,35 +1,37 @@
 import { Link } from "@/lib/router-compat";
-import { LEADERBOARD_STATS, LEADERBOARD_UPDATED } from "@/data/talent-leaderboard";
 import { useQuery } from "@tanstack/react-query";
 import { talentBoardQuery } from "@/lib/talent-board.query";
-
-const naira = (n: number) => `₦${n.toLocaleString("en-NG")}`;
-const day = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString("en-NG", { day: "numeric", month: "short" });
+import { talentNaira } from "@/lib/talent-board";
 
 /**
- * Earnings and people totals share the live Talent board query; leaderboard task counts stay unchanged.
+ * One proof block (founder, 2 Dec 2026): live green numbers from the shared Talent board
+ * query, no duplicated totals and no hand-updated counts. Zero or unknown figures are hidden.
  */
 const ProofStrip = ({ compact = false }: { compact?: boolean }) => {
   const { data } = useQuery(talentBoardQuery);
+  const live = [
+    { key: "paid", label: "Total paid to talents", value: data?.allTimeTotal ?? null, naira: true },
+    { key: "people", label: "Talents paid so far", value: data?.allTimePeople ?? null },
+    { key: "active", label: "Active talents", value: data?.workingNow ?? null },
+    { key: "approved", label: "Tasks approved this week", value: data?.approvedThisWeek ?? null },
+  ].filter((i) => typeof i.value === "number" && i.value > 0);
   const items = [
-    { value: data ? naira(data.allTimeTotal) : "—", label: "earned by talents for tasks so far" },
-    { value: data ? String(data.allTimePeople) : "—", label: "talents earned so far" },
-    { value: String(LEADERBOARD_STATS.tasksCompleted), label: "paid tasks done this month" },
-    { value: "6,000+", label: "learners trained since 2022" },
+    ...live.map((i) => ({ key: i.key, label: i.label, value: i.naira ? talentNaira(i.value as number) : (i.value as number).toLocaleString("en-NG") })),
+    { key: "learners", label: "Learners trained since 2022", value: "6,000+" },
   ];
   return (
     <section className={compact ? "" : "px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8"} aria-label="Proof in numbers">
       <div className={compact ? "" : "mx-auto w-full max-w-5xl"}>
-        <div className="grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+        <dl data-talent-trust-counters className="flex flex-wrap justify-center gap-x-8 gap-y-5 py-2">
           {items.map((i) => (
-            <div key={i.label} className="flex h-full flex-col justify-center rounded-2xl border border-border bg-card p-4 text-center shadow-sm">
-              <p className="text-xl font-bold sm:text-2xl">{i.value}</p>
-              <p className="text-[11px] leading-tight text-muted-foreground sm:text-xs">{i.label}</p>
+            <div key={i.key} className="min-w-[8rem] text-center">
+              <dt className="text-xs text-muted-foreground">{i.label}</dt>
+              <dd className="mt-1 text-2xl font-bold tabular-nums text-link sm:text-3xl">{i.value}</dd>
             </div>
           ))}
-        </div>
+        </dl>
         <p className="mt-4 text-center text-xs leading-relaxed text-muted-foreground">
-          Earnings updated twice daily. Task count updated {day(LEADERBOARD_UPDATED)}.{" "}
+          Live figures, updated twice daily.{" "}
           <Link to="/talent/leaderboard" className="text-link hover:underline">See who got paid</Link>
         </p>
       </div>

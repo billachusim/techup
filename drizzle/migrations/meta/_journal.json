@@ -631,6 +631,13 @@
       "when": 1796237988339,
       "tag": "0089_no_paid_task_hold_cap",
       "breakpoints": true
+    },
+    {
+      "idx": 90,
+      "version": "7",
+      "when": 1796246365904,
+      "tag": "0090_ai_chat_daily_cap",
+      "breakpoints": true
     }
   ]
 }

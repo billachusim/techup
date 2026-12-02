@@ -139,6 +139,25 @@ export type Database = {
         }
         Relationships: []
       }
+      ai_chat_daily_usage: {
+        Row: {
+          day: string
+          questions: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          day: string
+          questions?: number
+          user_id: string
+        }
+        Update: {
+          day?: string
+          questions?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
       ai_class_content: {
         Row: {
           class_number: number
@@ -3648,6 +3667,10 @@ export type Database = {
         Returns: string
       }
       claim_task: { Args: { p_task_id: string }; Returns: string }
+      claim_user_ai_chat: {
+        Args: { _daily: number; _user_id: string }
+        Returns: boolean
+      }
       claim_whatsapp_lead_followups: {
         Args: { p_approved_template_names: string[]; p_limit: number }
         Returns: {

@@ -50,6 +50,32 @@ export function isFetchableUrl(raw: string | null | undefined): boolean {
   return true;
 }
 
+/**
+ * Google Docs, Sheets and Slides links open an app shell with none of the
+ * student's text, so the reviewer saw nothing and parked the work at low
+ * confidence. Their export link returns the plain text when the file is shared
+ * as "Anyone with the link". Other links are returned unchanged.
+ */
+export function readableProofUrl(raw: string | null | undefined): string | null {
+  if (!raw) return null;
+  let url: URL;
+  try {
+    url = new URL(raw.trim());
+  } catch {
+    return raw;
+  }
+  if (url.hostname !== "docs.google.com") return raw;
+  const m = url.pathname.match(/^\/(document|spreadsheets|presentation)\/d\/([A-Za-z0-9_-]{10,})/);
+  if (!m) return raw;
+  const [, kind, id] = m;
+  if (kind === "document") return `https://docs.google.com/document/d/${id}/export?format=txt`;
+  if (kind === "spreadsheets") {
+    const gid = url.hash.match(/gid=(\d+)/)?.[1] ?? url.searchParams.get("gid");
+    return `https://docs.google.com/spreadsheets/d/${id}/export?format=csv${gid ? `&gid=${gid}` : ""}`;
+  }
+  return `https://docs.google.com/presentation/d/${id}/export/txt`;
+}
+
 /** Turns a fetched page into plain text for the prompt. */
 export function pageText(body: string, contentType: string, max = 6000): string {
   let text = body;

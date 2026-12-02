@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildReviewPrompt, isFetchableUrl, pageText, parseReview, PASS_MARK } from "../../src/lib/ai-work-review";
+import { buildReviewPrompt, isFetchableUrl, pageText, parseReview, PASS_MARK, readableProofUrl } from "../../src/lib/ai-work-review";
 
 describe("parseReview", () => {
   it("reads a clean JSON reply", () => {
@@ -65,5 +65,23 @@ describe("buildReviewPrompt", () => {
     expect(p).toContain("TITLE: Todo app");
     expect(p).toContain("CLASS: 3");
     expect(p).toContain("The link was not opened.");
+  });
+});
+
+describe("readableProofUrl", () => {
+  it("turns Google Docs, Sheets and Slides links into their text export", () => {
+    expect(readableProofUrl("https://docs.google.com/document/d/1AbCdEfGhIjKlMnOp/edit?usp=sharing")).toBe(
+      "https://docs.google.com/document/d/1AbCdEfGhIjKlMnOp/export?format=txt",
+    );
+    expect(readableProofUrl("https://docs.google.com/spreadsheets/d/1AbCdEfGhIjKlMnOp/edit#gid=42")).toBe(
+      "https://docs.google.com/spreadsheets/d/1AbCdEfGhIjKlMnOp/export?format=csv&gid=42",
+    );
+    expect(readableProofUrl("https://docs.google.com/presentation/d/1AbCdEfGhIjKlMnOp/edit")).toBe(
+      "https://docs.google.com/presentation/d/1AbCdEfGhIjKlMnOp/export/txt",
+    );
+  });
+  it("leaves other links alone", () => {
+    expect(readableProofUrl("https://github.com/a/b")).toBe("https://github.com/a/b");
+    expect(readableProofUrl(null)).toBeNull();
   });
 });

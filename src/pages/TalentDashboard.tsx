@@ -119,10 +119,11 @@ const TalentDashboard = () => {
   const jobMatches = matches.filter((m) => !isSideHustleRole(m.talent_roles?.slug));
   const jobApplications = applications.filter((a) => !isSideHustleRole(a.talent_roles?.slug));
   // Selected members get a workspace per project they are on.
-  const matchedRoleIds = new Set(jobMatches.map((m) => m.role_id));
+  const matchedRoleIds = new Set(matches.map((m) => m.role_id));
   const otherApplications = jobApplications.filter((a) => !matchedRoleIds.has(a.role_id));
   const activeProjects = jobMatches.filter((m) => ["accepted", "trial", "assessment", "interview", "hired"].includes(m.status));
-  const otherMatches = jobMatches.filter((m) => !activeProjects.includes(m));
+  // Bill, 2 Dec 2026: every match (side hustles too) shows under New matches; only real jobs get a project workspace.
+  const otherMatches = matches.filter((m) => !activeProjects.includes(m));
 
   const respond = async (matchId: string, status: "accepted" | "declined", hasTrial = false) => {
     // On a work-trial role the database turns "accepted" into "trial" (see migration 20261109090000).

@@ -16,9 +16,6 @@ const db = supabase as any;
 type Task = { id: string; family: string; title: string; done_when: string | null; use_as: string; trial_pay: string | null; contractor_pay: string | null; min_level: string; sort: number };
 type Claim = { id: string; task_id: string; task_title: string; status: ClaimStatus; is_entry: boolean; fit_score: number | null; claimed_at: string };
 
-// Standing rule: max 2 paid tasks held at once.
-const MAX_HELD = 2;
-
 const STEP_LABEL: Record<ClaimStatus, string> = { claimed: "Claimed", submitted: "Submitted", approved: "Approved", paid: "Paid", released: "Released" };
 
 /**
@@ -81,7 +78,6 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
   const entryApproved = claims.some((c) => c.status === "approved" || c.status === "paid");
   // Bill, 2 Dec 2026: once an entry task is claimed or submitted, stop offering the entry-task chooser.
   const entryInProgress = claims.some((c) => c.is_entry && (c.status === "claimed" || c.status === "submitted"));
-  const held = claims.filter((c) => c.status === "claimed" && !c.is_entry);
   const heldAny = claims.filter((c) => c.status === "claimed");
   const visibleClaims = claims.filter((c) => c.status !== "released").slice(0, 8);
   const sortedClaims = [...visibleClaims].sort((a, b) => (a.status === "claimed" ? -1 : 0) - (b.status === "claimed" ? -1 : 0));
@@ -235,11 +231,11 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
         </div>
       )}
 
-      {family && entryApproved && held.length < MAX_HELD && open.length > 0 && (
+      {family && entryApproved && open.length > 0 && (
         <div className="space-y-3">
           <div className="rounded-2xl border border-primary/50 bg-primary/5 p-4 text-sm shadow-sm">
             <p className="font-semibold">Choose a paid task</p>
-            <p className="mt-1 text-muted-foreground">Pick one below. Your pay is shown on each task.</p>
+            <p className="mt-1 text-muted-foreground">Pick any that fit you. Your pay is shown on each task.</p>
           </div>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             {open.map((t) => (

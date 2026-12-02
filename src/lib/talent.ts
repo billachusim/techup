@@ -385,8 +385,11 @@ export const ROLE_DISPLAY_TITLES: Record<string, string> = {
  * (Bill, 2 Dec 2026). On the talent dashboard they never show under "Your roles" or
  * "Your applications": that work lives in the tasks section.
  */
+// Field rep roles are per task plus commission; the rep programme closed on 1 Dec 2026.
+const PER_TASK_ROLE_SLUGS = new Set(["field-sales-rep-aboutbot-nnewi-onitsha", "marketing-sales-representative"]);
+
 export const isSideHustleRole = (slug?: string | null) =>
-  !!slug && (slug.startsWith("side-hustles-") || /pay-per-task|commission/.test(slug));
+  !!slug && (slug.startsWith("side-hustles-") || /pay-per-task|commission/.test(slug) || PER_TASK_ROLE_SLUGS.has(slug));
 
 export const displayRoleTitle = (title: string, slug?: string | null) =>
   (slug && ROLE_DISPLAY_TITLES[slug]) ||

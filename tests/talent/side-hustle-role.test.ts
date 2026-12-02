@@ -6,6 +6,8 @@ it("treats pay-per-task, commission and side-hustle family roles as side hustles
   expect(isSideHustleRole("location-scout-pay-per-task-1409")).toBe(true);
   expect(isSideHustleRole("deal-finder-bring-clients-earn-10-commission-9735")).toBe(true);
   expect(isSideHustleRole("lead-caller-close-enrolments-and-deals-commission-1707")).toBe(true);
+  expect(isSideHustleRole("field-sales-rep-aboutbot-nnewi-onitsha")).toBe(true);
+  expect(isSideHustleRole("marketing-sales-representative")).toBe(true);
 });
 
 it("keeps real Tech Faculty jobs", () => {

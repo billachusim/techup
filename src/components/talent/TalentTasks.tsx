@@ -17,7 +17,6 @@ type Task = { id: string; family: string; title: string; done_when: string | nul
 type Claim = { id: string; task_id: string; task_title: string; status: ClaimStatus; is_entry: boolean; fit_score: number | null; claimed_at: string };
 
 const STEP_LABEL: Record<ClaimStatus, string> = { claimed: "Claimed", submitted: "Submitted", approved: "Approved", paid: "Paid", released: "Released" };
-const MAX_HELD = 2;
 
 /**
  * Tasks on the talent dashboard (Bill, 27 Nov 2026): claim only, no submission here.
@@ -77,7 +76,6 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
   if (tasks === null) return <Loader2 className="animate-spin text-muted-foreground" />;
 
   const entryApproved = claims.some((c) => c.status === "approved" || c.status === "paid");
-  const held = claims.filter((c) => c.status === "claimed" && !c.is_entry);
   const heldAny = claims.filter((c) => c.status === "claimed");
   const visibleClaims = claims.filter((c) => c.status !== "released").slice(0, 8);
   const sortedClaims = [...visibleClaims].sort((a, b) => (a.status === "claimed" ? -1 : 0) - (b.status === "claimed" ? -1 : 0));
@@ -133,7 +131,7 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0">
                     <p className="text-xs font-medium text-muted-foreground">
-                      {c.is_entry ? "Free entry task" : t?.family ?? "Task"}
+                      {c.is_entry ? "Free entry task" : `Paid task${t?.family ? ` · ${t.family}` : ""}`}
                     </p>
                     <h3 className="mt-0.5 font-semibold leading-snug">{taskLabel({ id: c.task_id, title: c.task_title })}</h3>
                   </div>
@@ -205,71 +203,58 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
         </div>
       )}
 
-      {family && !entryApproved && (
+      {/* Bill, 2 Dec 2026: simple ladder. Entry level shows every matching free entry task not yet
+          chosen (no number); once one is approved, only paid tasks that match them show (no cap).
+          One note only, and the chooser says what kind of task it is. */}
+      {family && !entryApproved && entryOpen.length > 0 && (
         <div className="space-y-3">
           <div className="rounded-2xl border border-primary/50 bg-primary/5 p-4 text-sm shadow-sm">
             <p className="font-semibold">Choose a free entry task</p>
-            <p className="mt-1 text-muted-foreground">
-              Pick one below, do it, and submit it in Slack (DM) or on WhatsApp. The same tasks also come to you by Slack DM. After that, paid tasks open up for you to choose.
-            </p>
+            <p className="mt-1 text-muted-foreground">Pick one below and do it at your own pace. Once it is approved, paid tasks open up for you.</p>
           </div>
-          {entryOpen.length === 0 ? (
-            <p className="rounded-2xl border border-dashed border-border bg-card p-5 text-sm text-muted-foreground">
-              We also send your free entry task on Slack the same day you join. No rush: do it at your own pace. You can also pick a different area above.
-            </p>
-          ) : (
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-              {entryOpen.map((t) => (
-                <article key={t.id} className="flex flex-col justify-between rounded-2xl border border-border border-t-2 border-t-primary bg-card p-5 shadow-sm transition-shadow hover:shadow-md">
-                  <div>
-                    <p className="text-xs font-medium text-muted-foreground">Free entry task</p>
-                    <h3 className="mt-0.5 font-semibold leading-snug">{taskLabel(t)}</h3>
-                    {t.done_when && <p className="mt-2 text-sm text-muted-foreground">Done when: {t.done_when}</p>}
-                  </div>
-                  <Button className="mt-4 w-full" disabled={busy !== null} onClick={() => claim(t.id)}>
-                    {busy === t.id ? <Loader2 size={14} className="mr-2 animate-spin" /> : null}
-                    Choose this task
-                  </Button>
-                </article>
-              ))}
-            </div>
-          )}
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            {entryOpen.map((t) => (
+              <article key={t.id} className="flex flex-col justify-between rounded-2xl border border-border border-t-2 border-t-primary bg-card p-5 shadow-sm transition-shadow hover:shadow-md">
+                <div>
+                  <p className="text-xs font-medium text-muted-foreground">Free entry task</p>
+                  <h3 className="mt-0.5 font-semibold leading-snug">{taskLabel(t)}</h3>
+                  {t.done_when && <p className="mt-2 text-sm text-muted-foreground">Done when: {t.done_when}</p>}
+                </div>
+                <Button className="mt-4 w-full" disabled={busy !== null} onClick={() => claim(t.id)}>
+                  {busy === t.id ? <Loader2 size={14} className="mr-2 animate-spin" /> : null}
+                  Choose this task
+                </Button>
+              </article>
+            ))}
+          </div>
         </div>
       )}
 
-      {family && entryApproved && (
+      {family && entryApproved && open.length > 0 && (
         <div className="space-y-3">
-          <div className="flex items-end justify-between gap-2">
-            <p className="font-semibold">Open tasks for you</p>
-            <p className="text-xs text-muted-foreground">
-              Holding {held.length} of {MAX_HELD}
-            </p>
+          <div className="rounded-2xl border border-primary/50 bg-primary/5 p-4 text-sm shadow-sm">
+            <p className="font-semibold">Choose a paid task</p>
+            <p className="mt-1 text-muted-foreground">Pick any that fit you. Your pay is shown on each task.</p>
           </div>
-          {open.length === 0 ? (
-            <p className="rounded-2xl border border-dashed border-border bg-card p-5 text-sm text-muted-foreground">
-              No open tasks in this area right now. New ones are added every week.
-            </p>
-          ) : (
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-              {open.map((t) => (
-                <article key={t.id} className="flex flex-col justify-between rounded-2xl border border-border border-t-2 border-t-primary bg-card p-5 shadow-sm transition-shadow hover:shadow-md">
-                  <div>
-                    <p className="text-xs font-medium text-muted-foreground">{t.family}</p>
-                    <h3 className="mt-0.5 font-semibold leading-snug">{taskLabel(t)}</h3>
-                    {t.done_when && <p className="mt-2 text-sm text-muted-foreground">Done when: {t.done_when}</p>}
-                    {payFor(t, step) && <p className="mt-2 text-sm text-foreground/80">{naira(payFor(t, step))}</p>}
-                    {ladderRank(t.min_level) > 0 && (
-                      <p className="mt-1 text-xs font-medium text-link">{t.min_level} task</p>
-                    )}
-                  </div>
-                  <Button className="mt-4 w-full" disabled={held.length >= MAX_HELD || busy !== null} onClick={() => claim(t.id)}>
-                    {busy === t.id ? <Loader2 size={14} className="mr-2 animate-spin" /> : null}
-                    {held.length >= MAX_HELD ? "Submit a task to claim more" : "Claim this task"}
-                  </Button>
-                </article>
-              ))}
-            </div>
-          )}
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            {open.map((t) => (
+              <article key={t.id} className="flex flex-col justify-between rounded-2xl border border-border border-t-2 border-t-primary bg-card p-5 shadow-sm transition-shadow hover:shadow-md">
+                <div>
+                  <p className="text-xs font-medium text-muted-foreground">Paid task · {t.family}</p>
+                  <h3 className="mt-0.5 font-semibold leading-snug">{taskLabel(t)}</h3>
+                  {t.done_when && <p className="mt-2 text-sm text-muted-foreground">Done when: {t.done_when}</p>}
+                  {payFor(t, step) && <p className="mt-2 text-sm text-foreground/80">{naira(payFor(t, step))}</p>}
+                  {ladderRank(t.min_level) > 0 && (
+                    <p className="mt-1 text-xs font-medium text-link">{t.min_level} task</p>
+                  )}
+                </div>
+                <Button className="mt-4 w-full" disabled={busy !== null} onClick={() => claim(t.id)}>
+                  {busy === t.id ? <Loader2 size={14} className="mr-2 animate-spin" /> : null}
+                  Choose this task
+                </Button>
+              </article>
+            ))}
+          </div>
         </div>
       )}
     </section>

@@ -76,8 +76,6 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
   if (tasks === null) return <Loader2 className="animate-spin text-muted-foreground" />;
 
   const entryApproved = claims.some((c) => c.status === "approved" || c.status === "paid");
-  // Bill, 2 Dec 2026: once an entry task is claimed or submitted, stop offering the entry-task chooser.
-  const entryInProgress = claims.some((c) => c.is_entry && (c.status === "claimed" || c.status === "submitted"));
   const heldAny = claims.filter((c) => c.status === "claimed");
   const visibleClaims = claims.filter((c) => c.status !== "released").slice(0, 8);
   const sortedClaims = [...visibleClaims].sort((a, b) => (a.status === "claimed" ? -1 : 0) - (b.status === "claimed" ? -1 : 0));
@@ -205,9 +203,10 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
         </div>
       )}
 
-      {/* Bill, 2 Dec 2026: one note only. The chooser shows only when a task is there to pick,
-          disappears once they choose one, and says what kind of task it is. */}
-      {family && !entryApproved && !entryInProgress && entryOpen.length > 0 && (
+      {/* Bill, 2 Dec 2026: simple ladder. Entry level shows every matching free entry task not yet
+          chosen (no number); once one is approved, only paid tasks that match them show (no cap).
+          One note only, and the chooser says what kind of task it is. */}
+      {family && !entryApproved && entryOpen.length > 0 && (
         <div className="space-y-3">
           <div className="rounded-2xl border border-primary/50 bg-primary/5 p-4 text-sm shadow-sm">
             <p className="font-semibold">Choose a free entry task</p>

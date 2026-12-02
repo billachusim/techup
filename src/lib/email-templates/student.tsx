@@ -78,11 +78,20 @@ const PhysicalClassAdmin = ({ name, phone, email, course, centre }: { name?: str
 export const physicalClassAdmin = { component: PhysicalClassAdmin, subject: (d) => `Physical class pre-registration: ${d.centre ?? ''} (${d.course ?? ''})`, displayName: 'Physical classes pre-registration (staff)', to: 'thetechfaculty@gmail.com', previewData: { name: 'Ada Obi', phone: '+2348000000000', email: 'ada@example.com', course: 'Cybersecurity', centre: 'Nnewi' } } satisfies TemplateEntry
 
 // 2. Student: next class unlocked
-const ClassUnlocked = ({ name, classTitle, programme, classNumber, date }: { name?: string; classTitle?: string; programme?: string; classNumber?: number; date?: string }) => (
+const ClassUnlocked = ({ name, classTitle, programme, classNumber, date, videos, task }: { name?: string; classTitle?: string; programme?: string; classNumber?: number; date?: string; videos?: { title: string; url: string }[]; task?: string | null }) => (
   <Layout preview={`Next class: ${classTitle ?? 'your next topic'}`} title="Your next class is ready" cta="Open your class" href={`${SITE}/dashboard`}>
     <Text style={text}>{hi(name)}</Text>
     <Text style={text}>{classNumber ? `Class ${classNumber}` : 'Your next class'} of <b>{programme ?? 'your programme'}</b>: <b>{classTitle ?? 'your next topic'}</b>{date ? ` · ${date}` : ''}.</Text>
-    <Text style={text}>Your notes, reading list and the assignment for this class are on your dashboard. Submit your assignment there when you are done so it counts toward your certificate.</Text>
+    {videos && videos.length > 0 && (
+      <Text style={text}>
+        <b>Class videos:</b>
+        {videos.map((v) => (
+          <span key={v.url}><br />• <a href={v.url} style={link}>{v.title}</a></span>
+        ))}
+      </Text>
+    )}
+    {task?.trim() ? <Text style={text}><b>Your assignment:</b> {task.trim()}</Text> : null}
+    <Text style={text}>{task?.trim() ? 'Submit your assignment on your dashboard when you are done. The AI tutor marks it in a few minutes, and when it passes your next class unlocks.' : 'Your notes, reading list and the assignment for this class are on your dashboard. Submit your assignment there when you are done so it counts toward your certificate.'}</Text>
   </Layout>
 )
 

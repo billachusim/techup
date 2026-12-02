@@ -5,7 +5,6 @@ import { familyCounts, itemMatches } from "@/lib/family-filter";
 import LeaderboardLink from "@/components/talent/LeaderboardLink";
 import TalentBoard from "@/components/TalentBoard";
 import { TalentNoFees } from "@/components/talent/TalentTrust";
-import { TALENT_PHONE_START } from "@/lib/talent-trust";
 import {
   ArrowRight,
   Check,
@@ -338,7 +337,6 @@ const HustleDetail = ({ slug }: { slug: string }) => {
             <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
               How to start
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">On your phone? {TALENT_PHONE_START}</p>
           </div>
           <ol className="grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {HUSTLE_STEPS.map((step, index) => (
@@ -463,7 +461,6 @@ const HustleIndex = () => {
           </div>
           <div className="mt-8 border-t border-border pt-6">
             <div className="mb-4"><TalentNoFees /></div>
-            <p className="mb-4 text-sm leading-relaxed text-muted-foreground">On your phone? {TALENT_PHONE_START}</p>
             <LeaderboardLink />
           </div>
         </div>

@@ -10,6 +10,7 @@ import {
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import TalentBoard from "@/components/TalentBoard";
+import { CareersPlatformLinks, CareersSideHustles } from "@/components/careers/CareersSideHustles";
 import RoleCard from "@/components/talent/RoleCard";
 import TalentNav from "@/components/talent/TalentNav";
 import { Trophy } from "lucide-react";
@@ -349,6 +350,18 @@ const Careers = () => {
                 </div>
               </div>
             )}
+          </div>
+        </section>
+
+        <section className="border-t border-border bg-muted/30 py-12 sm:py-16">
+          <div className={PUBLIC_CONTAINER}>
+            <CareersSideHustles />
+          </div>
+        </section>
+
+        <section className="border-t border-border py-10">
+          <div className={PUBLIC_CONTAINER}>
+            <CareersPlatformLinks />
           </div>
         </section>
 

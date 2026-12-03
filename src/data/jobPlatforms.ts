@@ -28,7 +28,8 @@ const nigeriaFaq = (name: string) => ({
 export const jobPlatforms: JobPlatform[] = [
   {
     slug: "micro1",
-    seoTitle: "Micro1 Jobs 2026: Remote Roles Paid in USD",
+    // GSC 3 Dec 2026: "micro1 jobs" 639 impressions at position 4.4, 0.2% CTR.
+    seoTitle: "Micro1 Jobs in Nigeria 2026: Pay & Roles",
     seoDescription: "See open Micro1 jobs Nigerians and Africans can apply for: remote engineering and AI expert roles paid hourly in USD. How the AI interview works and how to get hired.",
     name: "Micro1",
     keyword: "Micro1 Jobs",
@@ -71,6 +72,8 @@ export const jobPlatforms: JobPlatform[] = [
   },
   {
     slug: "mercor",
+    seoTitle: "Mercor Jobs: Does Mercor Hire Nigerians?",
+    seoDescription: "Does Mercor hire Nigerians? Yes, for many remote AI training and expert roles paid hourly in USD. See open Mercor jobs, pay, the AI interview and how to apply.",
     name: "Mercor",
     keyword: "Mercor Jobs",
     match: ["Mercor"],
@@ -80,7 +83,7 @@ export const jobPlatforms: JobPlatform[] = [
     faqs: [
       { q: "Is Mercor legit?", a: "Yes. Mercor is a well-funded AI hiring platform that works with leading AI labs on model training and evaluation." },
       { q: "How much does Mercor pay?", a: "Most Mercor roles pay hourly in USD. Expert roles in law, medicine, finance and engineering often pay more than general roles." },
-      nigeriaFaq("Mercor"),
+      { q: "Does Mercor hire Nigerians?", a: "Yes. Mercor hires remote contractors from many countries, including Nigeria, for AI training and expert roles. Each listing says which countries it is open to, so check before you apply." },
     ],
   },
   {
@@ -102,8 +105,10 @@ export const jobPlatforms: JobPlatform[] = [
   },
   {
     slug: "handshake-ai",
-    seoTitle: "Handshake AI Jobs: Paid Remote Fellowships",
-    seoDescription: "Handshake AI jobs open to Nigerian students, graduates and PhD experts: remote AI training fellowships paid hourly in USD. See open roles and how to apply today.",
+    // GSC 3 Dec 2026: "is handshake ai available in nigeria" / "does handshake ai work in nigeria"
+    // ~270 impressions at position ~8, no clicks. Answer the question in the title.
+    seoTitle: "Does Handshake AI Work in Nigeria? 2026",
+    seoDescription: "Does Handshake AI work in Nigeria? Some fellowships are open to Nigerian students, graduates and PhD experts, paid hourly in USD. See open roles and how to apply.",
     name: "Handshake AI",
     keyword: "Handshake AI Jobs",
     match: ["Handshake AI", "Handshake"],
@@ -113,7 +118,7 @@ export const jobPlatforms: JobPlatform[] = [
     faqs: [
       { q: "Is Handshake AI legit?", a: "Yes. Handshake is a large careers network for students, and Handshake AI is its paid AI training programme." },
       { q: "How much does Handshake AI pay?", a: "Pay is hourly and depends on your field and level of study. Graduate and PhD experts usually earn the most." },
-      nigeriaFaq("Handshake AI"),
+      { q: "Does Handshake AI work in Nigeria?", a: "Partly. Handshake AI runs projects for many countries, and some fellowships accept contributors in Nigeria while others are limited to certain countries. Create your account and check which projects show for your country. The roles listed on this page are ones we have seen open to Nigerian and African talent." },
     ],
   },
   {

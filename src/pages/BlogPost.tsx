@@ -13,6 +13,7 @@ import BlogActions from "@/components/BlogActions";
 import SuccessKitCTA from "@/components/siwes/SuccessKitCTA";
 import VirtualSiwesOffer from "@/components/siwes/VirtualSiwesOffer";
 import PostInternalLinks from "@/components/blog/PostInternalLinks";
+import { blogCtaFor } from "@/lib/blog-cta";
 import { useAllBlogPosts } from "@/hooks/useBlogPostsData";
 import { formatDate } from "@/components/LastUpdated";
 import { articleOgImage } from "@/lib/og-image";
@@ -170,9 +171,10 @@ const BlogPost = () => {
 
   const body = post.content.replace(/^\s*\*By [^*\n]+\*[ \t]*\n?/m, "");
   const faq = extractFaq(body);
-  const [firstHalf, secondHalf] = isVirtualSiwesPost
-    ? splitAtMiddleHeading(body)
-    : [body, ""];
+  // Every long post gets a mid-article next step: the Virtual SIWES offer on SIWES posts,
+  // otherwise a business, earn or learn offer that matches the article (src/lib/blog-cta.ts).
+  const [firstHalf, secondHalf] = splitAtMiddleHeading(body);
+  const topicCta = isVirtualSiwesPost ? null : blogCtaFor(post);
   const proseClass =
     "prose prose-lg dark:prose-invert max-w-none prose-headings:scroll-mt-24 prose-headings:font-bold prose-headings:tracking-tight prose-h2:text-2xl prose-h2:mt-12 prose-h2:mb-4 prose-h3:text-xl prose-h3:mt-9 prose-h3:mb-3 prose-p:text-muted-foreground prose-p:mb-6 prose-p:leading-8 prose-li:text-muted-foreground prose-li:leading-8 prose-ul:mb-6 prose-ol:mb-6 prose-strong:text-foreground prose-a:font-medium prose-a:text-link hover:prose-a:text-link-hover hover:prose-a:underline prose-blockquote:border-l-primary prose-blockquote:text-muted-foreground prose-hr:my-10";
   const renderMarkdown = (markdown: string) => (
@@ -351,7 +353,24 @@ const BlogPost = () => {
             {renderMarkdown(firstHalf)}
             {secondHalf && (
               <>
-                <VirtualSiwesOffer source={post.slug} variant="inline" />
+                {topicCta ? (
+                  <aside className="not-prose my-10 rounded-lg border border-primary/30 bg-primary/5 p-5 sm:flex sm:items-center sm:justify-between sm:gap-6" aria-label="Next step">
+                    <div>
+                      <p className="font-semibold leading-snug">{topicCta.heading}</p>
+                      <p className="mt-1 text-sm text-muted-foreground">{topicCta.text}</p>
+                    </div>
+                    <div className="mt-4 flex shrink-0 flex-wrap gap-2 sm:mt-0">
+                      <Button size="sm" asChild className="min-h-11">
+                        <Link to={topicCta.primary.href}>{topicCta.primary.label}</Link>
+                      </Button>
+                      <Button size="sm" variant="outline" asChild className="min-h-11">
+                        <Link to={topicCta.secondary.href}>{topicCta.secondary.label}</Link>
+                      </Button>
+                    </div>
+                  </aside>
+                ) : (
+                  <VirtualSiwesOffer source={post.slug} variant="inline" />
+                )}
                 {renderMarkdown(secondHalf)}
               </>
             )}

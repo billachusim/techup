@@ -15,7 +15,7 @@ export default defineTool({
   name: "list_side_hustles",
   title: "List paid side hustles",
   description:
-    "List Tech Faculty's pay-per-task side hustles for people in Nigeria (₦5,000 or ₦10,000 per approved task, paid weekly every Friday), with what each task needs and how to apply.",
+    "List Tech Faculty's pay-per-task side hustles for people in Nigeria (free entry task first; Trial pay up to ₦5,000 a week across small tasks, then ₦5,000 to ₦10,000 per task as a Contractor; paid weekly every Friday), with what each task needs and how to apply.",
   inputSchema: {
     category: z.enum(categorySlugs).optional().describe("Category slug, e.g. content-creative or field-sales."),
     query: z.string().max(100).optional().describe("Words to match in the side hustle title, requirements or keywords, e.g. 'video' or 'tester'."),

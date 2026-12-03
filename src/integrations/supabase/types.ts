@@ -237,6 +237,31 @@ export type Database = {
         }
         Relationships: []
       }
+      app_api_tokens: {
+        Row: {
+          created_at: string
+          desks: string[]
+          expires_at: string
+          name: string
+          token_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          desks: string[]
+          expires_at: string
+          name: string
+          token_hash: string
+        }
+        Update: {
+          created_at?: string
+          desks?: string[]
+          expires_at?: string
+          name?: string
+          token_hash?: string
+        }
+        Relationships: []
+      }
       app_backup_runs: {
         Row: {
           finished_at: string | null
@@ -4218,7 +4243,20 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: undefined
       }
+      app_desk_inbox_token: {
+        Args: { p_desks?: string[]; p_limit?: number; p_token: string }
+        Returns: Json
+      }
       app_desk_label: { Args: { p_desk: string }; Returns: string }
+      app_desk_reply_token: {
+        Args: {
+          p_body: string
+          p_conv: string
+          p_label?: string
+          p_token: string
+        }
+        Returns: string
+      }
       app_desks_for: { Args: { p_user: string }; Returns: string[] }
       app_dismiss_report: { Args: { p_id: string }; Returns: undefined }
       app_edit_message: {
@@ -4245,6 +4283,10 @@ export type Database = {
         Returns: undefined
       }
       app_import_history: { Args: { p_rows: Json }; Returns: Json }
+      app_import_history_token: {
+        Args: { p_rows: Json; p_token: string }
+        Returns: Json
+      }
       app_is_banned: { Args: { p_user: string }; Returns: boolean }
       app_is_member: { Args: { p_conv: string }; Returns: boolean }
       app_is_moderator: { Args: { p_conv: string }; Returns: boolean }
@@ -4376,7 +4418,9 @@ export type Database = {
           user_id: string
         }[]
       }
+      app_token_desks: { Args: { p_token: string }; Returns: string[] }
       app_user_audiences: { Args: { p_user: string }; Returns: string[] }
+      app_weekly_pay_note: { Args: Record<PropertyKey, never>; Returns: number }
       app_weekly_work_check: {
         Args: Record<PropertyKey, never>
         Returns: number

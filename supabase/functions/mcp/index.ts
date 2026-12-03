@@ -6938,12 +6938,17 @@ Start with one task. Measure it. Then automate the next.`,
   {
     slug: "cost-to-build-a-website-in-nigeria-2026",
     title: "How Much Does It Cost to Build a Website in Nigeria in 2026?",
-    description: "Real 2026 website prices in Nigeria \u2014 landing pages, business sites, e-commerce and web apps, plus hosting costs, what changes the price, and how to avoid overpaying.",
+    // GSC 3 Dec 2026: ~200 impressions a month for "how much does a website cost in Nigeria"
+    // variants at position 4-9 with almost no clicks. Lead with the price range.
+    seoTitle: "Website Cost in Nigeria 2026: \u20A650k\u2013\u20A6900k",
+    description: "How much a website costs in Nigeria in 2026: landing pages from \u20A650,000, 5-page business sites \u20A6120,000 to \u20A6900,000, e-commerce and hosting costs, and how not to overpay.",
     content: `# How Much Does It Cost to Build a Website in Nigeria in 2026?
 
 *By Bill Achusim \xB7 Aug 14, 2026*
 
 Ask five Nigerian developers what a website costs and you will get five answers between \u20A650,000 and \u20A65,000,000. Both can be honest quotes for different work. Here is how pricing actually breaks down in 2026, from someone who trains the developers writing those quotes.
+
+> **Need one built?** Tech Faculty builds a [one-page landing page from \u20A650,000](/services/landing-page-build) and a [5-page small business website from \u20A6120,000](/services/business-website-build), ready in about a week, with WhatsApp, Google Maps and basic SEO included.
 
 ## Typical price bands
 
@@ -8159,7 +8164,9 @@ Starting a tech career in Nigeria requires commitment, but the rewards are worth
   {
     slug: "everything-you-need-to-know-about-siwes-nigeria",
     title: "Everything You Need to Know About SIWES in Nigeria",
-    description: "A complete guide to the Students' Industrial Work Experience Scheme (SIWES) \u2014 what it is, who qualifies, and how to make the most of your placement.",
+    // GSC 3 Dec 2026: "siwes" (805 impressions) and "what is siwes" (184) at position ~9, no clicks.
+    seoTitle: "What Is SIWES? Meaning, Duration & Logbook",
+    description: "What SIWES is (Students' Industrial Work Experience Scheme), who qualifies, how long it lasts, the logbook and ITF forms, and how to find a placement, including free SIWES/IT with Tech Faculty.",
     content: `# Everything You Need to Know About SIWES in Nigeria
 
 *By Tech Faculty \xB7 Mar 15, 2026*
@@ -10937,7 +10944,8 @@ var nigeriaFaq = (name) => ({
 var jobPlatforms = [
   {
     slug: "micro1",
-    seoTitle: "Micro1 Jobs 2026: Remote Roles Paid in USD",
+    // GSC 3 Dec 2026: "micro1 jobs" 639 impressions at position 4.4, 0.2% CTR.
+    seoTitle: "Micro1 Jobs in Nigeria 2026: Pay & Roles",
     seoDescription: "See open Micro1 jobs Nigerians and Africans can apply for: remote engineering and AI expert roles paid hourly in USD. How the AI interview works and how to get hired.",
     name: "Micro1",
     keyword: "Micro1 Jobs",
@@ -10979,6 +10987,8 @@ var jobPlatforms = [
   },
   {
     slug: "mercor",
+    seoTitle: "Mercor Jobs: Does Mercor Hire Nigerians?",
+    seoDescription: "Does Mercor hire Nigerians? Yes, for many remote AI training and expert roles paid hourly in USD. See open Mercor jobs, pay, the AI interview and how to apply.",
     name: "Mercor",
     keyword: "Mercor Jobs",
     match: ["Mercor"],
@@ -10988,7 +10998,7 @@ var jobPlatforms = [
     faqs: [
       { q: "Is Mercor legit?", a: "Yes. Mercor is a well-funded AI hiring platform that works with leading AI labs on model training and evaluation." },
       { q: "How much does Mercor pay?", a: "Most Mercor roles pay hourly in USD. Expert roles in law, medicine, finance and engineering often pay more than general roles." },
-      nigeriaFaq("Mercor")
+      { q: "Does Mercor hire Nigerians?", a: "Yes. Mercor hires remote contractors from many countries, including Nigeria, for AI training and expert roles. Each listing says which countries it is open to, so check before you apply." }
     ]
   },
   {
@@ -11010,8 +11020,10 @@ var jobPlatforms = [
   },
   {
     slug: "handshake-ai",
-    seoTitle: "Handshake AI Jobs: Paid Remote Fellowships",
-    seoDescription: "Handshake AI jobs open to Nigerian students, graduates and PhD experts: remote AI training fellowships paid hourly in USD. See open roles and how to apply today.",
+    // GSC 3 Dec 2026: "is handshake ai available in nigeria" / "does handshake ai work in nigeria"
+    // ~270 impressions at position ~8, no clicks. Answer the question in the title.
+    seoTitle: "Does Handshake AI Work in Nigeria? 2026",
+    seoDescription: "Does Handshake AI work in Nigeria? Some fellowships are open to Nigerian students, graduates and PhD experts, paid hourly in USD. See open roles and how to apply.",
     name: "Handshake AI",
     keyword: "Handshake AI Jobs",
     match: ["Handshake AI", "Handshake"],
@@ -11021,7 +11033,7 @@ var jobPlatforms = [
     faqs: [
       { q: "Is Handshake AI legit?", a: "Yes. Handshake is a large careers network for students, and Handshake AI is its paid AI training programme." },
       { q: "How much does Handshake AI pay?", a: "Pay is hourly and depends on your field and level of study. Graduate and PhD experts usually earn the most." },
-      nigeriaFaq("Handshake AI")
+      { q: "Does Handshake AI work in Nigeria?", a: "Partly. Handshake AI runs projects for many countries, and some fellowships accept contributors in Nigeria while others are limited to certain countries. Create your account and check which projects show for your country. The roles listed on this page are ones we have seen open to Nigerian and African talent." }
     ]
   },
   {

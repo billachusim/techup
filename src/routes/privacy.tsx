@@ -39,7 +39,7 @@ function PrivacyPage() {
               <li>Profile details you add: skills, location, bio, portfolio links, CV, intro video and the work family you choose.</li>
               <li>Work and learning records: tasks you claim and submit, reviews, ratings, earnings and payout history, course enrolments, classwork and certificates.</li>
               <li>Business requests: project briefs, quotes, orders and payment status.</li>
-              <li>Messages: chats with our team, channel posts, reports you file and moderation actions.</li>
+              <li>Messages: chats with our team, channel posts, reports you file and moderation actions. When you use the app, our earlier conversations with you on Slack, WhatsApp, email and this website may be copied into your chats with our team, so you can see your history in one place.</li>
               <li>Device data in the app: a push notification token and basic platform information, so we can send you alerts.</li>
               <li>Website usage: pages visited and approximate location, collected through analytics tools (Google Analytics and Microsoft Clarity).</li>
             </ul>
@@ -55,6 +55,7 @@ function PrivacyPage() {
               <li>To send service messages and notifications by email, WhatsApp, Slack or push notification. You can turn push notifications off in your phone settings at any time.</li>
               <li>To keep the community safe: filtering abusive language, handling reports, and blocking or banning accounts that break our community rules.</li>
               <li>To prevent fraud and meet our legal and accounting obligations.</li>
+              <li>Only if you switch on "Help AI research" in the app: to use your work conversations and work samples, with your name, contact details and other identifying details removed, in AI research and in data partnerships with companies that build AI. This is off unless you choose it, and you can switch it off at any time; after that, we stop including your data in new datasets.</li>
             </ul>
           ),
         },

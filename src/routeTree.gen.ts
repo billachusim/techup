@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AiDataServicesRouteImport } from './routes/ai-data-services'
+import { Route as AppSignInRouteImport } from './routes/app-sign-in'
 import { Route as BuildInPublicRouteImport } from './routes/build-in-public'
 import { Route as BusinessRouteImport } from './routes/business'
 import { Route as BusinessPartnershipsRouteImport } from './routes/business-partnerships'
@@ -153,6 +154,11 @@ const AboutRoute = AboutRouteImport.update({
 const AiDataServicesRoute = AiDataServicesRouteImport.update({
   id: '/ai-data-services',
   path: '/ai-data-services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppSignInRoute = AppSignInRouteImport.update({
+  id: '/app-sign-in',
+  path: '/app-sign-in',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BuildInPublicRoute = BuildInPublicRouteImport.update({
@@ -805,6 +811,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/ai-data-services': typeof AiDataServicesRoute
+  '/app-sign-in': typeof AppSignInRoute
   '/build-in-public': typeof BuildInPublicRoute
   '/business': typeof BusinessRoute
   '/business-partnerships': typeof BusinessPartnershipsRoute
@@ -937,6 +944,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/ai-data-services': typeof AiDataServicesRoute
+  '/app-sign-in': typeof AppSignInRoute
   '/build-in-public': typeof BuildInPublicRoute
   '/business': typeof BusinessRoute
   '/business-partnerships': typeof BusinessPartnershipsRoute
@@ -1070,6 +1078,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/ai-data-services': typeof AiDataServicesRoute
+  '/app-sign-in': typeof AppSignInRoute
   '/build-in-public': typeof BuildInPublicRoute
   '/business': typeof BusinessRoute
   '/business-partnerships': typeof BusinessPartnershipsRoute
@@ -1204,6 +1213,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/ai-data-services'
+    | '/app-sign-in'
     | '/build-in-public'
     | '/business'
     | '/business-partnerships'
@@ -1336,6 +1346,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/ai-data-services'
+    | '/app-sign-in'
     | '/build-in-public'
     | '/business'
     | '/business-partnerships'
@@ -1468,6 +1479,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/ai-data-services'
+    | '/app-sign-in'
     | '/build-in-public'
     | '/business'
     | '/business-partnerships'
@@ -1601,6 +1613,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AiDataServicesRoute: typeof AiDataServicesRoute
+  AppSignInRoute: typeof AppSignInRoute
   BuildInPublicRoute: typeof BuildInPublicRoute
   BusinessRoute: typeof BusinessRoute
   BusinessPartnershipsRoute: typeof BusinessPartnershipsRoute
@@ -1746,6 +1759,13 @@ declare module '@tanstack/react-router' {
       path: '/ai-data-services'
       fullPath: '/ai-data-services'
       preLoaderRoute: typeof AiDataServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app-sign-in': {
+      id: '/app-sign-in'
+      path: '/app-sign-in'
+      fullPath: '/app-sign-in'
+      preLoaderRoute: typeof AppSignInRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/build-in-public': {
@@ -2684,6 +2704,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AiDataServicesRoute: AiDataServicesRoute,
+  AppSignInRoute: AppSignInRoute,
   BuildInPublicRoute: BuildInPublicRoute,
   BusinessRoute: BusinessRoute,
   BusinessPartnershipsRoute: BusinessPartnershipsRoute,

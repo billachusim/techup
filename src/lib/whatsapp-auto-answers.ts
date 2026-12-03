@@ -159,7 +159,7 @@ const SITE_TALENT = `${SITE}/talent/profile`;
 export function jobsAnswer(): string {
   return [
     "Tech Faculty NG connects skilled people with paid remote tech roles and pay-per-task side hustles. Here's how to start:",
-    `1. Create your free talent profile (a few minutes): ${SITE_TALENT}\n2. See open roles and apply: ${SITE}/careers\n3. Side hustles paid ${naira(PRICE_TIERS.small.talentPay)} to ${naira(PRICE_TIERS.big.talentPay)} per task: ${SITE}/side-hustles`,
+    `1. Create your free talent profile (a few minutes): ${SITE_TALENT}\n2. See open roles and apply: ${SITE}/careers\n3. Side hustles: a free entry task first, then paid tasks. Trial pay is up to ₦5,000 a week across small tasks; next is Contractor, at ₦5,000 to ₦10,000 per task, up to ₦20,000 a week: ${SITE}/side-hustles`,
     "Applications are matched to roles automatically. A fuller profile ranks higher, and passing an assessment earns a Vetted badge.",
     `Join our Slack with the same email as your profile. New roles and assessments are posted there: ${SLACK_JOIN_URL}`,
   ].join("\n\n");

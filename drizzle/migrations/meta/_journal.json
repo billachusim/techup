@@ -659,6 +659,146 @@
       "when": 1796333667966,
       "tag": "0093_app_push_backup",
       "breakpoints": true
+    },
+    {
+      "idx": 94,
+      "version": "7",
+      "when": 1796337977416,
+      "tag": "0094_app_delete_account_email",
+      "breakpoints": true
+    },
+    {
+      "idx": 95,
+      "version": "7",
+      "when": 1796338158591,
+      "tag": "0095_app_desks_01_columns_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 96,
+      "version": "7",
+      "when": 1796338195416,
+      "tag": "0096_app_desks_02_desk_helpers",
+      "breakpoints": true
+    },
+    {
+      "idx": 97,
+      "version": "7",
+      "when": 1796338204783,
+      "tag": "0097_app_desks_03_ensure_desk",
+      "breakpoints": true
+    },
+    {
+      "idx": 98,
+      "version": "7",
+      "when": 1796338216369,
+      "tag": "0098_app_desks_04_ensure_claim_chat",
+      "breakpoints": true
+    },
+    {
+      "idx": 99,
+      "version": "7",
+      "when": 1796338226128,
+      "tag": "0099_app_desks_05_post_system",
+      "breakpoints": true
+    },
+    {
+      "idx": 100,
+      "version": "7",
+      "when": 1796338236634,
+      "tag": "0100_app_desks_06_after_message",
+      "breakpoints": true
+    },
+    {
+      "idx": 101,
+      "version": "7",
+      "when": 1796338244476,
+      "tag": "0101_app_desks_07_open_desks",
+      "breakpoints": true
+    },
+    {
+      "idx": 102,
+      "version": "7",
+      "when": 1796338254204,
+      "tag": "0102_app_desks_08_my_conversations",
+      "breakpoints": true
+    },
+    {
+      "idx": 103,
+      "version": "7",
+      "when": 1796338267184,
+      "tag": "0103_app_desks_09_chat_messages",
+      "breakpoints": true
+    },
+    {
+      "idx": 104,
+      "version": "7",
+      "when": 1796338277969,
+      "tag": "0104_app_desks_10_consent_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 105,
+      "version": "7",
+      "when": 1796338291074,
+      "tag": "0105_app_desks_11_staff_desks",
+      "breakpoints": true
+    },
+    {
+      "idx": 106,
+      "version": "7",
+      "when": 1796338305946,
+      "tag": "0106_app_desks_12_import_history",
+      "breakpoints": true
+    },
+    {
+      "idx": 107,
+      "version": "7",
+      "when": 1796338319412,
+      "tag": "0107_app_desks_13_claim_messages",
+      "breakpoints": true
+    },
+    {
+      "idx": 108,
+      "version": "7",
+      "when": 1796338327041,
+      "tag": "0108_app_desks_14_payout_messages",
+      "breakpoints": true
+    },
+    {
+      "idx": 109,
+      "version": "7",
+      "when": 1796338334931,
+      "tag": "0109_app_desks_15_weekly_work_check",
+      "breakpoints": true
+    },
+    {
+      "idx": 110,
+      "version": "7",
+      "when": 1796338345967,
+      "tag": "0110_app_desks_16_grants_phone_key",
+      "breakpoints": true
+    },
+    {
+      "idx": 111,
+      "version": "7",
+      "when": 1796338362006,
+      "tag": "0111_app_desks_17_backfill_history",
+      "breakpoints": true
+    },
+    {
+      "idx": 112,
+      "version": "7",
+      "when": 1796338435039,
+      "tag": "0112_app_delete_account_email_exact_sql",
+      "breakpoints": true
+    },
+    {
+      "idx": 113,
+      "version": "7",
+      "when": 1796338453610,
+      "tag": "0113_app_desks_import_history_exact_sql",
+      "breakpoints": true
     }
   ]
 }

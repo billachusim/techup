@@ -318,9 +318,11 @@ export type Database = {
         Row: {
           archived_at: string | null
           audience: string
+          claim_id: string | null
           created_at: string
           created_by: string | null
           description: string | null
+          desk: string | null
           id: string
           kind: string
           last_message_at: string | null
@@ -333,9 +335,11 @@ export type Database = {
         Insert: {
           archived_at?: string | null
           audience?: string
+          claim_id?: string | null
           created_at?: string
           created_by?: string | null
           description?: string | null
+          desk?: string | null
           id?: string
           kind: string
           last_message_at?: string | null
@@ -347,9 +351,11 @@ export type Database = {
         Update: {
           archived_at?: string | null
           audience?: string
+          claim_id?: string | null
           created_at?: string
           created_by?: string | null
           description?: string | null
+          desk?: string | null
           id?: string
           kind?: string
           last_message_at?: string | null
@@ -357,6 +363,33 @@ export type Database = {
           owner_user_id?: string | null
           staff_only_posting?: boolean
           title?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_conversations_claim_id_fkey"
+            columns: ["claim_id"]
+            isOneToOne: false
+            referencedRelation: "task_claims"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_data_consent: {
+        Row: {
+          ai_research: boolean
+          decided_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          ai_research: boolean
+          decided_at?: string
+          user_id: string
+        }
+        Update: {
+          ai_research?: boolean
+          decided_at?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -429,6 +462,7 @@ export type Database = {
       }
       app_messages: {
         Row: {
+          author_label: string | null
           body: string
           conversation_id: string
           created_at: string
@@ -440,9 +474,12 @@ export type Database = {
           id: string
           reply_to: string | null
           sender_id: string | null
+          source: string
+          source_ref: string | null
         }
         ComputedFields: never
         Insert: {
+          author_label?: string | null
           body: string
           conversation_id: string
           created_at?: string
@@ -454,8 +491,11 @@ export type Database = {
           id?: string
           reply_to?: string | null
           sender_id?: string | null
+          source?: string
+          source_ref?: string | null
         }
         Update: {
+          author_label?: string | null
           body?: string
           conversation_id?: string
           created_at?: string
@@ -467,6 +507,8 @@ export type Database = {
           id?: string
           reply_to?: string | null
           sender_id?: string | null
+          source?: string
+          source_ref?: string | null
         }
         Relationships: [
           {
@@ -614,6 +656,25 @@ export type Database = {
           updated_at?: string
           updated_by?: string | null
           value?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      app_staff_desks: {
+        Row: {
+          created_at: string
+          desk: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          desk: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          desk?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -4088,6 +4149,7 @@ export type Database = {
       }
       app_accept_rules: { Args: Record<PropertyKey, never>; Returns: undefined }
       app_admin_overview: { Args: Record<PropertyKey, never>; Returns: Json }
+      app_backfill_history: { Args: { p_limit?: number }; Returns: Json }
       app_backup_chunk: {
         Args: {
           p_limit: number
@@ -4130,6 +4192,7 @@ export type Database = {
           sender_id: string
           sender_is_staff: boolean
           sender_name: string
+          source: string
         }[]
       }
       app_create_channel: {
@@ -4155,10 +4218,17 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: undefined
       }
+      app_desk_label: { Args: { p_desk: string }; Returns: string }
+      app_desks_for: { Args: { p_user: string }; Returns: string[] }
       app_dismiss_report: { Args: { p_id: string }; Returns: undefined }
       app_edit_message: {
         Args: { p_body: string; p_id: string }
         Returns: undefined
+      }
+      app_ensure_claim_chat: { Args: { p_claim: string }; Returns: string }
+      app_ensure_desk: {
+        Args: { p_desk: string; p_user: string }
+        Returns: string
       }
       app_fill_channel: { Args: { p_conv: string }; Returns: number }
       app_find_people: {
@@ -4174,6 +4244,7 @@ export type Database = {
         Args: { p_hide?: boolean; p_id: string; p_reason: string }
         Returns: undefined
       }
+      app_import_history: { Args: { p_rows: Json }; Returns: Json }
       app_is_banned: { Args: { p_user: string }; Returns: boolean }
       app_is_member: { Args: { p_conv: string }; Returns: boolean }
       app_is_moderator: { Args: { p_conv: string }; Returns: boolean }
@@ -4202,7 +4273,9 @@ export type Database = {
         Returns: {
           audience: string
           can_post: boolean
+          claim_id: string
           description: string
+          desk: string
           id: string
           kind: string
           last_message_at: string
@@ -4225,6 +4298,8 @@ export type Database = {
         }
         Returns: number
       }
+      app_open_desk: { Args: { p_desk: string }; Returns: string }
+      app_open_my_desks: { Args: Record<PropertyKey, never>; Returns: number }
       app_open_reports: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -4241,6 +4316,19 @@ export type Database = {
         }[]
       }
       app_open_support: { Args: Record<PropertyKey, never>; Returns: string }
+      app_phone_key: { Args: { p: string }; Returns: string }
+      app_post_system: {
+        Args: {
+          p_at?: string
+          p_body: string
+          p_conv: string
+          p_label?: string
+          p_ref?: string
+          p_sender?: string
+          p_source?: string
+        }
+        Returns: string
+      }
       app_push_claim: { Args: { p_id: number; p_nonce: string }; Returns: Json }
       app_push_done: {
         Args: {
@@ -4260,8 +4348,25 @@ export type Database = {
         }
         Returns: undefined
       }
+      app_set_data_consent: { Args: { p_on: boolean }; Returns: undefined }
       app_set_member_chats: { Args: { p_on: boolean }; Returns: undefined }
+      app_set_staff_desk: {
+        Args: { p_desk: string; p_on: boolean; p_user: string }
+        Returns: undefined
+      }
+      app_staff_desk_list: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          desk: string
+          name: string
+          user_id: string
+        }[]
+      }
       app_staff_join: { Args: { p_conv: string }; Returns: undefined }
+      app_staff_open_desk: {
+        Args: { p_desk: string; p_user: string }
+        Returns: string
+      }
       app_start_direct: { Args: { p_user: string }; Returns: string }
       app_team: {
         Args: Record<PropertyKey, never>
@@ -4272,6 +4377,10 @@ export type Database = {
         }[]
       }
       app_user_audiences: { Args: { p_user: string }; Returns: string[] }
+      app_weekly_work_check: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       approve_talent: { Args: { _talent_id: string }; Returns: string }
       archive_silent_leads: { Args: { _days?: number }; Returns: number }
       archive_stale_listings: {

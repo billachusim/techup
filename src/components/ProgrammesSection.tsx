@@ -70,7 +70,7 @@ const DepartmentCard = ({ dept }: { dept: Department }) => {
   const fee = dept.planId ? planFee(dept.planId) : undefined;
 
   return (
-    <article className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-sm transition-colors hover:border-link">
+    <article className="group flex flex-col rounded-2xl border border-border bg-card p-6 shadow-sm transition-colors hover:border-link">
       <div className="flex items-start justify-between gap-3">
         <span
           className="grid size-12 place-items-center rounded-2xl"
@@ -109,7 +109,8 @@ const DepartmentCard = ({ dept }: { dept: Department }) => {
         ))}
       </ul>
 
-      <div className="mt-auto pt-6">
+      {/* Gap above the fee block sits just above the icon-to-title gap (mt-5). */}
+      <div className="mt-7">
         <div className="border-t pt-5">
           {fee !== undefined ? (
             <FeeLine fee={fee} />
@@ -213,7 +214,7 @@ const CustomCard = () => {
   const { open } = useEnrol();
   const { formatPrice } = useCurrency();
   return (
-    <article className="flex h-full flex-col justify-between rounded-[1.75rem] border-2 border-dashed border-border p-6">
+    <article className="flex flex-col rounded-[1.75rem] border-2 border-dashed border-border p-6">
       <div>
         <span className="grid size-12 place-items-center rounded-2xl bg-muted">
           <Wand2 className="h-6 w-6" />
@@ -228,7 +229,7 @@ const CustomCard = () => {
       </div>
       <Button
         variant="outline"
-        className="mt-6 h-11 rounded-full font-semibold"
+        className="mt-7 h-11 rounded-full font-semibold"
         onClick={() => open(CUSTOM_PLAN_ID)}
       >
         Pick your courses
@@ -306,7 +307,7 @@ const ProgrammesSection = () => {
             <FreeBootcampCard />
           </div>
 
-          <ul className="grid auto-rows-fr grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 lg:grid-cols-3">
             {cards.map((dept, i) => (
               <li
                 key={dept.slug}

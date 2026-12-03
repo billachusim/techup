@@ -66,7 +66,6 @@ export const MILESTONES: { at: string; reward: string }[] = [
   { at: "10 tasks", reward: "N5,000 bonus" },
   { at: "25 tasks", reward: "N7,000 bonus + certificate of excellence" },
   { at: "50 tasks", reward: "N10,000 bonus + merch pack (T-shirt and more) + Contractor review" },
-  { at: "December", reward: "N1,500 bonus on every approved task" },
 ]
 
 /**

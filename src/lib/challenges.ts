@@ -96,4 +96,8 @@ export function drawPosition(iso: string, entries: number): number {
 }
 
 /** Winners HR has confirmed (first names only), newest first. Filled in by the weekly data refresh. */
-export const CHALLENGE_WINNERS: { challengeId: string; title: string; winner: string }[] = [];
+export const CHALLENGE_WINNERS: { challengeId: string; title: string; winner: string }[] = [
+  { challengeId: "daily:2026-12-01", title: "Social post day", winner: "Barakah" },
+  { challengeId: "daily:2026-11-30", title: "Status day", winner: "Humble" },
+  { challengeId: "weekly:2026-11-23", title: "Most businesses logged", winner: "Vivian" },
+];

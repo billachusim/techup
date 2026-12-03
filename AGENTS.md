@@ -32,3 +32,4 @@
 - /gadgets WhatsApp links all come from `src/lib/gadget-whatsapp.ts` (tested) so product and general wording never drift.
 - Talent proof shares one component/RPC to prevent drift.
 - AI Data copy lives in `src/data/aiDataServices.ts` (page, llms, MCP share it); pilots are `business_briefs` tagged `ai_data`; the course is a normal plan/department `ai-data-training`.
+- The private Tech Faculty mobile app (Flutter, separate repo) shares this database. Its tables and functions are all prefixed `app_` (migration 20261203210000_app_messaging.sql: chats, channels, project chats, alerts, moderation, blocks, word filter, account deletion); the website doesn't read them. Don't rename or drop `app_*` objects, and keep RLS on them.

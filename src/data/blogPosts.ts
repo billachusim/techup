@@ -667,12 +667,17 @@ Start with one task. Measure it. Then automate the next.`,
   {
     slug: "cost-to-build-a-website-in-nigeria-2026",
     title: "How Much Does It Cost to Build a Website in Nigeria in 2026?",
-    description: "Real 2026 website prices in Nigeria — landing pages, business sites, e-commerce and web apps, plus hosting costs, what changes the price, and how to avoid overpaying.",
+    // GSC 3 Dec 2026: ~200 impressions a month for "how much does a website cost in Nigeria"
+    // variants at position 4-9 with almost no clicks. Lead with the price range.
+    seoTitle: "Website Cost in Nigeria 2026: ₦50k–₦900k",
+    description: "How much a website costs in Nigeria in 2026: landing pages from ₦50,000, 5-page business sites ₦120,000 to ₦900,000, e-commerce and hosting costs, and how not to overpay.",
     content: `# How Much Does It Cost to Build a Website in Nigeria in 2026?
 
 *By Bill Achusim · Aug 14, 2026*
 
 Ask five Nigerian developers what a website costs and you will get five answers between ₦50,000 and ₦5,000,000. Both can be honest quotes for different work. Here is how pricing actually breaks down in 2026, from someone who trains the developers writing those quotes.
+
+> **Need one built?** Tech Faculty builds a [one-page landing page from ₦50,000](/services/landing-page-build) and a [5-page small business website from ₦120,000](/services/business-website-build), ready in about a week, with WhatsApp, Google Maps and basic SEO included.
 
 ## Typical price bands
 
@@ -1888,7 +1893,9 @@ Starting a tech career in Nigeria requires commitment, but the rewards are worth
   {
     slug: "everything-you-need-to-know-about-siwes-nigeria",
     title: "Everything You Need to Know About SIWES in Nigeria",
-    description: "A complete guide to the Students' Industrial Work Experience Scheme (SIWES) — what it is, who qualifies, and how to make the most of your placement.",
+    // GSC 3 Dec 2026: "siwes" (805 impressions) and "what is siwes" (184) at position ~9, no clicks.
+    seoTitle: "What Is SIWES? Meaning, Duration & Logbook",
+    description: "What SIWES is (Students' Industrial Work Experience Scheme), who qualifies, how long it lasts, the logbook and ITF forms, and how to find a placement, including free SIWES/IT with Tech Faculty.",
     content: `# Everything You Need to Know About SIWES in Nigeria
 
 *By Tech Faculty · Mar 15, 2026*

@@ -638,6 +638,13 @@
       "when": 1796246365904,
       "tag": "0090_ai_chat_daily_cap",
       "breakpoints": true
+    },
+    {
+      "idx": 91,
+      "version": "7",
+      "when": 1796323420551,
+      "tag": "0091_talent_task_submissions",
+      "breakpoints": true
     }
   ]
 }

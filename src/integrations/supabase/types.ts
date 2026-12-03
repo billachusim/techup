@@ -2821,6 +2821,7 @@ export type Database = {
           certifications: NonNullable<Json>
           city: string | null
           client_interest_note: string | null
+          contractor_terms_at: string | null
           country: string
           created_at: string
           cv_parsed_at: string | null
@@ -2872,6 +2873,7 @@ export type Database = {
           certifications?: NonNullable<Json>
           city?: string | null
           client_interest_note?: string | null
+          contractor_terms_at?: string | null
           country?: string
           created_at?: string
           cv_parsed_at?: string | null
@@ -2922,6 +2924,7 @@ export type Database = {
           certifications?: NonNullable<Json>
           city?: string | null
           client_interest_note?: string | null
+          contractor_terms_at?: string | null
           country?: string
           created_at?: string
           cv_parsed_at?: string | null
@@ -3159,38 +3162,74 @@ export type Database = {
       }
       task_claims: {
         Row: {
+          ai_attempts: number
+          ai_confidence: number | null
+          ai_feedback: string | null
+          ai_reviewed_at: string | null
+          ai_score: number | null
+          ai_status: string
+          ai_verdict: string | null
           claimed_at: string
           fit_score: number | null
           id: string
           is_entry: boolean
+          proof_note: string | null
+          proof_url: string | null
+          reviewed_by: string | null
           source_ref: string | null
           status: string
           status_at: string
+          submit_count: number
+          submitted_at: string | null
           talent_profile_id: string
           task_id: string
           task_title: string
         }
         ComputedFields: never
         Insert: {
+          ai_attempts?: number
+          ai_confidence?: number | null
+          ai_feedback?: string | null
+          ai_reviewed_at?: string | null
+          ai_score?: number | null
+          ai_status?: string
+          ai_verdict?: string | null
           claimed_at?: string
           fit_score?: number | null
           id?: string
           is_entry?: boolean
+          proof_note?: string | null
+          proof_url?: string | null
+          reviewed_by?: string | null
           source_ref?: string | null
           status?: string
           status_at?: string
+          submit_count?: number
+          submitted_at?: string | null
           talent_profile_id: string
           task_id: string
           task_title: string
         }
         Update: {
+          ai_attempts?: number
+          ai_confidence?: number | null
+          ai_feedback?: string | null
+          ai_reviewed_at?: string | null
+          ai_score?: number | null
+          ai_status?: string
+          ai_verdict?: string | null
           claimed_at?: string
           fit_score?: number | null
           id?: string
           is_entry?: boolean
+          proof_note?: string | null
+          proof_url?: string | null
+          reviewed_by?: string | null
           source_ref?: string | null
           status?: string
           status_at?: string
+          submit_count?: number
+          submitted_at?: string | null
           talent_profile_id?: string
           task_id?: string
           task_title?: string
@@ -3558,6 +3597,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      accept_contractor_terms: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       admin_conversion_funnel: { Args: { _days?: number }; Returns: Json }
       admin_dashboard_metrics: { Args: { _days?: number }; Returns: Json }
       admin_field_rep_activity: {
@@ -3841,6 +3884,10 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: number
       }
+      my_contractor_progress: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       needs_you_today_counts: {
         Args: Record<PropertyKey, never>
         Returns: Json
@@ -3920,6 +3967,10 @@ export type Database = {
           scheduled_at: string
           title: string
         }[]
+      }
+      submit_task_work: {
+        Args: { p_claim: string; p_note: string; p_url: string }
+        Returns: undefined
       }
       talent_ambassador_code: { Args: { p_id: string }; Returns: string }
       verify_certificate: {

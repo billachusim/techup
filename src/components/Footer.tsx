@@ -231,6 +231,12 @@ const Footer = () => {
               <a href="/verify" className={linkClass}>
                 Verify Certificate
               </a>
+              <a href="/privacy" className={linkClass}>
+                Privacy Policy
+              </a>
+              <a href="/terms" className={linkClass}>
+                Terms of Use
+              </a>
               <Link to="/tech-store" className={`${linkClass} gap-1.5`}>
                 <ShoppingBag size={14} /> Tech Store
               </Link>

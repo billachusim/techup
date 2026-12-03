@@ -39,11 +39,15 @@ function AppSignIn() {
         window.location.replace(`${APP_CALLBACK}#error=${encodeURIComponent(failure)}&s=${appState}`);
         return;
       }
-      const { data } = await supabase.auth.getSession();
-      const session = data.session;
-      if (!session?.refresh_token) return;
+      // The login hands tokens back in the address; the site's client may already have read them.
+      let refresh = hash.get("refresh_token");
+      if (!refresh) {
+        const { data } = await supabase.auth.getSession();
+        refresh = data.session?.refresh_token ?? null;
+      }
+      if (!refresh || done) return;
       done = true;
-      const back = `${APP_CALLBACK}#refresh_token=${encodeURIComponent(session.refresh_token)}&s=${appState}`;
+      const back = `${APP_CALLBACK}#refresh_token=${encodeURIComponent(refresh)}&s=${appState}`;
       // Forget the website copy of this session in the sign-in sheet. signOut() would also end it
       // on the server, which would log the app out, so only the stored copy is removed.
       try {

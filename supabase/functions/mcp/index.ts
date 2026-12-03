@@ -10784,7 +10784,7 @@ var categorySlugs2 = SERVICE_CATEGORIES.map((c) => c.slug);
 var list_side_hustles_default = defineTool9({
   name: "list_side_hustles",
   title: "List paid side hustles",
-  description: "List Tech Faculty's pay-per-task side hustles for people in Nigeria (\u20A65,000 or \u20A610,000 per approved task, paid weekly every Friday), with what each task needs and how to apply.",
+  description: "List Tech Faculty's pay-per-task side hustles for people in Nigeria (free entry task first; Trial pay up to \u20A65,000 a week across small tasks, then \u20A65,000 to \u20A610,000 per task as a Contractor; paid weekly every Friday), with what each task needs and how to apply.",
   inputSchema: {
     category: z5.enum(categorySlugs2).optional().describe("Category slug, e.g. content-creative or field-sales."),
     query: z5.string().max(100).optional().describe("Words to match in the side hustle title, requirements or keywords, e.g. 'video' or 'tester'."),
@@ -11248,7 +11248,7 @@ var mcp_default = defineMcp({
   name: "tech-faculty-ng",
   title: "Tech Faculty NG",
   version: "0.4.0",
-  instructions: "Public, read-only tools for Tech Faculty NG (techfaculty.ng), a licensed Nigerian tech training institute, jobs marketplace and pay-per-task services provider. No sign-in needed. list_departments and list_campuses: programmes, fees and campuses. list_business_services: 107 fixed-price tasks businesses can order. list_side_hustles: the matching 107 paid side hustles (\u20A65,000 or \u20A610,000 per task, paid weekly). list_open_roles: Tech Faculty roles and client projects; show these first to job seekers. search_jobs: curated remote and AI-training jobs. list_job_platforms: partner platform guides. search_talent_pool: a few matching talent for a skill (first names, top skills and profile links only; introductions go through Tech Faculty). list_gadgets and get_gadget_price: today's checked gadget prices in Nigeria (phones, laptops, power banks) with dates and sources. list_services, list_blog_categories, list_blog_posts, get_blog_post, search_blog: services overview and guides. Students manage courses, classes and certificates on the website dashboard.",
+  instructions: "Public, read-only tools for Tech Faculty NG (techfaculty.ng), a licensed Nigerian tech training institute, jobs marketplace and pay-per-task services provider. No sign-in needed. list_departments and list_campuses: programmes, fees and campuses. list_business_services: 107 fixed-price tasks businesses can order. list_side_hustles: the matching 107 paid side hustles (Trial pay up to \u20A65,000 a week, then \u20A65,000 to \u20A610,000 per task as a Contractor, paid weekly). list_open_roles: Tech Faculty roles and client projects; show these first to job seekers. search_jobs: curated remote and AI-training jobs. list_job_platforms: partner platform guides. search_talent_pool: a few matching talent for a skill (first names, top skills and profile links only; introductions go through Tech Faculty). list_gadgets and get_gadget_price: today's checked gadget prices in Nigeria (phones, laptops, power banks) with dates and sources. list_services, list_blog_categories, list_blog_posts, get_blog_post, search_blog: services overview and guides. Students manage courses, classes and certificates on the website dashboard.",
   tools: [
     list_departments_default,
     list_services_default,

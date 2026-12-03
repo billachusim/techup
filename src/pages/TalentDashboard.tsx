@@ -24,6 +24,7 @@ import { SLACK_LINK } from "@/data/coursePrograms";
 import JoinSlackCard from "@/components/talent/JoinSlackCard";
 const SocialTasks = lazy(() => import("@/components/SocialTasks"));
 const TalentTasks = lazy(() => import("@/components/talent/TalentTasks"));
+const ContractorPath = lazy(() => import("@/components/talent/ContractorPath"));
 const ProjectWorkspace = lazy(() => import("@/components/talent/ProjectWorkspace"));
 
 const MATCHED_STATUSES = ["approved", "accepted", "trial", "assessment", "interview", "hired"];
@@ -212,7 +213,7 @@ const TalentDashboard = () => {
               <div className="rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
                 <p className="text-sm font-semibold">1. Join our Slack</p>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Slack is a free work chat app, like WhatsApp for teams. Your tasks come there and you submit your work there.
+                  Slack is a free work chat app, like WhatsApp for teams. Task news comes there, and you need it to move up to Contractor.
                   Tap below, sign up with <span className="font-medium text-foreground">{profile.email ?? "your profile email"}</span>, and we add you automatically.
                   It works in your browser too, no download needed.
                 </p>
@@ -280,6 +281,8 @@ const TalentDashboard = () => {
               </a>
 
               <Suspense fallback={null}><SocialTasks audience="talent" /></Suspense>
+
+              <Suspense fallback={null}><ContractorPath /></Suspense>
 
               {!welcome && (
                 <Suspense fallback={<div className="h-32 animate-pulse rounded-2xl border border-border bg-card" />}>

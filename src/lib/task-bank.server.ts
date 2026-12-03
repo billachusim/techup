@@ -4,7 +4,8 @@
 //    rows for entry tasks with a contact and no claim id).
 // 3. Returns every claim from the last 60 days so the script can write new site claims into the tab.
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { cleanTask, mapClaimStatus, normaliseStep, type SheetTask } from "@/lib/task-bank";
+import { cleanTask, ladderRank, mapClaimStatus, normaliseStep, sheetMayMoveClaim, type ClaimStatus, type SheetTask } from "@/lib/task-bank";
+import { aiNoteForSheet } from "@/lib/talent-task-review";
 import { phoneKey, emailKey } from "@/lib/talent-payouts";
 
 // New tables are not in the generated types yet.
@@ -58,7 +59,12 @@ export async function syncTaskBank(input: { tasks?: SheetTask[]; claims?: SheetC
       out.levelsUnmatched++;
       continue;
     }
-    const { error } = await db.from("talent_profiles").update({ ladder_step: normaliseStep(l.level) }).eq("id", profileId);
+    // A talent who accepted the Contractor terms on the dashboard is not moved back down by a
+    // stale row in the tab; HR/GM can still move them up, or down by clearing contractor_terms_at.
+    const step = normaliseStep(l.level);
+    const { data: current } = await db.from("talent_profiles").select("ladder_step, contractor_terms_at").eq("id", profileId).maybeSingle();
+    if (current?.contractor_terms_at && ladderRank(step) < ladderRank(current.ladder_step)) continue;
+    const { error } = await db.from("talent_profiles").update({ ladder_step: step }).eq("id", profileId);
     if (!error) out.levels++;
   }
 
@@ -78,7 +84,11 @@ export async function syncTaskBank(input: { tasks?: SheetTask[]; claims?: SheetC
     const status = mapClaimStatus(c.status);
     if (!status) continue;
     if (c.claimId) {
-      const { data } = await db.from("task_claims").update({ status, status_at: new Date().toISOString() }).eq("id", c.claimId).neq("status", status).select("id, is_entry, talent_profile_id");
+      // The dashboard moves claims forward too (talent submit, the AI approves entry tasks), so the
+      // sheet only moves a claim forward, or releases it (rejected / dropped).
+      const { data: cur } = await db.from("task_claims").select("status").eq("id", c.claimId).maybeSingle();
+      if (!cur || !sheetMayMoveClaim(cur.status as ClaimStatus, status)) continue;
+      const { data } = await db.from("task_claims").update({ status, status_at: new Date().toISOString() }).eq("id", c.claimId).eq("status", cur.status).select("id, is_entry, talent_profile_id");
       out.statusUpdates += data?.length ?? 0;
       for (const row of data ?? []) if (status === "approved" && row.is_entry) await afterEntryApproved(row.talent_profile_id);
       continue;
@@ -93,7 +103,7 @@ export async function syncTaskBank(input: { tasks?: SheetTask[]; claims?: SheetC
     const entry = c.entry === true || /^(y|yes|true|entry)/i.test(String(c.entry ?? ""));
     const { data: existing } = await db.from("task_claims").select("id, status").eq("source_ref", c.ref).maybeSingle();
     if (existing) {
-      if (existing.status !== status) {
+      if (sheetMayMoveClaim(existing.status as ClaimStatus, status)) {
         await db.from("task_claims").update({ status, status_at: new Date().toISOString() }).eq("id", existing.id);
         out.statusUpdates++;
         if (status === "approved" && entry) await afterEntryApproved(profileId);
@@ -117,7 +127,7 @@ export async function syncTaskBank(input: { tasks?: SheetTask[]; claims?: SheetC
   const since = new Date(Date.now() - 60 * 86_400_000).toISOString();
   const { data: claims } = await db
     .from("task_claims")
-    .select("id, task_id, task_title, status, is_entry, fit_score, claimed_at, source_ref, talent_profiles(full_name, email, phone, whatsapp)")
+    .select("id, task_id, task_title, status, is_entry, fit_score, claimed_at, source_ref, proof_url, ai_status, ai_score, ai_verdict, ai_confidence, ai_feedback, talent_profiles(full_name, email, phone, whatsapp)")
     .gte("claimed_at", since)
     .order("claimed_at", { ascending: true })
     .limit(2000);
@@ -134,6 +144,9 @@ export async function syncTaskBank(input: { tasks?: SheetTask[]; claims?: SheetC
       status: c.status,
       entry: c.is_entry,
       fit: c.fit_score,
+      // For HR in the 'Task claims' tab (columns L and M): the work link and the AI's check.
+      proofUrl: (c.proof_url as string | null) ?? "",
+      aiNote: aiNoteForSheet(c as never),
     })),
   };
 }

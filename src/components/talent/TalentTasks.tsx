@@ -1,7 +1,12 @@
 import { SLACK_LINK } from "@/data/coursePrograms";
 import { talentIdFor } from "@/lib/talent";
 import { useCallback, useEffect, useState } from "react";
-import { CheckCircle2, Circle, ClipboardList, Loader2, MessageCircle, Slack } from "lucide-react";
+import { CheckCircle2, Circle, ClipboardList, Loader2, MessageCircle, Send, Slack, Sparkles } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { submitTaskWork } from "@/lib/talent-tasks.functions";
+import { MAX_SUBMISSIONS } from "@/lib/talent-task-review";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
@@ -14,15 +19,31 @@ import { taskSubmissionUrl } from "@/lib/talent-trust";
 const db = supabase as any;
 
 type Task = { id: string; family: string; title: string; done_when: string | null; use_as: string; trial_pay: string | null; contractor_pay: string | null; min_level: string; sort: number };
-type Claim = { id: string; task_id: string; task_title: string; status: ClaimStatus; is_entry: boolean; fit_score: number | null; claimed_at: string };
+type Claim = {
+  id: string;
+  task_id: string;
+  task_title: string;
+  status: ClaimStatus;
+  is_entry: boolean;
+  fit_score: number | null;
+  claimed_at: string;
+  proof_url?: string | null;
+  submit_count?: number | null;
+  ai_status?: string | null;
+  ai_verdict?: string | null;
+  ai_feedback?: string | null;
+  reviewed_by?: string | null;
+};
+const CLAIM_COLS = "id, task_id, task_title, status, is_entry, fit_score, claimed_at, proof_url, submit_count, ai_status, ai_verdict, ai_feedback, reviewed_by";
 
 const STEP_LABEL: Record<ClaimStatus, string> = { claimed: "Claimed", submitted: "Submitted", approved: "Approved", paid: "Paid", released: "Released" };
 
 /**
- * Tasks on the talent dashboard (Bill, 27 Nov 2026): claim only, no submission here.
- * After the free entry task is approved, talent see live tasks from their role family and
- * hold up to 2 at a time. Status moves on its own as HR/GM update the sheet:
- * Claimed -> Submitted -> Approved -> Paid.
+ * Tasks on the talent dashboard. Claimed -> Submitted -> Approved -> Paid.
+ * Bill, 3 Dec 2026: talent submit their work here (link + note) and the AI checks it at once.
+ * A confident pass approves a free entry task (paid tasks open); "needs changes" comes back
+ * here with the fix; paid work and unsure checks go to HR, who approve in the Finance Master.
+ * Slack and WhatsApp stay as other ways to send work.
  */
 const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { profileId: string; family: string | null; step?: string | null }) => {
   const step = normaliseStep(rawStep);
@@ -31,11 +52,13 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
   const [tasks, setTasks] = useState<Task[] | null>(null);
   const [claims, setClaims] = useState<Claim[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
+  const [drafts, setDrafts] = useState<Record<string, { url: string; note: string }>>({});
+  const sendWork = useServerFn(submitTaskWork);
 
   const load = useCallback(async () => {
     const [{ data: t }, { data: c }] = await Promise.all([
       db.from("task_bank").select("id, family, title, done_when, use_as, trial_pay, contractor_pay, min_level, sort").order("sort"),
-      db.from("task_claims").select("id, task_id, task_title, status, is_entry, fit_score, claimed_at").eq("talent_profile_id", profileId).order("claimed_at", { ascending: false }).limit(30),
+      db.from("task_claims").select(CLAIM_COLS).eq("talent_profile_id", profileId).order("claimed_at", { ascending: false }).limit(30),
     ]);
     setTasks((t ?? []) as Task[]);
     setClaims((c ?? []) as Claim[]);
@@ -64,8 +87,36 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
       toast({ title: "Could not claim this task", description: error.message, variant: "destructive" });
       return;
     }
-    toast({ title: "Task chosen", description: "Do the work, then submit it in Slack (DM). Trial tasks can also go on WhatsApp." });
+    toast({ title: "Task chosen", description: "Do the work, then paste the link to it on this page and press Submit. We check it straight away." });
     load();
+  };
+
+  const submit = async (c: Claim) => {
+    const d = drafts[c.id] ?? { url: "", note: "" };
+    if (!/^https?:\/\/\S+\.\S+/i.test(d.url.trim())) {
+      toast({ title: "Paste a link to your work", description: "A Google Doc, Drive folder, post or video link that anyone can open.", variant: "destructive" });
+      return;
+    }
+    setBusy(c.id);
+    setClaims((cs) => cs.map((x) => (x.id === c.id ? { ...x, status: "submitted", ai_status: "running", ai_feedback: null, ai_verdict: null } : x)));
+    try {
+      const res = await sendWork({ data: { claimId: c.id, url: d.url.trim(), note: d.note.trim() } });
+      if (!res.ok) {
+        toast({ title: "Could not submit", description: res.error, variant: "destructive" });
+      } else if (res.outcome === "approved") {
+        toast({ title: "Approved", description: "Your free entry task passed. Paid tasks are open for you now." });
+      } else if (res.outcome === "needs_changes") {
+        toast({ title: "Almost there", description: "See the fix below, then submit again." });
+      } else {
+        toast({ title: "Submitted", description: c.is_entry ? "HR will look at it today." : "HR will review it and approve it for pay." });
+      }
+    } catch (e) {
+      toast({ title: "Submitted", description: "We are checking it. Refresh this page in a few minutes.", variant: "default" });
+      console.error(e);
+    } finally {
+      setBusy(null);
+      load();
+    }
   };
 
   const rate = async (claimId: string, score: number) => {
@@ -159,8 +210,45 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
                         <span className="font-medium">Pay:</span> <span className="text-muted-foreground">{naira(payFor(t, step))}</span>
                       </p>
                     )}
-                    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg bg-muted/50 p-3">
-                      <Slack size={14} className="text-primary" /> Submit your work in Slack (DM) with your Talent ID {talentIdFor(profileId)}, that is a must.{" "}
+                    {c.ai_verdict === "needs_changes" && c.ai_feedback && (
+                      <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3">
+                        <p className="font-medium">Needs a small fix</p>
+                        <p className="mt-1 text-muted-foreground">{c.ai_feedback}</p>
+                        <p className="mt-1 text-xs text-muted-foreground">
+                          Redos left: {Math.max(0, MAX_SUBMISSIONS - (c.submit_count ?? 0))}
+                        </p>
+                      </div>
+                    )}
+                    <div className="space-y-2 rounded-lg border border-primary/40 bg-primary/5 p-3">
+                      <label htmlFor={`proof-${c.id}`} className="font-medium">
+                        Submit your work here
+                      </label>
+                      <Input
+                        id={`proof-${c.id}`}
+                        inputMode="url"
+                        placeholder="Link to your work (Google Doc, Drive, post or video)"
+                        value={drafts[c.id]?.url ?? ""}
+                        onChange={(e) => setDrafts((d) => ({ ...d, [c.id]: { url: e.target.value, note: d[c.id]?.note ?? "" } }))}
+                        className="min-h-11"
+                      />
+                      <Textarea
+                        aria-label="Short note (optional)"
+                        placeholder="Short note (optional): what you did, where it is posted"
+                        value={drafts[c.id]?.note ?? ""}
+                        onChange={(e) => setDrafts((d) => ({ ...d, [c.id]: { url: d[c.id]?.url ?? "", note: e.target.value } }))}
+                        className="min-h-[64px]"
+                        maxLength={1000}
+                      />
+                      <p className="text-xs text-muted-foreground">
+                        Google Docs and Drive files must be shared as "Anyone with the link". For posts and videos, a Google Doc with the links and screenshots works best.
+                      </p>
+                      <Button className="min-h-11 w-full gap-2 sm:w-auto" disabled={busy !== null} onClick={() => submit(c)}>
+                        {busy === c.id ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} />}
+                        {c.ai_verdict === "needs_changes" ? "Submit again" : "Submit for review"}
+                      </Button>
+                    </div>
+                    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-muted-foreground">
+                      <Slack size={14} className="text-primary" /> You can also send it in Slack (DM) with your Talent ID {talentIdFor(profileId)}.{" "}
                       <a href={SLACK_LINK} target="_blank" rel="noopener noreferrer" className="text-link hover:underline">Not on Slack yet? Join here</a>.
                     </p>
                     {/* Bill, 2 Dec 2026: one WhatsApp option, for Trial-level tasks only (free entry and paid).
@@ -168,7 +256,7 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
                     {(c.is_entry || step === "Trial") && (
                       <>
                         <p className="text-muted-foreground">
-                          Trial tasks (free and paid) can also be sent on WhatsApp with the button below. We review it the same day. Join Slack soon: you need it to move up to Contractor.
+                          Trial tasks (free and paid) can also be sent on WhatsApp. Join Slack soon: you need it to move up to Contractor.
                         </p>
                         <Button asChild size="sm" variant="outline" className="min-h-11 gap-2">
                           <a href={taskSubmissionUrl({ id: c.task_id, title: `${c.task_title} (Talent ID ${talentIdFor(profileId)})` })} target="_blank" rel="nofollow noopener noreferrer">
@@ -178,6 +266,26 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
                       </>
                     )}
                   </div>
+                )}
+                {c.status === "submitted" && (
+                  <div className="mt-4 rounded-lg bg-muted/50 p-3 text-sm">
+                    {c.ai_status === "pending" || c.ai_status === "running" ? (
+                      <p className="flex items-center gap-2">
+                        <Loader2 size={14} className="animate-spin text-primary" /> Checking your work now. This takes about a minute.
+                      </p>
+                    ) : (
+                      <>
+                        <p className="font-medium">{c.is_entry ? "With HR for a final look (usually the same day)." : "With HR for review and approval for pay."}</p>
+                        {c.ai_feedback && <p className="mt-1 text-muted-foreground">{c.ai_feedback}</p>}
+                      </>
+                    )}
+                  </div>
+                )}
+                {c.status === "approved" && c.reviewed_by === "ai" && c.is_entry && (
+                  <p className="mt-4 flex items-start gap-2 rounded-lg bg-primary/10 p-3 text-sm">
+                    <Sparkles size={14} className="mt-0.5 shrink-0 text-primary" />
+                    <span>Approved. Paid tasks are open for you now: choose one below.{c.ai_feedback ? ` ${c.ai_feedback}` : ""}</span>
+                  </p>
                 )}
                 {c.status !== "claimed" && c.fit_score === null && (
                   <div className="mt-4">
@@ -210,7 +318,7 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
         <div className="space-y-3">
           <div className="rounded-2xl border border-primary/50 bg-primary/5 p-4 text-sm shadow-sm">
             <p className="font-semibold">Choose a free entry task</p>
-            <p className="mt-1 text-muted-foreground">Pick one below and do it at your own pace. Once it is approved, paid tasks open up for you.</p>
+            <p className="mt-1 text-muted-foreground">Pick one, do it, then submit the link here. We check it within minutes, and once it passes, paid tasks open up for you.</p>
           </div>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             {entryOpen.map((t) => (

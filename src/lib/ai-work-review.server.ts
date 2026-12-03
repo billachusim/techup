@@ -16,12 +16,12 @@ import {
   type WorkForReview,
 } from "@/lib/ai-work-review";
 
-const MODEL = "openai/gpt-6-astra";
+export const MODEL = "openai/gpt-6-astra";
 /** A submission stuck in "running" this long (crashed worker) is picked up again. */
 const STALE_RUNNING_MS = 10 * 60 * 1000;
 
 /** Fetches the proof link as text, following at most 3 redirects to public hosts only. */
-async function fetchProof(raw: string | null): Promise<{ text: string; status: string } | null> {
+export async function fetchProof(raw: string | null): Promise<{ text: string; status: string } | null> {
   let url = raw;
   for (let hop = 0; hop < 4 && url; hop++) {
     if (!isFetchableUrl(url)) return null;
@@ -214,6 +214,15 @@ export async function runAiWorkReviewSweep() {
   const outcomes: Record<AiReviewOutcome, number> = { applied: 0, needs_staff: 0, failed: 0, not_claimed: 0 };
   for (const row of rows ?? []) outcomes[await aiReviewSubmission(row.id)]++;
 
+  // Talent task work submitted on the dashboard rides on this same run (no extra schedule).
+  let tasks: Awaited<ReturnType<typeof import("@/lib/talent-task-review.server").runTaskReviewSweep>> | null = null;
+  try {
+    const { runTaskReviewSweep } = await import("@/lib/talent-task-review.server");
+    tasks = await runTaskReviewSweep();
+  } catch (e) {
+    console.error("talent task review sweep failed", (e as Error).message);
+  }
+
   const items = (rows ?? []).length;
   if (items > 0) {
     await supabaseAdmin.from("scheduled_job_runs").insert({
@@ -225,5 +234,5 @@ export async function runAiWorkReviewSweep() {
       duration_ms: Date.now() - started,
     });
   }
-  return { checked: items, ...outcomes };
+  return { checked: items, ...outcomes, tasks };
 }

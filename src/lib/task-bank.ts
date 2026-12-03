@@ -24,6 +24,20 @@ export function mapClaimStatus(raw: string | null | undefined): ClaimStatus | nu
   return null;
 }
 
+const CLAIM_RANK: Record<ClaimStatus, number> = { released: -1, claimed: 0, submitted: 1, approved: 2, paid: 3 };
+
+/**
+ * May the Finance Master move a claim from `current` to `next`? Only forward, or to released
+ * (rejected / dropped). Talent submit on the dashboard and the AI approves entry tasks there,
+ * so a sheet row still saying "claimed" must not undo that.
+ */
+export function sheetMayMoveClaim(current: ClaimStatus, next: ClaimStatus): boolean {
+  if (current === next) return false;
+  if (next === "released") return current !== "paid";
+  if (current === "released") return true;
+  return CLAIM_RANK[next] > CLAIM_RANK[current];
+}
+
 export const LADDER_STEPS = ["Trial", "Contractor", "Pro", "Expert", "Specialist"] as const;
 export type Step = (typeof LADDER_STEPS)[number];
 export const ladderRank = (s: string | null | undefined) => {

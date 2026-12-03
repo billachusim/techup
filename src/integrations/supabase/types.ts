@@ -237,6 +237,430 @@ export type Database = {
         }
         Relationships: []
       }
+      app_backup_runs: {
+        Row: {
+          finished_at: string | null
+          id: number
+          nonce: string
+          started_at: string
+          summary: Json | null
+        }
+        ComputedFields: never
+        Insert: {
+          finished_at?: string | null
+          id?: number
+          nonce: string
+          started_at?: string
+          summary?: Json | null
+        }
+        Update: {
+          finished_at?: string | null
+          id?: number
+          nonce?: string
+          started_at?: string
+          summary?: Json | null
+        }
+        Relationships: []
+      }
+      app_blocked_words: {
+        Row: {
+          created_at: string
+          word: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          word: string
+        }
+        Update: {
+          created_at?: string
+          word?: string
+        }
+        Relationships: []
+      }
+      app_conversation_members: {
+        Row: {
+          conversation_id: string
+          joined_at: string
+          last_read_at: string
+          muted: boolean
+          role: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          conversation_id: string
+          joined_at?: string
+          last_read_at?: string
+          muted?: boolean
+          role?: string
+          user_id: string
+        }
+        Update: {
+          conversation_id?: string
+          joined_at?: string
+          last_read_at?: string
+          muted?: boolean
+          role?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_conversation_members_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "app_conversations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_conversations: {
+        Row: {
+          archived_at: string | null
+          audience: string
+          created_at: string
+          created_by: string | null
+          description: string | null
+          id: string
+          kind: string
+          last_message_at: string | null
+          last_message_preview: string | null
+          owner_user_id: string | null
+          staff_only_posting: boolean
+          title: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          archived_at?: string | null
+          audience?: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          kind: string
+          last_message_at?: string | null
+          last_message_preview?: string | null
+          owner_user_id?: string | null
+          staff_only_posting?: boolean
+          title?: string | null
+        }
+        Update: {
+          archived_at?: string | null
+          audience?: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          kind?: string
+          last_message_at?: string | null
+          last_message_preview?: string | null
+          owner_user_id?: string | null
+          staff_only_posting?: boolean
+          title?: string | null
+        }
+        Relationships: []
+      }
+      app_device_tokens: {
+        Row: {
+          created_at: string
+          last_seen_at: string
+          platform: string
+          token: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          last_seen_at?: string
+          platform: string
+          token: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          last_seen_at?: string
+          platform?: string
+          token?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      app_message_reports: {
+        Row: {
+          created_at: string
+          handled_at: string | null
+          handled_by: string | null
+          id: string
+          message_id: string
+          reason: string
+          reporter_id: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          handled_at?: string | null
+          handled_by?: string | null
+          id?: string
+          message_id: string
+          reason: string
+          reporter_id?: string | null
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          handled_at?: string | null
+          handled_by?: string | null
+          id?: string
+          message_id?: string
+          reason?: string
+          reporter_id?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_message_reports_message_id_fkey"
+            columns: ["message_id"]
+            isOneToOne: false
+            referencedRelation: "app_messages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_messages: {
+        Row: {
+          body: string
+          conversation_id: string
+          created_at: string
+          deleted_at: string | null
+          edited_at: string | null
+          hidden_at: string | null
+          hidden_by: string | null
+          hidden_reason: string | null
+          id: string
+          reply_to: string | null
+          sender_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          conversation_id: string
+          created_at?: string
+          deleted_at?: string | null
+          edited_at?: string | null
+          hidden_at?: string | null
+          hidden_by?: string | null
+          hidden_reason?: string | null
+          id?: string
+          reply_to?: string | null
+          sender_id?: string | null
+        }
+        Update: {
+          body?: string
+          conversation_id?: string
+          created_at?: string
+          deleted_at?: string | null
+          edited_at?: string | null
+          hidden_at?: string | null
+          hidden_by?: string | null
+          hidden_reason?: string | null
+          id?: string
+          reply_to?: string | null
+          sender_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_messages_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "app_conversations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_messages_reply_to_fkey"
+            columns: ["reply_to"]
+            isOneToOne: false
+            referencedRelation: "app_messages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_notifications: {
+        Row: {
+          body: string | null
+          created_at: string
+          id: string
+          kind: string
+          link: string | null
+          pushed_at: string | null
+          read_at: string | null
+          title: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body?: string | null
+          created_at?: string
+          id?: string
+          kind?: string
+          link?: string | null
+          pushed_at?: string | null
+          read_at?: string | null
+          title: string
+          user_id: string
+        }
+        Update: {
+          body?: string | null
+          created_at?: string
+          id?: string
+          kind?: string
+          link?: string | null
+          pushed_at?: string | null
+          read_at?: string | null
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      app_push_outbox: {
+        Row: {
+          body: string | null
+          claimed_at: string | null
+          created_at: string
+          done_at: string | null
+          failed_count: number | null
+          id: number
+          link: string | null
+          nonce: string
+          notification_id: string | null
+          sent_count: number | null
+          title: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body?: string | null
+          claimed_at?: string | null
+          created_at?: string
+          done_at?: string | null
+          failed_count?: number | null
+          id?: number
+          link?: string | null
+          nonce: string
+          notification_id?: string | null
+          sent_count?: number | null
+          title: string
+          user_id: string
+        }
+        Update: {
+          body?: string | null
+          claimed_at?: string | null
+          created_at?: string
+          done_at?: string | null
+          failed_count?: number | null
+          id?: number
+          link?: string | null
+          nonce?: string
+          notification_id?: string | null
+          sent_count?: number | null
+          title?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_push_outbox_notification_id_fkey"
+            columns: ["notification_id"]
+            isOneToOne: false
+            referencedRelation: "app_notifications"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_rules_accepted: {
+        Row: {
+          accepted_at: string
+          user_id: string
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_at?: string
+          user_id?: string
+          version?: number
+        }
+        Update: {
+          accepted_at?: string
+          user_id?: string
+          version?: number
+        }
+        Relationships: []
+      }
+      app_settings: {
+        Row: {
+          key: string
+          updated_at: string
+          updated_by: string | null
+          value: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          key: string
+          updated_at?: string
+          updated_by?: string | null
+          value: NonNullable<Json>
+        }
+        Update: {
+          key?: string
+          updated_at?: string
+          updated_by?: string | null
+          value?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      app_user_bans: {
+        Row: {
+          banned_by: string | null
+          created_at: string
+          reason: string | null
+          until: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          banned_by?: string | null
+          created_at?: string
+          reason?: string | null
+          until?: string | null
+          user_id: string
+        }
+        Update: {
+          banned_by?: string | null
+          created_at?: string
+          reason?: string | null
+          until?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      app_user_blocks: {
+        Row: {
+          blocked_id: string
+          blocker_id: string
+          created_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          blocked_id: string
+          blocker_id?: string
+          created_at?: string
+        }
+        Update: {
+          blocked_id?: string
+          blocker_id?: string
+          created_at?: string
+        }
+        Relationships: []
+      }
       applications_digest_sends: {
         Row: {
           covered_from: string
@@ -3662,6 +4086,192 @@ export type Database = {
           schedule: string
         }[]
       }
+      app_accept_rules: { Args: Record<PropertyKey, never>; Returns: undefined }
+      app_admin_overview: { Args: Record<PropertyKey, never>; Returns: Json }
+      app_backup_chunk: {
+        Args: {
+          p_limit: number
+          p_nonce: string
+          p_offset: number
+          p_run: number
+          p_table: string
+        }
+        Returns: Json
+      }
+      app_backup_finish: {
+        Args: { p_nonce: string; p_run: number; p_summary: Json }
+        Returns: undefined
+      }
+      app_backup_skip: { Args: { p_table: string }; Returns: boolean }
+      app_backup_start: { Args: Record<PropertyKey, never>; Returns: number }
+      app_backup_tables: {
+        Args: { p_nonce: string; p_run: number }
+        Returns: Json
+      }
+      app_backup_valid: {
+        Args: { p_nonce: string; p_run: number }
+        Returns: boolean
+      }
+      app_block_user: {
+        Args: { p_block?: boolean; p_user: string }
+        Returns: undefined
+      }
+      app_can_post: { Args: { p_conv: string }; Returns: boolean }
+      app_chat_messages: {
+        Args: { p_before?: string; p_conv: string; p_limit?: number }
+        Returns: {
+          body: string
+          created_at: string
+          deleted: boolean
+          edited_at: string
+          hidden: boolean
+          id: string
+          reply_to: string
+          sender_id: string
+          sender_is_staff: boolean
+          sender_name: string
+        }[]
+      }
+      app_create_channel: {
+        Args: {
+          p_audience: string
+          p_description: string
+          p_staff_only: boolean
+          p_title: string
+        }
+        Returns: string
+      }
+      app_create_project_chat: {
+        Args: {
+          p_business_user: string
+          p_description?: string
+          p_manager: string
+          p_title: string
+        }
+        Returns: string
+      }
+      app_delete_message: { Args: { p_id: string }; Returns: undefined }
+      app_delete_my_account: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      app_dismiss_report: { Args: { p_id: string }; Returns: undefined }
+      app_edit_message: {
+        Args: { p_body: string; p_id: string }
+        Returns: undefined
+      }
+      app_fill_channel: { Args: { p_conv: string }; Returns: number }
+      app_find_people: {
+        Args: { p_query: string }
+        Returns: {
+          audiences: string[]
+          email: string
+          name: string
+          user_id: string
+        }[]
+      }
+      app_hide_message: {
+        Args: { p_hide?: boolean; p_id: string; p_reason: string }
+        Returns: undefined
+      }
+      app_is_banned: { Args: { p_user: string }; Returns: boolean }
+      app_is_member: { Args: { p_conv: string }; Returns: boolean }
+      app_is_moderator: { Args: { p_conv: string }; Returns: boolean }
+      app_join_my_channels: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      app_mark_read: { Args: { p_conv: string }; Returns: undefined }
+      app_my_audiences: { Args: Record<PropertyKey, never>; Returns: string[] }
+      app_my_briefs: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          company: string
+          created_at: string
+          id: string
+          paid_at: string
+          pay_link_url: string
+          project_title: string
+          quote_amount: number
+          quote_note: string
+          status: string
+        }[]
+      }
+      app_my_conversations: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          audience: string
+          can_post: boolean
+          description: string
+          id: string
+          kind: string
+          last_message_at: string
+          last_message_preview: string
+          muted: boolean
+          staff_only_posting: boolean
+          title: string
+          unread: number
+        }[]
+      }
+      app_my_settings: { Args: Record<PropertyKey, never>; Returns: Json }
+      app_nonce: { Args: Record<PropertyKey, never>; Returns: string }
+      app_notify: {
+        Args: {
+          p_audience: string
+          p_body: string
+          p_link: string
+          p_title: string
+          p_user: string
+        }
+        Returns: number
+      }
+      app_open_reports: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          body: string
+          conversation_id: string
+          hidden: boolean
+          message_id: string
+          reason: string
+          report_id: string
+          reported_at: string
+          reporter_name: string
+          sender_id: string
+          sender_name: string
+        }[]
+      }
+      app_open_support: { Args: Record<PropertyKey, never>; Returns: string }
+      app_push_claim: { Args: { p_id: number; p_nonce: string }; Returns: Json }
+      app_push_done: {
+        Args: {
+          p_bad_tokens: string[]
+          p_id: number
+          p_nonce: string
+          p_sent: number
+        }
+        Returns: undefined
+      }
+      app_set_ban: {
+        Args: {
+          p_ban?: boolean
+          p_hours: number
+          p_reason: string
+          p_user: string
+        }
+        Returns: undefined
+      }
+      app_set_member_chats: { Args: { p_on: boolean }; Returns: undefined }
+      app_staff_join: { Args: { p_conv: string }; Returns: undefined }
+      app_start_direct: { Args: { p_user: string }; Returns: string }
+      app_team: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          name: string
+          role: string
+          user_id: string
+        }[]
+      }
+      app_user_audiences: { Args: { p_user: string }; Returns: string[] }
       approve_talent: { Args: { _talent_id: string }; Returns: string }
       archive_silent_leads: { Args: { _days?: number }; Returns: number }
       archive_stale_listings: {

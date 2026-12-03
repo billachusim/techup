@@ -645,6 +645,20 @@
       "when": 1796323420551,
       "tag": "0091_talent_task_submissions",
       "breakpoints": true
+    },
+    {
+      "idx": 92,
+      "version": "7",
+      "when": 1796333642278,
+      "tag": "0092_app_messaging",
+      "breakpoints": true
+    },
+    {
+      "idx": 93,
+      "version": "7",
+      "when": 1796333667966,
+      "tag": "0093_app_push_backup",
+      "breakpoints": true
     }
   ]
 }

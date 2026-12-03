@@ -213,7 +213,7 @@
       {
         "name": "list_side_hustles",
         "title": "List paid side hustles",
-        "description": "List Tech Faculty's pay-per-task side hustles for people in Nigeria (₦5,000 or ₦10,000 per approved task, paid weekly every Friday), with what each task needs and how to apply.",
+        "description": "List Tech Faculty's pay-per-task side hustles for people in Nigeria (free entry task first; Trial pay up to ₦5,000 a week across small tasks, then ₦5,000 to ₦10,000 per task as a Contractor; paid weekly every Friday), with what each task needs and how to apply.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,

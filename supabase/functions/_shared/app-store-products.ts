@@ -1,6 +1,6 @@
 // Courses sold inside the Tech Faculty mobile app through Apple and Google (Bill, 4 Dec 2026).
 // Each product is one programme on the website's pricing (online classes). App prices are the
-// website price plus 30%, rounded up to the next ₦500, so the store's share never cuts our income.
+// website price plus 30%, rounded up to the nearest Apple price point (same price on Google), so the store's share never cuts our income.
 // Store product ids must match App Store Connect and Play Console exactly.
 import { PLAN_NAMES, PLAN_PRICING } from "./pricing.ts";
 
@@ -26,7 +26,12 @@ export interface AppStoreProduct {
   appPrice: number;
 }
 
-export const appPrice = (websitePrice: number) => Math.ceil((websitePrice * APP_STORE_MARKUP) / 500) * 500;
+// Apple has no ₦91,000, ₦78,000, ₦104,000 or ₦156,000 price point, so those use the next one up.
+const APPLE_PRICE_POINT: Record<number, number> = { 91000: 91500, 78000: 78500, 104000: 104900, 156000: 156900 };
+export const appPrice = (websitePrice: number) => {
+  const target = Math.ceil((websitePrice * APP_STORE_MARKUP) / 500) * 500;
+  return APPLE_PRICE_POINT[target] ?? target;
+};
 
 export const APP_STORE_PRODUCTS: AppStoreProduct[] = APP_STORE_PLANS.map((planId) => {
   const websitePrice = PLAN_PRICING[planId].minimumAmount;

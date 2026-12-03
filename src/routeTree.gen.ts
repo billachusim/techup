@@ -17,6 +17,7 @@ import { Route as BusinessRouteImport } from './routes/business'
 import { Route as BusinessPartnershipsRouteImport } from './routes/business-partnerships'
 import { Route as CertifiedRouteImport } from './routes/certified'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as DeleteAccountRouteImport } from './routes/delete-account'
 import { Route as FeedDotxmlRouteImport } from './routes/feed[.]xml'
 import { Route as HireRouteImport } from './routes/hire'
 import { Route as KitRouteImport } from './routes/kit'
@@ -27,6 +28,7 @@ import { Route as OrderCompleteRouteImport } from './routes/order-complete'
 import { Route as OutcomesRouteImport } from './routes/outcomes'
 import { Route as PayBalanceRouteImport } from './routes/pay-balance'
 import { Route as PaymentSuccessRouteImport } from './routes/payment-success'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as SaveContactRouteImport } from './routes/save-contact'
@@ -36,6 +38,7 @@ import { Route as SlackRouteImport } from './routes/slack'
 import { Route as StudyOnlineAfricaRouteImport } from './routes/study-online-africa'
 import { Route as TechRouteImport } from './routes/tech'
 import { Route as TechStoreRouteImport } from './routes/tech-store'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TinypeopleRouteImport } from './routes/tinypeople'
 import { Route as VirtualSiwesRouteImport } from './routes/virtual-siwes'
 import { Route as Why90OfTechLearnersQuitButYouDontHaveToRouteImport } from './routes/why-90-of-tech-learners-quit-but-you-dont-have-to'
@@ -177,6 +180,11 @@ const DashboardRoute = DashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DeleteAccountRoute = DeleteAccountRouteImport.update({
+  id: '/delete-account',
+  path: '/delete-account',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FeedDotxmlRoute = FeedDotxmlRouteImport.update({
   id: '/feed.xml',
   path: '/feed.xml',
@@ -227,6 +235,11 @@ const PaymentSuccessRoute = PaymentSuccessRouteImport.update({
   path: '/payment-success',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
@@ -270,6 +283,11 @@ const TechRoute = TechRouteImport.update({
 const TechStoreRoute = TechStoreRouteImport.update({
   id: '/tech-store',
   path: '/tech-store',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TinypeopleRoute = TinypeopleRouteImport.update({
@@ -792,6 +810,7 @@ export interface FileRoutesByFullPath {
   '/business-partnerships': typeof BusinessPartnershipsRoute
   '/certified': typeof CertifiedRouteWithChildren
   '/dashboard': typeof DashboardRoute
+  '/delete-account': typeof DeleteAccountRoute
   '/feed.xml': typeof FeedDotxmlRoute
   '/hire': typeof HireRoute
   '/kit': typeof KitRoute
@@ -802,6 +821,7 @@ export interface FileRoutesByFullPath {
   '/outcomes': typeof OutcomesRoute
   '/pay-balance': typeof PayBalanceRoute
   '/payment-success': typeof PaymentSuccessRoute
+  '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/save-contact': typeof SaveContactRoute
@@ -811,6 +831,7 @@ export interface FileRoutesByFullPath {
   '/study-online-africa': typeof StudyOnlineAfricaRoute
   '/tech': typeof TechRoute
   '/tech-store': typeof TechStoreRoute
+  '/terms': typeof TermsRoute
   '/tinypeople': typeof TinypeopleRoute
   '/virtual-siwes': typeof VirtualSiwesRoute
   '/why-90-of-tech-learners-quit-but-you-dont-have-to': typeof Why90OfTechLearnersQuitButYouDontHaveToRoute
@@ -921,6 +942,7 @@ export interface FileRoutesByTo {
   '/business-partnerships': typeof BusinessPartnershipsRoute
   '/certified': typeof CertifiedRouteWithChildren
   '/dashboard': typeof DashboardRoute
+  '/delete-account': typeof DeleteAccountRoute
   '/feed.xml': typeof FeedDotxmlRoute
   '/hire': typeof HireRoute
   '/kit': typeof KitRoute
@@ -931,6 +953,7 @@ export interface FileRoutesByTo {
   '/outcomes': typeof OutcomesRoute
   '/pay-balance': typeof PayBalanceRoute
   '/payment-success': typeof PaymentSuccessRoute
+  '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/save-contact': typeof SaveContactRoute
@@ -940,6 +963,7 @@ export interface FileRoutesByTo {
   '/study-online-africa': typeof StudyOnlineAfricaRoute
   '/tech': typeof TechRoute
   '/tech-store': typeof TechStoreRoute
+  '/terms': typeof TermsRoute
   '/tinypeople': typeof TinypeopleRoute
   '/virtual-siwes': typeof VirtualSiwesRoute
   '/why-90-of-tech-learners-quit-but-you-dont-have-to': typeof Why90OfTechLearnersQuitButYouDontHaveToRoute
@@ -1051,6 +1075,7 @@ export interface FileRoutesById {
   '/business-partnerships': typeof BusinessPartnershipsRoute
   '/certified': typeof CertifiedRouteWithChildren
   '/dashboard': typeof DashboardRoute
+  '/delete-account': typeof DeleteAccountRoute
   '/feed.xml': typeof FeedDotxmlRoute
   '/hire': typeof HireRoute
   '/kit': typeof KitRoute
@@ -1061,6 +1086,7 @@ export interface FileRoutesById {
   '/outcomes': typeof OutcomesRoute
   '/pay-balance': typeof PayBalanceRoute
   '/payment-success': typeof PaymentSuccessRoute
+  '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/save-contact': typeof SaveContactRoute
@@ -1070,6 +1096,7 @@ export interface FileRoutesById {
   '/study-online-africa': typeof StudyOnlineAfricaRoute
   '/tech': typeof TechRoute
   '/tech-store': typeof TechStoreRoute
+  '/terms': typeof TermsRoute
   '/tinypeople': typeof TinypeopleRoute
   '/virtual-siwes': typeof VirtualSiwesRoute
   '/why-90-of-tech-learners-quit-but-you-dont-have-to': typeof Why90OfTechLearnersQuitButYouDontHaveToRoute
@@ -1182,6 +1209,7 @@ export interface FileRouteTypes {
     | '/business-partnerships'
     | '/certified'
     | '/dashboard'
+    | '/delete-account'
     | '/feed.xml'
     | '/hire'
     | '/kit'
@@ -1192,6 +1220,7 @@ export interface FileRouteTypes {
     | '/outcomes'
     | '/pay-balance'
     | '/payment-success'
+    | '/privacy'
     | '/reset-password'
     | '/rss.xml'
     | '/save-contact'
@@ -1201,6 +1230,7 @@ export interface FileRouteTypes {
     | '/study-online-africa'
     | '/tech'
     | '/tech-store'
+    | '/terms'
     | '/tinypeople'
     | '/virtual-siwes'
     | '/why-90-of-tech-learners-quit-but-you-dont-have-to'
@@ -1311,6 +1341,7 @@ export interface FileRouteTypes {
     | '/business-partnerships'
     | '/certified'
     | '/dashboard'
+    | '/delete-account'
     | '/feed.xml'
     | '/hire'
     | '/kit'
@@ -1321,6 +1352,7 @@ export interface FileRouteTypes {
     | '/outcomes'
     | '/pay-balance'
     | '/payment-success'
+    | '/privacy'
     | '/reset-password'
     | '/rss.xml'
     | '/save-contact'
@@ -1330,6 +1362,7 @@ export interface FileRouteTypes {
     | '/study-online-africa'
     | '/tech'
     | '/tech-store'
+    | '/terms'
     | '/tinypeople'
     | '/virtual-siwes'
     | '/why-90-of-tech-learners-quit-but-you-dont-have-to'
@@ -1440,6 +1473,7 @@ export interface FileRouteTypes {
     | '/business-partnerships'
     | '/certified'
     | '/dashboard'
+    | '/delete-account'
     | '/feed.xml'
     | '/hire'
     | '/kit'
@@ -1450,6 +1484,7 @@ export interface FileRouteTypes {
     | '/outcomes'
     | '/pay-balance'
     | '/payment-success'
+    | '/privacy'
     | '/reset-password'
     | '/rss.xml'
     | '/save-contact'
@@ -1459,6 +1494,7 @@ export interface FileRouteTypes {
     | '/study-online-africa'
     | '/tech'
     | '/tech-store'
+    | '/terms'
     | '/tinypeople'
     | '/virtual-siwes'
     | '/why-90-of-tech-learners-quit-but-you-dont-have-to'
@@ -1570,6 +1606,7 @@ export interface RootRouteChildren {
   BusinessPartnershipsRoute: typeof BusinessPartnershipsRoute
   CertifiedRoute: typeof CertifiedRouteWithChildren
   DashboardRoute: typeof DashboardRoute
+  DeleteAccountRoute: typeof DeleteAccountRoute
   FeedDotxmlRoute: typeof FeedDotxmlRoute
   HireRoute: typeof HireRoute
   KitRoute: typeof KitRoute
@@ -1580,6 +1617,7 @@ export interface RootRouteChildren {
   OutcomesRoute: typeof OutcomesRoute
   PayBalanceRoute: typeof PayBalanceRoute
   PaymentSuccessRoute: typeof PaymentSuccessRoute
+  PrivacyRoute: typeof PrivacyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   RssDotxmlRoute: typeof RssDotxmlRoute
   SaveContactRoute: typeof SaveContactRoute
@@ -1589,6 +1627,7 @@ export interface RootRouteChildren {
   StudyOnlineAfricaRoute: typeof StudyOnlineAfricaRoute
   TechRoute: typeof TechRoute
   TechStoreRoute: typeof TechStoreRoute
+  TermsRoute: typeof TermsRoute
   TinypeopleRoute: typeof TinypeopleRoute
   VirtualSiwesRoute: typeof VirtualSiwesRoute
   Why90OfTechLearnersQuitButYouDontHaveToRoute: typeof Why90OfTechLearnersQuitButYouDontHaveToRoute
@@ -1744,6 +1783,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/delete-account': {
+      id: '/delete-account'
+      path: '/delete-account'
+      fullPath: '/delete-account'
+      preLoaderRoute: typeof DeleteAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/feed.xml': {
       id: '/feed.xml'
       path: '/feed.xml'
@@ -1814,6 +1860,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PaymentSuccessRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reset-password': {
       id: '/reset-password'
       path: '/reset-password'
@@ -1875,6 +1928,13 @@ declare module '@tanstack/react-router' {
       path: '/tech-store'
       fullPath: '/tech-store'
       preLoaderRoute: typeof TechStoreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tinypeople': {
@@ -2629,6 +2689,7 @@ const rootRouteChildren: RootRouteChildren = {
   BusinessPartnershipsRoute: BusinessPartnershipsRoute,
   CertifiedRoute: CertifiedRouteWithChildren,
   DashboardRoute: DashboardRoute,
+  DeleteAccountRoute: DeleteAccountRoute,
   FeedDotxmlRoute: FeedDotxmlRoute,
   HireRoute: HireRoute,
   KitRoute: KitRoute,
@@ -2639,6 +2700,7 @@ const rootRouteChildren: RootRouteChildren = {
   OutcomesRoute: OutcomesRoute,
   PayBalanceRoute: PayBalanceRoute,
   PaymentSuccessRoute: PaymentSuccessRoute,
+  PrivacyRoute: PrivacyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   RssDotxmlRoute: RssDotxmlRoute,
   SaveContactRoute: SaveContactRoute,
@@ -2648,6 +2710,7 @@ const rootRouteChildren: RootRouteChildren = {
   StudyOnlineAfricaRoute: StudyOnlineAfricaRoute,
   TechRoute: TechRoute,
   TechStoreRoute: TechStoreRoute,
+  TermsRoute: TermsRoute,
   TinypeopleRoute: TinypeopleRoute,
   VirtualSiwesRoute: VirtualSiwesRoute,
   Why90OfTechLearnersQuitButYouDontHaveToRoute:

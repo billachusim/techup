@@ -356,7 +356,7 @@ const LocationDetail = () => {
           <div className="mt-6">
             <Link to="/departments">
               <Button variant="outline">
-                Browse all ten departments{" "}
+                Browse all eleven departments{" "}
                 <ArrowRight size={16} className="ml-2" />
               </Button>
             </Link>

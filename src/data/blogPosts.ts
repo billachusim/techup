@@ -445,7 +445,7 @@ For more hubs by city, see our [tech hubs directory](/hubs).
 
 | Name | City | What it says it offers |
 |---|---|---|
-| Tech Faculty NG | Nnewi (HQ), Awka, Onitsha, Enugu, Owerri, Aba, Abakaliki, plus online | Ten departments, SIWES, teen bootcamps, verifiable certificates |
+| Tech Faculty NG | Nnewi (HQ), Awka, Onitsha, Enugu, Owerri, Aba, Abakaliki, plus online | Eleven departments, SIWES, teen bootcamps, verifiable certificates |
 | Tekhub NG | Awka | Web development, machine learning, kids coding, ethical hacking |
 | LM Tech Hub | Awka | Tech skills training for young people |
 | Kodex Africa | Awka | Cohort-based tech academy |

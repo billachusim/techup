@@ -5,8 +5,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, Sparkles, Zap, Cloud, Rocket, MessageSquare, Layout, Database, Globe } from "lucide-react";
 import heroImage from "@/assets/lovable-hero.jpg";
 
-// Update this single constant to swap in your Lovable referral / affiliate URL
-const LOVABLE_REFERRAL_URL = "https://lovable.dev/?via=YOUR_REFERRAL_CODE";
+// Bill's Lovable referral link (Share Lovable panel, checked 4 Dec 2026).
+const LOVABLE_REFERRAL_URL = "https://lovable.dev/invite/MWI9O9I";
 
 const Lovable = () => {
   return (

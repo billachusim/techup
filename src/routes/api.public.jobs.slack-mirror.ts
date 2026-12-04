@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { sameKey } from "@/lib/hr-api-rules";
 
 // Every 10 minutes, called by pg_cron with the secret stored in cron_secrets ('slack-mirror').
-// Copies Slack DMs and the two general channels into the Tech Faculty app. No AI.
+// Copies every Slack channel (except #random), its threads, members and people, and our Slack DMs,
+// into Tech Faculty Work (the app_* chat tables). No AI.
 export const Route = createFileRoute("/api/public/jobs/slack-mirror")({
   server: {
     handlers: {

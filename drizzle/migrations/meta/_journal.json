@@ -953,6 +953,13 @@
       "when": 1796421660236,
       "tag": "0135_public_leaderboard_live",
       "breakpoints": true
+    },
+    {
+      "idx": 136,
+      "version": "7",
+      "when": 1796421986894,
+      "tag": "0136_leaderboard_from_task_pay",
+      "breakpoints": true
     }
   ]
 }

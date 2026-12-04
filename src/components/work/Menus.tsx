@@ -48,6 +48,12 @@ import { Avatar, C, ChannelIcon, isChannel, shortAgo } from "./format";
 import { Logo, readRecent, useWork } from "./WorkApp";
 import { pushState, enablePush, pushSupported, disablePush } from "./pwa";
 import { workPath } from "./host";
+import {
+  createDeskKey,
+  listDeskKeys,
+  revokeDeskKey,
+  type DeskKeyRow,
+} from "@/lib/work-api.functions";
 
 export function Modal({
   onClose,
@@ -611,8 +617,144 @@ function AdminsDialog({
             </div>
           </>
         )}
+        <DeskKeys />
       </div>
     </Modal>
+  );
+}
+
+// ---- Desk API keys: HR, GM and other desks reach TF Work through the API or the Claude connector ------
+
+function DeskKeys() {
+  const [rows, setRows] = useState<DeskKeyRow[] | null>(null);
+  const [denied, setDenied] = useState(false);
+  const [label, setLabel] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [made, setMade] = useState<{ label: string; key: string } | null>(null);
+  const load = () =>
+    listDeskKeys().then(
+      (r) => setRows(r),
+      () => setDenied(true),
+    );
+  useEffect(() => {
+    void load();
+  }, []);
+  if (denied) return null;
+  const connector = made
+    ? `https://techfaculty.ng/api/public/work-mcp/${made.key}`
+    : "";
+  const copy = (text: string, what: string) =>
+    navigator.clipboard.writeText(text).then(
+      () => toast.success(`${what} copied`),
+      () => toast.error("Copy failed. Select the text and copy it."),
+    );
+  return (
+    <div className="mt-6 border-t border-black/10 pt-5">
+      <p className="text-[15px] font-black">Desk API keys</p>
+      <p className="mt-0.5 text-[13px] text-[#616061]">
+        Lets the HR desk, GM and other desks read and post in TF Work, the way
+        they used Slack. Each key posts as Tech Faculty NG with the desk&apos;s
+        name. A new key is shown only once.
+      </p>
+      {made ? (
+        <div className="mt-3 rounded-lg bg-[#ecfdf5] px-3 py-3 text-[13px]">
+          <p className="font-bold">{made.label}: Claude connector address</p>
+          <p className="mt-1 break-all font-mono text-[12px]">{connector}</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => void copy(connector, "Connector address")}
+              className="rounded-md px-3 py-1.5 text-[13px] font-bold text-white"
+              style={{ background: C.green }}
+            >
+              Copy connector address
+            </button>
+            <button
+              type="button"
+              onClick={() => void copy(made.key, "Key")}
+              className="rounded-md border border-black/15 px-3 py-1.5 text-[13px] font-bold"
+            >
+              Copy key only
+            </button>
+            <button
+              type="button"
+              onClick={() => setMade(null)}
+              className="rounded-md px-3 py-1.5 text-[13px] font-bold text-[#616061]"
+            >
+              Done
+            </button>
+          </div>
+        </div>
+      ) : (
+        <form
+          className="mt-3 flex gap-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (label.trim().length < 2 || busy) return;
+            setBusy(true);
+            createDeskKey({ data: { label: label.trim() } })
+              .then((r) => {
+                setMade({ label: r.label, key: r.key });
+                setLabel("");
+                return load();
+              })
+              .catch((err) => toast.error(friendlyError(err)))
+              .finally(() => setBusy(false));
+          }}
+        >
+          <input
+            value={label}
+            onChange={(e) => setLabel(e.target.value)}
+            placeholder="Desk name, e.g. HR Desk"
+            maxLength={60}
+            className="h-10 min-w-0 flex-1 rounded-lg border border-black/30 bg-transparent px-3 text-[15px] outline-none focus:border-[#00A86B]"
+          />
+          <button
+            type="submit"
+            disabled={label.trim().length < 2 || busy}
+            className="h-10 rounded-lg px-4 text-[14px] font-bold text-white disabled:opacity-50"
+            style={{ background: C.green }}
+          >
+            New key
+          </button>
+        </form>
+      )}
+      <div className="mt-3 divide-y divide-black/10">
+        {rows?.map((r) => (
+          <div key={r.id} className="flex items-center gap-3 py-2.5">
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[15px] font-bold">
+                {r.label}
+                {r.revoked_at && (
+                  <span className="ml-1.5 text-[12px] font-bold text-[#b42318]">
+                    Revoked
+                  </span>
+                )}
+              </p>
+              <p className="truncate text-[13px] text-[#616061]">
+                Ends …{r.key_hint} ·{" "}
+                {r.last_used_at
+                  ? `used ${shortAgo(r.last_used_at)}`
+                  : "not used yet"}
+              </p>
+            </div>
+            {!r.revoked_at && (
+              <button
+                type="button"
+                onClick={() =>
+                  void revokeDeskKey({ data: { id: r.id } }).then(load, (err) =>
+                    toast.error(friendlyError(err)),
+                  )
+                }
+                className="rounded-md border border-black/15 px-2.5 py-1 text-[13px] font-bold hover:bg-black/[0.04]"
+              >
+                Revoke
+              </button>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 

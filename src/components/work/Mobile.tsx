@@ -26,7 +26,8 @@ import { cn } from "@/lib/utils";
 import { useHomeCounts, useMyStatus, type SidebarRow } from "./api";
 import { Avatar, C, ChannelIcon, isChannel } from "./format";
 import { CatchUp } from "./CatchUp";
-import { toggleStar, useStarred } from "./starred";
+import { useStarred } from "./starred";
+import { useChatActions } from "./chatActions";
 import { ChannelView, ThreadView } from "./Conversation";
 import {
   ActivityView,
@@ -240,6 +241,7 @@ function MobileHome({ open }: { open: (d: Dialog) => void }) {
 
   const starredIds = useStarred();
   const [sheet, setSheet] = useState<SidebarRow | null>(null);
+  const chatActions = useChatActions(userId);
   // Starred chats get their own section (press and hold a chat to star it), apps get "Apps".
   const starred = starredIds
     .map((id) => sidebar.find((s) => s.id === id))
@@ -520,31 +522,25 @@ function MobileHome({ open }: { open: (d: Dialog) => void }) {
             <p className="truncate px-5 pb-2 text-[17px] font-black text-[#1d1c1d]">
               {sheet.name}
             </p>
-            <button
-              type="button"
-              onClick={() => {
-                const on = toggleStar(sheet.id);
-                toast(on ? "Moved to Starred" : "Removed from Starred");
-                setSheet(null);
-              }}
-              className="flex w-full items-center gap-4 px-5 py-3.5 text-left text-[16px] text-[#1d1c1d] active:bg-black/[0.05]"
-            >
-              <Star className="h-5 w-5 text-[#616061]" />
-              {starredIds.includes(sheet.id)
-                ? "Remove from Starred"
-                : "Move to Starred"}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                openChat(sheet.id);
-                setSheet(null);
-              }}
-              className="flex w-full items-center gap-4 px-5 py-3.5 text-left text-[16px] text-[#1d1c1d] active:bg-black/[0.05]"
-            >
-              <MessagesSquare className="h-5 w-5 text-[#616061]" />
-              Open
-            </button>
+            {chatActions(sheet).map((a) => (
+              <button
+                key={a.key}
+                type="button"
+                onClick={() => {
+                  setSheet(null);
+                  void a.run();
+                }}
+                className={cn(
+                  "flex w-full items-center gap-4 px-5 py-3.5 text-left text-[16px] active:bg-black/[0.05]",
+                  a.danger ? "text-[#e01e5a]" : "text-[#1d1c1d]",
+                )}
+              >
+                <span className={a.danger ? "" : "text-[#616061]"}>
+                  {a.icon}
+                </span>
+                {a.label}
+              </button>
+            ))}
           </div>
         </div>
       )}

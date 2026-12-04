@@ -1,0 +1,175 @@
+import { describe, expect, it, vi } from "vitest";
+
+// Fake Slack: one channel with a thread, #random (never touched), and one DM.
+const slack: Record<string, (q: Record<string, string>) => unknown> = {
+  "auth.test": () => ({ ok: true, user_id: "UUS" }),
+  "users.list": () => ({
+    ok: true,
+    members: [
+      { id: "UADA", profile: { display_name: "Ada", email: "ada@x.com" } },
+      { id: "UBOB", real_name: "Bob" },
+    ],
+  }),
+  "conversations.list": () => ({
+    ok: true,
+    channels: [
+      {
+        id: "CDEAL",
+        name: "tf-deal-finders",
+        is_private: true,
+        topic: { value: "Deals" },
+      },
+      { id: "C05DB1ZBAG7", name: "random" },
+      { id: "DIM1", is_im: true, user: "UADA" },
+    ],
+  }),
+  "conversations.members": () => ({ ok: true, members: ["UADA", "UBOB"] }),
+  "conversations.history": (q) =>
+    q.channel === "CDEAL"
+      ? {
+          ok: true,
+          has_more: false,
+          messages: [
+            { ts: "200.1", user: "UADA", text: "hi <@UBOB>" },
+            {
+              ts: "100.1",
+              user: "UBOB",
+              text: "hello",
+              reply_count: 1,
+              latest_reply: "150.1",
+            },
+            {
+              ts: "90.1",
+              subtype: "channel_join",
+              user: "UADA",
+              text: "joined",
+            },
+          ],
+        }
+      : { ok: true, has_more: false, messages: [] },
+  "conversations.replies": () => ({
+    ok: true,
+    has_more: false,
+    messages: [
+      { ts: "100.1", user: "UBOB", text: "hello" },
+      { ts: "150.1", user: "UADA", text: "reply", thread_ts: "100.1" },
+    ],
+  }),
+};
+const calls: string[] = [];
+vi.mock("@/lib/slack.server", () => ({
+  slackGet: async (m: string, q: Record<string, string> = {}) => {
+    calls.push(m + (q.channel ? ":" + q.channel : ""));
+    return slack[m]!(q);
+  },
+}));
+
+function fakeDb() {
+  const rpcs: { fn: string; args: Record<string, unknown> }[] = [];
+  const updates: Record<string, unknown>[] = [];
+  let mirror: Record<string, unknown>[] = [];
+  const table = (name: string) => {
+    const q: Record<string, unknown> = {};
+    const chain = {
+      select: () => chain,
+      not: () => chain,
+      order: () => chain,
+      limit: () => chain,
+      eq: () => Promise.resolve({}),
+      upsert: (rows: Record<string, unknown>[]) => {
+        mirror = rows.map((r) => ({
+          ...r,
+          backfill_done: false,
+          threads_pending: [],
+          copied: 0,
+        }));
+        return Promise.resolve({});
+      },
+      update: (row: Record<string, unknown>) => {
+        updates.push(row);
+        return chain;
+      },
+      then: (res: (v: unknown) => void) =>
+        res({
+          data:
+            name === "app_slack_mirror"
+              ? mirror
+              : name === "app_slack_people"
+                ? [{ slack_user_id: "UADA", user_id: "u-ada" }]
+                : [],
+          ...q,
+        }),
+    };
+    return chain;
+  };
+  const db = {
+    from: table,
+    rpc: async (fn: string, args: Record<string, unknown>) => {
+      rpcs.push({ fn, args });
+      if (fn === "app_slack_import_channel") return { data: "conv-1" };
+      if (fn === "app_slack_import_messages")
+        return {
+          data: {
+            added: (args.p_rows as unknown[]).length,
+            updated: 0,
+            skipped: 0,
+          },
+        };
+      if (fn === "app_mirror_slack_rows")
+        return { data: { added: 0, duplicates: 0, skipped: 0 } };
+      return { data: 1 };
+    },
+  };
+  return { db, rpcs, updates };
+}
+
+describe("runSlackMirror", () => {
+  it("copies people, channels, history and threads, and never touches #random", async () => {
+    const { runSlackMirror } = await import("@/lib/slack-mirror.server");
+    const { db, rpcs, updates } = fakeDb();
+    const res = await runSlackMirror(db as never);
+    expect(res.errors).toEqual([]);
+    expect(calls.some((c) => c.includes("C05DB1ZBAG7"))).toBe(false);
+
+    const people = rpcs.find((r) => r.fn === "app_slack_import_people")!.args
+      .p_rows as { id: string; email: string }[];
+    expect(people.map((p) => p.id)).toEqual(["UADA", "UBOB"]);
+    expect(people[0]!.email).toBe("ada@x.com");
+
+    const ch = rpcs.find((r) => r.fn === "app_slack_import_channel")!.args
+      .p as Record<string, unknown>;
+    expect(ch).toMatchObject({
+      id: "CDEAL",
+      name: "tf-deal-finders",
+      is_private: true,
+      topic: "Deals",
+      members: ["UADA", "UBOB"],
+    });
+
+    const batches = rpcs
+      .filter((r) => r.fn === "app_slack_import_messages")
+      .map(
+        (r) =>
+          r.args.p_rows as {
+            ts: string;
+            body: string;
+            thread_ts: string | null;
+          }[],
+      );
+    // History oldest first, join message skipped, mention resolved; then the thread reply.
+    expect(batches[0]!.map((m) => m.ts)).toEqual(["100.1", "200.1"]);
+    expect(batches[0]![1]!.body).toBe("hi @Bob");
+    expect(batches[1]!.map((m) => [m.ts, m.thread_ts])).toEqual([
+      ["150.1", "100.1"],
+    ]);
+    expect(res.threadsRead).toBe(1);
+    expect(
+      updates.some(
+        (u) =>
+          u.backfill_done === true &&
+          Array.isArray(u.threads_pending) &&
+          (u.threads_pending as unknown[]).length === 0,
+      ),
+    ).toBe(true);
+  });
+});

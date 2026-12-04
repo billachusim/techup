@@ -1,5 +1,6 @@
 // Phone layout: Home, DMs, Activity and Search tabs, full-screen chats and threads, Catch Up.
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { enablePush, pushState, pushSupported } from "./pwa";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   AtSign,
@@ -440,6 +441,7 @@ function MobileHome({ open }: { open: (d: Dialog) => void }) {
           }
         }}
       >
+        <PushBanner />
         <div className="flex gap-2.5 overflow-x-auto px-4 pb-2 pt-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {cards.map((c) => (
             <button
@@ -722,5 +724,59 @@ function HomeRow({
         </span>
       ) : null}
     </button>
+  );
+}
+
+// Notifications are off on this phone: one tap turns them on (on iPhone this only works from the
+// Home Screen icon, so the banner shows there). "Not now" hides it on this device for 3 days.
+const PUSH_NUDGE = "tfwork.pushNudge";
+function PushBanner() {
+  const [state, setState] = useState<ReturnType<typeof pushState> | null>(null);
+  useEffect(() => {
+    if (!pushSupported()) return;
+    try {
+      const until = Number(localStorage.getItem(PUSH_NUDGE) || 0);
+      if (until > Date.now()) return;
+    } catch {
+      /* storage blocked: still show */
+    }
+    setState(pushState());
+  }, []);
+  if (state !== "off") return null;
+  return (
+    <div className="mx-4 mt-3 rounded-xl border border-black/10 bg-[#f4faf7] px-4 py-3">
+      <p className="text-[15px] font-bold text-[#1d1c1d]">Turn on notifications</p>
+      <p className="mt-0.5 text-[13px] text-[#616061]">
+        Get a notification on this phone for DMs, mentions and replies to your threads.
+      </p>
+      <div className="mt-2.5 flex gap-2">
+        <button
+          type="button"
+          onClick={async () => {
+            const r = await enablePush();
+            toast(r);
+            setState(pushState());
+          }}
+          className="h-9 rounded-lg px-4 text-[14px] font-bold text-white"
+          style={{ background: C.green }}
+        >
+          Turn on
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            try {
+              localStorage.setItem(PUSH_NUDGE, String(Date.now() + 3 * 24 * 3600 * 1000));
+            } catch {
+              /* ignore */
+            }
+            setState(null);
+          }}
+          className="h-9 rounded-lg px-3 text-[14px] font-bold text-[#616061]"
+        >
+          Not now
+        </button>
+      </div>
+    </div>
   );
 }

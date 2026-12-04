@@ -6,6 +6,7 @@
 //     threads, reactions and file details.
 //  3. DMs: every DM of our Slack account (Tech Faculty NG) becomes a Work DM with its whole history, both
 //     sides, threads and reactions, the same way as channels (people not signed up yet show by Slack name).
+//     Group DMs become group DMs the same way.
 // Slack allows ~50 history calls a minute, so each run does a bounded slice and continues next time.
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { slackGet } from "@/lib/slack.server";
@@ -41,6 +42,7 @@ type SlackChannel = {
   name?: string;
   user?: string;
   is_im?: boolean;
+  is_mpim?: boolean;
   is_private?: boolean;
   is_archived?: boolean;
   topic?: { value?: string };
@@ -250,7 +252,7 @@ export async function runSlackMirror(db: SupabaseClient) {
   cursor = "";
   for (let i = 0; i < 10; i++) {
     const r = await call("conversations.list", {
-      types: "public_channel,private_channel,im",
+      types: "public_channel,private_channel,mpim,im",
       limit: "1000",
       ...(cursor ? { cursor } : {}),
     });
@@ -370,6 +372,10 @@ export async function runSlackMirror(db: SupabaseClient) {
       });
     const info = channelInfo.get(s.channel_id)!;
     const mem = await channelMembers(s.channel_id);
+    if (info.is_mpim)
+      return db.rpc("app_slack_import_dm", {
+        p: { id: s.channel_id, members: mem ?? [] },
+      });
     return db.rpc("app_slack_import_channel", {
       p: {
         id: info.id,

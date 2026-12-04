@@ -60,3 +60,15 @@
   .tfw-root [class~="active:bg-black/5"]:active { background-color:rgba(255,255,255,.08); }
   .tfw-root [class~="active:bg-[#f8f8f8]"]:active { background-color:#27292d; }
 }
+
+/* iPhone Home Screen app (standalone): iOS sizes "fixed; inset:0" to the screen minus the status bar,
+   which left a white strip at the bottom and showed the page's white background behind the status bar.
+   Paint the page itself in the app's colour and make the app fill the whole screen. */
+html:has(.tfw-root), html:has(.tfw-root) body { background-color:#fff; overscroll-behavior:none; }
+@media (prefers-color-scheme: dark) {
+  html:has(.tfw-root), html:has(.tfw-root) body { background-color:#1a1d21; }
+}
+@media (display-mode: standalone) {
+  html:has(.tfw-root), html:has(.tfw-root) body { height:100%; overflow:hidden; }
+  .tfw-root { bottom:auto !important; height:100vh; height:100lvh; }
+}

@@ -60,7 +60,7 @@ export const HR_EMAIL_DEFAULTS: Record<HrEmailKey, { label: string; subject: str
   offer: {
     label: "Offer",
     subject: "Your offer for {{role}}",
-    body: "Hi {{name}},\n\nCongratulations! We'd like to offer you {{role}}.\n\nRate: {{rate}}\nStart date: {{start_date}}\nManager: {{manager}}\nSlack channel: {{slack_channel}}\n\nReply to confirm and we'll get you set up.\n\nTech Faculty Talent",
+    body: "Hi {{name}},\n\nCongratulations! We'd like to offer you {{role}}.\n\nRate: {{rate}}\nStart date: {{start_date}}\nManager: {{manager}}\nTech Faculty Work channel: {{slack_channel}}\n\nReply to confirm and we'll get you set up.\n\nTech Faculty Talent",
     variables: ["name", "role", "rate", "start_date", "manager", "slack_channel"],
   },
   decline: {

@@ -137,10 +137,13 @@ export const SLACK_WORKSPACE_URL = "https://tech-faculty.slack.com";
 /** One-click Slack workspace invite for new students. */
 export const SLACK_JOIN_URL = "https://join.slack.com/t/tech-faculty/shared_invite/zt-4ioicz439-tHZMGIud3RItEiBSvFEMYg";
 
-/** Our own short link to the current invite (src/routes/slack.ts redirects to SLACK_JOIN_URL).
- * Use this in emails and buttons, so the next expiry is a one-line change. */
-export const SLACK_LINK = "https://techfaculty.ng/slack";
+/** Tech Faculty Work, our own team chat, replaced Slack on 6 Dec 2026 (Bill, 4 Dec 2026).
+ * Everyone signs in with their existing Tech Faculty account. */
+export const WORK_URL = "https://work.techfaculty.ng";
 
-/** Direct link to a student's course cohort channel. */
-export const slackChannelUrl = (channelId?: string | null) =>
-  channelId ? `${SLACK_WORKSPACE_URL}/archives/${channelId}` : null;
+/** Where every "join our chat" button and email goes. Kept under its old name so older code and
+ * messages keep working; techfaculty.ng/slack also redirects to Tech Faculty Work now. */
+export const SLACK_LINK = WORK_URL;
+
+/** Link to a student's class channel. Slack channel ids open the same channel in Tech Faculty Work. */
+export const slackChannelUrl = (channelId?: string | null) => (channelId ? WORK_URL : null);

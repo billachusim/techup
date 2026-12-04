@@ -29,7 +29,8 @@ export async function sendSlackWelcome(
 
   let email = opts.email ?? null;
   let name = opts.name ?? null;
-  if (!email || !name) {
+  const tfw = slackUserId.startsWith("tfw:"); // a TF Work account (from Sunday 6 Dec), not Slack
+  if (!tfw && (!email || !name)) {
     try {
       const info = await slackGet("users.info", { user: slackUserId });
       const user = info.user as { is_bot?: boolean; deleted?: boolean; real_name?: string; profile?: { email?: string; real_name?: string } } | undefined;
@@ -66,7 +67,7 @@ export async function sendSlackWelcome(
     await db.from("slack_welcome_dms").delete().eq("slack_user_id", slackUserId);
     return "failed";
   }
-  if (profile) {
+  if (profile && !tfw) {
     await db.from("talent_profiles").update({ slack_user_id: slackUserId }).eq("id", profile.id).is("slack_user_id", null);
   }
   return "sent";

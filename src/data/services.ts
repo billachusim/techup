@@ -177,7 +177,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: "Can I order videos every week?",
-        a: "Yes. Most clients set up a WhatsApp or Slack channel with us and order one or more videos a week, paying per video.",
+        a: "Yes. Most clients set up a WhatsApp or Tech Faculty Work channel with us and order one or more videos a week, paying per video.",
       },
     ],
     hustleTitle: "AI Video Creator",

@@ -141,7 +141,7 @@ export function entryWelcomeText(menu: EntryTaskRow[], opts: { firstName?: strin
   const hi = opts.firstName ? `Hi ${opts.firstName}, welcome to Tech Faculty.` : "Hi there, welcome to Tech Faculty.";
   return [
     hi,
-    "Everyone starts with a free entry task, sent to you on Slack the same day you join (no rush, do it at your own pace), then paid tasks. These are the same tasks you see on your dashboard at techfaculty.ng/talent. Pick ONE:",
+    "Everyone starts with a free entry task, sent to you on Tech Faculty Work the same day you join (no rush, do it at your own pace), then paid tasks. These are the same tasks you see on your dashboard at techfaculty.ng/talent. Pick ONE:",
     menu.map((t, i) => entryTaskLine(t, i + 1)).join("\n"),
     "Send your work here in this DM (a copy on WhatsApp is fine). If you already got your entry task by email or WhatsApp, carry on and send it here. If you are here only for classes, you can ignore this.",
     "After this, small paid tasks open up: up to N5,000 a week in total at trial stage. Your first paid task is paid within 48 hours of approval, then weekly on Fridays. Next: Contractor, up to N20,000 a week at N5k-N10k per task, once your approved work hits N20,000.",

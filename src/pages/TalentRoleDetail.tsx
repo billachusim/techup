@@ -175,7 +175,7 @@ const TalentRoleDetail = () => {
       toast({
         title: "Application sent",
         description:
-          "Your free entry task is on your dashboard and comes to you on Slack. The WhatsApp message is optional, for questions.",
+          "Your free entry task is on your dashboard and comes to you on Tech Faculty Work. The WhatsApp message is optional, for questions.",
       });
       setMessage("");
       navigate("/talent/dashboard");
@@ -430,7 +430,7 @@ const TalentRoleDetail = () => {
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 {role.selection_process === "direct" || !role.selection_process
-                  ? "You'll get a free entry task, sent to you on Slack the same day you join (no rush, do it at your own pace), then paid tasks."
+                  ? "You'll get a free entry task, sent to you on Tech Faculty Work the same day you join (no rush, do it at your own pace), then paid tasks."
                   : "Watch your email for the assessment or interview link."}{" "}
                 If you have not heard from us by the end of the day, message the
                 project manager yourself.

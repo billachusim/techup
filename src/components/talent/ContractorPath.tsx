@@ -19,7 +19,7 @@ export const CONTRACTOR_TERMS = [
   "You work with Tech Faculty as an independent contractor, paid a flat amount for each verified result. This is not employment.",
   "Contractor pay is ₦5,000 to ₦10,000 per task, up to ₦20,000 a week, paid on Fridays after approval.",
   "Every task is reviewed. Your work must be your own, honest and in your own voice. Each task allows up to 3 redos.",
-  "You stay on our Slack: tasks, updates and reviews come there.",
+  "You stay on Tech Faculty Work: tasks, updates and reviews come there.",
   "Client details stay private: never share a client's name, files or contacts outside Tech Faculty.",
   "We never charge you to join or to withdraw your pay.",
   "Copied, fake or repeatedly poor work can move you back to Trial or end the arrangement.",
@@ -27,7 +27,7 @@ export const CONTRACTOR_TERMS = [
 ];
 
 /**
- * Trial -> Contractor on autopilot (Bill, 3 Dec 2026): free entry task approved, in Slack, and
+ * Trial -> Contractor on autopilot (Bill, 3 Dec 2026): free entry task approved, in Tech Faculty Work, and
  * ₦20,000 of task pay approved. When all three are done the talent reads and accepts the
  * Contractor terms here and moves up at once; HR no longer has to promote by hand.
  */
@@ -51,7 +51,7 @@ const ContractorPath = () => {
   const ready = p.entry_approved && p.in_slack && p.approved_pay >= TARGET;
   const steps = [
     { done: p.entry_approved, label: "Free entry task approved" },
-    { done: p.in_slack, label: "Joined our Slack", action: !p.in_slack ? { href: SLACK_LINK, text: "Join Slack" } : null },
+    { done: p.in_slack, label: "Signed in to Tech Faculty Work", action: !p.in_slack ? { href: SLACK_LINK, text: "Open Tech Faculty Work" } : null },
     { done: p.approved_pay >= TARGET, label: `${fmt(p.approved_pay)} of ${fmt(TARGET)} task pay approved` },
   ];
 

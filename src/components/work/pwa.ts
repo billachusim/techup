@@ -8,7 +8,11 @@ import { getSupabase } from "@/integrations/supabase/lazy";
 import { FIREBASE_WEB, FIREBASE_VAPID_KEY } from "./firebase-config";
 
 const SW_URL = "/work-sw.js";
-const SCOPE = "/work";
+// On work.techfaculty.ng the app is the whole address; on techfaculty.ng it lives under /work.
+const SCOPE =
+  typeof location !== "undefined" && location.hostname.startsWith("work.")
+    ? "/"
+    : "/work";
 const FB = "https://www.gstatic.com/firebasejs/11.10.0";
 const TOKEN_KEY = "tfwork.push";
 

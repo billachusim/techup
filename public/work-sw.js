@@ -1,15 +1,21 @@
-// Tech Faculty Work service worker (scope /work): shows push notifications and opens the right
+// Tech Faculty Work service worker (scope "/" on work.techfaculty.ng, "/work" on techfaculty.ng): shows push notifications and opens the right
 // chat when one is tapped. Pushes come from Firebase Cloud Messaging (the same sender as the
 // Tech Faculty app). It does not cache pages, so the app is always the live version.
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
 
-// "/chat/<conv>?thread=<root>" (the app's links) -> "/work?c=<conv>&t=<root>"
+// On work.techfaculty.ng the app is at "/", on techfaculty.ng at "/work".
+const ROOT = self.location.hostname.startsWith("work.");
+const BASE = ROOT ? "/" : "/work";
+
+// "/chat/<conv>?thread=<root>" (the app's links) -> "<base>?c=<conv>&t=<root>"
 function workUrl(link) {
-  if (!link) return "/work";
+  if (!link) return BASE;
   const m = String(link).match(/\/chat\/([0-9a-f-]{36})(?:\?thread=([0-9a-f-]{36}))?/i);
-  if (m) return "/work?c=" + m[1] + (m[2] ? "&t=" + m[2] : "");
-  return String(link).startsWith("/work") ? String(link) : "/work";
+  if (m) return BASE + "?c=" + m[1] + (m[2] ? "&t=" + m[2] : "");
+  const s = String(link);
+  if (s.startsWith("/work")) return ROOT ? "/" + s.slice(5).replace(/^\//, "") : s;
+  return BASE;
 }
 
 self.addEventListener("push", (event) => {
@@ -37,11 +43,11 @@ self.addEventListener("push", (event) => {
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  const link = (event.notification.data && event.notification.data.link) || "/work";
+  const link = (event.notification.data && event.notification.data.link) || BASE;
   event.waitUntil(
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
       for (const c of list) {
-        if (new URL(c.url).pathname.startsWith("/work") && "focus" in c) {
+        if ((ROOT || new URL(c.url).pathname.startsWith("/work")) && "focus" in c) {
           c.navigate(link);
           return c.focus();
         }

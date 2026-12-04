@@ -4,7 +4,7 @@
   "description": "Where Tech Faculty talents, students and businesses talk: channels, direct messages and threads.",
   "id": "/work",
   "start_url": "/work",
-  "scope": "/work",
+  "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0b1510",

@@ -1,0 +1,585 @@
+// Text, emoji, time and avatar helpers for Tech Faculty Work.
+import { Fragment, type ReactNode } from "react";
+import { Hash, Lock } from "lucide-react";
+import { cn } from "@/lib/utils";
+import type { Author } from "./api";
+
+// Brand: green, white and black (Slack's layout, our colours).
+export const C = {
+  green: "#00A86B",
+  greenDark: "#008a58",
+  side: "#0b1510", // sidebar / rail: near-black with a green cast
+  sideHover: "#16261d",
+  sideActive: "#00A86B",
+  ink: "#111111",
+};
+
+// Common Slack shortcodes -> emoji. Slack reactions arrive as names ("thumbsup", "+1", "pray").
+export const EMOJI: Record<string, string> = {
+  "+1": "👍",
+  thumbsup: "👍",
+  "-1": "👎",
+  thumbsdown: "👎",
+  pray: "🙏",
+  clap: "👏",
+  raised_hands: "🙌",
+  wave: "👋",
+  ok_hand: "👌",
+  muscle: "💪",
+  point_up: "☝️",
+  point_right: "👉",
+  point_left: "👈",
+  point_down: "👇",
+  v: "✌️",
+  handshake: "🤝",
+  heart: "❤️",
+  hearts: "♥️",
+  green_heart: "💚",
+  blue_heart: "💙",
+  yellow_heart: "💛",
+  purple_heart: "💜",
+  black_heart: "🖤",
+  white_heart: "🤍",
+  heart_eyes: "😍",
+  smile: "😄",
+  smiley: "😃",
+  grinning: "😀",
+  grin: "😁",
+  joy: "😂",
+  rolling_on_the_floor_laughing: "🤣",
+  laughing: "😆",
+  sweat_smile: "😅",
+  wink: "😉",
+  blush: "😊",
+  slightly_smiling_face: "🙂",
+  upside_down_face: "🙃",
+  relaxed: "☺️",
+  star_struck: "🤩",
+  sunglasses: "😎",
+  thinking_face: "🤔",
+  thinking: "🤔",
+  neutral_face: "😐",
+  expressionless: "😑",
+  unamused: "😒",
+  roll_eyes: "🙄",
+  face_with_rolling_eyes: "🙄",
+  grimacing: "😬",
+  relieved: "😌",
+  pensive: "😔",
+  sleepy: "😪",
+  sleeping: "😴",
+  mask: "😷",
+  nerd_face: "🤓",
+  confused: "😕",
+  worried: "😟",
+  slightly_frowning_face: "🙁",
+  open_mouth: "😮",
+  astonished: "😲",
+  flushed: "😳",
+  pleading_face: "🥺",
+  cry: "😢",
+  sob: "😭",
+  scream: "😱",
+  angry: "😠",
+  rage: "😡",
+  smiling_face_with_3_hearts: "🥰",
+  kissing_heart: "😘",
+  hugging_face: "🤗",
+  hugs: "🤗",
+  shushing_face: "🤫",
+  face_with_hand_over_mouth: "🤭",
+  partying_face: "🥳",
+  saluting_face: "🫡",
+  melting_face: "🫠",
+  eyes: "👀",
+  fire: "🔥",
+  tada: "🎉",
+  confetti_ball: "🎊",
+  sparkles: "✨",
+  star: "⭐",
+  star2: "🌟",
+  boom: "💥",
+  zap: "⚡",
+  rocket: "🚀",
+  "100": "💯",
+  white_check_mark: "✅",
+  heavy_check_mark: "✔️",
+  ballot_box_with_check: "☑️",
+  x: "❌",
+  negative_squared_cross_mark: "❎",
+  warning: "⚠️",
+  exclamation: "❗",
+  question: "❓",
+  bulb: "💡",
+  memo: "📝",
+  pencil: "📝",
+  pencil2: "✏️",
+  pushpin: "📌",
+  round_pushpin: "📍",
+  paperclip: "📎",
+  link: "🔗",
+  calendar: "📆",
+  date: "📅",
+  clock: "🕐",
+  hourglass: "⌛",
+  alarm_clock: "⏰",
+  moneybag: "💰",
+  money_with_wings: "💸",
+  dollar: "💵",
+  chart_with_upwards_trend: "📈",
+  trophy: "🏆",
+  medal: "🏅",
+  first_place_medal: "🥇",
+  gift: "🎁",
+  balloon: "🎈",
+  computer: "💻",
+  iphone: "📱",
+  phone: "☎️",
+  email: "📧",
+  envelope: "✉️",
+  inbox_tray: "📥",
+  mega: "📣",
+  loudspeaker: "📢",
+  bell: "🔔",
+  speech_balloon: "💬",
+  lock: "🔒",
+  key: "🔑",
+  hammer: "🔨",
+  wrench: "🔧",
+  gear: "⚙️",
+  books: "📚",
+  book: "📖",
+  mortar_board: "🎓",
+  school: "🏫",
+  briefcase: "💼",
+  coffee: "☕",
+  pizza: "🍕",
+  cake: "🍰",
+  birthday: "🎂",
+  beers: "🍻",
+  sun: "☀️",
+  sunny: "☀️",
+  rainbow: "🌈",
+  seedling: "🌱",
+  herb: "🌿",
+  rose: "🌹",
+  sunflower: "🌻",
+  earth_africa: "🌍",
+  flag_ng: "🇳🇬",
+  ng: "🇳🇬",
+  red_circle: "🔴",
+  large_green_circle: "🟢",
+  green_circle: "🟢",
+  large_blue_circle: "🔵",
+  white_circle: "⚪",
+  black_circle: "⚫",
+  arrow_right: "➡️",
+  arrow_left: "⬅️",
+  arrow_up: "⬆️",
+  arrow_down: "⬇️",
+  heavy_plus_sign: "➕",
+  repeat: "🔁",
+  recycle: "♻️",
+  see_no_evil: "🙈",
+  hear_no_evil: "🙉",
+  speak_no_evil: "🙊",
+  skull: "💀",
+  ghost: "👻",
+  robot_face: "🤖",
+  alien: "👽",
+  poop: "💩",
+  dart: "🎯",
+  art: "🎨",
+  camera: "📷",
+  movie_camera: "🎥",
+  video_camera: "📹",
+  headphones: "🎧",
+  microphone: "🎤",
+  musical_note: "🎵",
+  game_die: "🎲",
+  soccer: "⚽",
+  crown: "👑",
+  gem: "💎",
+  ring: "💍",
+  lipstick: "💄",
+  man_dancing: "🕺",
+  dancer: "💃",
+  runner: "🏃",
+  writing_hand: "✍️",
+  nail_care: "💅",
+  selfie: "🤳",
+  brain: "🧠",
+  baby: "👶",
+  boy: "👦",
+  girl: "👧",
+  man: "👨",
+  woman: "👩",
+  older_man: "👴",
+  older_woman: "👵",
+  family: "👪",
+  people_holding_hands: "🧑‍🤝‍🧑",
+  heavy_heart_exclamation_mark_ornament: "❣️",
+  broken_heart: "💔",
+  two_hearts: "💕",
+  sparkling_heart: "💖",
+  white_flag: "🏳️",
+  checkered_flag: "🏁",
+  triangular_flag_on_post: "🚩",
+  no_entry: "⛔",
+  no_entry_sign: "🚫",
+  hourglass_flowing_sand: "⏳",
+  stopwatch: "⏱️",
+  spiral_calendar_pad: "🗓️",
+  clipboard: "📋",
+  file_folder: "📁",
+  open_file_folder: "📂",
+  page_facing_up: "📄",
+  bookmark: "🔖",
+  label: "🏷️",
+  mag: "🔍",
+  mag_right: "🔎",
+  heavy_dollar_sign: "💲",
+  credit_card: "💳",
+  bank: "🏦",
+  house: "🏠",
+  office: "🏢",
+  car: "🚗",
+  airplane: "✈️",
+  globe_with_meridians: "🌐",
+  satellite: "📡",
+  battery: "🔋",
+  electric_plug: "🔌",
+  bulb_on: "💡",
+  candle: "🕯️",
+  smirk: "😏",
+  yum: "😋",
+  stuck_out_tongue: "😛",
+  stuck_out_tongue_winking_eye: "😜",
+  zany_face: "🤪",
+  money_mouth_face: "🤑",
+  cowboy_hat_face: "🤠",
+  innocent: "😇",
+  disappointed: "😞",
+  tired_face: "😫",
+  weary: "😩",
+  triumph: "😤",
+  exploding_head: "🤯",
+  face_palm: "🤦",
+  facepalm: "🤦",
+  shrug: "🤷",
+  raising_hand: "🙋",
+  bow: "🙇",
+  ok_woman: "🙆",
+  no_good: "🙅",
+  information_desk_person: "💁",
+  white_heart_suit: "♡",
+  hash: "#️⃣",
+  one: "1️⃣",
+  two: "2️⃣",
+  three: "3️⃣",
+  four: "4️⃣",
+  five: "5️⃣",
+};
+
+/** Picker set, in Slack's "frequently used" spirit. */
+export const QUICK_REACTIONS = ["👍", "❤️", "😂", "🙌", "🔥", "✅", "👀", "🙏"];
+export const PICKER: { name: string; emoji: string }[] = Object.entries(EMOJI)
+  .filter(([k], i, all) => all.findIndex(([, v]) => v === EMOJI[k]) === i)
+  .map(([name, emoji]) => ({ name, emoji }));
+
+export const emojiFor = (name: string) => {
+  const base = name.replace(/::skin-tone-\d/, "");
+  return EMOJI[base] ?? `:${base}:`;
+};
+
+// ---- time --------------------------------------------------------------------------------------
+
+export const time = (iso: string) =>
+  new Date(iso).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+
+export function dayLabel(iso: string) {
+  const d = new Date(iso);
+  const today = new Date();
+  const y = new Date();
+  y.setDate(today.getDate() - 1);
+  if (d.toDateString() === today.toDateString()) return "Today";
+  if (d.toDateString() === y.toDateString()) return "Yesterday";
+  const sameYear = d.getFullYear() === today.getFullYear();
+  return d.toLocaleDateString([], {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    ...(sameYear ? {} : { year: "numeric" }),
+  });
+}
+
+export function shortAgo(iso: string | null | undefined) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  const mins = Math.round((Date.now() - d.getTime()) / 60_000);
+  if (mins < 1) return "now";
+  if (mins < 60) return `${mins}m`;
+  const today = new Date();
+  if (d.toDateString() === today.toDateString()) return time(iso);
+  const days = Math.floor(mins / 1440);
+  if (days < 7) return d.toLocaleDateString([], { weekday: "short" });
+  return d.toLocaleDateString([], { month: "short", day: "numeric" });
+}
+
+// ---- Slack mrkdwn ------------------------------------------------------------------------------
+
+const URL_RE = /(https?:\/\/[^\s<>()]+[^\s<>().,!?;:'"])/g;
+
+function inline(
+  text: string,
+  key: string,
+  mentionNames: string[],
+): ReactNode[] {
+  // Tokenise: `code`, *bold*, _italic_, ~strike~, :emoji:, @mention, URLs.
+  const out: ReactNode[] = [];
+  const re =
+    /(`[^`\n]+`)|(\*[^*\n]+\*)|(\b_[^_\n]+_\b)|(~[^~\n]+~)|(:[a-z0-9_+-]+:)|(@[A-Za-z][\w.-]*(?: [A-Z][\w.-]*)?)|(https?:\/\/[^\s<>()]+[^\s<>().,!?;:'"])/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  let i = 0;
+  while ((m = re.exec(text))) {
+    if (m.index > last) out.push(text.slice(last, m.index));
+    const t = m[0];
+    const k = `${key}-${i++}`;
+    if (m[1])
+      out.push(
+        <code
+          key={k}
+          className="rounded border border-black/10 bg-black/[0.04] px-1 py-px font-mono text-[0.85em] text-[#c01343]"
+        >
+          {t.slice(1, -1)}
+        </code>,
+      );
+    else if (m[2])
+      out.push(
+        <strong key={k} className="font-bold">
+          {inline(t.slice(1, -1), k, mentionNames)}
+        </strong>,
+      );
+    else if (m[3])
+      out.push(<em key={k}>{inline(t.slice(1, -1), k, mentionNames)}</em>);
+    else if (m[4])
+      out.push(<s key={k}>{inline(t.slice(1, -1), k, mentionNames)}</s>);
+    else if (m[5]) {
+      const e = EMOJI[t.slice(1, -1)];
+      out.push(
+        e ? (
+          <span key={k} title={t}>
+            {e}
+          </span>
+        ) : (
+          t
+        ),
+      );
+    } else if (m[6]) {
+      out.push(
+        <span
+          key={k}
+          className="rounded bg-[#00A86B]/15 px-0.5 font-medium text-[#007a4d]"
+        >
+          {t}
+        </span>,
+      );
+    } else if (m[7]) {
+      out.push(
+        <a
+          key={k}
+          href={t}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="text-[#1264a3] hover:underline break-all"
+        >
+          {t}
+        </a>,
+      );
+    }
+    last = m.index + t.length;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return out;
+}
+
+/** Renders a message body the way Slack does: code blocks, quotes, lists, bold, italics, links. */
+export function Rich({
+  text,
+  className,
+  mentionNames = [],
+}: {
+  text: string;
+  className?: string;
+  mentionNames?: string[];
+}) {
+  if (!text) return null;
+  const blocks = text.split(/```/);
+  return (
+    <div
+      className={cn(
+        "whitespace-pre-wrap break-words text-[15px] leading-[1.46] text-[#1d1c1d]",
+        className,
+      )}
+    >
+      {blocks.map((b, bi) =>
+        bi % 2 === 1 ? (
+          <pre
+            key={bi}
+            className="my-1 whitespace-pre-wrap rounded border border-black/10 bg-black/[0.03] p-2 font-mono text-[13px]"
+          >
+            {b.replace(/^\n/, "")}
+          </pre>
+        ) : (
+          <Fragment key={bi}>
+            {b.split("\n").map((line, li, arr) => {
+              const nl = li < arr.length - 1 ? "\n" : "";
+              if (/^>\s?/.test(line))
+                return (
+                  <span
+                    key={li}
+                    className="block border-l-4 border-black/15 pl-3 text-[#454245]"
+                  >
+                    {inline(
+                      line.replace(/^>\s?/, ""),
+                      `${bi}-${li}`,
+                      mentionNames,
+                    )}
+                  </span>
+                );
+              if (/^\s*([•\-*])\s+/.test(line))
+                return (
+                  <span key={li} className="block pl-4 -indent-3">
+                    {"• "}
+                    {inline(
+                      line.replace(/^\s*([•\-*])\s+/, ""),
+                      `${bi}-${li}`,
+                      mentionNames,
+                    )}
+                  </span>
+                );
+              return (
+                <Fragment key={li}>
+                  {inline(line, `${bi}-${li}`, mentionNames)}
+                  {nl}
+                </Fragment>
+              );
+            })}
+          </Fragment>
+        ),
+      )}
+    </div>
+  );
+}
+
+export const plain = (text: string) =>
+  text
+    .replace(/```/g, "")
+    .replace(/[*_~`]/g, "")
+    .replace(/:([a-z0-9_+-]+):/g, (s, n) => EMOJI[n] ?? s)
+    .trim();
+
+export const firstUrl = (text: string) => text.match(URL_RE)?.[0] ?? null;
+
+// ---- avatars -----------------------------------------------------------------------------------
+
+const PALETTE = [
+  "#00A86B",
+  "#0b7a52",
+  "#1d1c1d",
+  "#2f7d5a",
+  "#4a5d52",
+  "#006e46",
+  "#3b3b3b",
+  "#12805c",
+];
+export const colorFor = (s: string) =>
+  PALETTE[[...s].reduce((a, c) => a + c.charCodeAt(0), 0) % PALETTE.length];
+export const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]!.toUpperCase())
+    .join("") || "?";
+
+export function Avatar({
+  author,
+  name,
+  src,
+  size = 36,
+  presence,
+  rounded = "rounded-lg",
+  ring,
+}: {
+  author?: Pick<Author, "name" | "avatar"> | null;
+  name?: string;
+  src?: string | null;
+  size?: number;
+  presence?: "active" | "away" | null;
+  rounded?: string;
+  ring?: string;
+}) {
+  const n = name ?? author?.name ?? "?";
+  const img = src ?? author?.avatar ?? null;
+  const dot = Math.max(8, Math.round(size * 0.3));
+  return (
+    <span
+      className="relative inline-flex shrink-0"
+      style={{ width: size, height: size }}
+    >
+      {img ? (
+        <img
+          src={img}
+          alt=""
+          loading="lazy"
+          className={cn("h-full w-full object-cover", rounded)}
+          referrerPolicy="no-referrer"
+        />
+      ) : (
+        <span
+          className={cn(
+            "flex h-full w-full items-center justify-center font-bold text-white",
+            rounded,
+          )}
+          style={{ background: colorFor(n), fontSize: Math.round(size * 0.4) }}
+        >
+          {initials(n)}
+        </span>
+      )}
+      {presence && (
+        <span
+          className={cn(
+            "absolute -bottom-0.5 -right-0.5 rounded-full border-2",
+            ring ?? "border-white",
+          )}
+          style={{
+            width: dot,
+            height: dot,
+            background: presence === "active" ? C.green : "transparent",
+            boxShadow:
+              presence === "away" ? "inset 0 0 0 2px #868686" : undefined,
+          }}
+        />
+      )}
+    </span>
+  );
+}
+
+export function ChannelIcon({
+  isPrivate,
+  className,
+}: {
+  isPrivate: boolean;
+  className?: string;
+}) {
+  return isPrivate ? (
+    <Lock className={cn("h-[15px] w-[15px]", className)} strokeWidth={2.4} />
+  ) : (
+    <Hash className={cn("h-[15px] w-[15px]", className)} strokeWidth={2.4} />
+  );
+}
+
+export const isChannel = (kind: string) =>
+  kind === "channel" || kind === "project";

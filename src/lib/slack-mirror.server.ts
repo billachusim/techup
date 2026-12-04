@@ -4,7 +4,8 @@
 //  2. Channels: every channel except #random lands as a channel with the same name, topic, privacy and
 //     members. Its whole visible history is copied (older pages first run, then new messages), with
 //     threads, reactions and file details.
-//  3. DMs between our Slack account and members keep landing in their app desk chats, as before.
+//  3. DMs: every DM of our Slack account (Tech Faculty NG) becomes a Work DM with its whole history, both
+//     sides, threads and reactions, the same way as channels (people not signed up yet show by Slack name).
 // Slack allows ~50 history calls a minute, so each run does a bounded slice and continues next time.
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { slackGet } from "@/lib/slack.server";
@@ -127,13 +128,6 @@ function attachmentsOf(m: SlackMsg) {
       source: "slack",
     };
   });
-}
-
-function dmBody(m: SlackMsg, names: Map<string, string>): string {
-  const parts = [slackToText(m.text ?? "", names)];
-  for (const f of m.files ?? [])
-    parts.push(`[Shared a file on Slack: ${f.title || f.name || "file"}]`);
-  return parts.filter(Boolean).join("\n").slice(0, 4000);
 }
 
 const SKIP_SUBTYPES = new Set([
@@ -303,20 +297,6 @@ export async function runSlackMirror(db: SupabaseClient) {
       .upsert(want, { onConflict: "channel_id", ignoreDuplicates: true });
   const channelInfo = new Map(channels.map((c) => [c.id, c]));
 
-  // Slack id -> member (for DMs).
-  const members = new Map<string, string>();
-  {
-    const { data } = await db
-      .from("app_slack_people")
-      .select("slack_user_id, user_id")
-      .not("user_id", "is", null);
-    for (const r of (data ?? []) as {
-      slack_user_id: string;
-      user_id: string;
-    }[])
-      members.set(r.slack_user_id, r.user_id);
-  }
-
   // ---------- 3. Work through what was checked longest ago ----------
   const { data: state } = await db
     .from("app_slack_mirror")
@@ -330,101 +310,14 @@ export async function runSlackMirror(db: SupabaseClient) {
   );
   // Channels still being copied, and channels with threads waiting, go first.
   const rank = (s: MirrorRow) =>
-    s.kind === "channel" &&
-    (!s.backfill_done || (s.threads_pending ?? []).length)
-      ? 0
-      : 1;
+    !s.backfill_done || (s.threads_pending ?? []).length ? 0 : 1;
   queue.sort((a, b) => rank(a) - rank(b));
 
   for (const s of queue) {
     if (report.calls >= MAX_CALLS) break;
-    if (s.kind === "im") await mirrorDm(s);
-    else await mirrorChannel(s);
+    await mirrorChannel(s);
   }
   return report;
-
-  // ---------- DMs (unchanged behaviour) ----------
-  async function mirrorDm(s: MirrorRow) {
-    const memberId = s.slack_user_id ? members.get(s.slack_user_id) : undefined;
-    if (!memberId) {
-      report.unmatched++;
-      await db
-        .from("app_slack_mirror")
-        .update({
-          checked_at: new Date().toISOString(),
-          note: "No app account for this Slack member yet",
-        })
-        .eq("channel_id", s.channel_id);
-      return;
-    }
-    let newest = s.last_ts;
-    let pageCursor = "";
-    let complete = false;
-    let copied = 0;
-    while (report.calls < MAX_CALLS) {
-      const q: Record<string, string> = {
-        channel: s.channel_id,
-        limit: "200",
-        inclusive: "false",
-      };
-      if (s.last_ts) q["oldest"] = s.last_ts;
-      if (pageCursor) q["cursor"] = pageCursor;
-      const r = await call("conversations.history", q);
-      if (!r.ok) {
-        report.errors.push(`${s.channel_id}: ${r.error}`);
-        break;
-      }
-      const rows: Record<string, unknown>[] = [];
-      for (const m of r.messages ?? []) {
-        if (m.subtype && SKIP_SUBTYPES.has(m.subtype)) continue;
-        if (m.thread_ts && m.thread_ts !== m.ts) continue;
-        const body = dmBody(m, names);
-        if (!body) continue;
-        rows.push({
-          user_id: memberId,
-          ref: `${s.channel_id}:${m.ts}`,
-          at: new Date(Number(m.ts) * 1000).toISOString(),
-          from_us:
-            m.user === selfId || (!!m.bot_id && m.user !== s.slack_user_id),
-          body,
-        });
-        if (!newest || Number(m.ts) > Number(newest)) newest = m.ts;
-      }
-      if (rows.length) {
-        const { data, error } = await db.rpc("app_mirror_slack_rows", {
-          p_rows: rows,
-        });
-        if (error) {
-          report.errors.push(`${s.channel_id}: ${error.message}`);
-          break;
-        }
-        const res = data as {
-          added: number;
-          duplicates: number;
-          skipped: number;
-        };
-        report.added += res.added;
-        report.duplicates += res.duplicates;
-        report.skipped += res.skipped;
-        copied += res.added;
-      }
-      pageCursor = r.response_metadata?.next_cursor ?? "";
-      if (!r.has_more || !pageCursor) {
-        complete = true;
-        break;
-      }
-    }
-    await db
-      .from("app_slack_mirror")
-      .update({
-        checked_at: new Date().toISOString(),
-        ...(complete ? { last_ts: newest, seeded: true } : {}),
-        copied: (s.copied ?? 0) + copied,
-        note: null,
-      })
-      .eq("channel_id", s.channel_id);
-    report.channelsChecked++;
-  }
 
   // ---------- Channels ----------
   async function importRows(
@@ -470,23 +363,29 @@ export async function runSlackMirror(db: SupabaseClient) {
     return null; // ran out of budget: keep the old member list this time
   }
 
-  async function mirrorChannel(s: MirrorRow) {
+  async function resolveChat(s: MirrorRow) {
+    if (s.kind === "im")
+      return db.rpc("app_slack_import_dm", {
+        p: { id: s.channel_id, user: s.slack_user_id },
+      });
     const info = channelInfo.get(s.channel_id)!;
     const mem = await channelMembers(s.channel_id);
-    const { data: conv, error: convErr } = await db.rpc(
-      "app_slack_import_channel",
-      {
-        p: {
-          id: info.id,
-          name: info.name,
-          topic: info.topic?.value ?? "",
-          purpose: info.purpose?.value ?? "",
-          is_private: !!info.is_private,
-          is_archived: !!info.is_archived,
-          ...(mem ? { members: mem } : {}),
-        },
+    return db.rpc("app_slack_import_channel", {
+      p: {
+        id: info.id,
+        name: info.name,
+        topic: info.topic?.value ?? "",
+        purpose: info.purpose?.value ?? "",
+        is_private: !!info.is_private,
+        is_archived: !!info.is_archived,
+        ...(mem ? { members: mem } : {}),
       },
-    );
+    });
+  }
+
+  async function mirrorChannel(s: MirrorRow) {
+    const info = channelInfo.get(s.channel_id);
+    const { data: conv, error: convErr } = await resolveChat(s);
     if (convErr || !conv) {
       report.errors.push(
         `${s.channel_id} channel: ${convErr?.message ?? "no id"}`,
@@ -614,7 +513,7 @@ export async function runSlackMirror(db: SupabaseClient) {
       .from("app_slack_mirror")
       .update({
         checked_at: new Date().toISOString(),
-        name: info.name ?? null,
+        name: info?.name ?? s.name ?? null,
         last_ts: newest,
         seeded: backfillDone,
         backfill_cursor: backfillCursor,

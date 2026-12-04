@@ -45,7 +45,7 @@ REVOKE ALL ON FUNCTION public.app_slack_import_dm(jsonb) FROM PUBLIC, anon, auth
 GRANT EXECUTE ON FUNCTION public.app_slack_import_dm(jsonb) TO service_role;
 
 -- Copy every Slack DM again from the start, now into real DMs (the old copy only went to desk chats).
-UPDATE public.app_slack_mirror SET backfill_done = false, backfill_cursor = NULL, threads_pending = NULL,
+UPDATE public.app_slack_mirror SET backfill_done = false, backfill_cursor = NULL, threads_pending = '{}',
        last_ts = NULL, seeded = false, checked_at = NULL, note = NULL
  WHERE kind = 'im';
 

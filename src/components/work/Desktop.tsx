@@ -16,14 +16,14 @@ import {
   Search,
   SquarePen,
   Zap,
-  Star,
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { useHomeCounts, useMyStatus, type SidebarRow } from "./api";
 import { Avatar, C, ChannelIcon, isChannel } from "./format";
 import { CatchUp } from "./CatchUp";
-import { toggleStar, useStarred } from "./starred";
+import { useStarred } from "./starred";
+import { useChatActions } from "./chatActions";
 import { ChannelView, ThreadView } from "./Conversation";
 import {
   ActivityView,
@@ -300,7 +300,8 @@ function RailBtn({
 }
 
 function Sidebar({ open }: { open: (d: Dialog) => void }) {
-  const { sidebar, conv, view, go, openChat } = useWork();
+  const { sidebar, conv, view, go, openChat, userId } = useWork();
+  const chatActions = useChatActions(userId);
   const { data: counts } = useHomeCounts();
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({
     desks: true,
@@ -552,20 +553,28 @@ function Sidebar({ open }: { open: (d: Dialog) => void }) {
             className="absolute min-w-[220px] rounded-lg border border-black/10 bg-white py-1.5 text-[15px] text-[#1d1c1d] shadow-xl"
             style={{ left: menu.x, top: menu.y }}
           >
-            <button
-              type="button"
-              onClick={() => {
-                const on = toggleStar(menu.id);
-                toast(on ? "Added to Starred" : "Removed from Starred");
-                setMenu(null);
-              }}
-              className="flex w-full items-center gap-2 px-4 py-1.5 text-left hover:bg-[#1264a3] hover:text-white"
-            >
-              <Star className="h-4 w-4" />
-              {starredIds.includes(menu.id)
-                ? "Remove from Starred"
-                : "Star conversation"}
-            </button>
+            {(() => {
+              const r = sidebar.find((x) => x.id === menu.id);
+              return r
+                ? chatActions(r).map((a) => (
+                    <button
+                      key={a.key}
+                      type="button"
+                      onClick={() => {
+                        setMenu(null);
+                        void a.run();
+                      }}
+                      className={cn(
+                        "flex w-full items-center gap-2.5 px-4 py-1.5 text-left hover:bg-[#1264a3] hover:text-white [&_svg]:h-4 [&_svg]:w-4",
+                        a.danger && "text-[#e01e5a]",
+                      )}
+                    >
+                      {a.icon}
+                      {a.label}
+                    </button>
+                  ))
+                : null;
+            })()}
           </div>
         </div>
       )}

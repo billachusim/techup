@@ -1,6 +1,7 @@
 import { ListSkeleton } from "@/components/PageSkeletons";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import JoinSlackCard from "@/components/talent/JoinSlackCard";
+import PayoutAccountCard from "@/components/talent/PayoutAccountCard";
 import { talentIdFor } from "@/lib/talent";
 import { Link } from "@/lib/router-compat";
 import { CalendarClock, CheckCircle2, Clock3, Wallet } from "lucide-react";
@@ -135,6 +136,8 @@ const TalentEarnings = () => {
             </div>
 
             {signedIn && <JoinSlackCard reason="pay" />}
+
+            {signedIn && <PayoutAccountCard />}
 
             {rows === null && <ListSkeleton />}
 

@@ -4,8 +4,9 @@
 //  2. Channels: every channel except #random lands as a channel with the same name, topic, privacy and
 //     members. Its whole visible history is copied (older pages first run, then new messages), with
 //     threads, reactions and file details.
-//  3. Group DMs the bot is in become Work group DMs. One-to-one DMs are not copied here: the connection
-//     is the bot, not the Tech Faculty NG account (see app_slack_import_dm for the owner-side import).
+//  3. Group DMs the bot is in become Work group DMs.
+//  4. The Tech Faculty NG account's own DMs and group DMs, read with its read-only user token
+//     (SLACK_USER_TOKEN, from the "Mercor Data Export" Slack app). Skipped until that token is saved.
 // Slack allows ~50 history calls a minute, so each run does a bounded slice and continues next time.
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { slackGet } from "@/lib/slack.server";
@@ -89,6 +90,25 @@ type MirrorRow = {
 
 const get = (m: string, q?: Record<string, string>) =>
   slackGet(m, q) as unknown as Promise<SlackAny>;
+
+const OWNER_SLACK_ID = process.env["SLACK_OWNER_ID"] || "U05DRHRLT42"; // Tech Faculty NG
+
+/** Slack Web API with the owner's read-only user token (direct, not through the bot connection). */
+async function userGet(
+  m: string,
+  q?: Record<string, string>,
+): Promise<SlackAny> {
+  const qs = q ? `?${new URLSearchParams(q).toString()}` : "";
+  const res = await fetch(`https://slack.com/api/${m}${qs}`, {
+    headers: { Authorization: `Bearer ${process.env["SLACK_USER_TOKEN"]}` },
+  });
+  if (res.status === 429) return { ok: false, error: "ratelimited" };
+  try {
+    return (await res.json()) as SlackAny;
+  } catch {
+    return { ok: false, error: `HTTP ${res.status}` };
+  }
+}
 
 /** Slack mrkdwn -> plain text the app shows. */
 export function slackToText(text: string, names: Map<string, string>): string {
@@ -180,6 +200,8 @@ export async function runSlackMirror(db: SupabaseClient) {
     channelsChecked: 0,
     threadsRead: 0,
     calls: 0,
+    ownerCalls: 0,
+    ownerDms: 0,
     added: 0,
     updated: 0,
     duplicates: 0,
@@ -191,6 +213,10 @@ export async function runSlackMirror(db: SupabaseClient) {
     report.calls++;
     return get(m, q);
   };
+  // Which Slack connection the shared channel/DM copier below uses, and its call budget.
+  let api: (m: string, q?: Record<string, string>) => Promise<SlackAny> = call;
+  let room = () => report.calls < MAX_CALLS;
+  const ownerInfo = new Map<string, SlackChannel>();
 
   const me = await call("auth.test");
   if (!me.ok) throw new Error(`Slack auth.test failed: ${me.error}`);
@@ -316,10 +342,80 @@ export async function runSlackMirror(db: SupabaseClient) {
   queue.sort((a, b) => rank(a) - rank(b));
 
   for (const s of queue) {
-    if (report.calls >= MAX_CALLS) break;
+    if (!room()) break;
     await mirrorChannel(s);
   }
+
+  // ---------- 4. The Tech Faculty NG account's own DMs (user token) ----------
+  // The bot cannot read the owner's DMs, so these use a read-only Slack user token installed by the
+  // Tech Faculty NG account (SLACK_USER_TOKEN). It only runs when that token is saved and belongs to
+  // the owner, so nobody else's DMs are ever filed as the owner's.
+  if (process.env["SLACK_USER_TOKEN"]) await mirrorOwnerDms();
   return report;
+
+  async function mirrorOwnerDms() {
+    api = async (m, q) => {
+      report.ownerCalls++;
+      return userGet(m, q);
+    };
+    room = () => report.ownerCalls < MAX_CALLS;
+    const who = await api("auth.test");
+    if (!who.ok) {
+      report.errors.push(`owner auth.test: ${who.error}`);
+      return;
+    }
+    if (who.user_id !== OWNER_SLACK_ID) {
+      report.errors.push(
+        `SLACK_USER_TOKEN belongs to ${who.user_id}, not the Tech Faculty NG account (${OWNER_SLACK_ID}); owner DMs not copied`,
+      );
+      return;
+    }
+    const dms: SlackChannel[] = [];
+    let c = "";
+    for (let i = 0; i < 10 && room(); i++) {
+      const r = await api("conversations.list", {
+        types: "im,mpim",
+        limit: "1000",
+        ...(c ? { cursor: c } : {}),
+      });
+      if (!r.ok) {
+        report.errors.push(`owner conversations.list: ${r.error}`);
+        return;
+      }
+      dms.push(...(r.channels ?? []));
+      c = r.response_metadata?.next_cursor ?? "";
+      if (!c) break;
+    }
+    const ownerSkip = new Set([...skip, OWNER_SLACK_ID, "USLACKBOT"]);
+    const mine = dms.filter(
+      (d) => d.is_mpim || (d.user && !ownerSkip.has(d.user)),
+    );
+    report.ownerDms = mine.length;
+    for (const d of mine) ownerInfo.set(d.id, d);
+    if (mine.length)
+      await db.from("app_slack_mirror").upsert(
+        mine.map((d) => ({
+          channel_id: d.id,
+          kind: "im" as const,
+          slack_user_id: d.is_mpim ? null : (d.user ?? null),
+        })),
+        { onConflict: "channel_id", ignoreDuplicates: true },
+      );
+    const { data: rows } = await db
+      .from("app_slack_mirror")
+      .select("*")
+      .eq("kind", "im")
+      .order("checked_at", { ascending: true, nullsFirst: true })
+      .limit(1000);
+    const q = ((rows ?? []) as MirrorRow[]).filter((s) =>
+      ownerInfo.has(s.channel_id),
+    );
+    q.sort((a, b) => rank(a) - rank(b));
+    for (const s of q) {
+      if (!room()) break;
+      await mirrorChannel(s);
+    }
+  }
 
   // ---------- Channels ----------
   async function importRows(
@@ -348,8 +444,8 @@ export async function runSlackMirror(db: SupabaseClient) {
   async function channelMembers(id: string): Promise<string[] | null> {
     const out: string[] = [];
     let c = "";
-    for (let i = 0; i < 10 && report.calls < MAX_CALLS; i++) {
-      const r = await call("conversations.members", {
+    for (let i = 0; i < 10 && room(); i++) {
+      const r = await api("conversations.members", {
         channel: id,
         limit: "1000",
         ...(c ? { cursor: c } : {}),
@@ -366,6 +462,13 @@ export async function runSlackMirror(db: SupabaseClient) {
   }
 
   async function resolveChat(s: MirrorRow) {
+    const own = ownerInfo.get(s.channel_id);
+    if (own?.is_mpim) {
+      const mem = await channelMembers(s.channel_id);
+      return db.rpc("app_slack_import_dm", {
+        p: { id: s.channel_id, members: mem ?? [] },
+      });
+    }
     if (s.kind === "im")
       return db.rpc("app_slack_import_dm", {
         p: { id: s.channel_id, user: s.slack_user_id },
@@ -430,8 +533,8 @@ export async function runSlackMirror(db: SupabaseClient) {
 
     if (!backfillDone) {
       // Whole history, newest page first, one page per call, resumed next run from the saved cursor.
-      while (report.calls < MAX_CALLS) {
-        const r = await call("conversations.history", {
+      while (room()) {
+        const r = await api("conversations.history", {
           channel: s.channel_id,
           limit: "200",
           ...(backfillCursor ? { cursor: backfillCursor } : {}),
@@ -453,15 +556,15 @@ export async function runSlackMirror(db: SupabaseClient) {
           break;
         }
       }
-    } else if (report.calls < MAX_CALLS) {
+    } else if (room()) {
       // New messages, plus a look back a week so new replies on recent threads are found.
       const since = Math.min(
         Number(s.last_ts ?? 0) || Infinity,
         Date.now() / 1000 - RECHECK_DAYS * 86400,
       );
       let c = "";
-      while (report.calls < MAX_CALLS) {
-        const r = await call("conversations.history", {
+      while (room()) {
+        const r = await api("conversations.history", {
           channel: s.channel_id,
           limit: "200",
           oldest: String(since),
@@ -484,16 +587,16 @@ export async function runSlackMirror(db: SupabaseClient) {
 
     // Thread replies.
     for (const ts of [...pending]) {
-      if (report.calls >= MAX_CALLS) break;
+      if (!room()) break;
       let c = "";
       let ok = true;
       const rows: ReturnType<typeof channelRow>[] = [];
       for (let i = 0; i < 20; i++) {
-        if (report.calls >= MAX_CALLS) {
+        if (!room()) {
           ok = false;
           break;
         }
-        const r = await call("conversations.replies", {
+        const r = await api("conversations.replies", {
           channel: s.channel_id,
           ts,
           limit: "200",

@@ -70,11 +70,27 @@ function visitorStateResponse(request: Request): Response {
   });
 }
 
+// work.techfaculty.ng is Tech Faculty Work (the /work app). Sign-in, APIs and static files
+// pass through; every other page on that address opens the app.
+const WORK_PASS = /^\/(work(\/|$|\?)|work-sw\.js|work\.webmanifest|work-icons\/|login|reset-password|api\/|lovable|assets\/|_)/;
+function workHostRedirect(request: Request): Response | null {
+  const url = new URL(request.url);
+  if (!url.hostname.startsWith("work.")) return null;
+  if (request.method !== "GET" && request.method !== "HEAD") return null;
+  const path = url.pathname;
+  if (path === "/work" || WORK_PASS.test(path) || /\.[a-z0-9]{2,5}$/i.test(path)) return null;
+  const to = new URL("/work", url);
+  if (path === "/") to.search = url.search;
+  return new Response(null, { status: 302, headers: { Location: to.toString(), "Cache-Control": "no-store" } });
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     if (new URL(request.url).pathname === "/api/public/visitor-state") {
       return visitorStateResponse(request);
     }
+    const toWork = workHostRedirect(request);
+    if (toWork) return toWork;
     try {
       const handler = await getServerEntry();
       const response = await workerCtx.run(ctx as { waitUntil?: (p: Promise<unknown>) => void }, () =>

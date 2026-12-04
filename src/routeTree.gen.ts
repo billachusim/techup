@@ -43,6 +43,7 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TinypeopleRouteImport } from './routes/tinypeople'
 import { Route as VirtualSiwesRouteImport } from './routes/virtual-siwes'
 import { Route as Why90OfTechLearnersQuitButYouDontHaveToRouteImport } from './routes/why-90-of-tech-learners-quit-but-you-dont-have-to'
+import { Route as WorkRouteImport } from './routes/work'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminActivityRouteImport } from './routes/admin.activity'
 import { Route as AdminBusinessesRouteImport } from './routes/admin.businesses'
@@ -316,6 +317,11 @@ const Why90OfTechLearnersQuitButYouDontHaveToRoute =
     path: '/why-90-of-tech-learners-quit-but-you-dont-have-to',
     getParentRoute: () => rootRouteImport,
   } as any)
+const WorkRoute = WorkRouteImport.update({
+  id: '/work',
+  path: '/work',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/admin/',
   path: '/admin/',
@@ -868,6 +874,7 @@ export interface FileRoutesByFullPath {
   '/tinypeople': typeof TinypeopleRoute
   '/virtual-siwes': typeof VirtualSiwesRoute
   '/why-90-of-tech-learners-quit-but-you-dont-have-to': typeof Why90OfTechLearnersQuitButYouDontHaveToRoute
+  '/work': typeof WorkRoute
   '/admin/activity': typeof AdminActivityRoute
   '/admin/businesses': typeof AdminBusinessesRoute
   '/admin/certificates': typeof AdminCertificatesRoute
@@ -1005,6 +1012,7 @@ export interface FileRoutesByTo {
   '/tinypeople': typeof TinypeopleRoute
   '/virtual-siwes': typeof VirtualSiwesRoute
   '/why-90-of-tech-learners-quit-but-you-dont-have-to': typeof Why90OfTechLearnersQuitButYouDontHaveToRoute
+  '/work': typeof WorkRoute
   '/admin/activity': typeof AdminActivityRoute
   '/admin/businesses': typeof AdminBusinessesRoute
   '/admin/certificates': typeof AdminCertificatesRoute
@@ -1143,6 +1151,7 @@ export interface FileRoutesById {
   '/tinypeople': typeof TinypeopleRoute
   '/virtual-siwes': typeof VirtualSiwesRoute
   '/why-90-of-tech-learners-quit-but-you-dont-have-to': typeof Why90OfTechLearnersQuitButYouDontHaveToRoute
+  '/work': typeof WorkRoute
   '/admin/activity': typeof AdminActivityRoute
   '/admin/businesses': typeof AdminBusinessesRoute
   '/admin/certificates': typeof AdminCertificatesRoute
@@ -1282,6 +1291,7 @@ export interface FileRouteTypes {
     | '/tinypeople'
     | '/virtual-siwes'
     | '/why-90-of-tech-learners-quit-but-you-dont-have-to'
+    | '/work'
     | '/admin/activity'
     | '/admin/businesses'
     | '/admin/certificates'
@@ -1419,6 +1429,7 @@ export interface FileRouteTypes {
     | '/tinypeople'
     | '/virtual-siwes'
     | '/why-90-of-tech-learners-quit-but-you-dont-have-to'
+    | '/work'
     | '/admin/activity'
     | '/admin/businesses'
     | '/admin/certificates'
@@ -1556,6 +1567,7 @@ export interface FileRouteTypes {
     | '/tinypeople'
     | '/virtual-siwes'
     | '/why-90-of-tech-learners-quit-but-you-dont-have-to'
+    | '/work'
     | '/admin/activity'
     | '/admin/businesses'
     | '/admin/certificates'
@@ -1694,6 +1706,7 @@ export interface RootRouteChildren {
   TinypeopleRoute: typeof TinypeopleRoute
   VirtualSiwesRoute: typeof VirtualSiwesRoute
   Why90OfTechLearnersQuitButYouDontHaveToRoute: typeof Why90OfTechLearnersQuitButYouDontHaveToRoute
+  WorkRoute: typeof WorkRoute
   AdminActivityRoute: typeof AdminActivityRoute
   AdminBusinessesRoute: typeof AdminBusinessesRoute
   AdminCertificatesRoute: typeof AdminCertificatesRoute
@@ -2030,6 +2043,13 @@ declare module '@tanstack/react-router' {
       path: '/why-90-of-tech-learners-quit-but-you-dont-have-to'
       fullPath: '/why-90-of-tech-learners-quit-but-you-dont-have-to'
       preLoaderRoute: typeof Why90OfTechLearnersQuitButYouDontHaveToRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work': {
+      id: '/work'
+      path: '/work'
+      fullPath: '/work'
+      preLoaderRoute: typeof WorkRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -2818,6 +2838,7 @@ const rootRouteChildren: RootRouteChildren = {
   VirtualSiwesRoute: VirtualSiwesRoute,
   Why90OfTechLearnersQuitButYouDontHaveToRoute:
     Why90OfTechLearnersQuitButYouDontHaveToRoute,
+  WorkRoute: WorkRoute,
   AdminActivityRoute: AdminActivityRoute,
   AdminBusinessesRoute: AdminBusinessesRoute,
   AdminCertificatesRoute: AdminCertificatesRoute,

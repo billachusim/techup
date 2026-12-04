@@ -1,0 +1,1130 @@
+// Dialogs and menus: channel details, workspace switcher, your avatar menu, history,
+// new message, channel browser and status.
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import {
+  Bell,
+  BellOff,
+  Check,
+  ChevronRight,
+  Clock,
+  Hash,
+  HelpCircle,
+  LogOut,
+  MessageSquareText,
+  Moon,
+  Plus,
+  Search,
+  Settings,
+  Smartphone,
+  X,
+} from "lucide-react";
+import { toast } from "sonner";
+import { cn } from "@/lib/utils";
+import { useUser } from "@/contexts/UserContext";
+import {
+  createChannel,
+  findPeople,
+  friendlyError,
+  joinChannel,
+  keys,
+  refreshAll,
+  setChannelTopic,
+  setMuted,
+  setStatus,
+  startDirect,
+  useChannel,
+  useDirectory,
+  useMembers,
+  useMyStatus,
+  useThreads,
+  type Person,
+  type SidebarRow,
+} from "./api";
+import { Avatar, C, ChannelIcon, isChannel, shortAgo } from "./format";
+import { Logo, readRecent, useWork } from "./WorkApp";
+import { pushState, enablePush, pushSupported, disablePush } from "./pwa";
+
+export function Modal({
+  onClose,
+  title,
+  children,
+  isMobile,
+  wide,
+}: {
+  onClose: () => void;
+  title?: ReactNode;
+  children: ReactNode;
+  isMobile?: boolean;
+  wide?: boolean;
+}) {
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", h);
+    return () => window.removeEventListener("keydown", h);
+  }, [onClose]);
+  return (
+    <div
+      className={cn(
+        "fixed inset-0 z-[60] flex bg-black/50",
+        isMobile ? "items-end" : "items-center justify-center p-6",
+      )}
+      onClick={onClose}
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className={cn(
+          "flex max-h-[90vh] w-full flex-col overflow-hidden bg-white shadow-2xl",
+          isMobile
+            ? "rounded-t-2xl pb-[env(safe-area-inset-bottom)]"
+            : cn("rounded-xl", wide ? "max-w-[620px]" : "max-w-[520px]"),
+        )}
+      >
+        {isMobile && (
+          <div className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-black/20" />
+        )}
+        {title !== undefined && (
+          <div className="flex shrink-0 items-center gap-3 px-6 pb-3 pt-5">
+            <div className="min-w-0 flex-1 text-[22px] font-black">{title}</div>
+            <button
+              type="button"
+              aria-label="Close"
+              onClick={onClose}
+              className="flex h-9 w-9 items-center justify-center rounded-md hover:bg-black/[0.06]"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+        )}
+        <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
+      </div>
+    </div>
+  );
+}
+
+// ---- Channel details ---------------------------------------------------------------------------
+
+export function ChannelDetails({
+  conv,
+  initialTab,
+  onClose,
+  isMobile,
+  dmName,
+  sidebarRow,
+}: {
+  conv: string;
+  initialTab: "about" | "members";
+  onClose: () => void;
+  isMobile?: boolean;
+  onOpenThread?: (root: string) => void;
+  dmName?: string;
+  sidebarRow?: SidebarRow;
+}) {
+  const { userId, go, openChat } = useWork();
+  const qc = useQueryClient();
+  const { data: info } = useChannel(conv);
+  const [tab, setTab] = useState<"about" | "members" | "settings">(initialTab);
+  const [q, setQ] = useState("");
+  const { data: members = [], isLoading } = useMembers(
+    conv,
+    q,
+    tab === "members",
+  );
+  const [editingTopic, setEditingTopic] = useState(false);
+  const [topic, setTopic] = useState("");
+  const name = dmName ?? info?.name ?? sidebarRow?.name ?? "";
+
+  const toggleMute = async () => {
+    try {
+      await setMuted(conv, userId, !sidebarRow?.muted);
+      refreshAll(qc);
+      toast.success(
+        sidebarRow?.muted
+          ? "Unmuted"
+          : "Muted. You won't get alerts from here.",
+      );
+    } catch (e) {
+      toast.error(friendlyError(e));
+    }
+  };
+  const leave = async () => {
+    if (!confirm(`Leave #${name}?`)) return;
+    try {
+      await joinChannel(conv, false);
+      refreshAll(qc);
+      onClose();
+      go({ v: "home" });
+    } catch (e) {
+      toast.error(friendlyError(e));
+    }
+  };
+
+  return (
+    <Modal
+      onClose={onClose}
+      isMobile={isMobile}
+      wide
+      title={
+        <span className="flex items-center gap-1 truncate">
+          {dmName ? (
+            <Avatar name={dmName} size={28} rounded="rounded-md" />
+          ) : (
+            <ChannelIcon isPrivate={!!info?.is_private} className="h-5 w-5" />
+          )}
+          <span className="truncate">{name}</span>
+        </span>
+      }
+    >
+      <div className="flex gap-1 border-b border-black/10 px-6">
+        {(["about", ...(dmName ? [] : ["members"]), "settings"] as const).map(
+          (t) => (
+            <button
+              key={t}
+              type="button"
+              onClick={() => setTab(t as typeof tab)}
+              className={cn(
+                "border-b-2 px-2 pb-2 text-[14px] font-bold capitalize",
+                tab === t
+                  ? "border-[#00A86B]"
+                  : "border-transparent text-[#616061]",
+              )}
+            >
+              {t === "members" ? `Members ${info?.member_count ?? ""}` : t}
+            </button>
+          ),
+        )}
+      </div>
+
+      {tab === "about" && (
+        <div className="space-y-3 bg-[#f8f8f8] p-5">
+          <div className="rounded-lg border border-black/10 bg-white">
+            <div className="border-b border-black/10 p-4">
+              <div className="flex items-center justify-between">
+                <p className="text-[15px] font-bold">Topic</p>
+                {!dmName && !editingTopic && (
+                  <button
+                    type="button"
+                    className="text-[13px] font-bold text-[#1264a3]"
+                    onClick={() => {
+                      setTopic(info?.topic ?? "");
+                      setEditingTopic(true);
+                    }}
+                  >
+                    Edit
+                  </button>
+                )}
+              </div>
+              {editingTopic ? (
+                <div className="mt-2 flex gap-2">
+                  <input
+                    value={topic}
+                    onChange={(e) => setTopic(e.target.value)}
+                    className="h-9 flex-1 rounded-md border border-black/20 px-3 text-[14px] outline-none focus:border-[#00A86B]"
+                  />
+                  <button
+                    type="button"
+                    className="h-9 rounded-md px-3 text-[13px] font-bold text-white"
+                    style={{ background: C.green }}
+                    onClick={async () => {
+                      try {
+                        await setChannelTopic(conv, topic.trim());
+                        qc.invalidateQueries({ queryKey: keys.channel(conv) });
+                        setEditingTopic(false);
+                      } catch (e) {
+                        toast.error(friendlyError(e));
+                      }
+                    }}
+                  >
+                    Save
+                  </button>
+                </div>
+              ) : (
+                <p className="mt-1 text-[14px] text-[#616061]">
+                  {info?.topic || "Add a topic"}
+                </p>
+              )}
+            </div>
+            {!dmName && (
+              <div className="border-b border-black/10 p-4">
+                <p className="text-[15px] font-bold">Description</p>
+                <p className="mt-1 whitespace-pre-wrap text-[14px] text-[#616061]">
+                  {info?.description || "No description yet."}
+                </p>
+              </div>
+            )}
+            <div className="p-4">
+              <p className="text-[15px] font-bold">
+                {dmName ? "About this conversation" : "Created"}
+              </p>
+              <p className="mt-1 text-[14px] text-[#616061]">
+                {info?.created_at
+                  ? new Date(info.created_at).toLocaleDateString([], {
+                      year: "numeric",
+                      month: "long",
+                      day: "numeric",
+                    })
+                  : "—"}
+              </p>
+            </div>
+          </div>
+          {!dmName && sidebarRow && isChannel(sidebarRow.kind) && (
+            <button
+              type="button"
+              onClick={leave}
+              className="w-full rounded-lg border border-black/10 bg-white p-4 text-left text-[15px] font-bold text-[#e01e5a]"
+            >
+              Leave channel
+            </button>
+          )}
+        </div>
+      )}
+
+      {tab === "members" && (
+        <div className="p-4">
+          <div className="relative mb-3">
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#616061]" />
+            <input
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="Find members"
+              className="h-10 w-full rounded-lg border border-black/20 pl-9 pr-3 text-[15px] outline-none focus:border-[#00A86B]"
+            />
+          </div>
+          {isLoading && (
+            <p className="p-4 text-center text-[14px] text-[#616061]">
+              Loading members…
+            </p>
+          )}
+          {members.map((p) => (
+            <button
+              key={p.user_id ?? p.slack_user_id ?? p.name}
+              type="button"
+              disabled={!p.user_id || p.user_id === userId}
+              onClick={async () => {
+                if (!p.user_id) return;
+                try {
+                  const id = await startDirect(p.user_id);
+                  refreshAll(qc);
+                  onClose();
+                  openChat(id);
+                } catch (e) {
+                  toast.error(friendlyError(e));
+                }
+              }}
+              className="flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left hover:bg-black/[0.04] disabled:hover:bg-transparent"
+            >
+              <Avatar name={p.name} src={p.avatar} size={36} />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[15px] font-bold">
+                  {p.name}
+                  {p.user_id === userId && (
+                    <span className="font-normal text-[#616061]"> (you)</span>
+                  )}
+                </span>
+                <span className="block truncate text-[13px] text-[#616061]">
+                  {p.title ||
+                    (p.has_account
+                      ? p.role === "member"
+                        ? ""
+                        : p.role
+                      : "Not on Tech Faculty Work yet")}
+                </span>
+              </span>
+              {p.user_id && p.user_id !== userId && (
+                <MessageSquareText className="h-4 w-4 text-[#616061]" />
+              )}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {tab === "settings" && (
+        <div className="p-4">
+          <SheetRow
+            icon={sidebarRow?.muted ? <Bell /> : <BellOff />}
+            onClick={toggleMute}
+          >
+            {sidebarRow?.muted ? "Unmute conversation" : "Mute conversation"}
+          </SheetRow>
+          <SheetRow
+            icon={<Smartphone />}
+            onClick={() => void enablePush().then((r) => toast(r))}
+          >
+            Notifications on this device
+          </SheetRow>
+        </div>
+      )}
+    </Modal>
+  );
+}
+
+function SheetRow({
+  icon,
+  onClick,
+  children,
+  right,
+}: {
+  icon?: ReactNode;
+  onClick?: () => void;
+  children: ReactNode;
+  right?: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="flex w-full items-center gap-4 rounded-lg px-3 py-3 text-left text-[16px] hover:bg-black/[0.04] [&_svg]:h-5 [&_svg]:w-5"
+    >
+      {icon && <span className="text-[#616061]">{icon}</span>}
+      <span className="min-w-0 flex-1">{children}</span>
+      {right}
+    </button>
+  );
+}
+
+// ---- Workspace switcher (only Tech Faculty) ----------------------------------------------------
+
+export function WorkspaceSheet({
+  onClose,
+  isMobile,
+  onPrefs,
+}: {
+  onClose: () => void;
+  isMobile?: boolean;
+  onPrefs: () => void;
+}) {
+  return (
+    <Modal onClose={onClose} isMobile={isMobile} title="Workspaces">
+      <div className="px-3 pb-4">
+        <div className="flex items-center gap-3 rounded-lg px-3 py-3">
+          <Logo size={44} />
+          <div className="min-w-0 flex-1">
+            <p className="text-[16px] font-black">Tech Faculty</p>
+            <p className="text-[13px] text-[#616061]">work.techfaculty.ng</p>
+          </div>
+          <Check className="h-5 w-5" style={{ color: C.green }} />
+        </div>
+        <div className="my-2 h-px bg-black/10" />
+        <SheetRow
+          icon={<Plus />}
+          onClick={() =>
+            toast("Tech Faculty Work has one workspace: Tech Faculty.")
+          }
+        >
+          Add a Workspace
+        </SheetRow>
+        <SheetRow
+          icon={<Settings />}
+          onClick={() => {
+            onClose();
+            onPrefs();
+          }}
+        >
+          Preferences
+        </SheetRow>
+        <SheetRow
+          icon={<HelpCircle />}
+          onClick={() =>
+            window.open("https://techfaculty.ng/contact", "_blank")
+          }
+        >
+          Help
+        </SheetRow>
+      </div>
+    </Modal>
+  );
+}
+
+// ---- Avatar menu: status, away, pause notifications, preferences ----------------------------------
+
+const AWAY_KEY = "tfwork.away";
+export const isAway = () => {
+  try {
+    return localStorage.getItem(AWAY_KEY) === "1";
+  } catch {
+    return false;
+  }
+};
+
+export function AvatarMenu({
+  onClose,
+  isMobile,
+  onStatus,
+  onPrefs,
+}: {
+  onClose: () => void;
+  isMobile?: boolean;
+  onStatus: () => void;
+  onPrefs: () => void;
+}) {
+  const { userId, name, avatar } = useWork();
+  const qc = useQueryClient();
+  const { logout } = useUser();
+  const { data: st } = useMyStatus(userId);
+  const [away, setAway] = useState(isAway());
+  const [pause, setPause] = useState(false);
+  const paused = st?.dnd_until && new Date(st.dnd_until) > new Date();
+
+  const pauseFor = async (mins: number | null) => {
+    const until =
+      mins === null ? null : new Date(Date.now() + mins * 60_000).toISOString();
+    try {
+      await setStatus(
+        st?.emoji ?? null,
+        st?.text ?? null,
+        st?.clear_at ?? null,
+        until,
+      );
+      qc.invalidateQueries({ queryKey: keys.status });
+      toast.success(
+        mins === null
+          ? "Notifications resumed"
+          : `Notifications paused until ${new Date(until!).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`,
+      );
+      onClose();
+    } catch (e) {
+      toast.error(friendlyError(e));
+    }
+  };
+
+  return (
+    <Modal onClose={onClose} isMobile={isMobile}>
+      <div className="p-5">
+        <div className="flex items-center gap-3">
+          <Avatar
+            name={name}
+            src={avatar}
+            size={56}
+            presence={away ? "away" : "active"}
+          />
+          <div className="min-w-0">
+            <p className="truncate text-[20px] font-black">{name}</p>
+            <p className="flex items-center gap-1.5 text-[14px] text-[#616061]">
+              <span
+                className="h-2 w-2 rounded-full"
+                style={{ background: away ? "#868686" : C.green }}
+              />
+              {away ? "Away" : "Active"}
+              {paused && " · Notifications paused"}
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={() => {
+            onClose();
+            onStatus();
+          }}
+          className="mt-4 flex w-full items-center gap-3 rounded-lg border border-black/20 px-3 py-2.5 text-left text-[15px] text-[#616061] hover:border-black/40"
+        >
+          <span className="text-[18px]">{st?.emoji || "🙂"}</span>
+          <span className="flex-1 truncate">
+            {st?.text || "What's your status?"}
+          </span>
+        </button>
+      </div>
+      <div className="h-px bg-black/10" />
+      <div className="px-2 py-2">
+        <SheetRow
+          icon={<Moon />}
+          onClick={() => {
+            const next = !away;
+            try {
+              localStorage.setItem(AWAY_KEY, next ? "1" : "0");
+            } catch {
+              /* storage blocked */
+            }
+            setAway(next);
+            toast.success(next ? "You're set as away" : "You're active");
+          }}
+        >
+          {away ? "Set yourself as active" : "Set yourself as away"}
+        </SheetRow>
+        <SheetRow
+          icon={<BellOff />}
+          onClick={() => setPause((v) => !v)}
+          right={
+            <ChevronRight
+              className={cn(
+                "h-4 w-4 text-[#616061] transition-transform",
+                pause && "rotate-90",
+              )}
+            />
+          }
+        >
+          {paused ? "Notifications paused" : "Pause notifications"}
+        </SheetRow>
+        {pause && (
+          <div className="mb-1 ml-12 space-y-0.5">
+            {paused && (
+              <PauseOpt onClick={() => pauseFor(null)}>
+                Resume notifications
+              </PauseOpt>
+            )}
+            <PauseOpt onClick={() => pauseFor(30)}>For 30 minutes</PauseOpt>
+            <PauseOpt onClick={() => pauseFor(60)}>For 1 hour</PauseOpt>
+            <PauseOpt onClick={() => pauseFor(120)}>For 2 hours</PauseOpt>
+            <PauseOpt
+              onClick={() => {
+                const t = new Date();
+                t.setHours(24, 0, 0, 0);
+                t.setHours(6);
+                void pauseFor(Math.round((t.getTime() - Date.now()) / 60_000));
+              }}
+            >
+              Until tomorrow morning
+            </PauseOpt>
+          </div>
+        )}
+        <SheetRow
+          icon={<Settings />}
+          onClick={() => {
+            onClose();
+            onPrefs();
+          }}
+        >
+          Preferences
+        </SheetRow>
+        <div className="my-1 h-px bg-black/10" />
+        <SheetRow
+          icon={<LogOut />}
+          onClick={async () => {
+            await disablePush();
+            await logout();
+            window.location.href = "/work";
+          }}
+        >
+          Sign out of Tech Faculty
+        </SheetRow>
+      </div>
+    </Modal>
+  );
+}
+
+const PauseOpt = ({
+  onClick,
+  children,
+}: {
+  onClick: () => void;
+  children: ReactNode;
+}) => (
+  <button
+    type="button"
+    onClick={onClick}
+    className="block w-full rounded-md px-3 py-2 text-left text-[15px] hover:bg-black/[0.04]"
+  >
+    {children}
+  </button>
+);
+
+const STATUS_PRESETS = [
+  { emoji: "📅", text: "In a meeting", mins: 60 },
+  { emoji: "🚌", text: "Commuting", mins: 30 },
+  { emoji: "🤒", text: "Out sick", mins: 24 * 60 },
+  { emoji: "🌴", text: "On holiday", mins: null },
+  { emoji: "🏡", text: "Working remotely", mins: 24 * 60 },
+  { emoji: "📚", text: "In class", mins: 120 },
+];
+
+export function StatusDialog({
+  onClose,
+  isMobile,
+}: {
+  onClose: () => void;
+  isMobile?: boolean;
+}) {
+  const { userId } = useWork();
+  const qc = useQueryClient();
+  const { data: st } = useMyStatus(userId);
+  const [emoji, setEmoji] = useState(st?.emoji ?? "");
+  const [text, setText] = useState(st?.text ?? "");
+  const [mins, setMins] = useState<number | null>(null);
+  const save = async (e: string | null, t: string | null, m: number | null) => {
+    try {
+      await setStatus(
+        e,
+        t,
+        m === null ? null : new Date(Date.now() + m * 60_000).toISOString(),
+        st?.dnd_until ?? null,
+      );
+      qc.invalidateQueries({ queryKey: keys.status });
+      onClose();
+    } catch (err) {
+      toast.error(friendlyError(err));
+    }
+  };
+  return (
+    <Modal onClose={onClose} isMobile={isMobile} title="Set a status">
+      <div className="px-6 pb-6">
+        <div className="flex items-center gap-2 rounded-lg border border-black/30 px-3 focus-within:border-[#00A86B]">
+          <input
+            value={emoji}
+            onChange={(e) => setEmoji(e.target.value.slice(0, 4))}
+            placeholder="🙂"
+            className="h-11 w-9 bg-transparent text-center text-[20px] outline-none"
+            aria-label="Status emoji"
+          />
+          <input
+            autoFocus
+            value={text}
+            onChange={(e) => setText(e.target.value.slice(0, 100))}
+            placeholder="What's your status?"
+            className="h-11 flex-1 bg-transparent text-[15px] outline-none"
+          />
+        </div>
+        <p className="mb-1 mt-4 text-[13px] font-bold text-[#616061]">
+          For Tech Faculty
+        </p>
+        {STATUS_PRESETS.map((p) => (
+          <button
+            key={p.text}
+            type="button"
+            onClick={() => {
+              setEmoji(p.emoji);
+              setText(p.text);
+              setMins(p.mins);
+            }}
+            className="flex w-full items-center gap-3 rounded-md px-2 py-2 text-left text-[15px] hover:bg-black/[0.04]"
+          >
+            <span className="text-[18px]">{p.emoji}</span>
+            <span className="font-bold">{p.text}</span>
+            <span className="text-[#616061]">
+              —{" "}
+              {p.mins === null
+                ? "Don't clear"
+                : p.mins >= 1440
+                  ? "Today"
+                  : p.mins >= 60
+                    ? `${p.mins / 60} hour${p.mins > 60 ? "s" : ""}`
+                    : `${p.mins} minutes`}
+            </span>
+          </button>
+        ))}
+        <div className="mt-5 flex justify-end gap-2">
+          {(st?.text || st?.emoji) && (
+            <button
+              type="button"
+              onClick={() => save(null, null, null)}
+              className="h-10 rounded-lg border border-black/20 px-4 text-[14px] font-bold"
+            >
+              Clear status
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => save(emoji || null, text.trim() || null, mins)}
+            className="h-10 rounded-lg px-5 text-[14px] font-bold text-white"
+            style={{ background: C.green }}
+          >
+            Save
+          </button>
+        </div>
+      </div>
+    </Modal>
+  );
+}
+
+// ---- Preferences --------------------------------------------------------------------------------
+
+export function PrefsDialog({
+  onClose,
+  isMobile,
+}: {
+  onClose: () => void;
+  isMobile?: boolean;
+}) {
+  const [state, setState] = useState<string>("…");
+  useEffect(() => {
+    setState(pushState());
+  }, []);
+  return (
+    <Modal onClose={onClose} isMobile={isMobile} title="Preferences">
+      <div className="space-y-4 px-6 pb-6">
+        <div className="rounded-lg border border-black/10 p-4">
+          <p className="text-[15px] font-bold">Notifications</p>
+          <p className="mt-1 text-[14px] text-[#616061]">
+            {state === "on"
+              ? "Notifications are on for this device."
+              : state === "denied"
+                ? "Notifications are blocked for this site. Allow them in your browser settings, then try again."
+                : state === "install"
+                  ? "On iPhone, add Tech Faculty Work to your Home Screen first (Share, then Add to Home Screen), open it from there, then turn notifications on."
+                  : "Get a notification for DMs, mentions and replies to your threads."}
+          </p>
+          {state !== "on" && pushSupported() && (
+            <button
+              type="button"
+              onClick={async () => {
+                const r = await enablePush();
+                toast(r);
+                setState(pushState());
+              }}
+              className="mt-3 h-10 rounded-lg px-4 text-[14px] font-bold text-white"
+              style={{ background: C.green }}
+            >
+              Turn on notifications
+            </button>
+          )}
+        </div>
+        <div className="rounded-lg border border-black/10 p-4">
+          <p className="text-[15px] font-bold">Install the app</p>
+          <p className="mt-1 text-[14px] text-[#616061]">
+            iPhone: tap Share, then “Add to Home Screen”. Android: tap ⋮, then
+            “Install app”. Computer: use the install icon in your browser's
+            address bar.
+          </p>
+        </div>
+        <div className="rounded-lg border border-black/10 p-4">
+          <p className="text-[15px] font-bold">Other ways we reach you</p>
+          <p className="mt-1 text-[14px] text-[#616061]">
+            WhatsApp and email stay as backup channels for anything important.
+          </p>
+        </div>
+      </div>
+    </Modal>
+  );
+}
+
+// ---- History ------------------------------------------------------------------------------------
+
+export function HistoryMenu({
+  onClose,
+  isMobile,
+}: {
+  onClose: () => void;
+  isMobile?: boolean;
+}) {
+  const { chat, openChat } = useWork();
+  const { data: threads = [] } = useThreads();
+  const recent = useMemo(() => readRecent(), []);
+  return (
+    <Modal onClose={onClose} isMobile={isMobile} title="History">
+      <div className="px-3 pb-4">
+        {recent.length === 0 && (
+          <p className="px-3 py-6 text-center text-[15px] text-[#616061]">
+            Chats and threads you open show up here.
+          </p>
+        )}
+        {recent.map((r) => {
+          const row = chat(r.conv);
+          if (!row) return null;
+          const th = r.thread
+            ? threads.find((t) => t.root_id === r.thread)
+            : null;
+          return (
+            <button
+              key={`${r.conv}-${r.thread ?? ""}`}
+              type="button"
+              onClick={() => {
+                onClose();
+                openChat(r.conv, { thread: r.thread ?? null });
+              }}
+              className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left hover:bg-black/[0.04]"
+            >
+              {r.thread ? (
+                <MessageSquareText className="h-5 w-5 text-[#616061]" />
+              ) : isChannel(row.kind) ? (
+                <ChannelIcon
+                  isPrivate={row.is_private}
+                  className="h-5 w-5 text-[#616061]"
+                />
+              ) : (
+                <Avatar name={row.name} size={24} rounded="rounded-md" />
+              )}
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[15px] font-bold">
+                  {r.thread
+                    ? `Thread in ${isChannel(row.kind) ? "#" : ""}${row.name}`
+                    : row.name}
+                </span>
+                {th && (
+                  <span className="block truncate text-[13px] text-[#616061]">
+                    {th.root_body}
+                  </span>
+                )}
+              </span>
+              <span className="flex items-center gap-1 text-[12px] text-[#616061]">
+                <Clock className="h-3 w-3" />
+                {shortAgo(new Date(r.at).toISOString())}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </Modal>
+  );
+}
+
+// ---- New message (DM someone) -------------------------------------------------------------------
+
+export function NewMessage({
+  onClose,
+  isMobile,
+}: {
+  onClose: () => void;
+  isMobile?: boolean;
+}) {
+  const { openChat, userId } = useWork();
+  const qc = useQueryClient();
+  const [q, setQ] = useState("");
+  const [people, setPeople] = useState<Person[]>([]);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    if (q.trim().length < 2) return setPeople([]);
+    const t = setTimeout(() => {
+      findPeople(q.trim()).then(
+        (r) => setPeople(r.filter((p) => p.user_id !== userId)),
+        () => setPeople([]),
+      );
+    }, 250);
+    return () => clearTimeout(t);
+  }, [q, userId]);
+  return (
+    <Modal onClose={onClose} isMobile={isMobile} title="New message">
+      <div className="px-6 pb-6">
+        <div className="flex items-center gap-2 border-b border-black/10 pb-2">
+          <span className="text-[15px] text-[#616061]">To:</span>
+          <input
+            autoFocus
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Name or email"
+            className="h-9 flex-1 text-[15px] outline-none"
+          />
+        </div>
+        {people.map((p) => (
+          <button
+            key={p.user_id}
+            type="button"
+            disabled={busy}
+            onClick={async () => {
+              setBusy(true);
+              try {
+                const id = await startDirect(p.user_id);
+                refreshAll(qc);
+                onClose();
+                openChat(id);
+              } catch (e) {
+                toast.error(friendlyError(e));
+              } finally {
+                setBusy(false);
+              }
+            }}
+            className="flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left hover:bg-black/[0.04]"
+          >
+            <Avatar name={p.name} size={36} />
+            <span className="min-w-0">
+              <span className="block truncate text-[15px] font-bold">
+                {p.name}
+              </span>
+              {p.audiences?.length ? (
+                <span className="block truncate text-[13px] capitalize text-[#616061]">
+                  {p.audiences.join(", ")}
+                </span>
+              ) : null}
+            </span>
+          </button>
+        ))}
+        {q.trim().length >= 2 && people.length === 0 && (
+          <p className="py-6 text-center text-[14px] text-[#616061]">
+            No one found yet. Try another name.
+          </p>
+        )}
+      </div>
+    </Modal>
+  );
+}
+
+// ---- Browse / create channels -------------------------------------------------------------------
+
+export function BrowseChannels({
+  onClose,
+  isMobile,
+}: {
+  onClose: () => void;
+  isMobile?: boolean;
+}) {
+  const { openChat, isStaff } = useWork();
+  const qc = useQueryClient();
+  const { data = [], isLoading } = useDirectory(true);
+  const [q, setQ] = useState("");
+  const [creating, setCreating] = useState(false);
+  const list = data.filter((c) =>
+    `${c.slug ?? ""} ${c.title} ${c.description ?? ""}`
+      .toLowerCase()
+      .includes(q.toLowerCase()),
+  );
+  if (creating) return <CreateChannel onClose={onClose} isMobile={isMobile} />;
+  return (
+    <Modal onClose={onClose} isMobile={isMobile} wide title="Channels">
+      <div className="px-6 pb-6">
+        <div className="flex gap-2">
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#616061]" />
+            <input
+              autoFocus={!isMobile}
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="Search for channels"
+              className="h-10 w-full rounded-lg border border-black/20 pl-9 pr-3 text-[15px] outline-none focus:border-[#00A86B]"
+            />
+          </div>
+          {isStaff && (
+            <button
+              type="button"
+              onClick={() => setCreating(true)}
+              className="h-10 rounded-lg border border-black/20 px-3 text-[14px] font-bold"
+            >
+              Create
+            </button>
+          )}
+        </div>
+        {isLoading && (
+          <p className="py-6 text-center text-[14px] text-[#616061]">
+            Loading channels…
+          </p>
+        )}
+        <div className="mt-2 divide-y divide-black/10">
+          {list.map((c) => (
+            <div key={c.id} className="flex items-center gap-3 py-3">
+              <div className="min-w-0 flex-1">
+                <p className="flex items-center gap-1 text-[15px] font-bold">
+                  <Hash className="h-4 w-4" />
+                  {c.slug || c.title}
+                </p>
+                <p className="truncate text-[13px] text-[#616061]">
+                  {c.joined && (
+                    <span className="font-bold" style={{ color: C.green }}>
+                      ✓ Joined ·{" "}
+                    </span>
+                  )}
+                  {c.members} members
+                  {c.description ? ` · ${c.description}` : ""}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={async () => {
+                  try {
+                    if (!c.joined) await joinChannel(c.id, true);
+                    refreshAll(qc);
+                    qc.invalidateQueries({ queryKey: keys.directory });
+                    onClose();
+                    openChat(c.id);
+                  } catch (e) {
+                    toast.error(friendlyError(e));
+                  }
+                }}
+                className={cn(
+                  "h-8 rounded-md px-3 text-[13px] font-bold",
+                  c.joined ? "border border-black/20" : "text-white",
+                )}
+                style={c.joined ? undefined : { background: C.green }}
+              >
+                {c.joined ? "View" : "Join"}
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+    </Modal>
+  );
+}
+
+function CreateChannel({
+  onClose,
+  isMobile,
+}: {
+  onClose: () => void;
+  isMobile?: boolean;
+}) {
+  const { openChat } = useWork();
+  const qc = useQueryClient();
+  const [name, setName] = useState("");
+  const [desc, setDesc] = useState("");
+  const [audience, setAudience] = useState("everyone");
+  const [staffOnly, setStaffOnly] = useState(false);
+  const slug = name
+    .toLowerCase()
+    .replace(/[^a-z0-9\-_ ]/g, "")
+    .trim()
+    .replace(/\s+/g, "-")
+    .slice(0, 80);
+  return (
+    <Modal onClose={onClose} isMobile={isMobile} title="Create a channel">
+      <div className="space-y-4 px-6 pb-6">
+        <label className="block">
+          <span className="text-[15px] font-bold">Name</span>
+          <div className="mt-1 flex items-center rounded-lg border border-black/30 px-3 focus-within:border-[#00A86B]">
+            <Hash className="h-4 w-4 text-[#616061]" />
+            <input
+              autoFocus
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="e.g. plan-budget"
+              className="h-10 flex-1 pl-1 text-[15px] outline-none"
+            />
+          </div>
+        </label>
+        <label className="block">
+          <span className="text-[15px] font-bold">
+            Description{" "}
+            <span className="font-normal text-[#616061]">(optional)</span>
+          </span>
+          <input
+            value={desc}
+            onChange={(e) => setDesc(e.target.value)}
+            className="mt-1 h-10 w-full rounded-lg border border-black/30 px-3 text-[15px] outline-none focus:border-[#00A86B]"
+          />
+        </label>
+        <label className="block">
+          <span className="text-[15px] font-bold">Who can join</span>
+          <select
+            value={audience}
+            onChange={(e) => setAudience(e.target.value)}
+            className="mt-1 h-10 w-full rounded-lg border border-black/30 bg-white px-3 text-[15px]"
+          >
+            <option value="everyone">Everyone</option>
+            <option value="talents">Talents</option>
+            <option value="students">Students</option>
+            <option value="businesses">Businesses</option>
+            <option value="staff">Team only</option>
+            <option value="custom">Only people I add</option>
+          </select>
+        </label>
+        <label className="flex items-center gap-2 text-[15px]">
+          <input
+            type="checkbox"
+            checked={staffOnly}
+            onChange={(e) => setStaffOnly(e.target.checked)}
+            className="h-4 w-4 accent-[#00A86B]"
+          />
+          Only the team can post (announcements)
+        </label>
+        <button
+          type="button"
+          disabled={!slug}
+          onClick={async () => {
+            try {
+              const id = await createChannel(
+                slug,
+                desc.trim(),
+                audience,
+                staffOnly,
+              );
+              refreshAll(qc);
+              onClose();
+              openChat(id);
+            } catch (e) {
+              toast.error(friendlyError(e));
+            }
+          }}
+          className="h-10 w-full rounded-lg text-[15px] font-bold text-white disabled:opacity-50"
+          style={{ background: C.green }}
+        >
+          Create
+        </button>
+      </div>
+    </Modal>
+  );
+}

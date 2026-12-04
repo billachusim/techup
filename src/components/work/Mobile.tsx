@@ -23,11 +23,16 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
-import { useHomeCounts, useMyStatus, type SidebarRow } from "./api";
-import { Avatar, C, ChannelIcon, isChannel } from "./format";
+import {
+  useHomeCounts,
+  useMessages,
+  useMyStatus,
+  type SidebarRow,
+} from "./api";
+import { Avatar, C, ChannelIcon, isChannel, Rich, time } from "./format";
 import { CatchUp } from "./CatchUp";
-import { useStarred } from "./starred";
-import { useChatActions } from "./chatActions";
+import { useSections, useStarred } from "./starred";
+import { useChatActions, type ChatAction } from "./chatActions";
 import { ChannelView, ThreadView } from "./Conversation";
 import {
   ActivityView,
@@ -246,7 +251,11 @@ function MobileHome({ open }: { open: (d: Dialog) => void }) {
   const starred = starredIds
     .map((id) => sidebar.find((s) => s.id === id))
     .filter((s): s is SidebarRow => !!s);
-  const rest = sidebar.filter((s) => !starredIds.includes(s.id));
+  const sections = useSections();
+  const inSections = new Set(sections.flatMap((x) => x.ids));
+  const rest = sidebar.filter(
+    (s) => !starredIds.includes(s.id) && !inSections.has(s.id),
+  );
   const apps = rest.filter((s) => s.kind === "app");
   const channels = rest.filter((s) => isChannel(s.kind));
   // Real DMs first (like Slack), then website desk chats (named "Name · HR desk" etc.).
@@ -477,6 +486,15 @@ function MobileHome({ open }: { open: (d: Dialog) => void }) {
           section("mentions", "Mentions", mentionChans)}
         {apps.length > 0 && section("apps", "Apps", apps)}
         {starred.length > 0 && section("starred", "Starred", starred)}
+        {sections.map((sec) =>
+          section(
+            sec.id,
+            sec.name,
+            sec.ids
+              .map((id) => sidebar.find((x) => x.id === id))
+              .filter((x): x is SidebarRow => !!x),
+          ),
+        )}
         {section(
           "channels",
           "Channels",
@@ -510,40 +528,99 @@ function MobileHome({ open }: { open: (d: Dialog) => void }) {
         )}
       </div>
       {sheet && (
+        <ChatPressMenu
+          r={sheet}
+          groups={chatActions(sheet)}
+          onClose={() => setSheet(null)}
+        />
+      )}
+    </div>
+  );
+}
+
+/** Slack's press-and-hold view: the chat's latest message floats above a grouped menu, page blurred behind. */
+function ChatPressMenu({
+  r,
+  groups,
+  onClose,
+}: {
+  r: SidebarRow;
+  groups: ChatAction[][];
+  onClose: () => void;
+}) {
+  const { data: msgs } = useMessages(r.id);
+  const last = msgs?.filter((m) => !m.deleted).at(-1);
+  const [sub, setSub] = useState<ChatAction | null>(null);
+  const items = sub ? [sub.children ?? []] : groups;
+  return (
+    <div
+      className="fixed inset-0 z-[60] flex flex-col justify-end gap-3 bg-black/35 px-3 pb-[max(16px,env(safe-area-inset-bottom))] pt-[max(16px,env(safe-area-inset-top))] backdrop-blur-md"
+      onClick={onClose}
+    >
+      {last && (
         <div
-          className="fixed inset-0 z-[60] bg-black/40"
-          onClick={() => setSheet(null)}
+          onClick={(e) => e.stopPropagation()}
+          className="tfw-pop max-h-[45vh] overflow-hidden rounded-[22px] bg-white px-4 py-3 shadow-2xl animate-in fade-in zoom-in-95 duration-150"
         >
+          <div className="flex gap-2.5">
+            <Avatar author={last.author} size={36} rounded="rounded-lg" />
+            <div className="min-w-0 flex-1">
+              <p className="text-[15px]">
+                <span className="font-black text-[#1d1c1d]">
+                  {last.author?.name}
+                </span>{" "}
+                <span className="text-[12px] text-[#616061]">
+                  {time(last.created_at)}
+                </span>
+              </p>
+              <Rich
+                text={last.body}
+                className="line-clamp-[12] text-[15px] text-[#1d1c1d]"
+              />
+              {!!last.reply_count && (
+                <p className="mt-1 text-[13px] font-bold text-[#1264a3]">
+                  {last.reply_count}{" "}
+                  {last.reply_count === 1 ? "reply" : "replies"}
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="tfw-pop w-[78%] max-w-[330px] overflow-hidden rounded-[22px] bg-white/95 py-2 shadow-2xl backdrop-blur-2xl animate-in fade-in slide-in-from-bottom-4 duration-200"
+      >
+        <p className="truncate px-5 pb-1 pt-1.5 text-[14px] text-[#616061]">
+          {sub ? sub.label.replace("…", "") : r.name}
+        </p>
+        {items.map((g, gi) => (
           <div
-            onClick={(e) => e.stopPropagation()}
-            className="tfw-pop absolute inset-x-0 bottom-0 animate-in slide-in-from-bottom rounded-t-[22px] bg-white pb-[max(16px,env(safe-area-inset-bottom))] pt-2 shadow-2xl duration-200"
+            key={gi}
+            className={cn(gi > 0 && "mx-4 mt-1 border-t border-black/10 pt-1")}
           >
-            <div className="mx-auto mb-2 h-1 w-10 rounded-full bg-black/15" />
-            <p className="truncate px-5 pb-2 text-[17px] font-black text-[#1d1c1d]">
-              {sheet.name}
-            </p>
-            {chatActions(sheet).map((a) => (
+            {g.map((a) => (
               <button
                 key={a.key}
                 type="button"
                 onClick={() => {
-                  setSheet(null);
-                  void a.run();
+                  if (a.children) return setSub(a);
+                  onClose();
+                  void a.run?.();
                 }}
                 className={cn(
-                  "flex w-full items-center gap-4 px-5 py-3.5 text-left text-[16px] active:bg-black/[0.05]",
+                  "flex w-full items-center gap-4 px-5 py-3 text-left text-[17px] active:bg-black/[0.05] [&_svg]:h-[22px] [&_svg]:w-[22px]",
                   a.danger ? "text-[#e01e5a]" : "text-[#1d1c1d]",
                 )}
               >
-                <span className={a.danger ? "" : "text-[#616061]"}>
-                  {a.icon}
-                </span>
-                {a.label}
+                {a.icon}
+                <span className="flex-1">{a.label}</span>
+                {a.children && <ChevronRight className="text-[#616061]" />}
               </button>
             ))}
           </div>
-        </div>
-      )}
+        ))}
+      </div>
     </div>
   );
 }

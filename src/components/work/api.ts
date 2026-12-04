@@ -559,6 +559,33 @@ export const joinChannel = (conv: string, join: boolean) =>
   rpc("app_join_channel", { p_conv: conv, p_join: join });
 export const findPeople = (q: string) =>
   rpc<Person[]>("app_find_people", { p_query: q });
+
+/** Anyone by name, Slack name or email: TF Work accounts plus Slack members who haven't joined yet. */
+export type WorkPerson = {
+  user_id: string | null;
+  slack_user_id: string | null;
+  name: string;
+  email: string | null;
+  avatar: string | null;
+  joined: boolean;
+  dm_id: string | null;
+};
+export const findWorkPeople = (q: string, limit = 20) =>
+  rpc<WorkPerson[]>("app_work_people", { p_query: q, p_limit: limit });
+export const usePeopleSearch = (q: string) =>
+  useQuery({
+    queryKey: ["work", "people", q] as const,
+    enabled: q.trim().length >= 2,
+    queryFn: () => findWorkPeople(q.trim(), 8),
+    staleTime: 60_000,
+  });
+
+/** Opens the chat with a person found by findWorkPeople. Returns the chat id, or null if they can't be messaged yet. */
+export async function chatWithPerson(p: WorkPerson): Promise<string | null> {
+  if (p.dm_id) return p.dm_id;
+  if (p.user_id) return startDirect(p.user_id);
+  return null;
+}
 export const acceptRules = () => rpc("app_accept_rules");
 export const markSeen = () => rpc("app_seen").catch(() => undefined);
 export const setStatus = (

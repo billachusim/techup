@@ -13,6 +13,7 @@ import { slackGet } from "@/lib/slack.server";
 
 const RANDOM_ID = process.env["SLACK_RANDOM_ID"] || "C05DB1ZBAG7"; // never copied, never touched
 const MAX_CALLS = 40;
+const OWNER_MAX_CALLS = 60; // the owner token has its own Slack rate limit
 const RECHECK_DAYS = 7; // new thread replies on messages up to a week old are picked up
 
 type SlackFile = {
@@ -202,6 +203,7 @@ export async function runSlackMirror(db: SupabaseClient) {
     calls: 0,
     ownerCalls: 0,
     ownerDms: 0,
+    ownerChannels: 0,
     added: 0,
     updated: 0,
     duplicates: 0,
@@ -217,6 +219,8 @@ export async function runSlackMirror(db: SupabaseClient) {
   let api: (m: string, q?: Record<string, string>) => Promise<SlackAny> = call;
   let room = () => report.calls < MAX_CALLS;
   const ownerInfo = new Map<string, SlackChannel>();
+  const joined = new Set<string>();
+  const needOwner: MirrorRow[] = [];
 
   const me = await call("auth.test");
   if (!me.ok) throw new Error(`Slack auth.test failed: ${me.error}`);
@@ -358,7 +362,7 @@ export async function runSlackMirror(db: SupabaseClient) {
       report.ownerCalls++;
       return userGet(m, q);
     };
-    room = () => report.ownerCalls < MAX_CALLS;
+    room = () => report.ownerCalls < OWNER_MAX_CALLS;
     const who = await api("auth.test");
     if (!who.ok) {
       report.errors.push(`owner auth.test: ${who.error}`);
@@ -370,11 +374,16 @@ export async function runSlackMirror(db: SupabaseClient) {
       );
       return;
     }
+    // Channels the bot can't read (private ones it isn't in) are copied with the owner's access.
+    for (const s of needOwner) {
+      if (!room()) return;
+      await mirrorChannel(s);
+    }
     const dms: SlackChannel[] = [];
     let c = "";
     for (let i = 0; i < 10 && room(); i++) {
       const r = await api("conversations.list", {
-        types: "im,mpim",
+        types: "im,mpim,private_channel",
         limit: "1000",
         ...(c ? { cursor: c } : {}),
       });
@@ -385,6 +394,40 @@ export async function runSlackMirror(db: SupabaseClient) {
       dms.push(...(r.channels ?? []));
       c = r.response_metadata?.next_cursor ?? "";
       if (!c) break;
+    }
+    // Private channels only the owner is in (the bot can't see them at all).
+    const privates = dms.filter(
+      (d) =>
+        !d.is_im &&
+        !d.is_mpim &&
+        d.id !== RANDOM_ID &&
+        !d.is_archived &&
+        !channelInfo.has(d.id),
+    );
+    report.ownerChannels = privates.length;
+    for (const d of privates) channelInfo.set(d.id, d);
+    if (privates.length) {
+      await db.from("app_slack_mirror").upsert(
+        privates.map((d) => ({
+          channel_id: d.id,
+          kind: "channel" as const,
+          slack_user_id: null,
+        })),
+        { onConflict: "channel_id", ignoreDuplicates: true },
+      );
+      const { data: prow } = await db
+        .from("app_slack_mirror")
+        .select("*")
+        .in(
+          "channel_id",
+          privates.map((d) => d.id),
+        );
+      const pq = (prow ?? []) as MirrorRow[];
+      pq.sort((a, b) => rank(a) - rank(b));
+      for (const s of pq) {
+        if (!room()) return;
+        await mirrorChannel(s);
+      }
     }
     const ownerSkip = new Set([...skip, OWNER_SLACK_ID, "USLACKBOT"]);
     const mine = dms.filter(
@@ -492,6 +535,22 @@ export async function runSlackMirror(db: SupabaseClient) {
     });
   }
 
+  /** The bot isn't in a channel: join it if public; otherwise copy it later with the owner's token. */
+  async function regainAccess(s: MirrorRow, error?: string) {
+    if (s.kind !== "channel" || api !== call) return false;
+    if (error !== "not_in_channel" && error !== "channel_not_found")
+      return false;
+    const info = channelInfo.get(s.channel_id);
+    if (info && !info.is_private && !joined.has(s.channel_id)) {
+      joined.add(s.channel_id);
+      const j = await call("conversations.join", { channel: s.channel_id });
+      if (j.ok) return true;
+    }
+    if (!needOwner.some((x) => x.channel_id === s.channel_id))
+      needOwner.push(s);
+    return false;
+  }
+
   async function mirrorChannel(s: MirrorRow) {
     const info = channelInfo.get(s.channel_id);
     const { data: conv, error: convErr } = await resolveChat(s);
@@ -540,6 +599,7 @@ export async function runSlackMirror(db: SupabaseClient) {
           ...(backfillCursor ? { cursor: backfillCursor } : {}),
         });
         if (!r.ok) {
+          if (await regainAccess(s, r.error)) continue;
           report.errors.push(`${s.channel_id}: ${r.error}`);
           break;
         }
@@ -571,6 +631,7 @@ export async function runSlackMirror(db: SupabaseClient) {
           ...(c ? { cursor: c } : {}),
         });
         if (!r.ok) {
+          if (await regainAccess(s, r.error)) continue;
           report.errors.push(`${s.channel_id}: ${r.error}`);
           break;
         }

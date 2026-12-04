@@ -300,13 +300,19 @@ function RailBtn({
 function Sidebar({ open }: { open: (d: Dialog) => void }) {
   const { sidebar, conv, view, go, openChat } = useWork();
   const { data: counts } = useHomeCounts();
-  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
+  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({
+    desks: true,
+  });
   const channels = sidebar.filter((s) => isChannel(s.kind));
-  const dms = sidebar
-    .filter((s) => !isChannel(s.kind))
-    .sort((a, b) =>
-      (b.last_message_at ?? "").localeCompare(a.last_message_at ?? ""),
-    );
+  const byRecent = (a: SidebarRow, b: SidebarRow) =>
+    (b.last_message_at ?? "").localeCompare(a.last_message_at ?? "");
+  // Real one-to-one and group DMs, like Slack. Website desk chats (HR, Accounts, support, task work) are
+  // listed apart, so one person doesn't appear several times among the DMs.
+  const dms = sidebar.filter((s) => s.kind === "direct").sort(byRecent);
+  const desks = sidebar
+    .filter((s) => !isChannel(s.kind) && s.kind !== "direct")
+    .sort(byRecent);
+  const deskUnread = desks.filter((d) => d.unread > 0 && !d.muted).length;
 
   const nav = (
     key: View,
@@ -473,6 +479,18 @@ function Sidebar({ open }: { open: (d: Dialog) => void }) {
               Add colleagues
             </button>
           </div>
+        )}
+        {desks.length > 0 && (
+          <>
+            {header(
+              "desks",
+              deskUnread ? `Support desks (${deskUnread})` : "Support desks",
+              () => open("new"),
+            )}
+            {!collapsed.desks && (
+              <div className="space-y-0.5">{desks.map(row)}</div>
+            )}
+          </>
         )}
       </div>
     </div>

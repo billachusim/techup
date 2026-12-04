@@ -236,10 +236,13 @@ function MobileHome({ open }: { open: (d: Dialog) => void }) {
   const [refreshing, setRefreshing] = useState(false);
 
   const channels = sidebar.filter((s) => isChannel(s.kind));
+  // Real DMs first (like Slack), then website desk chats (named "Name · HR desk" etc.).
   const dms = sidebar
     .filter((s) => !isChannel(s.kind))
-    .sort((a, b) =>
-      (b.last_message_at ?? "").localeCompare(a.last_message_at ?? ""),
+    .sort(
+      (a, b) =>
+        Number(b.kind === "direct") - Number(a.kind === "direct") ||
+        (b.last_message_at ?? "").localeCompare(a.last_message_at ?? ""),
     );
   const unreadDms = dms.filter((d) => d.unread > 0);
   const mentionChans = channels.filter((c) => c.mentions > 0);

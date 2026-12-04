@@ -373,10 +373,12 @@ export type Database = {
           desk: string | null
           emoji: string | null
           id: string
+          is_private: boolean
           kind: string
           last_message_at: string | null
           last_message_preview: string | null
           owner_user_id: string | null
+          slack_channel_id: string | null
           slug: string | null
           staff_only_posting: boolean
           title: string | null
@@ -394,10 +396,12 @@ export type Database = {
           desk?: string | null
           emoji?: string | null
           id?: string
+          is_private?: boolean
           kind: string
           last_message_at?: string | null
           last_message_preview?: string | null
           owner_user_id?: string | null
+          slack_channel_id?: string | null
           slug?: string | null
           staff_only_posting?: boolean
           title?: string | null
@@ -414,10 +418,12 @@ export type Database = {
           desk?: string | null
           emoji?: string | null
           id?: string
+          is_private?: boolean
           kind?: string
           last_message_at?: string | null
           last_message_preview?: string | null
           owner_user_id?: string | null
+          slack_channel_id?: string | null
           slug?: string | null
           staff_only_posting?: boolean
           title?: string | null
@@ -572,6 +578,8 @@ export type Database = {
           reply_count: number
           reply_to: string | null
           sender_id: string | null
+          slack_reactions: NonNullable<Json>
+          slack_user_id: string | null
           source: string
           source_ref: string | null
           thread_root: string | null
@@ -599,6 +607,8 @@ export type Database = {
           reply_count?: number
           reply_to?: string | null
           sender_id?: string | null
+          slack_reactions?: NonNullable<Json>
+          slack_user_id?: string | null
           source?: string
           source_ref?: string | null
           thread_root?: string | null
@@ -625,6 +635,8 @@ export type Database = {
           reply_count?: number
           reply_to?: string | null
           sender_id?: string | null
+          slack_reactions?: NonNullable<Json>
+          slack_user_id?: string | null
           source?: string
           source_ref?: string | null
           thread_root?: string | null
@@ -932,37 +944,65 @@ export type Database = {
         }
         Relationships: []
       }
+      app_slack_channel_members: {
+        Row: {
+          slack_channel_id: string
+          slack_user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          slack_channel_id: string
+          slack_user_id: string
+        }
+        Update: {
+          slack_channel_id?: string
+          slack_user_id?: string
+        }
+        Relationships: []
+      }
       app_slack_mirror: {
         Row: {
+          backfill_cursor: string | null
+          backfill_done: boolean
           channel_id: string
           checked_at: string | null
           copied: number
           kind: string
           last_ts: string | null
+          name: string | null
           note: string | null
           seeded: boolean
           slack_user_id: string | null
+          threads_pending: string[]
         }
         ComputedFields: never
         Insert: {
+          backfill_cursor?: string | null
+          backfill_done?: boolean
           channel_id: string
           checked_at?: string | null
           copied?: number
           kind: string
           last_ts?: string | null
+          name?: string | null
           note?: string | null
           seeded?: boolean
           slack_user_id?: string | null
+          threads_pending?: string[]
         }
         Update: {
+          backfill_cursor?: string | null
+          backfill_done?: boolean
           channel_id?: string
           checked_at?: string | null
           copied?: number
           kind?: string
           last_ts?: string | null
+          name?: string | null
           note?: string | null
           seeded?: boolean
           slack_user_id?: string | null
+          threads_pending?: string[]
         }
         Relationships: []
       }
@@ -982,6 +1022,49 @@ export type Database = {
           created_at?: string
           note?: string | null
           slack_user_id?: string
+        }
+        Relationships: []
+      }
+      app_slack_people: {
+        Row: {
+          avatar_url: string | null
+          deleted: boolean
+          email: string | null
+          is_admin: boolean
+          is_bot: boolean
+          name: string
+          real_name: string | null
+          slack_user_id: string
+          title: string | null
+          updated_at: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          avatar_url?: string | null
+          deleted?: boolean
+          email?: string | null
+          is_admin?: boolean
+          is_bot?: boolean
+          name?: string
+          real_name?: string | null
+          slack_user_id: string
+          title?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          avatar_url?: string | null
+          deleted?: boolean
+          email?: string | null
+          is_admin?: boolean
+          is_bot?: boolean
+          name?: string
+          real_name?: string | null
+          slack_user_id?: string
+          title?: string | null
+          updated_at?: string
+          user_id?: string | null
         }
         Relationships: []
       }
@@ -1072,6 +1155,7 @@ export type Database = {
       }
       app_user_status: {
         Row: {
+          away: boolean
           clear_at: string | null
           dnd_until: string | null
           emoji: string | null
@@ -1082,6 +1166,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          away?: boolean
           clear_at?: string | null
           dnd_until?: string | null
           emoji?: string | null
@@ -1091,11 +1176,34 @@ export type Database = {
           user_id: string
         }
         Update: {
+          away?: boolean
           clear_at?: string | null
           dnd_until?: string | null
           emoji?: string | null
           last_seen_at?: string | null
           text?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      app_work_roles: {
+        Row: {
+          business_role: string | null
+          roles: string[]
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_role?: string | null
+          roles?: string[]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          business_role?: string | null
+          roles?: string[]
           updated_at?: string
           user_id?: string
         }
@@ -5254,6 +5362,13 @@ export type Database = {
         }
         Returns: undefined
       }
+      app_slack_import_channel: { Args: { p: Json }; Returns: string }
+      app_slack_import_messages: {
+        Args: { p_conv: string; p_rows: Json }
+        Returns: Json
+      }
+      app_slack_import_people: { Args: { p_rows: Json }; Returns: number }
+      app_slack_link_people: { Args: { p_only?: string }; Returns: number }
       app_staff_desk_list: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -5308,6 +5423,120 @@ export type Database = {
       app_weekly_work_check: {
         Args: Record<PropertyKey, never>
         Returns: number
+      }
+      app_work_author: {
+        Args: {
+          p_desk: string
+          p_label: string
+          p_sender: string
+          p_slack: string
+        }
+        Returns: Json
+      }
+      app_work_catch_up: {
+        Args: { p_limit?: number }
+        Returns: {
+          conversation_id: string
+          is_private: boolean
+          kind: string
+          last_read_at: string
+          messages: Json
+          name: string
+          unread: number
+        }[]
+      }
+      app_work_channel: { Args: { p_conv: string }; Returns: Json }
+      app_work_channel_members: {
+        Args: {
+          p_conv: string
+          p_limit?: number
+          p_offset?: number
+          p_search?: string
+        }
+        Returns: {
+          avatar: string
+          has_account: boolean
+          name: string
+          role: string
+          slack_user_id: string
+          title: string
+          user_id: string
+        }[]
+      }
+      app_work_home_counts: { Args: Record<PropertyKey, never>; Returns: Json }
+      app_work_messages: {
+        Args: {
+          p_before?: string
+          p_conv: string
+          p_limit?: number
+          p_thread?: string
+        }
+        Returns: {
+          also_in_channel: boolean
+          attachments: Json
+          author: Json
+          body: string
+          created_at: string
+          deleted: boolean
+          edited_at: string
+          id: string
+          last_reply_at: string
+          mentions: string[]
+          pinned: boolean
+          reactions: Json
+          reply_count: number
+          reply_people: Json
+          saved: boolean
+          slack_reactions: Json
+          source: string
+          thread_root: string
+        }[]
+      }
+      app_work_my_roles: { Args: Record<PropertyKey, never>; Returns: Json }
+      app_work_search: {
+        Args: { p_limit?: number; p_query: string }
+        Returns: {
+          author: Json
+          body: string
+          chat_name: string
+          conversation_id: string
+          created_at: string
+          message_id: string
+          thread_root: string
+        }[]
+      }
+      app_work_set_presence: {
+        Args: {
+          p_away?: boolean
+          p_clear_pause?: boolean
+          p_pause_until?: string
+        }
+        Returns: undefined
+      }
+      app_work_set_read: {
+        Args: { p_conv: string; p_from_message?: string; p_read?: boolean }
+        Returns: undefined
+      }
+      app_work_set_roles: {
+        Args: { p_business_role?: string; p_roles: string[] }
+        Returns: Json
+      }
+      app_work_sidebar: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          can_post: boolean
+          desk: string
+          id: string
+          is_private: boolean
+          kind: string
+          last_message_at: string
+          last_message_preview: string
+          mentions: number
+          muted: boolean
+          name: string
+          topic: string
+          unread: number
+        }[]
       }
       approve_talent: { Args: { _talent_id: string }; Returns: string }
       archive_silent_leads: { Args: { _days?: number }; Returns: number }

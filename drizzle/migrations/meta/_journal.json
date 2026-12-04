@@ -869,6 +869,27 @@
       "when": 1796372687475,
       "tag": "0123_talent_payout_automation",
       "breakpoints": true
+    },
+    {
+      "idx": 124,
+      "version": "7",
+      "when": 1796377087817,
+      "tag": "0124_work_slack_import",
+      "breakpoints": true
+    },
+    {
+      "idx": 125,
+      "version": "7",
+      "when": 1796377158855,
+      "tag": "0125_work_home",
+      "breakpoints": true
+    },
+    {
+      "idx": 126,
+      "version": "7",
+      "when": 1796377198306,
+      "tag": "0126_work_roles_presence",
+      "breakpoints": true
     }
   ]
 }

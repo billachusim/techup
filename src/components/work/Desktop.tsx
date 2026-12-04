@@ -16,12 +16,14 @@ import {
   Search,
   SquarePen,
   Zap,
+  Star,
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { useHomeCounts, useMyStatus, type SidebarRow } from "./api";
 import { Avatar, C, ChannelIcon, isChannel } from "./format";
 import { CatchUp } from "./CatchUp";
+import { toggleStar, useStarred } from "./starred";
 import { ChannelView, ThreadView } from "./Conversation";
 import {
   ActivityView,
@@ -303,14 +305,26 @@ function Sidebar({ open }: { open: (d: Dialog) => void }) {
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({
     desks: true,
   });
-  const channels = sidebar.filter((s) => isChannel(s.kind));
+  const starredIds = useStarred();
+  const [menu, setMenu] = useState<{ id: string; x: number; y: number } | null>(
+    null,
+  );
+  // Starred chats move into their own section (like Slack); apps (e.g. New Members) get "Apps".
+  const starred = starredIds
+    .map((id) => sidebar.find((s) => s.id === id))
+    .filter((s): s is SidebarRow => !!s);
+  const rest = sidebar.filter((s) => !starredIds.includes(s.id));
+  const apps = rest.filter((s) => s.kind === "app");
+  const channels = rest.filter((s) => isChannel(s.kind));
   const byRecent = (a: SidebarRow, b: SidebarRow) =>
     (b.last_message_at ?? "").localeCompare(a.last_message_at ?? "");
   // Real one-to-one and group DMs, like Slack. Website desk chats (HR, Accounts, support, task work) are
   // listed apart, so one person doesn't appear several times among the DMs.
-  const dms = sidebar.filter((s) => s.kind === "direct").sort(byRecent);
-  const desks = sidebar
-    .filter((s) => !isChannel(s.kind) && s.kind !== "direct")
+  const dms = rest.filter((s) => s.kind === "direct").sort(byRecent);
+  const desks = rest
+    .filter(
+      (s) => !isChannel(s.kind) && s.kind !== "direct" && s.kind !== "app",
+    )
     .sort(byRecent);
   const deskUnread = desks.filter((d) => d.unread > 0 && !d.muted).length;
 
@@ -356,6 +370,10 @@ function Sidebar({ open }: { open: (d: Dialog) => void }) {
         key={r.id}
         type="button"
         onClick={() => openChat(r.id)}
+        onContextMenu={(e) => {
+          e.preventDefault();
+          setMenu({ id: r.id, x: e.clientX, y: e.clientY });
+        }}
         className={cn(
           "mx-2 flex h-7 items-center gap-2 rounded-md px-2 text-left text-[15px]",
           on
@@ -373,6 +391,10 @@ function Sidebar({ open }: { open: (d: Dialog) => void }) {
             isPrivate={r.is_private}
             className="h-4 w-4 shrink-0 opacity-80"
           />
+        ) : r.kind === "app" ? (
+          <span className="flex h-5 w-5 shrink-0 items-center justify-center overflow-hidden rounded bg-white">
+            <img src="/logo.png" alt="" className="h-4 w-4 object-contain" />
+          </span>
         ) : (
           <Avatar
             name={r.name}
@@ -382,7 +404,13 @@ function Sidebar({ open }: { open: (d: Dialog) => void }) {
             ring="border-[#13241b]"
           />
         )}
-        <span className="flex-1 truncate">{r.name}</span>
+        <span className="truncate">{r.name}</span>
+        {r.kind === "app" && (
+          <span className="rounded bg-white/15 px-1 text-[10px] font-bold uppercase tracking-wide text-white/70">
+            App
+          </span>
+        )}
+        <span className="flex-1" />
         {(r.mentions > 0 || (!isChannel(r.kind) && unread)) && (
           <span className="rounded-full bg-[#e01e5a] px-1.5 text-[11px] font-bold text-white">
             {r.mentions || r.unread}
@@ -392,7 +420,7 @@ function Sidebar({ open }: { open: (d: Dialog) => void }) {
     );
   };
 
-  const header = (id: string, title: string, onAdd: () => void) => (
+  const header = (id: string, title: string, onAdd?: () => void) => (
     <div className="group mx-2 mt-3 flex h-7 items-center rounded-md px-1 text-white/75 hover:bg-white/10">
       <button
         type="button"
@@ -407,14 +435,16 @@ function Sidebar({ open }: { open: (d: Dialog) => void }) {
         />
         {title}
       </button>
-      <button
-        type="button"
-        aria-label={`Add to ${title}`}
-        onClick={onAdd}
-        className="hidden h-6 w-6 items-center justify-center rounded hover:bg-white/15 group-hover:flex"
-      >
-        <Plus className="h-4 w-4" />
-      </button>
+      {onAdd && (
+        <button
+          type="button"
+          aria-label={`Add to ${title}`}
+          onClick={onAdd}
+          className="hidden h-6 w-6 items-center justify-center rounded hover:bg-white/15 group-hover:flex"
+        >
+          <Plus className="h-4 w-4" />
+        </button>
+      )}
     </div>
   );
 
@@ -448,6 +478,14 @@ function Sidebar({ open }: { open: (d: Dialog) => void }) {
           )}
           {nav("later", "Later", <Bookmark />, counts?.todos)}
         </div>
+        {starred.length > 0 && (
+          <>
+            {header("starred", "Starred")}
+            {!collapsed.starred && (
+              <div className="space-y-0.5">{starred.map(row)}</div>
+            )}
+          </>
+        )}
         {header("channels", "Channels", () => open("browse"))}
         {!collapsed.channels && (
           <div className="space-y-0.5">
@@ -492,7 +530,45 @@ function Sidebar({ open }: { open: (d: Dialog) => void }) {
             )}
           </>
         )}
+        {apps.length > 0 && (
+          <>
+            {header("apps", "Apps")}
+            {!collapsed.apps && (
+              <div className="space-y-0.5">{apps.map(row)}</div>
+            )}
+          </>
+        )}
       </div>
+      {menu && (
+        <div
+          className="fixed inset-0 z-50"
+          onClick={() => setMenu(null)}
+          onContextMenu={(e) => {
+            e.preventDefault();
+            setMenu(null);
+          }}
+        >
+          <div
+            className="absolute min-w-[220px] rounded-lg border border-black/10 bg-white py-1.5 text-[15px] text-[#1d1c1d] shadow-xl"
+            style={{ left: menu.x, top: menu.y }}
+          >
+            <button
+              type="button"
+              onClick={() => {
+                const on = toggleStar(menu.id);
+                toast(on ? "Added to Starred" : "Removed from Starred");
+                setMenu(null);
+              }}
+              className="flex w-full items-center gap-2 px-4 py-1.5 text-left hover:bg-[#1264a3] hover:text-white"
+            >
+              <Star className="h-4 w-4" />
+              {starredIds.includes(menu.id)
+                ? "Remove from Starred"
+                : "Star conversation"}
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

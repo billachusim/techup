@@ -813,6 +813,13 @@
       "when": 1796341726978,
       "tag": "0115_app_import_history_token",
       "breakpoints": true
+    },
+    {
+      "idx": 116,
+      "version": "7",
+      "when": 1796342628167,
+      "tag": "0116_app_chat_features",
+      "breakpoints": true
     }
   ]
 }

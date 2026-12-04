@@ -443,6 +443,36 @@ export type Database = {
         }
         Relationships: []
       }
+      app_message_reactions: {
+        Row: {
+          created_at: string
+          emoji: string
+          message_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          emoji: string
+          message_id: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          emoji?: string
+          message_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_message_reactions_message_id_fkey"
+            columns: ["message_id"]
+            isOneToOne: false
+            referencedRelation: "app_messages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       app_message_reports: {
         Row: {
           created_at: string
@@ -487,8 +517,10 @@ export type Database = {
       }
       app_messages: {
         Row: {
+          attachments: NonNullable<Json>
           author_label: string | null
           body: string
+          body_auto: boolean
           conversation_id: string
           created_at: string
           deleted_at: string | null
@@ -497,6 +529,8 @@ export type Database = {
           hidden_by: string | null
           hidden_reason: string | null
           id: string
+          pinned_at: string | null
+          pinned_by: string | null
           reply_to: string | null
           sender_id: string | null
           source: string
@@ -504,8 +538,10 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          attachments?: NonNullable<Json>
           author_label?: string | null
           body: string
+          body_auto?: boolean
           conversation_id: string
           created_at?: string
           deleted_at?: string | null
@@ -514,14 +550,18 @@ export type Database = {
           hidden_by?: string | null
           hidden_reason?: string | null
           id?: string
+          pinned_at?: string | null
+          pinned_by?: string | null
           reply_to?: string | null
           sender_id?: string | null
           source?: string
           source_ref?: string | null
         }
         Update: {
+          attachments?: NonNullable<Json>
           author_label?: string | null
           body?: string
+          body_auto?: boolean
           conversation_id?: string
           created_at?: string
           deleted_at?: string | null
@@ -530,6 +570,8 @@ export type Database = {
           hidden_by?: string | null
           hidden_reason?: string | null
           id?: string
+          pinned_at?: string | null
+          pinned_by?: string | null
           reply_to?: string | null
           sender_id?: string | null
           source?: string
@@ -4204,15 +4246,21 @@ export type Database = {
         Returns: undefined
       }
       app_can_post: { Args: { p_conv: string }; Returns: boolean }
+      app_chat_folder: { Args: { p_name: string }; Returns: string }
       app_chat_messages: {
         Args: { p_before?: string; p_conv: string; p_limit?: number }
         Returns: {
+          attachments: Json
           body: string
+          body_auto: boolean
           created_at: string
           deleted: boolean
           edited_at: string
           hidden: boolean
           id: string
+          pinned: boolean
+          reactions: Json
+          reply_preview: Json
           reply_to: string
           sender_id: string
           sender_is_staff: boolean
@@ -4220,6 +4268,7 @@ export type Database = {
           source: string
         }[]
       }
+      app_chat_read_state: { Args: { p_conv: string }; Returns: string }
       app_create_channel: {
         Args: {
           p_audience: string
@@ -4359,6 +4408,21 @@ export type Database = {
       }
       app_open_support: { Args: Record<PropertyKey, never>; Returns: string }
       app_phone_key: { Args: { p: string }; Returns: string }
+      app_pin_message: {
+        Args: { p_id: string; p_pin?: boolean }
+        Returns: undefined
+      }
+      app_pinned_messages: {
+        Args: { p_conv: string }
+        Returns: {
+          attachments: Json
+          body: string
+          body_auto: boolean
+          created_at: string
+          id: string
+          sender_name: string
+        }[]
+      }
       app_post_system: {
         Args: {
           p_at?: string
@@ -4380,6 +4444,18 @@ export type Database = {
           p_sent: number
         }
         Returns: undefined
+      }
+      app_react: { Args: { p_emoji: string; p_id: string }; Returns: boolean }
+      app_search_messages: {
+        Args: { p_conv?: string; p_query: string }
+        Returns: {
+          body: string
+          conversation_id: string
+          conversation_title: string
+          created_at: string
+          id: string
+          sender_name: string
+        }[]
       }
       app_set_ban: {
         Args: {

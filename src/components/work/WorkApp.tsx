@@ -305,7 +305,7 @@ function SignIn() {
       </h1>
       <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-white/70">
         Where Tech Faculty talents, students and businesses talk. Sign in with
-        your Tech Faculty account to open your channels and messages.
+        the same email or Google account you already use on techfaculty.ng.
       </p>
       <a
         href="/login?next=/work"
@@ -313,12 +313,6 @@ function SignIn() {
         style={{ background: C.green }}
       >
         Sign in
-      </a>
-      <a
-        href="/login?next=/work"
-        className="mt-3 text-sm font-semibold text-white/80 underline-offset-4 hover:underline"
-      >
-        New here? Create an account
       </a>
     </div>
   );

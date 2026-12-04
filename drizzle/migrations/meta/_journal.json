@@ -820,6 +820,48 @@
       "when": 1796342628167,
       "tag": "0116_app_chat_features",
       "breakpoints": true
+    },
+    {
+      "idx": 117,
+      "version": "7",
+      "when": 1796366570579,
+      "tag": "0117_app_slack_mirror",
+      "breakpoints": true
+    },
+    {
+      "idx": 118,
+      "version": "7",
+      "when": 1796366665369,
+      "tag": "0118_app_workspace",
+      "breakpoints": true
+    },
+    {
+      "idx": 119,
+      "version": "7",
+      "when": 1796366687112,
+      "tag": "0119_app_workspace_list",
+      "breakpoints": true
+    },
+    {
+      "idx": 120,
+      "version": "7",
+      "when": 1796366722585,
+      "tag": "0120_app_streaks_and_task_proofs",
+      "breakpoints": true
+    },
+    {
+      "idx": 121,
+      "version": "7",
+      "when": 1796366751624,
+      "tag": "0121_app_notify_prefs",
+      "breakpoints": true
+    },
+    {
+      "idx": 122,
+      "version": "7",
+      "when": 1796366772261,
+      "tag": "0122_app_order_reviews",
+      "breakpoints": true
     }
   ]
 }

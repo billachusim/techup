@@ -237,6 +237,28 @@ export type Database = {
         }
         Relationships: []
       }
+      app_activity_days: {
+        Row: {
+          created_at: string
+          day: string
+          kinds: string[]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          day: string
+          kinds?: string[]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          day?: string
+          kinds?: string[]
+          user_id?: string
+        }
+        Relationships: []
+      }
       app_api_tokens: {
         Row: {
           created_at: string
@@ -343,51 +365,63 @@ export type Database = {
         Row: {
           archived_at: string | null
           audience: string
+          auto_join: boolean
           claim_id: string | null
           created_at: string
           created_by: string | null
           description: string | null
           desk: string | null
+          emoji: string | null
           id: string
           kind: string
           last_message_at: string | null
           last_message_preview: string | null
           owner_user_id: string | null
+          slug: string | null
           staff_only_posting: boolean
           title: string | null
+          topic: string | null
         }
         ComputedFields: never
         Insert: {
           archived_at?: string | null
           audience?: string
+          auto_join?: boolean
           claim_id?: string | null
           created_at?: string
           created_by?: string | null
           description?: string | null
           desk?: string | null
+          emoji?: string | null
           id?: string
           kind: string
           last_message_at?: string | null
           last_message_preview?: string | null
           owner_user_id?: string | null
+          slug?: string | null
           staff_only_posting?: boolean
           title?: string | null
+          topic?: string | null
         }
         Update: {
           archived_at?: string | null
           audience?: string
+          auto_join?: boolean
           claim_id?: string | null
           created_at?: string
           created_by?: string | null
           description?: string | null
           desk?: string | null
+          emoji?: string | null
           id?: string
           kind?: string
           last_message_at?: string | null
           last_message_preview?: string | null
           owner_user_id?: string | null
+          slug?: string | null
           staff_only_posting?: boolean
           title?: string | null
+          topic?: string | null
         }
         Relationships: [
           {
@@ -517,6 +551,7 @@ export type Database = {
       }
       app_messages: {
         Row: {
+          also_in_channel: boolean
           attachments: NonNullable<Json>
           author_label: string | null
           body: string
@@ -529,15 +564,21 @@ export type Database = {
           hidden_by: string | null
           hidden_reason: string | null
           id: string
+          last_reply_at: string | null
+          mention_all: boolean
+          mentions: string[]
           pinned_at: string | null
           pinned_by: string | null
+          reply_count: number
           reply_to: string | null
           sender_id: string | null
           source: string
           source_ref: string | null
+          thread_root: string | null
         }
         ComputedFields: never
         Insert: {
+          also_in_channel?: boolean
           attachments?: NonNullable<Json>
           author_label?: string | null
           body: string
@@ -550,14 +591,20 @@ export type Database = {
           hidden_by?: string | null
           hidden_reason?: string | null
           id?: string
+          last_reply_at?: string | null
+          mention_all?: boolean
+          mentions?: string[]
           pinned_at?: string | null
           pinned_by?: string | null
+          reply_count?: number
           reply_to?: string | null
           sender_id?: string | null
           source?: string
           source_ref?: string | null
+          thread_root?: string | null
         }
         Update: {
+          also_in_channel?: boolean
           attachments?: NonNullable<Json>
           author_label?: string | null
           body?: string
@@ -570,12 +617,17 @@ export type Database = {
           hidden_by?: string | null
           hidden_reason?: string | null
           id?: string
+          last_reply_at?: string | null
+          mention_all?: boolean
+          mentions?: string[]
           pinned_at?: string | null
           pinned_by?: string | null
+          reply_count?: number
           reply_to?: string | null
           sender_id?: string | null
           source?: string
           source_ref?: string | null
+          thread_root?: string | null
         }
         Relationships: [
           {
@@ -592,7 +644,33 @@ export type Database = {
             referencedRelation: "app_messages"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "app_messages_thread_root_fkey"
+            columns: ["thread_root"]
+            isOneToOne: false
+            referencedRelation: "app_messages"
+            referencedColumns: ["id"]
+          },
         ]
+      }
+      app_money_settings: {
+        Row: {
+          key: string
+          updated_at: string
+          value: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          key: string
+          updated_at?: string
+          value?: number | null
+        }
+        Update: {
+          key?: string
+          updated_at?: string
+          value?: number | null
+        }
+        Relationships: []
       }
       app_notifications: {
         Row: {
@@ -630,6 +708,70 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      app_notify_prefs: {
+        Row: {
+          muted: string[]
+          quiet_from: number | null
+          quiet_to: number | null
+          updated_at: string
+          user_id: string
+          utc_offset_min: number
+        }
+        ComputedFields: never
+        Insert: {
+          muted?: string[]
+          quiet_from?: number | null
+          quiet_to?: number | null
+          updated_at?: string
+          user_id: string
+          utc_offset_min?: number
+        }
+        Update: {
+          muted?: string[]
+          quiet_from?: number | null
+          quiet_to?: number | null
+          updated_at?: string
+          user_id?: string
+          utc_offset_min?: number
+        }
+        Relationships: []
+      }
+      app_order_reviews: {
+        Row: {
+          brief_id: string
+          comment: string | null
+          created_at: string
+          rating: number
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          brief_id: string
+          comment?: string | null
+          created_at?: string
+          rating: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          brief_id?: string
+          comment?: string | null
+          created_at?: string
+          rating?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_order_reviews_brief_id_fkey"
+            columns: ["brief_id"]
+            isOneToOne: true
+            referencedRelation: "business_briefs"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       app_push_outbox: {
         Row: {
@@ -685,6 +827,40 @@ export type Database = {
           },
         ]
       }
+      app_reward_settings: {
+        Row: {
+          active: boolean
+          amount_ngn: number | null
+          amount_usd: number | null
+          label: string
+          reward_type: string
+          sort: number
+          trigger_text: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          amount_ngn?: number | null
+          amount_usd?: number | null
+          label: string
+          reward_type: string
+          sort?: number
+          trigger_text?: string | null
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          amount_ngn?: number | null
+          amount_usd?: number | null
+          label?: string
+          reward_type?: string
+          sort?: number
+          trigger_text?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       app_rules_accepted: {
         Row: {
           accepted_at: string
@@ -703,6 +879,36 @@ export type Database = {
           version?: number
         }
         Relationships: []
+      }
+      app_saved_messages: {
+        Row: {
+          created_at: string
+          message_id: string
+          remind_at: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          message_id: string
+          remind_at?: string | null
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          message_id?: string
+          remind_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_saved_messages_message_id_fkey"
+            columns: ["message_id"]
+            isOneToOne: false
+            referencedRelation: "app_messages"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       app_settings: {
         Row: {
@@ -726,6 +932,59 @@ export type Database = {
         }
         Relationships: []
       }
+      app_slack_mirror: {
+        Row: {
+          channel_id: string
+          checked_at: string | null
+          copied: number
+          kind: string
+          last_ts: string | null
+          note: string | null
+          seeded: boolean
+          slack_user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          channel_id: string
+          checked_at?: string | null
+          copied?: number
+          kind: string
+          last_ts?: string | null
+          note?: string | null
+          seeded?: boolean
+          slack_user_id?: string | null
+        }
+        Update: {
+          channel_id?: string
+          checked_at?: string | null
+          copied?: number
+          kind?: string
+          last_ts?: string | null
+          note?: string | null
+          seeded?: boolean
+          slack_user_id?: string | null
+        }
+        Relationships: []
+      }
+      app_slack_mirror_skip: {
+        Row: {
+          created_at: string
+          note: string | null
+          slack_user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          note?: string | null
+          slack_user_id: string
+        }
+        Update: {
+          created_at?: string
+          note?: string | null
+          slack_user_id?: string
+        }
+        Relationships: []
+      }
       app_staff_desks: {
         Row: {
           created_at: string
@@ -741,6 +1000,28 @@ export type Database = {
         Update: {
           created_at?: string
           desk?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      app_streak_freezes: {
+        Row: {
+          available: number
+          updated_at: string
+          used_days: string[]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          available?: number
+          updated_at?: string
+          used_days?: string[]
+          user_id: string
+        }
+        Update: {
+          available?: number
+          updated_at?: string
+          used_days?: string[]
           user_id?: string
         }
         Relationships: []
@@ -786,6 +1067,37 @@ export type Database = {
           blocked_id?: string
           blocker_id?: string
           created_at?: string
+        }
+        Relationships: []
+      }
+      app_user_status: {
+        Row: {
+          clear_at: string | null
+          dnd_until: string | null
+          emoji: string | null
+          last_seen_at: string | null
+          text: string | null
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          clear_at?: string | null
+          dnd_until?: string | null
+          emoji?: string | null
+          last_seen_at?: string | null
+          text?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          clear_at?: string | null
+          dnd_until?: string | null
+          emoji?: string | null
+          last_seen_at?: string | null
+          text?: string | null
+          updated_at?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -4246,7 +4558,35 @@ export type Database = {
         Returns: undefined
       }
       app_can_post: { Args: { p_conv: string }; Returns: boolean }
+      app_channel_directory: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          audience: string
+          description: string
+          emoji: string
+          id: string
+          joined: boolean
+          last_message_at: string
+          members: number
+          slug: string
+          title: string
+          topic: string
+        }[]
+      }
+      app_chat_delivered_state: { Args: { p_conv: string }; Returns: string }
       app_chat_folder: { Args: { p_name: string }; Returns: string }
+      app_chat_members: {
+        Args: { p_conv: string; p_query?: string }
+        Returns: {
+          is_staff: boolean
+          last_seen_at: string
+          name: string
+          role: string
+          status_emoji: string
+          status_text: string
+          user_id: string
+        }[]
+      }
       app_chat_messages: {
         Args: { p_before?: string; p_conv: string; p_limit?: number }
         Returns: {
@@ -4258,14 +4598,50 @@ export type Database = {
           edited_at: string
           hidden: boolean
           id: string
+          last_reply_at: string
+          mentions: string[]
           pinned: boolean
           reactions: Json
+          reply_count: number
           reply_preview: Json
           reply_to: string
+          saved: boolean
           sender_id: string
           sender_is_staff: boolean
           sender_name: string
           source: string
+          thread_root: string
+        }[]
+      }
+      app_chat_messages_x: {
+        Args: {
+          p_before: string
+          p_conv: string
+          p_limit: number
+          p_thread: string
+        }
+        Returns: {
+          attachments: Json
+          body: string
+          body_auto: boolean
+          created_at: string
+          deleted: boolean
+          edited_at: string
+          hidden: boolean
+          id: string
+          last_reply_at: string
+          mentions: string[]
+          pinned: boolean
+          reactions: Json
+          reply_count: number
+          reply_preview: Json
+          reply_to: string
+          saved: boolean
+          sender_id: string
+          sender_is_staff: boolean
+          sender_name: string
+          source: string
+          thread_root: string
         }[]
       }
       app_chat_read_state: { Args: { p_conv: string }; Returns: string }
@@ -4339,11 +4715,17 @@ export type Database = {
       app_is_banned: { Args: { p_user: string }; Returns: boolean }
       app_is_member: { Args: { p_conv: string }; Returns: boolean }
       app_is_moderator: { Args: { p_conv: string }; Returns: boolean }
+      app_join_channel: {
+        Args: { p_conv: string; p_join?: boolean }
+        Returns: boolean
+      }
       app_join_my_channels: {
         Args: Record<PropertyKey, never>
         Returns: number
       }
+      app_log_activity: { Args: { p_kind: string }; Returns: undefined }
       app_mark_read: { Args: { p_conv: string }; Returns: undefined }
+      app_mirror_slack_rows: { Args: { p_rows: Json }; Returns: Json }
       app_my_audiences: { Args: Record<PropertyKey, never>; Returns: string[] }
       app_my_briefs: {
         Args: Record<PropertyKey, never>
@@ -4351,6 +4733,8 @@ export type Database = {
           company: string
           created_at: string
           id: string
+          my_comment: string
+          my_rating: number
           paid_at: string
           pay_link_url: string
           project_title: string
@@ -4367,17 +4751,61 @@ export type Database = {
           claim_id: string
           description: string
           desk: string
+          emoji: string
           id: string
           kind: string
           last_message_at: string
           last_message_preview: string
           muted: boolean
+          my_role: string
+          slug: string
           staff_only_posting: boolean
           title: string
+          topic: string
           unread: number
         }[]
       }
+      app_my_mentions: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          body: string
+          chat_title: string
+          conversation_id: string
+          created_at: string
+          message_id: string
+          sender_name: string
+          thread_root: string
+        }[]
+      }
+      app_my_notify_prefs: { Args: Record<PropertyKey, never>; Returns: Json }
+      app_my_saved: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          attachments: Json
+          body: string
+          chat_title: string
+          conversation_id: string
+          created_at: string
+          message_id: string
+          remind_at: string
+          saved_at: string
+          sender_name: string
+        }[]
+      }
       app_my_settings: { Args: Record<PropertyKey, never>; Returns: Json }
+      app_my_streak: { Args: Record<PropertyKey, never>; Returns: Json }
+      app_my_threads: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          chat_title: string
+          conversation_id: string
+          last_reply_at: string
+          reply_count: number
+          root_body: string
+          root_id: string
+          unread: boolean
+        }[]
+      }
       app_nonce: { Args: Record<PropertyKey, never>; Returns: string }
       app_notify: {
         Args: {
@@ -4389,6 +4817,7 @@ export type Database = {
         }
         Returns: number
       }
+      app_notify_category: { Args: { p_kind: string }; Returns: string }
       app_open_desk: { Args: { p_desk: string }; Returns: string }
       app_open_my_desks: { Args: Record<PropertyKey, never>; Returns: number }
       app_open_reports: {
@@ -4435,6 +4864,10 @@ export type Database = {
         }
         Returns: string
       }
+      app_push_allowed: {
+        Args: { p_at?: string; p_kind: string; p_user: string }
+        Returns: boolean
+      }
       app_push_claim: { Args: { p_id: number; p_nonce: string }; Returns: Json }
       app_push_done: {
         Args: {
@@ -4445,7 +4878,15 @@ export type Database = {
         }
         Returns: undefined
       }
+      app_rate_order: {
+        Args: { p_brief: string; p_comment: string; p_rating: number }
+        Returns: undefined
+      }
       app_react: { Args: { p_emoji: string; p_id: string }; Returns: boolean }
+      app_save_message: {
+        Args: { p_id: string; p_remind_at?: string; p_save?: boolean }
+        Returns: boolean
+      }
       app_search_messages: {
         Args: { p_conv?: string; p_query: string }
         Returns: {
@@ -4457,6 +4898,11 @@ export type Database = {
           sender_name: string
         }[]
       }
+      app_seen: { Args: Record<PropertyKey, never>; Returns: undefined }
+      app_send_save_reminders: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       app_set_ban: {
         Args: {
           p_ban?: boolean
@@ -4466,10 +4912,32 @@ export type Database = {
         }
         Returns: undefined
       }
+      app_set_channel_topic: {
+        Args: { p_conv: string; p_topic: string }
+        Returns: undefined
+      }
       app_set_data_consent: { Args: { p_on: boolean }; Returns: undefined }
       app_set_member_chats: { Args: { p_on: boolean }; Returns: undefined }
+      app_set_notify_prefs: {
+        Args: {
+          p_muted: string[]
+          p_quiet_from: number
+          p_quiet_to: number
+          p_utc_offset_min: number
+        }
+        Returns: undefined
+      }
       app_set_staff_desk: {
         Args: { p_desk: string; p_on: boolean; p_user: string }
+        Returns: undefined
+      }
+      app_set_status: {
+        Args: {
+          p_clear_at?: string
+          p_dnd_until?: string
+          p_emoji: string
+          p_text: string
+        }
         Returns: undefined
       }
       app_staff_desk_list: {
@@ -4492,6 +4960,32 @@ export type Database = {
           name: string
           role: string
           user_id: string
+        }[]
+      }
+      app_thread_messages: {
+        Args: { p_root: string }
+        Returns: {
+          attachments: Json
+          body: string
+          body_auto: boolean
+          created_at: string
+          deleted: boolean
+          edited_at: string
+          hidden: boolean
+          id: string
+          last_reply_at: string
+          mentions: string[]
+          pinned: boolean
+          reactions: Json
+          reply_count: number
+          reply_preview: Json
+          reply_to: string
+          saved: boolean
+          sender_id: string
+          sender_is_staff: boolean
+          sender_name: string
+          source: string
+          thread_root: string
         }[]
       }
       app_token_desks: { Args: { p_token: string }; Returns: string[] }

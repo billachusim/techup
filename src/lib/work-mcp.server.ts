@@ -103,9 +103,17 @@ const TOOLS: Tool[] = [
   {
     name: "inbox",
     description:
-      "New messages for this desk since a time (default: last 24 hours): its DMs, support and project chats, mentions of it, and replies in its threads. Excludes the desk's own messages.",
+      "New messages for this desk since a time (default: last 24 hours): its DMs, support and project chats, mentions of it, and replies in its threads. Excludes the desk's own messages, and messages copied from Slack (Slack's own desks answer those) unless include_slack_copies is true. Each message has source: \"app\" (written in TF Work) or \"slack\" (copied from Slack).",
     schema: Inputs.inbox,
-    inputSchema: obj({ since: SINCE, limit: num("Max messages (default 50)") }),
+    inputSchema: obj({
+      since: SINCE,
+      limit: num("Max messages (default 50)"),
+      include_slack_copies: {
+        type: "boolean",
+        description:
+          "Also return messages copied from Slack (default false: only messages written in TF Work)",
+      },
+    }),
     readOnly: true,
     run: (ctx, i) => actions.inbox(ctx, i),
   },

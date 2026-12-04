@@ -129,7 +129,13 @@ export const Inputs = {
     limit: Limit,
   }),
   replies: z.object({ message_id: UUID }),
-  inbox: z.object({ since: Since, limit: Limit }),
+  inbox: z.object({
+    since: Since,
+    limit: Limit,
+    include_slack_copies: z
+      .union([z.boolean(), z.enum(["true", "false"]).transform((v) => v === "true")])
+      .optional(),
+  }),
   search: z.object({
     query: z.string().trim().min(2).max(100),
     channel: z.string().trim().max(120).optional(),
@@ -459,7 +465,8 @@ export const actions = {
     };
   },
 
-  /** New messages for the desk: its DMs and support chats, mentions of it, and replies in its threads. */
+  /** New messages for the desk: its DMs and support chats, mentions of it, and replies in its threads.
+   *  Messages copied from Slack are left out unless include_slack_copies is set. */
   async inbox(ctx: Ctx, input: z.infer<typeof Inputs.inbox>) {
     const since = new Date(
       input.since ?? Date.now() - 24 * 3600 * 1000,
@@ -477,7 +484,11 @@ export const actions = {
     const found = new Map<string, Msg>();
     const add = (rows: unknown) =>
       ((rows ?? []) as Msg[]).forEach(
-        (m) => m.sender_id !== me && found.set(m.id, m),
+        (m) =>
+          m.sender_id !== me &&
+          // While Slack runs beside TF Work, Slack's own desks answer what was written in Slack.
+          (input.include_slack_copies || m.source !== "slack") &&
+          found.set(m.id, m),
       );
     for (let i = 0; i < chats.length; i += 200) {
       const { data } = await ctx.admin

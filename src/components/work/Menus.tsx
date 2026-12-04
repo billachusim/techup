@@ -31,6 +31,7 @@ import {
   refreshAll,
   setChannelTopic,
   setMuted,
+  setPresence,
   setStatus,
   startDirect,
   useChannel,
@@ -51,18 +52,53 @@ export function Modal({
   children,
   isMobile,
   wide,
+  variant,
 }: {
   onClose: () => void;
   title?: ReactNode;
   children: ReactNode;
   isMobile?: boolean;
   wide?: boolean;
+  /** Phone only: "popover" drops from the top right, "drawer" slides in from the left. */
+  variant?: "popover" | "drawer";
 }) {
   useEffect(() => {
     const h = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", h);
     return () => window.removeEventListener("keydown", h);
   }, [onClose]);
+  if (isMobile && variant === "popover")
+    return (
+      <div className="fixed inset-0 z-[60] bg-black/25" onClick={onClose}>
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="tfw-pop absolute right-3 top-[calc(max(10px,env(safe-area-inset-top))+52px)] max-h-[75vh] w-[min(320px,calc(100vw-24px))] origin-top-right animate-in fade-in zoom-in-95 overflow-y-auto rounded-[22px] border border-black/10 bg-white/95 py-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.22)] backdrop-blur-2xl duration-150"
+        >
+          {title !== undefined && (
+            <div className="px-4 pb-1 pt-2 text-[13px] font-bold text-[#616061]">
+              {title}
+            </div>
+          )}
+          {children}
+        </div>
+      </div>
+    );
+  if (isMobile && variant === "drawer")
+    return (
+      <div className="fixed inset-0 z-[60] bg-black/50" onClick={onClose}>
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="absolute inset-y-0 left-0 flex w-[84vw] max-w-[340px] animate-in slide-in-from-left flex-col bg-white pb-[env(safe-area-inset-bottom)] pt-[max(14px,env(safe-area-inset-top))] shadow-2xl duration-200"
+        >
+          {title !== undefined && (
+            <div className="px-5 pb-2 pt-1 text-[22px] font-black">{title}</div>
+          )}
+          <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+            {children}
+          </div>
+        </div>
+      </div>
+    );
   return (
     <div
       className={cn(
@@ -394,8 +430,13 @@ export function WorkspaceSheet({
   onPrefs: () => void;
 }) {
   return (
-    <Modal onClose={onClose} isMobile={isMobile} title="Workspaces">
-      <div className="px-3 pb-4">
+    <Modal
+      onClose={onClose}
+      isMobile={isMobile}
+      variant="drawer"
+      title="Workspaces"
+    >
+      <div className="flex min-h-full flex-col px-3 pb-4">
         <div className="flex items-center gap-3 rounded-lg px-3 py-3">
           <Logo size={44} />
           <div className="min-w-0 flex-1">
@@ -404,6 +445,7 @@ export function WorkspaceSheet({
           </div>
           <Check className="h-5 w-5" style={{ color: C.green }} />
         </div>
+        <div className="flex-1" />
         <div className="my-2 h-px bg-black/10" />
         <SheetRow
           icon={<Plus />}
@@ -461,7 +503,7 @@ export function AvatarMenu({
   const qc = useQueryClient();
   const { logout } = useUser();
   const { data: st } = useMyStatus(userId);
-  const [away, setAway] = useState(isAway());
+  const [away, setAway] = useState(st?.away ?? isAway());
   const [pause, setPause] = useState(false);
   const paused = st?.dnd_until && new Date(st.dnd_until) > new Date();
 
@@ -469,12 +511,19 @@ export function AvatarMenu({
     const until =
       mins === null ? null : new Date(Date.now() + mins * 60_000).toISOString();
     try {
-      await setStatus(
-        st?.emoji ?? null,
-        st?.text ?? null,
-        st?.clear_at ?? null,
-        until,
-      );
+      try {
+        await setPresence(
+          mins === null ? { clearPause: true } : { pauseUntil: until },
+        );
+      } catch {
+        // Older database without app_work_set_presence: keep the status row in step.
+        await setStatus(
+          st?.emoji ?? null,
+          st?.text ?? null,
+          st?.clear_at ?? null,
+          until,
+        );
+      }
       qc.invalidateQueries({ queryKey: keys.status });
       toast.success(
         mins === null
@@ -488,7 +537,7 @@ export function AvatarMenu({
   };
 
   return (
-    <Modal onClose={onClose} isMobile={isMobile}>
+    <Modal onClose={onClose} isMobile={isMobile} variant="popover">
       <div className="p-5">
         <div className="flex items-center gap-3">
           <Avatar
@@ -535,6 +584,11 @@ export function AvatarMenu({
               /* storage blocked */
             }
             setAway(next);
+            void setPresence({ away: next })
+              .then(() => qc.invalidateQueries({ queryKey: keys.status }))
+              .catch(() => {
+                /* the local flag still shows it on this device */
+              });
             toast.success(next ? "You're set as away" : "You're active");
           }}
         >
@@ -798,7 +852,12 @@ export function HistoryMenu({
   const { data: threads = [] } = useThreads();
   const recent = useMemo(() => readRecent(), []);
   return (
-    <Modal onClose={onClose} isMobile={isMobile} title="History">
+    <Modal
+      onClose={onClose}
+      isMobile={isMobile}
+      variant="popover"
+      title="History"
+    >
       <div className="px-3 pb-4">
         {recent.length === 0 && (
           <p className="px-3 py-6 text-center text-[15px] text-[#616061]">

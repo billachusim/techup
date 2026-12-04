@@ -1,0 +1,62 @@
+/* Tech Faculty Work: follows the phone/computer dark mode, like Slack. Scoped to .tfw-root. */
+@media (prefers-color-scheme: dark) {
+  .tfw-root { color-scheme: dark; background-color:#1a1d21; color:#d1d2d3; }
+  .tfw-root input, .tfw-root textarea, .tfw-root select { color:#d1d2d3; }
+  .tfw-root input::placeholder, .tfw-root textarea::placeholder { color:#7c7d80; }
+  .tfw-root .tfw-tab-on { background-color:rgba(255,255,255,.14); }
+  .tfw-root .tfw-catchup { background-color:#111315; }
+  .tfw-root img[src="/logo.png"] { background:#fff; }
+  /* Black (ink) fills become Slack's dark grey so they stay visible. */
+  .tfw-root [style*="rgb(17, 17, 17)"] { background-color:#3b3d42 !important; }
+  .tfw-root [class~="bg-white"] { background-color:#1a1d21; }
+  .tfw-root [class~="bg-white/95"] { background-color:rgba(34,37,41,.95); }
+  .tfw-root [class~="bg-white/90"] { background-color:rgba(34,37,41,.9); }
+  .tfw-root [class~="bg-white/85"] { background-color:rgba(34,37,41,.85); }
+  .tfw-root [class~="bg-white/80"] { background-color:rgba(34,37,41,.8); }
+  .tfw-root [class~="bg-white/70"] { background-color:rgba(34,37,41,.7); }
+  .tfw-root [class~="bg-[#f8f8f8]"] { background-color:#222529; }
+  .tfw-root [class~="bg-[#f4f4f2]"] { background-color:#111315; }
+  .tfw-root [class~="bg-[#f2fbf7]"] { background-color:rgba(0,168,107,.12); }
+  .tfw-root [class~="bg-[#fef9ec]"] { background-color:rgba(232,145,45,.12); }
+  .tfw-root [class~="bg-[#fff7d6]"] { background-color:rgba(242,199,68,.14); }
+  .tfw-root [class~="bg-[#fff3a3]"] { background-color:rgba(242,199,68,.3); }
+  .tfw-root [class~="bg-black/[0.03]"] { background-color:rgba(255,255,255,.04); }
+  .tfw-root [class~="bg-black/[0.04]"] { background-color:rgba(255,255,255,.05); }
+  .tfw-root [class~="bg-black/[0.05]"] { background-color:rgba(255,255,255,.06); }
+  .tfw-root [class~="bg-black/[0.06]"] { background-color:rgba(255,255,255,.08); }
+  .tfw-root [class~="bg-black/[0.07]"] { background-color:rgba(255,255,255,.09); }
+  .tfw-root [class~="bg-black/[0.08]"] { background-color:rgba(255,255,255,.1); }
+  .tfw-root [class~="bg-black/5"] { background-color:rgba(255,255,255,.06); }
+  .tfw-root [class~="bg-black/10"] { background-color:rgba(255,255,255,.12); }
+  .tfw-root [class~="bg-black/15"] { background-color:rgba(255,255,255,.15); }
+  .tfw-root [class~="bg-black/20"] { background-color:rgba(255,255,255,.2); }
+  .tfw-root [class~="text-[#1d1c1d]"] { color:#d1d2d3; }
+  .tfw-root [class~="text-[#454245]"] { color:#d1d2d3; }
+  .tfw-root [class~="text-[#616061]"] { color:#ababad; }
+  .tfw-root [class~="text-[#868686]"] { color:#9a9b9e; }
+  .tfw-root [class~="text-[#a0a0a0]"] { color:#7c7d80; }
+  .tfw-root [class~="text-[#b4b4b4]"] { color:#6f7073; }
+  .tfw-root [class~="text-[#1264a3]"] { color:#1d9bd1; }
+  .tfw-root [class~="text-[#007a4d]"] { color:#3ccf91; }
+  .tfw-root [class~="text-[#c01343]"] { color:#e8749a; }
+  .tfw-root [class~="border-black/10"] { border-color:rgba(255,255,255,.1); }
+  .tfw-root [class~="border-black/15"] { border-color:rgba(255,255,255,.14); }
+  .tfw-root [class~="border-black/20"] { border-color:rgba(255,255,255,.18); }
+  .tfw-root [class~="border-black/25"] { border-color:rgba(255,255,255,.22); }
+  .tfw-root [class~="border-black/30"] { border-color:rgba(255,255,255,.26); }
+  .tfw-root [class~="border-black/[0.06]"] { border-color:rgba(255,255,255,.07); }
+  .tfw-root [class~="border-white"] { border-color:#1a1d21; }
+  .tfw-root [class~="ring-black/10"] { --tw-ring-color:rgba(255,255,255,.12); }
+  .tfw-root [class~="divide-black/10"] > * + * { border-color:rgba(255,255,255,.1); }
+  .tfw-root [class~="hover:bg-black/[0.04]"]:hover { background-color:rgba(255,255,255,.06); }
+  .tfw-root [class~="hover:bg-black/[0.05]"]:hover { background-color:rgba(255,255,255,.07); }
+  .tfw-root [class~="hover:bg-black/[0.06]"]:hover { background-color:rgba(255,255,255,.08); }
+  .tfw-root [class~="hover:bg-black/[0.07]"]:hover { background-color:rgba(255,255,255,.09); }
+  .tfw-root [class~="hover:bg-black/[0.08]"]:hover { background-color:rgba(255,255,255,.1); }
+  .tfw-root [class~="hover:bg-[#f8f8f8]"]:hover { background-color:#27292d; }
+  .tfw-root [class~="hover:text-[#1d1c1d]"]:hover { color:#fff; }
+  .tfw-root [class~="active:bg-black/[0.05]"]:active { background-color:rgba(255,255,255,.08); }
+  .tfw-root [class~="active:bg-black/[0.06]"]:active { background-color:rgba(255,255,255,.08); }
+  .tfw-root [class~="active:bg-black/5"]:active { background-color:rgba(255,255,255,.08); }
+  .tfw-root [class~="active:bg-[#f8f8f8]"]:active { background-color:#27292d; }
+}

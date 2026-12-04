@@ -25,6 +25,8 @@ import {
   useReactionAlerts,
   useSaved,
   useSearch,
+  usePeopleSearch,
+  chatWithPerson,
   useThreads,
   type SidebarRow,
   type ThreadRow,
@@ -548,6 +550,8 @@ export function SearchView({
   const [q, setQ] = useState(initial);
   const [debounced, setDebounced] = useState(initial);
   const { data = [], isFetching } = useSearch(debounced);
+  const { data: people = [] } = usePeopleSearch(debounced);
+  const qc = useQueryClient();
   const chats = q.trim()
     ? sidebar
         .filter((s) => s.name.toLowerCase().includes(q.trim().toLowerCase()))
@@ -608,6 +612,50 @@ export function SearchView({
                   <Avatar name={c.name} size={22} rounded="rounded-md" />
                 )}
                 <span className="font-bold">{c.name}</span>
+              </button>
+            ))}
+          </div>
+        )}
+        {people.length > 0 && (
+          <div className="border-b border-black/10 py-2">
+            <p className="px-4 pb-1 text-[13px] font-bold text-[#616061]">
+              People
+            </p>
+            {people.map((p) => (
+              <button
+                key={p.user_id ?? p.slack_user_id ?? p.name}
+                type="button"
+                onClick={() =>
+                  void chatWithPerson(p).then(
+                    (id) => {
+                      if (!id) {
+                        toast(
+                          `${p.name} hasn't signed in to TF Work yet, and there's no Slack DM with them to show.`,
+                        );
+                        return;
+                      }
+                      refreshAll(qc);
+                      openChat(id);
+                    },
+                    (e) => toast.error(friendlyError(e)),
+                  )
+                }
+                className="flex w-full items-center gap-2 px-4 py-2 text-left text-[15px] hover:bg-[#f8f8f8]"
+              >
+                <Avatar name={p.name} size={22} rounded="rounded-md" />
+                <span className="min-w-0 flex-1 truncate">
+                  <span className="font-bold">{p.name}</span>
+                  {p.email && (
+                    <span className="ml-2 text-[13px] text-[#616061]">
+                      {p.email}
+                    </span>
+                  )}
+                </span>
+                {!p.joined && (
+                  <span className="shrink-0 rounded bg-black/[0.06] px-1.5 py-px text-[11px] font-bold text-[#616061]">
+                    Slack only
+                  </span>
+                )}
               </button>
             ))}
           </div>

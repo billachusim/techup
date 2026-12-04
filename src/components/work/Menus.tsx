@@ -24,8 +24,10 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { useUser } from "@/contexts/UserContext";
 import {
+  chatWithPerson,
   createChannel,
   findPeople,
+  findWorkPeople,
   friendlyError,
   joinChannel,
   keys,
@@ -43,6 +45,7 @@ import {
   useThreads,
   type Person,
   type SidebarRow,
+  type WorkPerson,
 } from "./api";
 import { Avatar, C, ChannelIcon, isChannel, shortAgo } from "./format";
 import { Logo, readRecent, useWork } from "./WorkApp";
@@ -1207,12 +1210,12 @@ export function NewMessage({
   const { openChat, userId } = useWork();
   const qc = useQueryClient();
   const [q, setQ] = useState("");
-  const [people, setPeople] = useState<Person[]>([]);
+  const [people, setPeople] = useState<WorkPerson[]>([]);
   const [busy, setBusy] = useState(false);
   useEffect(() => {
     if (q.trim().length < 2) return setPeople([]);
     const t = setTimeout(() => {
-      findPeople(q.trim()).then(
+      findWorkPeople(q.trim()).then(
         (r) => setPeople(r.filter((p) => p.user_id !== userId)),
         () => setPeople([]),
       );
@@ -1228,19 +1231,25 @@ export function NewMessage({
             autoFocus
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Name or email"
+            placeholder="Name, Slack name or email"
             className="h-9 flex-1 text-[15px] outline-none"
           />
         </div>
         {people.map((p) => (
           <button
-            key={p.user_id}
+            key={p.user_id ?? p.slack_user_id ?? p.name}
             type="button"
             disabled={busy}
             onClick={async () => {
               setBusy(true);
               try {
-                const id = await startDirect(p.user_id);
+                const id = await chatWithPerson(p);
+                if (!id) {
+                  toast(
+                    `${p.name} hasn't signed in to TF Work yet. You can message them once they sign in with their Tech Faculty account.`,
+                  );
+                  return;
+                }
                 refreshAll(qc);
                 onClose();
                 openChat(id);
@@ -1253,16 +1262,21 @@ export function NewMessage({
             className="flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left hover:bg-black/[0.04]"
           >
             <Avatar name={p.name} size={36} />
-            <span className="min-w-0">
+            <span className="min-w-0 flex-1">
               <span className="block truncate text-[15px] font-bold">
                 {p.name}
               </span>
-              {p.audiences?.length ? (
-                <span className="block truncate text-[13px] capitalize text-[#616061]">
-                  {p.audiences.join(", ")}
+              {p.email && (
+                <span className="block truncate text-[13px] text-[#616061]">
+                  {p.email}
                 </span>
-              ) : null}
+              )}
             </span>
+            {!p.joined && (
+              <span className="shrink-0 rounded bg-black/[0.06] px-1.5 py-px text-[11px] font-bold text-[#616061]">
+                Slack only
+              </span>
+            )}
           </button>
         ))}
         {q.trim().length >= 2 && people.length === 0 && (

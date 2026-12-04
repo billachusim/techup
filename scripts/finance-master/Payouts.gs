@@ -137,7 +137,9 @@ function lockPayoutRun_(token) {
     const run = String(r[c.run] || "").trim();
     const m = /^RUN-(\d{4}-\d{2}-\d{2})(-[A-Z])?$/.exec(run);
     if (!m || m[1] < today) continue;
-    if (String(r[c.gate]).trim().toUpperCase() !== "OK" || Number(r[c.runs]) !== 1) continue;
+    const gate = String(r[c.gate]).trim();
+    // Paid rows stay in the run so the admin page shows them Paid.
+    if (!(/^paid$/i.test(gate) || (gate.toUpperCase() === "OK" && Number(r[c.runs]) === 1))) continue;
     (runs[run] = runs[run] || []).push(i);
   }
   // Weekly file mode: rows the CAO has marked paid (after the Flutterwave bulk upload is

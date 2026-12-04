@@ -112,7 +112,7 @@ export function MobileShell() {
           type="button"
           aria-label="New message"
           onClick={() => setDialog(view === "home" ? "plus" : "new")}
-          className="fixed bottom-[calc(82px_+_max(10px,calc(env(safe-area-inset-bottom)_-_14px)))] right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full text-white shadow-[0_6px_20px_rgba(0,0,0,0.25)]"
+          className="fixed bottom-[calc(82px_+_max(8px,calc(env(safe-area-inset-bottom)_-_24px)))] right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full text-white shadow-[0_6px_20px_rgba(0,0,0,0.25)]"
           style={{ background: C.green }}
         >
           <SquarePen className="h-6 w-6" />
@@ -202,7 +202,7 @@ function TabBar({ view, setView }: { view: View; setView: (v: View) => void }) {
     { v: "search", label: "Search", icon: <Search /> },
   ];
   return (
-    <nav className="fixed inset-x-3 bottom-[max(10px,calc(env(safe-area-inset-bottom)_-_14px))] z-40 flex h-[66px] items-center justify-around rounded-[26px] border border-black/10 bg-white/90 shadow-[0_8px_30px_rgba(0,0,0,0.12)] backdrop-blur-xl">
+    <nav className="fixed inset-x-3 bottom-[max(8px,calc(env(safe-area-inset-bottom)_-_24px))] z-40 flex h-[66px] items-center justify-around rounded-[26px] border border-black/10 bg-white/90 shadow-[0_8px_30px_rgba(0,0,0,0.12)] backdrop-blur-xl">
       {tabs.map((t) => {
         const on = view === t.v;
         return (

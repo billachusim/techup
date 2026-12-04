@@ -5466,6 +5466,10 @@ export type Database = {
         }[]
       }
       app_work_home_counts: { Args: Record<PropertyKey, never>; Returns: Json }
+      app_work_import_slack_dm: {
+        Args: { p_dm: Json; p_rows: Json }
+        Returns: Json
+      }
       app_work_messages: {
         Args: {
           p_before?: string

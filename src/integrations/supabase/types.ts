@@ -5363,6 +5363,7 @@ export type Database = {
         Returns: undefined
       }
       app_slack_import_channel: { Args: { p: Json }; Returns: string }
+      app_slack_import_dm: { Args: { p: Json }; Returns: string }
       app_slack_import_messages: {
         Args: { p_conv: string; p_rows: Json }
         Returns: Json

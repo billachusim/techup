@@ -897,6 +897,13 @@
       "when": 1796381904936,
       "tag": "0127_work_owner_admins",
       "breakpoints": true
+    },
+    {
+      "idx": 128,
+      "version": "7",
+      "when": 1796383024714,
+      "tag": "0128_work_slack_dms",
+      "breakpoints": true
     }
   ]
 }

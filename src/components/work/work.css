@@ -4,6 +4,12 @@ html:has(.tfw-root), body:has(.tfw-root) { background-color:#fff; }
 /* iPhone Home Screen app: when iOS reports the screen short, fitStandaloneViewport() sizes the app to the
    full screen; the transform makes the tab bar, buttons and sheets (position:fixed) follow the app's box. */
 .tfw-fit .tfw-root { height: var(--tfw-h); bottom: auto; transform: translateZ(0); }
+/* iPhone Home Screen app: the page itself never scrolls (only the lists inside do), and the home header is an
+   opaque sticky bar, so iOS draws a solid top edge instead of its soft blur over the header. */
+@media (display-mode: standalone) {
+  html:has(.tfw-root), body:has(.tfw-root) { overflow:hidden; overscroll-behavior:none; height:100%; }
+  .tfw-root .tfw-tophead { -webkit-backdrop-filter:none; backdrop-filter:none; }
+}
 @media (prefers-color-scheme: dark) {
   html:has(.tfw-root), body:has(.tfw-root) { background-color:#1a1d21; }
 }

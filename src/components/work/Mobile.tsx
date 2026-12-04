@@ -112,7 +112,7 @@ export function MobileShell() {
           type="button"
           aria-label="New message"
           onClick={() => setDialog(view === "home" ? "plus" : "new")}
-          className="fixed bottom-[calc(96px+env(safe-area-inset-bottom))] right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full text-white shadow-[0_6px_20px_rgba(0,0,0,0.25)]"
+          className="fixed bottom-[calc(80px+env(safe-area-inset-bottom))] right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full text-white shadow-[0_6px_20px_rgba(0,0,0,0.25)]"
           style={{ background: C.green }}
         >
           <SquarePen className="h-6 w-6" />
@@ -202,7 +202,7 @@ function TabBar({ view, setView }: { view: View; setView: (v: View) => void }) {
     { v: "search", label: "Search", icon: <Search /> },
   ];
   return (
-    <nav className="fixed inset-x-3 bottom-[max(10px,env(safe-area-inset-bottom))] z-40 flex h-[66px] items-center justify-around rounded-[26px] border border-black/10 bg-white/90 shadow-[0_8px_30px_rgba(0,0,0,0.12)] backdrop-blur-xl">
+    <nav className="fixed inset-x-3 bottom-[max(6px,calc(env(safe-area-inset-bottom)-16px))] z-40 flex h-[66px] items-center justify-around rounded-[26px] border border-black/10 bg-white/90 shadow-[0_8px_30px_rgba(0,0,0,0.12)] backdrop-blur-xl">
       {tabs.map((t) => {
         const on = view === t.v;
         return (
@@ -383,7 +383,7 @@ function MobileHome({ open }: { open: (d: Dialog) => void }) {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <header className="tfw-bg shrink-0 bg-white px-4 pb-2 pt-[max(10px,env(safe-area-inset-top))]">
+      <header className="tfw-bg tfw-tophead sticky top-0 z-30 shrink-0 bg-white px-4 pb-2 pt-[max(10px,env(safe-area-inset-top))]">
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -397,7 +397,7 @@ function MobileHome({ open }: { open: (d: Dialog) => void }) {
               Tech Faculty
             </span>
           </button>
-          <div className="flex items-center gap-1 rounded-full border border-black/10 bg-white/80 p-1 shadow-[0_2px_10px_rgba(0,0,0,0.08)] backdrop-blur-xl">
+          <div className="flex items-center gap-1 rounded-full border border-black/10 bg-white p-1 shadow-[0_2px_10px_rgba(0,0,0,0.08)]">
             <button
               type="button"
               aria-label="History"

@@ -91,7 +91,7 @@ export function findMe(ranked: LeaderboardEntry[], fullName: string | null | und
 
 /* ------------------------------------------------------------------ live board (4 Dec 2026) */
 
-/** One row of public_leaderboard_live(): approved paid tasks from 1 Dec 2026, first name and city only. */
+/** One row of public_leaderboard_live(): paid task pay rows from 1 Dec 2026 (Finance Payment requests), first name and city only. */
 export type LiveLeaderboardRow = {
   first_name: string | null;
   city: string | null;

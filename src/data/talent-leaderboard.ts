@@ -2,7 +2,8 @@
  * Public Talent leaderboard (Bill, 26 Nov 2026), shown on /talent/leaderboard.
  *
  * November 2026 below is the published baseline from the Finance Master "Tasker leaderboard" tab.
- * From 1 Dec 2026 the page adds approved paid tasks live from the database on every load
+ * From 1 Dec 2026 the page adds paid task pay rows (Finance Payment requests, synced to
+ * talent_payouts) live from the database on every load
  * (public_leaderboard_live, Bill 4 Dec 2026), so nobody has to refresh this file any more.
  * Paid work only: people and tasks appear once the payment is made (approved-but-unpaid
  * work waits until it is paid). Privacy: first names and city only. Never add surnames, phone numbers or

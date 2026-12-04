@@ -238,6 +238,7 @@ function Signed({
           fontFamily: "Lato, 'Helvetica Neue', Helvetica, Arial, sans-serif",
         }}
       >
+        <div className="tfw-edge" aria-hidden="true" />
         {isMobile ? <MobileShell /> : <DesktopShell />}
         {settings && !settings.rules_accepted && !isStaff && (
           <RulesGate

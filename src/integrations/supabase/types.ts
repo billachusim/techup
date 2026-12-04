@@ -2792,6 +2792,320 @@ export type Database = {
         }
         Relationships: []
       }
+      payout_accounts: {
+        Row: {
+          account_name: string | null
+          account_number: string
+          active: boolean
+          bank_code: string
+          bank_name: string
+          created_at: string
+          entered_by: string | null
+          entered_via: string
+          guardian_name: string | null
+          guardian_whatsapp: string | null
+          holder: string
+          id: string
+          replaced_at: string | null
+          resolved_at: string | null
+          talent_profile_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          account_name?: string | null
+          account_number: string
+          active?: boolean
+          bank_code: string
+          bank_name: string
+          created_at?: string
+          entered_by?: string | null
+          entered_via?: string
+          guardian_name?: string | null
+          guardian_whatsapp?: string | null
+          holder?: string
+          id?: string
+          replaced_at?: string | null
+          resolved_at?: string | null
+          talent_profile_id: string
+        }
+        Update: {
+          account_name?: string | null
+          account_number?: string
+          active?: boolean
+          bank_code?: string
+          bank_name?: string
+          created_at?: string
+          entered_by?: string | null
+          entered_via?: string
+          guardian_name?: string | null
+          guardian_whatsapp?: string | null
+          holder?: string
+          id?: string
+          replaced_at?: string | null
+          resolved_at?: string | null
+          talent_profile_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payout_accounts_talent_profile_id_fkey"
+            columns: ["talent_profile_id"]
+            isOneToOne: false
+            referencedRelation: "talent_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payout_events: {
+        Row: {
+          created_at: string
+          detail: NonNullable<Json>
+          id: number
+          kind: string
+          run_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          detail?: NonNullable<Json>
+          id?: number
+          kind: string
+          run_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          detail?: NonNullable<Json>
+          id?: number
+          kind?: string
+          run_id?: string | null
+        }
+        Relationships: []
+      }
+      payout_items: {
+        Row: {
+          account_id: string | null
+          account_name: string | null
+          account_number: string | null
+          amount: number
+          bank_code: string | null
+          bank_name: string | null
+          category: string | null
+          cleared: boolean
+          cleared_note: string | null
+          contact: string | null
+          created_at: string
+          failure: string | null
+          fee: number | null
+          flw_transfer_id: number | null
+          fraud_open: boolean
+          gate: string
+          gate_reasons: string[]
+          gated_at: string | null
+          id: string
+          live: boolean
+          paid_at: string | null
+          payee: string | null
+          pr_id: string
+          reference: string
+          run_id: string
+          sent_at: string | null
+          sheet_row: number | null
+          sheet_synced_at: string | null
+          slack_noted_at: string | null
+          status: string
+          talent_profile_id: string | null
+          task: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          account_id?: string | null
+          account_name?: string | null
+          account_number?: string | null
+          amount: number
+          bank_code?: string | null
+          bank_name?: string | null
+          category?: string | null
+          cleared?: boolean
+          cleared_note?: string | null
+          contact?: string | null
+          created_at?: string
+          failure?: string | null
+          fee?: number | null
+          flw_transfer_id?: number | null
+          fraud_open?: boolean
+          gate?: string
+          gate_reasons?: string[]
+          gated_at?: string | null
+          id?: string
+          live?: boolean
+          paid_at?: string | null
+          payee?: string | null
+          pr_id: string
+          reference: string
+          run_id: string
+          sent_at?: string | null
+          sheet_row?: number | null
+          sheet_synced_at?: string | null
+          slack_noted_at?: string | null
+          status?: string
+          talent_profile_id?: string | null
+          task?: string | null
+          updated_at?: string
+        }
+        Update: {
+          account_id?: string | null
+          account_name?: string | null
+          account_number?: string | null
+          amount?: number
+          bank_code?: string | null
+          bank_name?: string | null
+          category?: string | null
+          cleared?: boolean
+          cleared_note?: string | null
+          contact?: string | null
+          created_at?: string
+          failure?: string | null
+          fee?: number | null
+          flw_transfer_id?: number | null
+          fraud_open?: boolean
+          gate?: string
+          gate_reasons?: string[]
+          gated_at?: string | null
+          id?: string
+          live?: boolean
+          paid_at?: string | null
+          payee?: string | null
+          pr_id?: string
+          reference?: string
+          run_id?: string
+          sent_at?: string | null
+          sheet_row?: number | null
+          sheet_synced_at?: string | null
+          slack_noted_at?: string | null
+          status?: string
+          talent_profile_id?: string | null
+          task?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payout_items_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "payout_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payout_items_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "payout_runs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payout_items_talent_profile_id_fkey"
+            columns: ["talent_profile_id"]
+            isOneToOne: false
+            referencedRelation: "talent_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payout_runs: {
+        Row: {
+          fee_total: number
+          finished_at: string | null
+          id: string
+          last_balance: number | null
+          last_checked_at: string | null
+          locked_at: string
+          mode: string
+          note: string | null
+          pay_date: string
+          payable_total: number
+          required_balance: number
+          short_alerted_at: string | null
+          started_at: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          fee_total?: number
+          finished_at?: string | null
+          id: string
+          last_balance?: number | null
+          last_checked_at?: string | null
+          locked_at?: string
+          mode?: string
+          note?: string | null
+          pay_date: string
+          payable_total?: number
+          required_balance?: number
+          short_alerted_at?: string | null
+          started_at?: string | null
+          status?: string
+        }
+        Update: {
+          fee_total?: number
+          finished_at?: string | null
+          id?: string
+          last_balance?: number | null
+          last_checked_at?: string | null
+          locked_at?: string
+          mode?: string
+          note?: string | null
+          pay_date?: string
+          payable_total?: number
+          required_balance?: number
+          short_alerted_at?: string | null
+          started_at?: string | null
+          status?: string
+        }
+        Relationships: []
+      }
+      payout_settings: {
+        Row: {
+          hold: boolean
+          hold_reason: string | null
+          hold_set_at: string | null
+          hold_set_by: string | null
+          id: number
+          live_enabled: boolean
+          live_enabled_note: string | null
+          sheet_hold: boolean
+          sheet_hold_note: string | null
+          sheet_synced_at: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          hold?: boolean
+          hold_reason?: string | null
+          hold_set_at?: string | null
+          hold_set_by?: string | null
+          id?: number
+          live_enabled?: boolean
+          live_enabled_note?: string | null
+          sheet_hold?: boolean
+          sheet_hold_note?: string | null
+          sheet_synced_at?: string | null
+          updated_at?: string
+        }
+        Update: {
+          hold?: boolean
+          hold_reason?: string | null
+          hold_set_at?: string | null
+          hold_set_by?: string | null
+          id?: number
+          live_enabled?: boolean
+          live_enabled_note?: string | null
+          sheet_hold?: boolean
+          sheet_hold_note?: string | null
+          sheet_synced_at?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       product_orders: {
         Row: {
           admin_email_sent_at: string | null

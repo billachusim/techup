@@ -862,6 +862,13 @@
       "when": 1796366772261,
       "tag": "0122_app_order_reviews",
       "breakpoints": true
+    },
+    {
+      "idx": 123,
+      "version": "7",
+      "when": 1796372687475,
+      "tag": "0123_talent_payout_automation",
+      "breakpoints": true
     }
   ]
 }

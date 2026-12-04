@@ -45,7 +45,7 @@ export const Route = createFileRoute("/work")({
       { name: "apple-mobile-web-app-title", content: "TF Work" },
       {
         name: "apple-mobile-web-app-status-bar-style",
-        content: "black-translucent",
+        content: "black",
       },
     ],
     links: [

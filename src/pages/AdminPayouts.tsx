@@ -13,8 +13,27 @@ import { Link } from "@/lib/router-compat";
 import { useIsStaff } from "@/hooks/useIsStaff";
 import { getPayoutsOverview, setPayoutHold } from "@/lib/payouts.functions";
 
-type Overview = Awaited<ReturnType<typeof getPayoutsOverview>>;
-type Item = Overview["items"][number];
+type Run = {
+  id: string;
+  mode: string;
+  status: string;
+  required_balance: number | string | null;
+  last_balance: number | string | null;
+  last_checked_at: string | null;
+};
+type Settings = {
+  hold: boolean;
+  hold_reason: string | null;
+  hold_set_by: string | null;
+  hold_set_at: string | null;
+  sheet_hold: boolean;
+  sheet_hold_note: string | null;
+  live_enabled: boolean;
+};
+type PayoutEvent = { kind: string; detail: { text?: string } | null; created_at: string };
+type Raw = Awaited<ReturnType<typeof getPayoutsOverview>>;
+type Item = Raw["items"][number];
+type Overview = Omit<Raw, "runs" | "settings" | "events"> & { runs: Run[]; settings: Settings | null; events: PayoutEvent[] };
 
 const naira = (n: number | null | undefined) => (n == null ? "—" : `₦${Number(n).toLocaleString("en-NG", { maximumFractionDigits: 2 })}`);
 const when = (iso: string | null | undefined) =>
@@ -49,7 +68,7 @@ export default function AdminPayouts() {
 
   const load = useCallback(async (id?: string) => {
     try {
-      setData(await fetchOverview({ data: { runId: id } }));
+      setData((await fetchOverview({ data: { runId: id } })) as unknown as Overview);
     } catch (e) {
       toast.error((e as Error).message);
     }
@@ -203,7 +222,7 @@ export default function AdminPayouts() {
                   {data.events.map((e, n) => (
                     <li key={n}>
                       {when(e.created_at)} · {e.kind}
-                      {typeof (e.detail as { text?: string })?.text === "string" ? `: ${(e.detail as { text: string }).text}` : ""}
+                      {typeof e.detail?.text === "string" ? `: ${e.detail.text}` : ""}
                     </li>
                   ))}
                 </ul>

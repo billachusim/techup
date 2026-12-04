@@ -413,7 +413,7 @@ async function slackNotes() {
   if (!items?.length) return;
   const runIds = [...new Set(items.map((i: any) => i.run_id))];
   const { data: runs } = await sb.from("payout_runs").select("id, mode").in("id", runIds);
-  const modeOf = new Map((runs ?? []).map((r: any) => [r.id, r.mode]));
+  const modeOf = new Map<string, string>((runs ?? []).map((r: any) => [String(r.id), String(r.mode)] as [string, string]));
   const { findSlackUserByEmail, sendDirectMessage } = await import("@/lib/slack.server");
   for (const it of items as any[]) {
     const now = new Date().toISOString();
@@ -443,7 +443,7 @@ export async function reconcile() {
   const transfers = await listTransfers(from, to);
   const refs = transfers.map((t) => t.reference);
   const { data: ours } = refs.length ? await sb.from("payout_items").select("reference, amount").in("reference", refs) : { data: [] };
-  const known = new Map((ours ?? []).map((o: any) => [o.reference, Number(o.amount)]));
+  const known = new Map<string, number>((ours ?? []).map((o: any) => [String(o.reference), Number(o.amount)] as [string, number]));
   const unknown = transfers.filter((t) => !known.has(t.reference));
   const wrongAmount = transfers.filter((t) => known.has(t.reference) && Math.abs(known.get(t.reference)! - Number(t.amount)) > 0.01);
   if (unknown.length || wrongAmount.length) {

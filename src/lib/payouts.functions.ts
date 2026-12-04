@@ -19,6 +19,27 @@ async function admin(): Promise<any> {
   return supabaseAdmin as any;
 }
 
+export type PayoutRow = {
+  id: string;
+  prId: string;
+  payee: string | null;
+  level: string | null;
+  task: string | null;
+  amount: number;
+  gate: string;
+  reasons: string[];
+  status: string;
+  failure: string | null;
+  fee: number | null;
+  bank: string | null;
+  accountLast4: string | null;
+  accountName: string | null;
+  holder: string | null;
+  guardianName: string | null;
+  cleared: boolean;
+  paidAt: string | null;
+};
+
 /** Admin: the latest runs, the chosen run's items with gate reasons, and the switches. */
 export const getPayoutsOverview = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -57,7 +78,7 @@ export const getPayoutsOverview = createServerFn({ method: "POST" })
       runs: runs ?? [],
       runId,
       events: events ?? [],
-      items: items.map((i) => {
+      items: items.map((i): PayoutRow => {
         const p: any = pBy.get(i.talent_profile_id);
         const a: any = aBy.get(i.talent_profile_id);
         const sent = ["sending", "sent", "paid", "failed"].includes(i.status) && i.account_number;

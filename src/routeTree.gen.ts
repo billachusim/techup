@@ -52,8 +52,8 @@ import { Route as AdminEarningsRouteImport } from './routes/admin.earnings'
 import { Route as AdminGadgetsRouteImport } from './routes/admin.gadgets'
 import { Route as AdminLeadsRouteImport } from './routes/admin.leads'
 import { Route as AdminLookupRouteImport } from './routes/admin.lookup'
-import { Route as AdminReferralsRouteImport } from './routes/admin.referrals'
 import { Route as AdminPayoutsRouteImport } from './routes/admin.payouts'
+import { Route as AdminReferralsRouteImport } from './routes/admin.referrals'
 import { Route as AdminRepsRouteImport } from './routes/admin.reps'
 import { Route as AdminServicesDemandRouteImport } from './routes/admin.services-demand'
 import { Route as AdminSlackRouteImport } from './routes/admin.slack'
@@ -76,10 +76,10 @@ import { Route as ApiLeadUnsubscribeRouteImport } from './routes/api.lead-unsubs
 import { Route as ApiPaymentFollowupsRouteImport } from './routes/api.payment-followups'
 import { Route as ApiSlackCommunityUpdateRouteImport } from './routes/api.slack-community-update'
 import { Route as ApiSuccessKitRouteImport } from './routes/api.success-kit'
-import { Route as ApiTalentPayoutsSyncRouteImport } from './routes/api.talent-payouts-sync'
-import { Route as ApiTalentPayoutsRunRouteImport } from './routes/api.talent-payouts-run'
 import { Route as ApiTalentPayoutsLockRouteImport } from './routes/api.talent-payouts-lock'
 import { Route as ApiTalentPayoutsResultsRouteImport } from './routes/api.talent-payouts-results'
+import { Route as ApiTalentPayoutsRunRouteImport } from './routes/api.talent-payouts-run'
+import { Route as ApiTalentPayoutsSyncRouteImport } from './routes/api.talent-payouts-sync'
 import { Route as ApiTalentSlackSyncRouteImport } from './routes/api.talent-slack-sync'
 import { Route as ApiTaskBankSyncRouteImport } from './routes/api.task-bank-sync'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
@@ -363,14 +363,14 @@ const AdminLookupRoute = AdminLookupRouteImport.update({
   path: '/admin/lookup',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminReferralsRoute = AdminReferralsRouteImport.update({
-  id: '/admin/referrals',
-  path: '/admin/referrals',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AdminPayoutsRoute = AdminPayoutsRouteImport.update({
   id: '/admin/payouts',
   path: '/admin/payouts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminReferralsRoute = AdminReferralsRouteImport.update({
+  id: '/admin/referrals',
+  path: '/admin/referrals',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRepsRoute = AdminRepsRouteImport.update({
@@ -484,16 +484,6 @@ const ApiSuccessKitRoute = ApiSuccessKitRouteImport.update({
   path: '/api/success-kit',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiTalentPayoutsSyncRoute = ApiTalentPayoutsSyncRouteImport.update({
-  id: '/api/talent-payouts-sync',
-  path: '/api/talent-payouts-sync',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiTalentPayoutsRunRoute = ApiTalentPayoutsRunRouteImport.update({
-  id: '/api/talent-payouts-run',
-  path: '/api/talent-payouts-run',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiTalentPayoutsLockRoute = ApiTalentPayoutsLockRouteImport.update({
   id: '/api/talent-payouts-lock',
   path: '/api/talent-payouts-lock',
@@ -502,6 +492,16 @@ const ApiTalentPayoutsLockRoute = ApiTalentPayoutsLockRouteImport.update({
 const ApiTalentPayoutsResultsRoute = ApiTalentPayoutsResultsRouteImport.update({
   id: '/api/talent-payouts-results',
   path: '/api/talent-payouts-results',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTalentPayoutsRunRoute = ApiTalentPayoutsRunRouteImport.update({
+  id: '/api/talent-payouts-run',
+  path: '/api/talent-payouts-run',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTalentPayoutsSyncRoute = ApiTalentPayoutsSyncRouteImport.update({
+  id: '/api/talent-payouts-sync',
+  path: '/api/talent-payouts-sync',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiTalentSlackSyncRoute = ApiTalentSlackSyncRouteImport.update({
@@ -887,8 +887,8 @@ export interface FileRoutesByFullPath {
   '/admin/gadgets': typeof AdminGadgetsRoute
   '/admin/leads': typeof AdminLeadsRoute
   '/admin/lookup': typeof AdminLookupRoute
-  '/admin/referrals': typeof AdminReferralsRoute
   '/admin/payouts': typeof AdminPayoutsRoute
+  '/admin/referrals': typeof AdminReferralsRoute
   '/admin/reps': typeof AdminRepsRoute
   '/admin/services-demand': typeof AdminServicesDemandRoute
   '/admin/slack': typeof AdminSlackRoute
@@ -911,10 +911,10 @@ export interface FileRoutesByFullPath {
   '/api/payment-followups': typeof ApiPaymentFollowupsRoute
   '/api/slack-community-update': typeof ApiSlackCommunityUpdateRoute
   '/api/success-kit': typeof ApiSuccessKitRoute
-  '/api/talent-payouts-sync': typeof ApiTalentPayoutsSyncRoute
-  '/api/talent-payouts-run': typeof ApiTalentPayoutsRunRoute
   '/api/talent-payouts-lock': typeof ApiTalentPayoutsLockRoute
   '/api/talent-payouts-results': typeof ApiTalentPayoutsResultsRoute
+  '/api/talent-payouts-run': typeof ApiTalentPayoutsRunRoute
+  '/api/talent-payouts-sync': typeof ApiTalentPayoutsSyncRoute
   '/api/talent-slack-sync': typeof ApiTalentSlackSyncRoute
   '/api/task-bank-sync': typeof ApiTaskBankSyncRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -1026,8 +1026,8 @@ export interface FileRoutesByTo {
   '/admin/gadgets': typeof AdminGadgetsRoute
   '/admin/leads': typeof AdminLeadsRoute
   '/admin/lookup': typeof AdminLookupRoute
-  '/admin/referrals': typeof AdminReferralsRoute
   '/admin/payouts': typeof AdminPayoutsRoute
+  '/admin/referrals': typeof AdminReferralsRoute
   '/admin/reps': typeof AdminRepsRoute
   '/admin/services-demand': typeof AdminServicesDemandRoute
   '/admin/slack': typeof AdminSlackRoute
@@ -1050,10 +1050,10 @@ export interface FileRoutesByTo {
   '/api/payment-followups': typeof ApiPaymentFollowupsRoute
   '/api/slack-community-update': typeof ApiSlackCommunityUpdateRoute
   '/api/success-kit': typeof ApiSuccessKitRoute
-  '/api/talent-payouts-sync': typeof ApiTalentPayoutsSyncRoute
-  '/api/talent-payouts-run': typeof ApiTalentPayoutsRunRoute
   '/api/talent-payouts-lock': typeof ApiTalentPayoutsLockRoute
   '/api/talent-payouts-results': typeof ApiTalentPayoutsResultsRoute
+  '/api/talent-payouts-run': typeof ApiTalentPayoutsRunRoute
+  '/api/talent-payouts-sync': typeof ApiTalentPayoutsSyncRoute
   '/api/talent-slack-sync': typeof ApiTalentSlackSyncRoute
   '/api/task-bank-sync': typeof ApiTaskBankSyncRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -1166,8 +1166,8 @@ export interface FileRoutesById {
   '/admin/gadgets': typeof AdminGadgetsRoute
   '/admin/leads': typeof AdminLeadsRoute
   '/admin/lookup': typeof AdminLookupRoute
-  '/admin/referrals': typeof AdminReferralsRoute
   '/admin/payouts': typeof AdminPayoutsRoute
+  '/admin/referrals': typeof AdminReferralsRoute
   '/admin/reps': typeof AdminRepsRoute
   '/admin/services-demand': typeof AdminServicesDemandRoute
   '/admin/slack': typeof AdminSlackRoute
@@ -1190,10 +1190,10 @@ export interface FileRoutesById {
   '/api/payment-followups': typeof ApiPaymentFollowupsRoute
   '/api/slack-community-update': typeof ApiSlackCommunityUpdateRoute
   '/api/success-kit': typeof ApiSuccessKitRoute
-  '/api/talent-payouts-sync': typeof ApiTalentPayoutsSyncRoute
-  '/api/talent-payouts-run': typeof ApiTalentPayoutsRunRoute
   '/api/talent-payouts-lock': typeof ApiTalentPayoutsLockRoute
   '/api/talent-payouts-results': typeof ApiTalentPayoutsResultsRoute
+  '/api/talent-payouts-run': typeof ApiTalentPayoutsRunRoute
+  '/api/talent-payouts-sync': typeof ApiTalentPayoutsSyncRoute
   '/api/talent-slack-sync': typeof ApiTalentSlackSyncRoute
   '/api/task-bank-sync': typeof ApiTaskBankSyncRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -1307,8 +1307,8 @@ export interface FileRouteTypes {
     | '/admin/gadgets'
     | '/admin/leads'
     | '/admin/lookup'
-    | '/admin/referrals'
     | '/admin/payouts'
+    | '/admin/referrals'
     | '/admin/reps'
     | '/admin/services-demand'
     | '/admin/slack'
@@ -1331,10 +1331,10 @@ export interface FileRouteTypes {
     | '/api/payment-followups'
     | '/api/slack-community-update'
     | '/api/success-kit'
-    | '/api/talent-payouts-sync'
-    | '/api/talent-payouts-run'
     | '/api/talent-payouts-lock'
     | '/api/talent-payouts-results'
+    | '/api/talent-payouts-run'
+    | '/api/talent-payouts-sync'
     | '/api/talent-slack-sync'
     | '/api/task-bank-sync'
     | '/blog/$slug'
@@ -1446,8 +1446,8 @@ export interface FileRouteTypes {
     | '/admin/gadgets'
     | '/admin/leads'
     | '/admin/lookup'
-    | '/admin/referrals'
     | '/admin/payouts'
+    | '/admin/referrals'
     | '/admin/reps'
     | '/admin/services-demand'
     | '/admin/slack'
@@ -1470,10 +1470,10 @@ export interface FileRouteTypes {
     | '/api/payment-followups'
     | '/api/slack-community-update'
     | '/api/success-kit'
-    | '/api/talent-payouts-sync'
-    | '/api/talent-payouts-run'
     | '/api/talent-payouts-lock'
     | '/api/talent-payouts-results'
+    | '/api/talent-payouts-run'
+    | '/api/talent-payouts-sync'
     | '/api/talent-slack-sync'
     | '/api/task-bank-sync'
     | '/blog/$slug'
@@ -1585,8 +1585,8 @@ export interface FileRouteTypes {
     | '/admin/gadgets'
     | '/admin/leads'
     | '/admin/lookup'
-    | '/admin/referrals'
     | '/admin/payouts'
+    | '/admin/referrals'
     | '/admin/reps'
     | '/admin/services-demand'
     | '/admin/slack'
@@ -1609,10 +1609,10 @@ export interface FileRouteTypes {
     | '/api/payment-followups'
     | '/api/slack-community-update'
     | '/api/success-kit'
-    | '/api/talent-payouts-sync'
-    | '/api/talent-payouts-run'
     | '/api/talent-payouts-lock'
     | '/api/talent-payouts-results'
+    | '/api/talent-payouts-run'
+    | '/api/talent-payouts-sync'
     | '/api/talent-slack-sync'
     | '/api/task-bank-sync'
     | '/blog/$slug'
@@ -1725,8 +1725,8 @@ export interface RootRouteChildren {
   AdminGadgetsRoute: typeof AdminGadgetsRoute
   AdminLeadsRoute: typeof AdminLeadsRoute
   AdminLookupRoute: typeof AdminLookupRoute
-  AdminReferralsRoute: typeof AdminReferralsRoute
   AdminPayoutsRoute: typeof AdminPayoutsRoute
+  AdminReferralsRoute: typeof AdminReferralsRoute
   AdminRepsRoute: typeof AdminRepsRoute
   AdminServicesDemandRoute: typeof AdminServicesDemandRoute
   AdminSlackRoute: typeof AdminSlackRoute
@@ -1749,10 +1749,10 @@ export interface RootRouteChildren {
   ApiPaymentFollowupsRoute: typeof ApiPaymentFollowupsRoute
   ApiSlackCommunityUpdateRoute: typeof ApiSlackCommunityUpdateRoute
   ApiSuccessKitRoute: typeof ApiSuccessKitRoute
-  ApiTalentPayoutsSyncRoute: typeof ApiTalentPayoutsSyncRoute
-  ApiTalentPayoutsRunRoute: typeof ApiTalentPayoutsRunRoute
   ApiTalentPayoutsLockRoute: typeof ApiTalentPayoutsLockRoute
   ApiTalentPayoutsResultsRoute: typeof ApiTalentPayoutsResultsRoute
+  ApiTalentPayoutsRunRoute: typeof ApiTalentPayoutsRunRoute
+  ApiTalentPayoutsSyncRoute: typeof ApiTalentPayoutsSyncRoute
   ApiTalentSlackSyncRoute: typeof ApiTalentSlackSyncRoute
   ApiTaskBankSyncRoute: typeof ApiTaskBankSyncRoute
   BlogSlugRoute: typeof BlogSlugRoute
@@ -2120,18 +2120,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminLookupRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/referrals': {
-      id: '/admin/referrals'
-      path: '/admin/referrals'
-      fullPath: '/admin/referrals'
-      preLoaderRoute: typeof AdminReferralsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/admin/payouts': {
       id: '/admin/payouts'
       path: '/admin/payouts'
       fullPath: '/admin/payouts'
       preLoaderRoute: typeof AdminPayoutsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/referrals': {
+      id: '/admin/referrals'
+      path: '/admin/referrals'
+      fullPath: '/admin/referrals'
+      preLoaderRoute: typeof AdminReferralsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/reps': {
@@ -2288,20 +2288,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiSuccessKitRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/talent-payouts-sync': {
-      id: '/api/talent-payouts-sync'
-      path: '/api/talent-payouts-sync'
-      fullPath: '/api/talent-payouts-sync'
-      preLoaderRoute: typeof ApiTalentPayoutsSyncRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/talent-payouts-run': {
-      id: '/api/talent-payouts-run'
-      path: '/api/talent-payouts-run'
-      fullPath: '/api/talent-payouts-run'
-      preLoaderRoute: typeof ApiTalentPayoutsRunRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/talent-payouts-lock': {
       id: '/api/talent-payouts-lock'
       path: '/api/talent-payouts-lock'
@@ -2314,6 +2300,20 @@ declare module '@tanstack/react-router' {
       path: '/api/talent-payouts-results'
       fullPath: '/api/talent-payouts-results'
       preLoaderRoute: typeof ApiTalentPayoutsResultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/talent-payouts-run': {
+      id: '/api/talent-payouts-run'
+      path: '/api/talent-payouts-run'
+      fullPath: '/api/talent-payouts-run'
+      preLoaderRoute: typeof ApiTalentPayoutsRunRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/talent-payouts-sync': {
+      id: '/api/talent-payouts-sync'
+      path: '/api/talent-payouts-sync'
+      fullPath: '/api/talent-payouts-sync'
+      preLoaderRoute: typeof ApiTalentPayoutsSyncRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/talent-slack-sync': {
@@ -2865,8 +2865,8 @@ const rootRouteChildren: RootRouteChildren = {
   AdminGadgetsRoute: AdminGadgetsRoute,
   AdminLeadsRoute: AdminLeadsRoute,
   AdminLookupRoute: AdminLookupRoute,
-  AdminReferralsRoute: AdminReferralsRoute,
   AdminPayoutsRoute: AdminPayoutsRoute,
+  AdminReferralsRoute: AdminReferralsRoute,
   AdminRepsRoute: AdminRepsRoute,
   AdminServicesDemandRoute: AdminServicesDemandRoute,
   AdminSlackRoute: AdminSlackRoute,
@@ -2889,10 +2889,10 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPaymentFollowupsRoute: ApiPaymentFollowupsRoute,
   ApiSlackCommunityUpdateRoute: ApiSlackCommunityUpdateRoute,
   ApiSuccessKitRoute: ApiSuccessKitRoute,
-  ApiTalentPayoutsSyncRoute: ApiTalentPayoutsSyncRoute,
-  ApiTalentPayoutsRunRoute: ApiTalentPayoutsRunRoute,
   ApiTalentPayoutsLockRoute: ApiTalentPayoutsLockRoute,
   ApiTalentPayoutsResultsRoute: ApiTalentPayoutsResultsRoute,
+  ApiTalentPayoutsRunRoute: ApiTalentPayoutsRunRoute,
+  ApiTalentPayoutsSyncRoute: ApiTalentPayoutsSyncRoute,
   ApiTalentSlackSyncRoute: ApiTalentSlackSyncRoute,
   ApiTaskBankSyncRoute: ApiTaskBankSyncRoute,
   BlogSlugRoute: BlogSlugRoute,

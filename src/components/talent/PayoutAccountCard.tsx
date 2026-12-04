@@ -49,8 +49,14 @@ export default function PayoutAccountCard() {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const bank = banks?.find((b) => b.code === bankCode);
-    if (!bank) return toast.error("Choose your bank");
-    if (!/^\d{10}$/.test(accountNumber)) return toast.error("Account number must be 10 digits");
+    if (!bank) {
+      toast.error("Choose your bank");
+      return;
+    }
+    if (!/^\d{10}$/.test(accountNumber)) {
+      toast.error("Account number must be 10 digits");
+      return;
+    }
     setSaving(true);
     try {
       const r = await save({ data: { bankCode, bankName: bank.name, accountNumber, holder, guardianName: guardianName || undefined, guardianWhatsapp: guardianWhatsapp || undefined } });

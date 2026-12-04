@@ -121,6 +121,8 @@ import { Route as BlogCategorySlugRouteImport } from './routes/blog.category.$sl
 import { Route as CareersJobsSlugRouteImport } from './routes/careers.jobs.$slug'
 import { Route as CareersPlatformsPlatformSlugRouteImport } from './routes/careers.platforms.$platformSlug'
 import { Route as GadgetsCategoryIndexRouteImport } from './routes/gadgets.$category.index'
+import { Route as ProductsAlterEgoPrivacyRouteImport } from './routes/products.alter-ego.privacy'
+import { Route as ProductsEavesdropDeleteAccountRouteImport } from './routes/products.eavesdrop.delete-account'
 import { Route as ServicesBundlesIndexRouteImport } from './routes/services.bundles.index'
 import { Route as ServicesBundlesSlugRouteImport } from './routes/services.bundles.$slug'
 import { Route as ServicesCategorySlugRouteImport } from './routes/services.category.$slug'
@@ -707,6 +709,17 @@ const GadgetsCategoryIndexRoute = GadgetsCategoryIndexRouteImport.update({
   path: '/gadgets/$category/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProductsAlterEgoPrivacyRoute = ProductsAlterEgoPrivacyRouteImport.update({
+  id: '/products/alter-ego/privacy',
+  path: '/products/alter-ego/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsEavesdropDeleteAccountRoute =
+  ProductsEavesdropDeleteAccountRouteImport.update({
+    id: '/products/eavesdrop/delete-account',
+    path: '/products/eavesdrop/delete-account',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicesBundlesIndexRoute = ServicesBundlesIndexRouteImport.update({
   id: '/services/bundles/',
   path: '/services/bundles/',
@@ -932,6 +945,8 @@ export interface FileRoutesByFullPath {
   '/blog/category/$slug': typeof BlogCategorySlugRoute
   '/careers/jobs/$slug': typeof CareersJobsSlugRoute
   '/careers/platforms/$platformSlug': typeof CareersPlatformsPlatformSlugRoute
+  '/products/alter-ego/privacy': typeof ProductsAlterEgoPrivacyRoute
+  '/products/eavesdrop/delete-account': typeof ProductsEavesdropDeleteAccountRoute
   '/services/bundles/$slug': typeof ServicesBundlesSlugRoute
   '/services/category/$slug': typeof ServicesCategorySlugRoute
   '/siwes/courses/$slug': typeof SiwesCoursesSlugRoute
@@ -1067,6 +1082,8 @@ export interface FileRoutesByTo {
   '/blog/category/$slug': typeof BlogCategorySlugRoute
   '/careers/jobs/$slug': typeof CareersJobsSlugRoute
   '/careers/platforms/$platformSlug': typeof CareersPlatformsPlatformSlugRoute
+  '/products/alter-ego/privacy': typeof ProductsAlterEgoPrivacyRoute
+  '/products/eavesdrop/delete-account': typeof ProductsEavesdropDeleteAccountRoute
   '/services/bundles/$slug': typeof ServicesBundlesSlugRoute
   '/services/category/$slug': typeof ServicesCategorySlugRoute
   '/siwes/courses/$slug': typeof SiwesCoursesSlugRoute
@@ -1203,6 +1220,8 @@ export interface FileRoutesById {
   '/blog/category/$slug': typeof BlogCategorySlugRoute
   '/careers/jobs/$slug': typeof CareersJobsSlugRoute
   '/careers/platforms/$platformSlug': typeof CareersPlatformsPlatformSlugRoute
+  '/products/alter-ego/privacy': typeof ProductsAlterEgoPrivacyRoute
+  '/products/eavesdrop/delete-account': typeof ProductsEavesdropDeleteAccountRoute
   '/services/bundles/$slug': typeof ServicesBundlesSlugRoute
   '/services/category/$slug': typeof ServicesCategorySlugRoute
   '/siwes/courses/$slug': typeof SiwesCoursesSlugRoute
@@ -1340,6 +1359,8 @@ export interface FileRouteTypes {
     | '/blog/category/$slug'
     | '/careers/jobs/$slug'
     | '/careers/platforms/$platformSlug'
+    | '/products/alter-ego/privacy'
+    | '/products/eavesdrop/delete-account'
     | '/services/bundles/$slug'
     | '/services/category/$slug'
     | '/siwes/courses/$slug'
@@ -1475,6 +1496,8 @@ export interface FileRouteTypes {
     | '/blog/category/$slug'
     | '/careers/jobs/$slug'
     | '/careers/platforms/$platformSlug'
+    | '/products/alter-ego/privacy'
+    | '/products/eavesdrop/delete-account'
     | '/services/bundles/$slug'
     | '/services/category/$slug'
     | '/siwes/courses/$slug'
@@ -1610,6 +1633,8 @@ export interface FileRouteTypes {
     | '/blog/category/$slug'
     | '/careers/jobs/$slug'
     | '/careers/platforms/$platformSlug'
+    | '/products/alter-ego/privacy'
+    | '/products/eavesdrop/delete-account'
     | '/services/bundles/$slug'
     | '/services/category/$slug'
     | '/siwes/courses/$slug'
@@ -1745,6 +1770,8 @@ export interface RootRouteChildren {
   BlogCategorySlugRoute: typeof BlogCategorySlugRoute
   CareersJobsSlugRoute: typeof CareersJobsSlugRoute
   CareersPlatformsPlatformSlugRoute: typeof CareersPlatformsPlatformSlugRoute
+  ProductsAlterEgoPrivacyRoute: typeof ProductsAlterEgoPrivacyRoute
+  ProductsEavesdropDeleteAccountRoute: typeof ProductsEavesdropDeleteAccountRoute
   ServicesBundlesSlugRoute: typeof ServicesBundlesSlugRoute
   ServicesCategorySlugRoute: typeof ServicesCategorySlugRoute
   SiwesCoursesSlugRoute: typeof SiwesCoursesSlugRoute
@@ -2551,6 +2578,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GadgetsCategoryIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/products/alter-ego/privacy': {
+      id: '/products/alter-ego/privacy'
+      path: '/products/alter-ego/privacy'
+      fullPath: '/products/alter-ego/privacy'
+      preLoaderRoute: typeof ProductsAlterEgoPrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products/eavesdrop/delete-account': {
+      id: '/products/eavesdrop/delete-account'
+      path: '/products/eavesdrop/delete-account'
+      fullPath: '/products/eavesdrop/delete-account'
+      preLoaderRoute: typeof ProductsEavesdropDeleteAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/bundles/': {
       id: '/services/bundles/'
       path: '/services/bundles'
@@ -2853,6 +2894,8 @@ const rootRouteChildren: RootRouteChildren = {
   BlogCategorySlugRoute: BlogCategorySlugRoute,
   CareersJobsSlugRoute: CareersJobsSlugRoute,
   CareersPlatformsPlatformSlugRoute: CareersPlatformsPlatformSlugRoute,
+  ProductsAlterEgoPrivacyRoute: ProductsAlterEgoPrivacyRoute,
+  ProductsEavesdropDeleteAccountRoute: ProductsEavesdropDeleteAccountRoute,
   ServicesBundlesSlugRoute: ServicesBundlesSlugRoute,
   ServicesCategorySlugRoute: ServicesCategorySlugRoute,
   SiwesCoursesSlugRoute: SiwesCoursesSlugRoute,

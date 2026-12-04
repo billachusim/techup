@@ -45,6 +45,7 @@ import {
 import { Avatar, C, ChannelIcon, isChannel, shortAgo } from "./format";
 import { Logo, readRecent, useWork } from "./WorkApp";
 import { pushState, enablePush, pushSupported, disablePush } from "./pwa";
+import { workPath } from "./host";
 
 export function Modal({
   onClose,
@@ -645,7 +646,7 @@ export function AvatarMenu({
           onClick={async () => {
             await disablePush();
             await logout();
-            window.location.href = "/work";
+            window.location.href = workPath();
           }}
         >
           Sign out of Tech Faculty

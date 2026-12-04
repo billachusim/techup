@@ -45,6 +45,7 @@ import {
   time,
 } from "./format";
 import { useWork } from "./WorkApp";
+import { workPath } from "./host";
 
 type Props = {
   m: Msg;
@@ -121,7 +122,7 @@ export const MessageRow = memo(function MessageRow({
       ),
     unread: () => run(setRead(conv, false, m.id), "Marked unread"),
     copy: () => {
-      const url = `${location.origin}/work?c=${conv}${m.thread_root ? `&t=${m.thread_root}` : ""}&m=${m.id}`;
+      const url = `${location.origin}${workPath()}?c=${conv}${m.thread_root ? `&t=${m.thread_root}` : ""}&m=${m.id}`;
       void navigator.clipboard
         ?.writeText(url)
         .then(() => toast.success("Link copied"));

@@ -6,9 +6,10 @@
 // notifications on, so it adds nothing to the page until then.
 import { getSupabase } from "@/integrations/supabase/lazy";
 import { FIREBASE_WEB, FIREBASE_VAPID_KEY } from "./firebase-config";
+import { onWorkHost } from "./host";
 
 const SW_URL = "/work-sw.js";
-const SCOPE = "/work";
+const SCOPE = onWorkHost() ? "/" : "/work";
 const FB = "https://www.gstatic.com/firebasejs/11.10.0";
 const TOKEN_KEY = "tfwork.push";
 

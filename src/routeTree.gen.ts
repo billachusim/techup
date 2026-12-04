@@ -132,6 +132,7 @@ import { Route as TalentRolesSlugRouteImport } from './routes/talent.roles.$slug
 import { Route as ApiPublicAppSplatRouteImport } from './routes/api.public.app.$'
 import { Route as ApiPublicHrApiSplatRouteImport } from './routes/api.public.hr-api.$'
 import { Route as ApiPublicJobsAutoMatchRouteImport } from './routes/api.public.jobs.auto-match'
+import { Route as ApiPublicJobsSlackMirrorRouteImport } from './routes/api.public.jobs.slack-mirror'
 import { Route as ApiPublicSlackEventsRouteImport } from './routes/api/public/slack/events'
 import { Route as ApiPublicWhatsappLeadFollowupsRouteImport } from './routes/api.public.whatsapp.lead-followups'
 import { Route as ApiPublicWhatsappWebhookRouteImport } from './routes/api/public/whatsapp/webhook'
@@ -761,6 +762,12 @@ const ApiPublicJobsAutoMatchRoute = ApiPublicJobsAutoMatchRouteImport.update({
   path: '/api/public/jobs/auto-match',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicJobsSlackMirrorRoute =
+  ApiPublicJobsSlackMirrorRouteImport.update({
+    id: '/api/public/jobs/slack-mirror',
+    path: '/api/public/jobs/slack-mirror',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicSlackEventsRoute = ApiPublicSlackEventsRouteImport.update({
   id: '/api/public/slack/events',
   path: '/api/public/slack/events',
@@ -937,6 +944,7 @@ export interface FileRoutesByFullPath {
   '/api/public/app/$': typeof ApiPublicAppSplatRoute
   '/api/public/hr-api/$': typeof ApiPublicHrApiSplatRoute
   '/api/public/jobs/auto-match': typeof ApiPublicJobsAutoMatchRoute
+  '/api/public/jobs/slack-mirror': typeof ApiPublicJobsSlackMirrorRoute
   '/api/public/slack/events': typeof ApiPublicSlackEventsRoute
   '/api/public/whatsapp/lead-followups': typeof ApiPublicWhatsappLeadFollowupsRoute
   '/api/public/whatsapp/webhook': typeof ApiPublicWhatsappWebhookRoute
@@ -1071,6 +1079,7 @@ export interface FileRoutesByTo {
   '/api/public/app/$': typeof ApiPublicAppSplatRoute
   '/api/public/hr-api/$': typeof ApiPublicHrApiSplatRoute
   '/api/public/jobs/auto-match': typeof ApiPublicJobsAutoMatchRoute
+  '/api/public/jobs/slack-mirror': typeof ApiPublicJobsSlackMirrorRoute
   '/api/public/slack/events': typeof ApiPublicSlackEventsRoute
   '/api/public/whatsapp/lead-followups': typeof ApiPublicWhatsappLeadFollowupsRoute
   '/api/public/whatsapp/webhook': typeof ApiPublicWhatsappWebhookRoute
@@ -1206,6 +1215,7 @@ export interface FileRoutesById {
   '/api/public/app/$': typeof ApiPublicAppSplatRoute
   '/api/public/hr-api/$': typeof ApiPublicHrApiSplatRoute
   '/api/public/jobs/auto-match': typeof ApiPublicJobsAutoMatchRoute
+  '/api/public/jobs/slack-mirror': typeof ApiPublicJobsSlackMirrorRoute
   '/api/public/slack/events': typeof ApiPublicSlackEventsRoute
   '/api/public/whatsapp/lead-followups': typeof ApiPublicWhatsappLeadFollowupsRoute
   '/api/public/whatsapp/webhook': typeof ApiPublicWhatsappWebhookRoute
@@ -1342,6 +1352,7 @@ export interface FileRouteTypes {
     | '/api/public/app/$'
     | '/api/public/hr-api/$'
     | '/api/public/jobs/auto-match'
+    | '/api/public/jobs/slack-mirror'
     | '/api/public/slack/events'
     | '/api/public/whatsapp/lead-followups'
     | '/api/public/whatsapp/webhook'
@@ -1476,6 +1487,7 @@ export interface FileRouteTypes {
     | '/api/public/app/$'
     | '/api/public/hr-api/$'
     | '/api/public/jobs/auto-match'
+    | '/api/public/jobs/slack-mirror'
     | '/api/public/slack/events'
     | '/api/public/whatsapp/lead-followups'
     | '/api/public/whatsapp/webhook'
@@ -1610,6 +1622,7 @@ export interface FileRouteTypes {
     | '/api/public/app/$'
     | '/api/public/hr-api/$'
     | '/api/public/jobs/auto-match'
+    | '/api/public/jobs/slack-mirror'
     | '/api/public/slack/events'
     | '/api/public/whatsapp/lead-followups'
     | '/api/public/whatsapp/webhook'
@@ -1744,6 +1757,7 @@ export interface RootRouteChildren {
   ApiPublicAppSplatRoute: typeof ApiPublicAppSplatRoute
   ApiPublicHrApiSplatRoute: typeof ApiPublicHrApiSplatRoute
   ApiPublicJobsAutoMatchRoute: typeof ApiPublicJobsAutoMatchRoute
+  ApiPublicJobsSlackMirrorRoute: typeof ApiPublicJobsSlackMirrorRoute
   ApiPublicSlackEventsRoute: typeof ApiPublicSlackEventsRoute
   ApiPublicWhatsappLeadFollowupsRoute: typeof ApiPublicWhatsappLeadFollowupsRoute
   ApiPublicWhatsappWebhookRoute: typeof ApiPublicWhatsappWebhookRoute
@@ -2614,6 +2628,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicJobsAutoMatchRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/jobs/slack-mirror': {
+      id: '/api/public/jobs/slack-mirror'
+      path: '/api/public/jobs/slack-mirror'
+      fullPath: '/api/public/jobs/slack-mirror'
+      preLoaderRoute: typeof ApiPublicJobsSlackMirrorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/slack/events': {
       id: '/api/public/slack/events'
       path: '/api/public/slack/events'
@@ -2844,6 +2865,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAppSplatRoute: ApiPublicAppSplatRoute,
   ApiPublicHrApiSplatRoute: ApiPublicHrApiSplatRoute,
   ApiPublicJobsAutoMatchRoute: ApiPublicJobsAutoMatchRoute,
+  ApiPublicJobsSlackMirrorRoute: ApiPublicJobsSlackMirrorRoute,
   ApiPublicSlackEventsRoute: ApiPublicSlackEventsRoute,
   ApiPublicWhatsappLeadFollowupsRoute: ApiPublicWhatsappLeadFollowupsRoute,
   ApiPublicWhatsappWebhookRoute: ApiPublicWhatsappWebhookRoute,

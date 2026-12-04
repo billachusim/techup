@@ -1,0 +1,53 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { sameKey } from "@/lib/hr-api-rules";
+
+// Every 10 minutes, called by pg_cron with the secret stored in cron_secrets ('slack-mirror').
+// Copies Slack DMs and the two general channels into the Tech Faculty app. No AI.
+export const Route = createFileRoute("/api/public/jobs/slack-mirror")({
+  server: {
+    handlers: {
+      POST: async ({ request }) => {
+        const { supabaseAdmin } =
+          await import("@/integrations/supabase/client.server");
+        const given = request.headers.get("x-cron-secret") ?? "";
+        const { data } = await supabaseAdmin
+          .from("cron_secrets")
+          .select("secret")
+          .eq("job", "slack-mirror")
+          .maybeSingle();
+        if (!data?.secret || !sameKey(given, data.secret))
+          return new Response("Unauthorized", { status: 401 });
+
+        const started = Date.now();
+        try {
+          const { runSlackMirror } = await import("@/lib/slack-mirror.server");
+          const res = await runSlackMirror(supabaseAdmin as never);
+          await supabaseAdmin.from("scheduled_job_runs").insert({
+            job: "slack-mirror",
+            trigger: "cron",
+            success: res.errors.length === 0,
+            items: res.added,
+            report: res,
+            duration_ms: Date.now() - started,
+          });
+          return Response.json(res);
+        } catch (e) {
+          const msg = (e as Error).message;
+          await supabaseAdmin.from("scheduled_job_runs").insert({
+            job: "slack-mirror",
+            trigger: "cron",
+            success: false,
+            items: 0,
+            report: {},
+            error: msg,
+            duration_ms: Date.now() - started,
+          });
+          return Response.json(
+            { error: "Slack mirror failed" },
+            { status: 500 },
+          );
+        }
+      },
+    },
+  },
+});

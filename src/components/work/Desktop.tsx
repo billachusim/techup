@@ -22,7 +22,7 @@ import { cn } from "@/lib/utils";
 import { useHomeCounts, useMyStatus, type SidebarRow } from "./api";
 import { Avatar, C, ChannelIcon, isChannel } from "./format";
 import { CatchUp } from "./CatchUp";
-import { useStarred } from "./starred";
+import { useSections, useStarred } from "./starred";
 import { useChatActions } from "./chatActions";
 import { ChannelView, ThreadView } from "./Conversation";
 import {
@@ -314,7 +314,11 @@ function Sidebar({ open }: { open: (d: Dialog) => void }) {
   const starred = starredIds
     .map((id) => sidebar.find((s) => s.id === id))
     .filter((s): s is SidebarRow => !!s);
-  const rest = sidebar.filter((s) => !starredIds.includes(s.id));
+  const sections = useSections();
+  const inSections = new Set(sections.flatMap((x) => x.ids));
+  const rest = sidebar.filter(
+    (s) => !starredIds.includes(s.id) && !inSections.has(s.id),
+  );
   const apps = rest.filter((s) => s.kind === "app");
   const channels = rest.filter((s) => isChannel(s.kind));
   const byRecent = (a: SidebarRow, b: SidebarRow) =>
@@ -487,6 +491,19 @@ function Sidebar({ open }: { open: (d: Dialog) => void }) {
             )}
           </>
         )}
+        {sections.map((sec) => (
+          <div key={sec.id}>
+            {header(sec.id, sec.name)}
+            {!collapsed[sec.id] && (
+              <div className="space-y-0.5">
+                {sec.ids
+                  .map((id) => sidebar.find((x) => x.id === id))
+                  .filter((x): x is SidebarRow => !!x)
+                  .map(row)}
+              </div>
+            )}
+          </div>
+        ))}
         {header("channels", "Channels", () => open("browse"))}
         {!collapsed.channels && (
           <div className="space-y-0.5">
@@ -555,25 +572,35 @@ function Sidebar({ open }: { open: (d: Dialog) => void }) {
           >
             {(() => {
               const r = sidebar.find((x) => x.id === menu.id);
-              return r
-                ? chatActions(r).map((a) => (
-                    <button
-                      key={a.key}
-                      type="button"
-                      onClick={() => {
-                        setMenu(null);
-                        void a.run();
-                      }}
-                      className={cn(
-                        "flex w-full items-center gap-2.5 px-4 py-1.5 text-left hover:bg-[#1264a3] hover:text-white [&_svg]:h-4 [&_svg]:w-4",
-                        a.danger && "text-[#e01e5a]",
-                      )}
-                    >
-                      {a.icon}
-                      {a.label}
-                    </button>
-                  ))
-                : null;
+              if (!r) return null;
+              return chatActions(r).map((g, gi) => (
+                <div
+                  key={gi}
+                  className={cn(
+                    gi > 0 && "mt-1.5 border-t border-black/10 pt-1.5",
+                  )}
+                >
+                  {g
+                    .flatMap((a) => a.children ?? [a])
+                    .map((a) => (
+                      <button
+                        key={a.key}
+                        type="button"
+                        onClick={() => {
+                          setMenu(null);
+                          void a.run?.();
+                        }}
+                        className={cn(
+                          "flex w-full items-center gap-2.5 px-4 py-1.5 text-left hover:bg-[#1264a3] hover:text-white [&_svg]:h-4 [&_svg]:w-4",
+                          a.danger && "text-[#e01e5a]",
+                        )}
+                      >
+                        {a.icon}
+                        {a.label}
+                      </button>
+                    ))}
+                </div>
+              ));
             })()}
           </div>
         </div>

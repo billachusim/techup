@@ -140,9 +140,19 @@ function lockPayoutRun_(token) {
     if (String(r[c.gate]).trim().toUpperCase() !== "OK" || Number(r[c.runs]) !== 1) continue;
     (runs[run] = runs[run] || []).push(i);
   }
+  // Weekly file mode: rows the CAO has marked paid (after the Flutterwave bulk upload is
+  // confirmed) in runs from the last 21 days turn "paid" on the admin Payouts page.
+  const since = Utilities.formatDate(new Date(Date.now() - 21 * 86400000), "Africa/Lagos", "yyyy-MM-dd");
+  const paidPrIds = [];
+  for (let i = 1; i < values.length; i++) {
+    const r = values[i];
+    const m = /^RUN-(\d{4}-\d{2}-\d{2})/.exec(String(r[c.run] || "").trim());
+    if (!m || m[1] < since) continue;
+    if (/^(paid|confirmed)/i.test(String(r[c.status] || "").trim())) paidPrIds.push(String(r[c.id]).trim());
+  }
   const runId = Object.keys(runs).sort()[0];
   if (!runId || !lockOpen_(runId.slice(4, 14))) {
-    payoutPost_(token, "/api/talent-payouts-lock", { hold: hold });
+    payoutPost_(token, "/api/talent-payouts-lock", { hold: hold, paidPrIds: paidPrIds });
     return;
   }
   const fraud = openFraudContacts_();
@@ -163,7 +173,7 @@ function lockPayoutRun_(token) {
       clearedNote: cleared,
     };
   });
-  const out = payoutPost_(token, "/api/talent-payouts-lock", { runId: runId, rows: rows, hold: hold });
+  const out = payoutPost_(token, "/api/talent-payouts-lock", { runId: runId, rows: rows, hold: hold, paidPrIds: paidPrIds });
   if (out.locked) Logger.log("Locked %s: %s rows. Unmatched contacts: %s", runId, out.items, JSON.stringify(out.unmatched || []));
 }
 

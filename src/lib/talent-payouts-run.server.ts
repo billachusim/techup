@@ -11,8 +11,13 @@
 //  reconcile   pg_cron daily: any Flutterwave transfer with no matching item -> alert.
 //  sheetResults / ackSheetResults: Apps Script writes results back to the sheet.
 //
-// No pay button exists. Holds: payout_settings.hold (admin page) or the sheet's hold
-// cell. Live money also needs payout_settings.live_enabled (Bill's go).
+// WEEKLY FILE MODE (Bill, 4 Dec 2026: no fixed-address server). With no
+// FLW_PAYOUT_SECRET_KEY set, nothing is sent from here. The admin page builds the week's
+// Flutterwave bulk-transfer file (buildPayoutFile), Claude uploads it in the Flutterwave
+// dashboard, and Bill or Miss Duby enter Flutterwave's code and confirm. Items turn
+// "paid" when the Finance sheet marks the rows paid (markPaidFromSheet).
+// API mode (only if a key and a fixed-address relay are ever added) still needs
+// payout_settings.live_enabled (Bill's go).
 import {
   accountKey,
   estimateFee,
@@ -82,14 +87,31 @@ export type LockRow = {
   clearedNote?: string;
 };
 
-export async function lockRun(input: { runId?: string; rows?: LockRow[]; hold?: { on: boolean; note?: string } }) {
+/** Sheet rows marked paid (J = paid/confirmed) mark their queued items paid. */
+export async function markPaidFromSheet(prIds: string[]) {
+  const ids = [...new Set(prIds.map((p) => String(p).trim().toUpperCase()).filter((p) => /^PR-\d+$/.test(p)))];
+  if (!ids.length) return [];
   const sb = await db();
   const now = new Date().toISOString();
+  const { data } = await sb.from("payout_items").update({ status: "paid", paid_at: now, updated_at: now, sheet_synced_at: now }).in("pr_id", ids).eq("status", "queued").select("run_id, pr_id");
+  const done = (data ?? []) as { run_id: string; pr_id: string }[];
+  for (const runId of new Set(done.map((d) => d.run_id))) {
+    await logEvent(runId, "paid-from-sheet", { text: `marked paid from the Finance sheet: ${done.filter((d) => d.run_id === runId).map((d) => d.pr_id).join(", ")}` });
+    const { count } = await sb.from("payout_items").select("id", { count: "exact", head: true }).eq("run_id", runId).in("status", ["queued", "sending", "sent"]);
+    if (!count) await sb.from("payout_runs").update({ status: "done", finished_at: now }).eq("id", runId);
+  }
+  return done.map((d) => d.pr_id);
+}
+
+export async function lockRun(input: { runId?: string; rows?: LockRow[]; hold?: { on: boolean; note?: string }; paidPrIds?: string[] }) {
+  const sb = await db();
+  const now = new Date().toISOString();
+  const markedPaid = input.paidPrIds?.length ? await markPaidFromSheet(input.paidPrIds) : [];
   if (input.hold) {
     await sb.from("payout_settings").update({ sheet_hold: !!input.hold.on, sheet_hold_note: input.hold.note?.slice(0, 300) ?? null, sheet_synced_at: now, updated_at: now }).eq("id", 1);
   }
   const runId = (input.runId ?? "").trim();
-  if (!runId || !input.rows) return { ok: true, run: null };
+  if (!runId || !input.rows) return { ok: true, run: null, markedPaid };
   const parsed = parseRunId(runId);
   if (!parsed) throw new Error(`Pay run id ${runId} is not RUN-YYYY-MM-DD`);
   const today = new Date(Date.now() + 3_600_000).toISOString().slice(0, 10); // WAT date
@@ -110,12 +132,13 @@ export async function lockRun(input: { runId?: string; rows?: LockRow[]; hold?: 
       if (it.status !== "queued") continue;
       await sb.from("payout_items").update({ cleared: !!r.cleared, cleared_note: r.clearedNote?.slice(0, 300) ?? null, fraud_open: !!r.fraudOpen, updated_at: now }).eq("id", it.id);
     }
-    return { ok: true, run: runId, locked: false, late };
+    return { ok: true, run: runId, locked: false, late, markedPaid };
   }
   if (parsed.payDate < today) throw new Error(`${runId} is in the past; it cannot be locked now`);
 
   const k = payoutKey();
-  const mode = k?.mode ?? "test";
+  // No key = weekly file mode: real money goes out through the Flutterwave dashboard.
+  const mode = k?.mode ?? "live";
   const match = await talentMatcher();
   const items = rows.map((r) => ({
     run_id: runId,
@@ -142,7 +165,7 @@ export async function lockRun(input: { runId?: string; rows?: LockRow[]; hold?: 
     if (error) throw new Error(error.message);
   }
   await logEvent(runId, "locked", { items: good.length, total: good.reduce((s, i) => s + i.amount, 0), mode, skipped: bad });
-  return { ok: true, run: runId, locked: true, items: good.length, skipped: bad, unmatched: good.filter((i) => !i.talent_profile_id).map((i) => i.pr_id) };
+  return { ok: true, run: runId, locked: true, items: good.length, skipped: bad, unmatched: good.filter((i) => !i.talent_profile_id).map((i) => i.pr_id), markedPaid };
 }
 
 async function talentMatcher() {
@@ -169,7 +192,7 @@ async function talentMatcher() {
 
 /* ------------------------------------------------------------------ gates */
 
-async function gateQueued(runId: string) {
+export async function gateQueued(runId: string) {
   const sb = await db();
   const { data: items } = await sb.from("payout_items").select("*").eq("run_id", runId).eq("status", "queued");
   const list = (items ?? []) as any[];
@@ -186,7 +209,7 @@ async function gateQueued(runId: string) {
 
   // Unresolved active accounts: try the bank name check again (it can fail on a test key).
   for (const a of (accounts ?? []) as any[]) {
-    if (a.active && !a.account_name) {
+    if (a.active && !a.account_name && payoutKey()) {
       try {
         const name = await resolveAccount(a.bank_code, a.account_number);
         a.account_name = name;
@@ -229,10 +252,11 @@ async function gateQueued(runId: string) {
             holder: a.holder,
             guardianName: a.guardian_name,
             guardianWhatsapp: a.guardian_whatsapp,
-            activeSince: a.created_at,
+            // Accounts HQ has already paid by hand (seeded by the CAO) are not "new".
+            activeSince: a.entered_via === "finance-paid-before" ? "2000-01-01T00:00:00Z" : a.created_at,
             // The first account is not a change.
             changesLast30Days: Math.max(0, recent - (mine.length === recent ? 1 : 0)),
-            firstTime: !used.has(a.id),
+            firstTime: !used.has(a.id) && a.entered_via !== "finance-paid-before",
           }
         : null,
     });
@@ -393,7 +417,9 @@ export async function settleRuns() {
 
   await slackNotes();
 
-  // After Friday 21:00 WAT, anything still queued rolls to next week's run.
+  // After Friday 21:00 WAT, anything still queued rolls to next week's run (API mode
+  // only: in file mode items wait for the sheet to mark them paid).
+  if (!payoutKey()) return { ok: true, checked: (sent ?? []).length, paid, failed };
   const { data: runs } = await sb.from("payout_runs").select("id, pay_date, status").in("status", ["locked", "short", "held", "sending", "sent"]);
   for (const run of (runs ?? []) as any[]) {
     if (Date.now() < new Date(`${run.pay_date}T20:00:00Z`).getTime()) continue;
@@ -490,4 +516,66 @@ export async function ackSheetResults(ids: string[]) {
   const sb = await db();
   await sb.from("payout_items").update({ sheet_synced_at: new Date().toISOString() }).in("id", ids.slice(0, 500));
   return { ok: true, acked: ids.length };
+}
+
+/* ------------------------------------------------------------- weekly file */
+
+export type PayoutFileLine = {
+  prId: string;
+  payee: string | null;
+  bankName: string;
+  bankCode: string;
+  accountNumber: string;
+  accountName: string | null;
+  amount: number;
+  narration: string;
+  reference: string;
+  nameChecked: boolean;
+};
+
+/**
+ * The week's Flutterwave bulk-transfer lines: queued items that pass every gate, or whose
+ * only warning is the bank name check (Flutterwave shows the bank's name on its review
+ * screen before anyone confirms). Same account in one run = one line.
+ */
+export async function buildPayoutFile(runId: string) {
+  const sb = await db();
+  const { list, verdicts } = await gateQueued(runId);
+  const vBy = new Map(verdicts.map((v) => [v.id, v]));
+  const NAME_WAIT = "account name not checked with the bank yet";
+  const ok = list.filter((i) => {
+    const v = vBy.get(i.id);
+    return v && (v.gate === "ok" || (v.gate === "wait" && v.reasons.every((r: string) => r === NAME_WAIT)));
+  });
+  const tids = [...new Set(ok.map((i) => i.talent_profile_id).filter(Boolean))];
+  const { data: accounts } = tids.length ? await sb.from("payout_accounts").select("*").eq("active", true).in("talent_profile_id", tids) : { data: [] };
+  const aBy = new Map(((accounts ?? []) as any[]).map((a) => [a.talent_profile_id, a]));
+  const merged = new Map<string, PayoutFileLine>();
+  for (const i of ok) {
+    const a: any = aBy.get(i.talent_profile_id);
+    if (!a) continue;
+    const key = accountKey(a.bank_code, a.account_number);
+    const prev = merged.get(key);
+    if (prev) {
+      prev.prId += `+${i.pr_id}`;
+      prev.amount += Number(i.amount);
+      prev.narration = `Tech Faculty pay ${prev.prId}`.slice(0, 80);
+      continue;
+    }
+    merged.set(key, {
+      prId: i.pr_id,
+      payee: i.payee,
+      bankName: a.bank_name,
+      bankCode: a.bank_code,
+      accountNumber: a.account_number,
+      accountName: a.account_name,
+      amount: Number(i.amount),
+      narration: `Tech Faculty pay ${i.pr_id}`,
+      reference: i.reference,
+      nameChecked: !!a.account_name,
+    });
+  }
+  const lines = [...merged.values()];
+  const left = list.filter((i) => !ok.includes(i)).map((i) => ({ prId: i.pr_id, payee: i.payee, reasons: vBy.get(i.id)?.reasons ?? [] }));
+  return { runId, lines, total: lines.reduce((t, l) => t + l.amount, 0), feesEstimate: lines.reduce((t, l) => t + estimateFee(l.amount), 0), left };
 }

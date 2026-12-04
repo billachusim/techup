@@ -39,6 +39,7 @@ import {
   isChannel,
   plain,
   Rich,
+  hourOpts,
   shortAgo,
   time,
 } from "./format";
@@ -499,7 +500,7 @@ export function LaterView({
                     {row && isChannel(row.kind) ? "#" : ""}
                     {row?.name ?? s.chat_title}
                     {s.remind_at &&
-                      ` · Due ${new Date(s.remind_at).toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" })}`}
+                      ` · Due ${new Date(s.remind_at).toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit", ...hourOpts() })}`}
                   </span>
                   <span className="block text-[15px] font-black">
                     {s.sender_name}

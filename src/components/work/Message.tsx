@@ -43,6 +43,7 @@ import {
   Rich,
   shortAgo,
   time,
+  useClock,
 } from "./format";
 import { useWork } from "./WorkApp";
 import { workPath } from "./host";
@@ -67,6 +68,7 @@ export const MessageRow = memo(function MessageRow({
   const { userId, openThread, isStaff } = useWork();
   const qc = useQueryClient();
   const [hover, setHover] = useState(false);
+  useClock(); // re-render times when the 12/24-hour preference changes
   const [picker, setPicker] = useState(false);
   const [menu, setMenu] = useState(false);
   const [sheet, setSheet] = useState(false);

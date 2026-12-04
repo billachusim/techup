@@ -47,7 +47,16 @@ import {
   type SidebarRow,
   type WorkPerson,
 } from "./api";
-import { Avatar, C, ChannelIcon, isChannel, shortAgo } from "./format";
+import {
+  Avatar,
+  C,
+  ChannelIcon,
+  hourOpts,
+  isChannel,
+  setClock,
+  shortAgo,
+  useClock,
+} from "./format";
 import { Logo, readRecent, useWork } from "./WorkApp";
 import { pushState, enablePush, pushSupported, disablePush } from "./pwa";
 import { workPath } from "./host";
@@ -812,7 +821,7 @@ export function AvatarMenu({
       toast.success(
         mins === null
           ? "Notifications resumed"
-          : `Notifications paused until ${new Date(until!).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`,
+          : `Notifications paused until ${new Date(until!).toLocaleTimeString([], { hour: "numeric", minute: "2-digit", ...hourOpts() })}`,
       );
       onClose();
     } catch (e) {
@@ -1072,6 +1081,7 @@ export function PrefsDialog({
   isMobile?: boolean;
 }) {
   const [state, setState] = useState<string>("…");
+  const clock = useClock();
   useEffect(() => {
     setState(pushState());
   }, []);
@@ -1103,6 +1113,35 @@ export function PrefsDialog({
               Turn on notifications
             </button>
           )}
+        </div>
+        <div className="rounded-lg border border-black/10 p-4">
+          <p className="text-[15px] font-bold">Time format</p>
+          <p className="mt-1 text-[14px] text-[#616061]">
+            How message times show in chats, threads and DMs.
+          </p>
+          <div className="mt-3 flex gap-2">
+            {(
+              [
+                ["12", "12-hour (9:36 PM)"],
+                ["24", "24-hour (21:36)"],
+              ] as const
+            ).map(([v, label]) => (
+              <button
+                key={v}
+                type="button"
+                onClick={() => setClock(v)}
+                className={cn(
+                  "h-10 flex-1 rounded-lg border px-3 text-[14px] font-bold",
+                  clock === v
+                    ? "border-transparent text-white"
+                    : "border-black/15",
+                )}
+                style={clock === v ? { background: C.green } : undefined}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
         <div className="rounded-lg border border-black/10 p-4">
           <p className="text-[15px] font-bold">Install the app</p>

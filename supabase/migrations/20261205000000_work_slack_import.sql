@@ -175,7 +175,7 @@ BEGIN
 END $$;
 
 -- One channel: {id, name, topic, purpose, is_private, is_archived, members: [slack ids]}. Returns the chat id.
--- #talents-general and #students-general reuse the app's existing Talents and Students lounges.
+-- App channels with the same name (#general, #talents-general, #students-general) are reused.
 CREATE OR REPLACE FUNCTION public.app_slack_import_channel(p jsonb)
 RETURNS uuid LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
 DECLARE cid uuid; sid text := p->>'id'; nm text; v_slug text; aud text := 'custom';
@@ -185,11 +185,14 @@ BEGIN
   v_slug := left(regexp_replace(lower(nm), '[^a-z0-9-]+', '-', 'g'), 40);
   IF char_length(v_slug) < 2 THEN v_slug := NULL; END IF;
   SELECT id INTO cid FROM public.app_conversations WHERE slack_channel_id = sid;
-  IF cid IS NULL AND sid IN ('C0CNHHA546L', 'C0C5G8M39T7') THEN
-    SELECT id INTO cid FROM public.app_conversations
-     WHERE kind = 'channel' AND slack_channel_id IS NULL
-       AND title = CASE sid WHEN 'C0CNHHA546L' THEN 'Talents lounge' ELSE 'Students lounge' END
-     LIMIT 1;
+  -- The app already has some of these channels (#general, #talents-general, #students-general): adopt
+  -- an unlinked app channel with the same name instead of making a second one.
+  IF cid IS NULL AND v_slug IS NOT NULL THEN
+    SELECT id INTO cid FROM public.app_conversations WHERE kind = 'channel' AND slack_channel_id IS NULL AND slug = v_slug LIMIT 1;
+  END IF;
+  -- A name already used by another Slack-linked chat gets a short suffix (never expected, but safe).
+  IF cid IS NULL AND v_slug IS NOT NULL AND EXISTS (SELECT 1 FROM public.app_conversations WHERE slug = v_slug) THEN
+    v_slug := left(v_slug, 34) || '-' || lower(right(sid, 5));
   END IF;
   IF sid = 'C0CNHHA546L' THEN aud := 'talents'; ELSIF sid = 'C0C5G8M39T7' THEN aud := 'students'; END IF;
   IF cid IS NULL THEN
@@ -198,13 +201,14 @@ BEGIN
             left(nullif(p->>'topic', ''), 250), v_slug, CASE WHEN coalesce((p->>'is_archived')::boolean, false) THEN now() END)
     RETURNING id INTO cid;
   ELSE
-    -- The lounges keep their app titles; their slug carries the Slack name (Work shows #slug).
+    -- Adopted app channels keep their app titles; their slug carries the Slack name (Work shows #slug).
     UPDATE public.app_conversations SET slack_channel_id = sid,
-      title = CASE WHEN sid IN ('C0CNHHA546L', 'C0C5G8M39T7') THEN title ELSE nm END,
+      title = CASE WHEN created_by IS NULL AND slack_channel_id = sid THEN nm ELSE title END,
       description = coalesce(left(nullif(p->>'purpose', ''), 600), description),
       topic = coalesce(left(nullif(p->>'topic', ''), 250), topic),
       is_private = coalesce((p->>'is_private')::boolean, is_private),
-      slug = coalesce(v_slug, app_conversations.slug),
+      slug = CASE WHEN v_slug IS NOT NULL AND NOT EXISTS (SELECT 1 FROM public.app_conversations o WHERE o.slug = v_slug AND o.id <> cid)
+                  THEN v_slug ELSE app_conversations.slug END,
       archived_at = CASE WHEN coalesce((p->>'is_archived')::boolean, false) THEN coalesce(archived_at, now()) ELSE NULL END
      WHERE id = cid;
   END IF;

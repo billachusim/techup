@@ -5588,6 +5588,18 @@ export type Database = {
       }
       app_work_my_roles: { Args: Record<PropertyKey, never>; Returns: Json }
       app_work_owner_id: { Args: Record<PropertyKey, never>; Returns: string }
+      app_work_people: {
+        Args: { p_limit?: number; p_query: string }
+        Returns: {
+          avatar: string
+          dm_id: string
+          email: string
+          joined: boolean
+          name: string
+          slack_user_id: string
+          user_id: string
+        }[]
+      }
       app_work_search: {
         Args: { p_limit?: number; p_query: string }
         Returns: {

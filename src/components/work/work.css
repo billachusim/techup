@@ -1,9 +1,6 @@
 /* Tech Faculty Work: follows the phone/computer dark mode, like Slack. Scoped to .tfw-root. */
 /* The page behind the app matches it, so the iPhone status bar and home-bar areas never show white. */
 html:has(.tfw-root), body:has(.tfw-root) { background-color:#fff; }
-/* iPhone Home Screen app: when iOS reports the screen short, fitStandaloneViewport() sizes the app to the
-   full screen; the transform makes the tab bar, buttons and sheets (position:fixed) follow the app's box. */
-.tfw-fit .tfw-root { height: var(--tfw-h); bottom: auto; transform: translateZ(0); }
 @media (prefers-color-scheme: dark) {
   html:has(.tfw-root), body:has(.tfw-root) { background-color:#1a1d21; }
 }

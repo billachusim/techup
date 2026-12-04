@@ -45,7 +45,9 @@ export const Route = createFileRoute("/work")({
       { name: "apple-mobile-web-app-title", content: "TF Work" },
       {
         name: "apple-mobile-web-app-status-bar-style",
-        content: "black-translucent",
+        // Solid bar: with "black-translucent" the Home Screen app on iPhone drew the page under a
+        // blurred status bar and iOS sized it a status-bar height short (dark strip at the bottom).
+        content: "black",
       },
     ],
     links: [

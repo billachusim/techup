@@ -4,9 +4,8 @@
 //  2. Channels: every channel except #random lands as a channel with the same name, topic, privacy and
 //     members. Its whole visible history is copied (older pages first run, then new messages), with
 //     threads, reactions and file details.
-//  3. DMs: every DM of our Slack account (Tech Faculty NG) becomes a Work DM with its whole history, both
-//     sides, threads and reactions, the same way as channels (people not signed up yet show by Slack name).
-//     Group DMs become group DMs the same way.
+//  3. Group DMs the bot is in become Work group DMs. One-to-one DMs are not copied here: the connection
+//     is the bot, not the Tech Faculty NG account (see app_slack_import_dm for the owner-side import).
 // Slack allows ~50 history calls a minute, so each run does a bounded slice and continues next time.
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { slackGet } from "@/lib/slack.server";
@@ -305,10 +304,11 @@ export async function runSlackMirror(db: SupabaseClient) {
     .select("*")
     .order("checked_at", { ascending: true, nullsFirst: true })
     .limit(400);
-  const queue = ((state ?? []) as MirrorRow[]).filter((s) =>
-    s.kind === "channel"
-      ? channelInfo.has(s.channel_id)
-      : !!s.slack_user_id && !skip.has(s.slack_user_id),
+  // The website's Slack connection is the Tech Faculty bot, so its DMs are the bot's welcome DMs, not
+  // the Tech Faculty NG account's conversations. Those need the owner's own Slack access, so bot DMs
+  // are not copied here.
+  const queue = ((state ?? []) as MirrorRow[]).filter(
+    (s) => s.kind === "channel" && channelInfo.has(s.channel_id),
   );
   // Channels still being copied, and channels with threads waiting, go first.
   const rank = (s: MirrorRow) =>

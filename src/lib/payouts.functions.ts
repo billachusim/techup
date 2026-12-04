@@ -5,9 +5,10 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { Database } from "@/integrations/supabase/types";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-// Automated Friday talent payouts (Bill, 4 Dec 2026): what the admin Payouts page and
-// the talent "Payout account" card call. None of these can send money: the only admin
-// write is the hold switch. Sends happen only from the Friday schedule.
+// Friday talent payouts (Bill, 4 Dec 2026): what the admin Payouts page and the talent
+// "Payout account" card call. None of these can send money. Weekly file mode: the page
+// shows each week as Paid, or offers the Flutterwave file and a Pay link that opens
+// Flutterwave, where Bill or Miss Duby confirm the uploaded batch.
 
 async function assertAdmin(supabase: SupabaseClient<Database>, userId: string) {
   const { data } = await supabase.from("user_roles").select("role").eq("user_id", userId);
@@ -119,6 +120,30 @@ export const setPayoutHold = createServerFn({ method: "POST" })
     await sb.from("payout_settings").update({ hold: data.hold, hold_reason: data.hold ? data.reason ?? null : null, hold_set_by: who, hold_set_at: now, updated_at: now }).eq("id", 1);
     await sb.from("payout_events").insert({ run_id: null, kind: data.hold ? "hold-on" : "hold-off", detail: { by: who, reason: data.reason ?? null } });
     return { ok: true, hold: data.hold };
+  });
+
+export const FLUTTERWAVE_TRANSFERS_URL = "https://app.flutterwave.com/dashboard/payments/transfers/list";
+
+/**
+ * Admin: the week's Flutterwave bulk-transfer file (weekly file mode, Bill 4 Dec 2026).
+ * Read-only: building the file sends nothing. Claude uploads it in Flutterwave; Bill or
+ * Miss Duby enter Flutterwave's PIN/code and confirm there.
+ */
+export const getPayoutFile = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d) => z.object({ runId: z.string().regex(/^RUN-\d{4}-\d{2}-\d{2}(-[A-Z])?$/) }).parse(d))
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context.supabase, context.userId);
+    const { buildPayoutFile } = await import("@/lib/talent-payouts-run.server");
+    const f = await buildPayoutFile(data.runId);
+    // Flutterwave's dashboard bulk upload (checked 4 Dec 2026): "Account Number","Bank",
+    // "Amount","Narration", where Bank is the NIP code. The API bank list gives fintechs
+    // other codes, which the upload rejects, so map them.
+    const NIP: Record<string, string> = { "999992": "100004", "999991": "100033", "50515": "090405", "50211": "090267" };
+    const header = ["Account Number", "Bank", "Amount", "Narration"];
+    const rows = f.lines.map((l) => [l.accountNumber, NIP[l.bankCode] ?? l.bankCode, l.amount, l.narration]);
+    const csv = [header, ...rows].map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n") + "\n";
+    return { runId: f.runId, csv, count: f.lines.length, total: f.total, feesEstimate: f.feesEstimate, left: f.left };
   });
 
 /* ---------------------------------------------------------------- talent */

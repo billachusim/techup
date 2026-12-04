@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { Loader2, PauseCircle, PlayCircle, ShieldCheck } from "lucide-react";
+import { CheckCircle2, Download, ExternalLink, Loader2, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -8,10 +8,9 @@ import AdminNav from "@/components/admin/AdminNav";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { Link } from "@/lib/router-compat";
 import { useIsStaff } from "@/hooks/useIsStaff";
-import { getPayoutsOverview, setPayoutHold } from "@/lib/payouts.functions";
+import { FLUTTERWAVE_TRANSFERS_URL, getPayoutFile, getPayoutsOverview } from "@/lib/payouts.functions";
 
 type Run = {
   id: string;
@@ -49,22 +48,22 @@ const STATUS: Record<string, string> = {
   queued: "Due", sending: "Sending", sent: "Sent, confirming", paid: "Paid", failed: "Failed", rolled: "Rolled to next week", cancelled: "Cancelled",
 };
 const RUN_STATUS: Record<string, string> = {
-  locked: "Locked, waiting for Friday 10:00", short: "Wallet short: holding", held: "On hold", sending: "Sending", sent: "Sent, confirming", done: "Done", cancelled: "Cancelled",
+  locked: "Locked, due Friday", short: "Wallet short: holding", held: "On hold", sending: "Sending", sent: "Sent, confirming", done: "Done", cancelled: "Cancelled",
 };
 
 /**
- * Admin > Payouts (Bill, 4 Dec 2026). Read-only list of everyone due in the locked
- * Friday run, with each gate warning. There is deliberately no pay button: the run
- * pays itself once the Flutterwave wallet covers it. The only control is Hold.
+ * Admin > Payouts (Bill, 4 Dec 2026). Everyone due in the locked Friday run, with each
+ * gate warning. Weekly file mode: the week shows "Paid" once the Finance sheet marks its
+ * rows paid; until then "Pay" opens Flutterwave, where the uploaded bulk batch waits for
+ * Bill or Miss Duby to enter the code and confirm. The page itself never sends money.
  */
 export default function AdminPayouts() {
   const { loading, isAdmin } = useIsStaff();
   const fetchOverview = useServerFn(getPayoutsOverview);
-  const holdFn = useServerFn(setPayoutHold);
+  const fileFn = useServerFn(getPayoutFile);
   const [data, setData] = useState<Overview | null>(null);
   const [runId, setRunId] = useState<string | undefined>();
   const [busy, setBusy] = useState(false);
-  const [reason, setReason] = useState("");
 
   const load = useCallback(async (id?: string) => {
     try {
@@ -79,8 +78,6 @@ export default function AdminPayouts() {
   }, [isAdmin, runId, load]);
 
   const run = data?.runs.find((r) => r.id === data.runId) ?? null;
-  const s = data?.settings;
-  const held = !!(s?.hold || s?.sheet_hold);
   const sums = useMemo(() => {
     const items = data?.items ?? [];
     const by = (f: (i: Item) => boolean) => items.filter(f).reduce((t, i) => t + i.amount, 0);
@@ -89,22 +86,28 @@ export default function AdminPayouts() {
       ready: by((i) => i.status === "queued" && i.gate === "ok"),
       paid: by((i) => i.status === "paid"),
       waiting: items.filter((i) => i.status === "queued" && i.gate !== "ok").length,
+      dueCount: items.filter((i) => i.status === "queued").length,
+      allPaid: items.length > 0 && items.every((i) => ["paid", "cancelled", "rolled"].includes(i.status)) && items.some((i) => i.status === "paid"),
+      lastPaid: items.map((i) => i.paidAt).filter(Boolean).sort().pop() ?? null,
     };
   }, [data]);
 
-  const toggleHold = async () => {
-    if (!s) return;
-    const next = !s.hold;
-    if (next && !reason.trim()) {
-      toast.error("Add a short reason for the hold");
-      return;
-    }
+  const downloadFile = async () => {
+    if (!data?.runId) return;
     setBusy(true);
     try {
-      await holdFn({ data: { hold: next, reason: reason.trim() || undefined } });
-      toast.success(next ? "Payouts on hold" : "Hold lifted: the Friday run continues on its own");
-      setReason("");
-      await load(runId);
+      const f = await fileFn({ data: { runId: data.runId } });
+      if (!f.count) {
+        toast.error("Nobody in this run is ready for the file yet");
+      } else {
+        const url = URL.createObjectURL(new Blob([f.csv], { type: "text/csv" }));
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${f.runId}-flutterwave-bulk.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+        toast.success(`${f.count} transfer(s), ${naira(f.total)} + about ${naira(f.feesEstimate)} fees (ours)`);
+      }
     } catch (e) {
       toast.error((e as Error).message);
     }
@@ -119,8 +122,8 @@ export default function AdminPayouts() {
         <div>
           <h1 className="text-2xl font-bold">Payouts</h1>
           <p className="text-sm text-muted-foreground">
-            Everyone in the locked Friday run. From 10:00 WAT the run pays itself through Flutterwave once the wallet holds the
-            total plus fees; talents always get the full amount. There is no pay button. Use Hold to stop it.
+            Everyone in the locked Friday run. Each Friday the run goes to Flutterwave as one bulk payment; talents always get the
+            full amount and we cover the fees. Pay opens Flutterwave, where you enter the code and confirm.
           </p>
         </div>
 
@@ -133,27 +136,40 @@ export default function AdminPayouts() {
           </div>
         ) : data ? (
           <>
-            <Card className={held ? "border-amber-500/60" : undefined}>
-              <CardContent className="p-4 space-y-3">
-                <div className="flex flex-wrap items-center gap-2 text-sm">
-                  <Badge variant="outline">{data.keyMode === "live" ? "Live key" : data.keyMode === "test" ? "Test mode" : "No payout key yet"}</Badge>
-                  <Badge variant="outline">{s?.live_enabled ? "Live payouts switched on" : "Live payouts off (needs Bill's go)"}</Badge>
-                  <Badge variant="outline">{data.relay ? "Fixed-address relay on" : "Relay not set"}</Badge>
-                  {held && <Badge className="bg-amber-500 text-white">On hold</Badge>}
-                </div>
-                {s?.sheet_hold && <p className="text-sm">Held from the Finance sheet: {s.sheet_hold_note || "no note"}</p>}
-                {s?.hold && <p className="text-sm">Held here by {s.hold_set_by} {when(s.hold_set_at)}: {s.hold_reason}</p>}
-                <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-                  {!s?.hold && (
-                    <Input value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Reason for holding (required)" className="sm:max-w-sm" maxLength={300} />
+            {run && (
+              <Card className={sums.allPaid ? "border-emerald-500/60" : "border-primary/40"}>
+                <CardContent className="p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  {sums.allPaid ? (
+                    <div className="flex items-center gap-3">
+                      <CheckCircle2 className="h-8 w-8 text-emerald-600" aria-hidden />
+                      <div>
+                        <p className="text-lg font-bold">Paid</p>
+                        <p className="text-sm text-muted-foreground">{run.id}: {naira(sums.paid)} sent through Flutterwave{sums.lastPaid ? `, ${when(sums.lastPaid)}` : ""}.</p>
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      <div>
+                        <p className="text-lg font-bold">{run.id}: {naira(sums.due)} due to {sums.dueCount} {sums.dueCount === 1 ? "row" : "rows"}</p>
+                        <p className="text-sm text-muted-foreground">
+                          {sums.paid > 0 ? `${naira(sums.paid)} already paid. ` : ""}Pay opens Flutterwave. Enter the code there to confirm the uploaded batch.
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        <Button variant="outline" disabled={busy} onClick={downloadFile}>
+                          {busy ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Download className="mr-2 h-4 w-4" />}Flutterwave file
+                        </Button>
+                        <Button asChild>
+                          <a href={FLUTTERWAVE_TRANSFERS_URL} target="_blank" rel="noopener noreferrer">
+                            Pay <ExternalLink className="ml-2 h-4 w-4" />
+                          </a>
+                        </Button>
+                      </div>
+                    </>
                   )}
-                  <Button variant={s?.hold ? "default" : "outline"} disabled={busy} onClick={toggleHold}>
-                    {busy ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : s?.hold ? <PlayCircle className="mr-2 h-4 w-4" /> : <PauseCircle className="mr-2 h-4 w-4" />}
-                    {s?.hold ? "Lift hold" : "Hold payouts"}
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+            )}
 
             {data.runs.length > 0 && (
               <div className="flex flex-wrap gap-2">
@@ -171,8 +187,8 @@ export default function AdminPayouts() {
               <>
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                   <Stat label="Run status" value={RUN_STATUS[run.status] ?? run.status} />
-                  <Stat label="Ready to pay now" value={naira(sums.ready)} />
-                  <Stat label="Wallet needed (pay + fees)" value={naira(Number(run.required_balance) || null)} sub={run.last_balance != null ? `Wallet ${naira(Number(run.last_balance))} at ${when(run.last_checked_at)}` : undefined} />
+                  <Stat label="Ready for the file" value={naira(sums.ready)} />
+                  <Stat label="Due (not paid yet)" value={naira(sums.due)} sub={`${sums.dueCount} row(s)`} />
                   <Stat label="Paid" value={naira(sums.paid)} sub={sums.waiting ? `${sums.waiting} row(s) waiting` : undefined} />
                 </div>
 

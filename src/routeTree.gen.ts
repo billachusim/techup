@@ -143,6 +143,8 @@ import { Route as ApiPublicJobsSlackMirrorRouteImport } from './routes/api.publi
 import { Route as ApiPublicSlackEventsRouteImport } from './routes/api/public/slack/events'
 import { Route as ApiPublicWhatsappLeadFollowupsRouteImport } from './routes/api.public.whatsapp.lead-followups'
 import { Route as ApiPublicWhatsappWebhookRouteImport } from './routes/api/public/whatsapp/webhook'
+import { Route as ApiPublicWorkApiSplatRouteImport } from './routes/api.public.work-api.$'
+import { Route as ApiPublicWorkMcpSplatRouteImport } from './routes/api.public.work-mcp.$'
 import { Route as GadgetsCategoryBrandIndexRouteImport } from './routes/gadgets.$category.$brand.index'
 import { Route as GadgetsCategoryBrandModelRouteImport } from './routes/gadgets.$category.$brand.$model'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
@@ -828,6 +830,16 @@ const ApiPublicWhatsappWebhookRoute =
     path: '/api/public/whatsapp/webhook',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicWorkApiSplatRoute = ApiPublicWorkApiSplatRouteImport.update({
+  id: '/api/public/work-api/$',
+  path: '/api/public/work-api/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicWorkMcpSplatRoute = ApiPublicWorkMcpSplatRouteImport.update({
+  id: '/api/public/work-mcp/$',
+  path: '/api/public/work-mcp/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GadgetsCategoryBrandIndexRoute =
   GadgetsCategoryBrandIndexRouteImport.update({
     id: '/gadgets/$category/$brand/',
@@ -998,6 +1010,8 @@ export interface FileRoutesByFullPath {
   '/api/public/slack/events': typeof ApiPublicSlackEventsRoute
   '/api/public/whatsapp/lead-followups': typeof ApiPublicWhatsappLeadFollowupsRoute
   '/api/public/whatsapp/webhook': typeof ApiPublicWhatsappWebhookRoute
+  '/api/public/work-api/$': typeof ApiPublicWorkApiSplatRoute
+  '/api/public/work-mcp/$': typeof ApiPublicWorkMcpSplatRoute
   '/gadgets/$category/$brand/$model': typeof GadgetsCategoryBrandModelRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -1140,6 +1154,8 @@ export interface FileRoutesByTo {
   '/api/public/slack/events': typeof ApiPublicSlackEventsRoute
   '/api/public/whatsapp/lead-followups': typeof ApiPublicWhatsappLeadFollowupsRoute
   '/api/public/whatsapp/webhook': typeof ApiPublicWhatsappWebhookRoute
+  '/api/public/work-api/$': typeof ApiPublicWorkApiSplatRoute
+  '/api/public/work-mcp/$': typeof ApiPublicWorkMcpSplatRoute
   '/gadgets/$category/$brand/$model': typeof GadgetsCategoryBrandModelRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -1283,6 +1299,8 @@ export interface FileRoutesById {
   '/api/public/slack/events': typeof ApiPublicSlackEventsRoute
   '/api/public/whatsapp/lead-followups': typeof ApiPublicWhatsappLeadFollowupsRoute
   '/api/public/whatsapp/webhook': typeof ApiPublicWhatsappWebhookRoute
+  '/api/public/work-api/$': typeof ApiPublicWorkApiSplatRoute
+  '/api/public/work-mcp/$': typeof ApiPublicWorkMcpSplatRoute
   '/gadgets/$category/$brand/$model': typeof GadgetsCategoryBrandModelRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -1427,6 +1445,8 @@ export interface FileRouteTypes {
     | '/api/public/slack/events'
     | '/api/public/whatsapp/lead-followups'
     | '/api/public/whatsapp/webhook'
+    | '/api/public/work-api/$'
+    | '/api/public/work-mcp/$'
     | '/gadgets/$category/$brand/$model'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -1569,6 +1589,8 @@ export interface FileRouteTypes {
     | '/api/public/slack/events'
     | '/api/public/whatsapp/lead-followups'
     | '/api/public/whatsapp/webhook'
+    | '/api/public/work-api/$'
+    | '/api/public/work-mcp/$'
     | '/gadgets/$category/$brand/$model'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -1711,6 +1733,8 @@ export interface FileRouteTypes {
     | '/api/public/slack/events'
     | '/api/public/whatsapp/lead-followups'
     | '/api/public/whatsapp/webhook'
+    | '/api/public/work-api/$'
+    | '/api/public/work-mcp/$'
     | '/gadgets/$category/$brand/$model'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -1853,6 +1877,8 @@ export interface RootRouteChildren {
   ApiPublicSlackEventsRoute: typeof ApiPublicSlackEventsRoute
   ApiPublicWhatsappLeadFollowupsRoute: typeof ApiPublicWhatsappLeadFollowupsRoute
   ApiPublicWhatsappWebhookRoute: typeof ApiPublicWhatsappWebhookRoute
+  ApiPublicWorkApiSplatRoute: typeof ApiPublicWorkApiSplatRoute
+  ApiPublicWorkMcpSplatRoute: typeof ApiPublicWorkMcpSplatRoute
   GadgetsCategoryBrandModelRoute: typeof GadgetsCategoryBrandModelRoute
   GadgetsCategoryBrandIndexRoute: typeof GadgetsCategoryBrandIndexRoute
 }
@@ -2797,6 +2823,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicWhatsappWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/work-api/$': {
+      id: '/api/public/work-api/$'
+      path: '/api/public/work-api/$'
+      fullPath: '/api/public/work-api/$'
+      preLoaderRoute: typeof ApiPublicWorkApiSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/work-mcp/$': {
+      id: '/api/public/work-mcp/$'
+      path: '/api/public/work-mcp/$'
+      fullPath: '/api/public/work-mcp/$'
+      preLoaderRoute: typeof ApiPublicWorkMcpSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/gadgets/$category/$brand/': {
       id: '/gadgets/$category/$brand/'
       path: '/gadgets/$category/$brand'
@@ -3017,6 +3057,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicSlackEventsRoute: ApiPublicSlackEventsRoute,
   ApiPublicWhatsappLeadFollowupsRoute: ApiPublicWhatsappLeadFollowupsRoute,
   ApiPublicWhatsappWebhookRoute: ApiPublicWhatsappWebhookRoute,
+  ApiPublicWorkApiSplatRoute: ApiPublicWorkApiSplatRoute,
+  ApiPublicWorkMcpSplatRoute: ApiPublicWorkMcpSplatRoute,
   GadgetsCategoryBrandModelRoute: GadgetsCategoryBrandModelRoute,
   GadgetsCategoryBrandIndexRoute: GadgetsCategoryBrandIndexRoute,
 }

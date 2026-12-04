@@ -1,4 +1,4 @@
-import type { LeaderboardEntry, Track } from "@/data/talent-leaderboard";
+import type { LadderStep, LeaderboardEntry, Track } from "@/data/talent-leaderboard";
 
 /** Monday (UTC, ISO date) of the week that contains `d`. */
 export function weekStart(d: Date): string {
@@ -87,4 +87,85 @@ export function findMe(ranked: LeaderboardEntry[], fullName: string | null | und
   if (!first) return null;
   const i = ranked.findIndex((e) => e.firstName.toLowerCase() === first);
   return i >= 0 ? { entry: ranked[i], rank: i + 1 } : null;
+}
+
+/* ------------------------------------------------------------------ live board (4 Dec 2026) */
+
+/** One row of public_leaderboard_live(): approved paid tasks from 1 Dec 2026, first name and city only. */
+export type LiveLeaderboardRow = {
+  first_name: string | null;
+  city: string | null;
+  step: string | null;
+  family: string | null;
+  tasks: number | null;
+  month_tasks: number | null;
+  last_active: string | null;
+  active_weeks: string[] | null;
+};
+
+const STEPS: LadderStep[] = ["Trial", "Contractor", "Pro", "Expert", "Specialist"];
+
+/** Task bank family -> leaderboard track. */
+export function trackForFamily(family: string | null | undefined): Track {
+  const f = (family ?? "").toLowerCase();
+  if (f.includes("sales") || f.includes("field")) return "Field sales";
+  if (f.includes("video") || f.includes("design")) return "Video";
+  if (f.includes("test") || f.includes("develop")) return "Testing";
+  if (f.includes("admin")) return "Admin & VA";
+  if (f.includes("recruit")) return "Recruiting";
+  if (f.includes("writing") || f.includes("social") || f.includes("community")) return "Posting";
+  return "Other";
+}
+
+/** "Dec 2026" for a Lagos ISO date. */
+export function monthLabel(isoDate: string): string {
+  const [y, m] = isoDate.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, 15)).toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+}
+
+/**
+ * November is the published baseline (hand-checked from Finance). From December the database adds
+ * each person's approved paid tasks. Baseline "this month" counts belong to their own month only.
+ */
+export function mergeLiveBoard(
+  baseline: LeaderboardEntry[],
+  baselineMonth: string,
+  rows: LiveLeaderboardRow[],
+  currentMonth: string,
+): LeaderboardEntry[] {
+  const out = baseline.map((e) => ({ ...e, activeWeeks: [...e.activeWeeks], monthTasks: baselineMonth === currentMonth ? e.monthTasks : 0 }));
+  for (const r of rows) {
+    const first = (r.first_name ?? "").trim();
+    const tasks = Number(r.tasks) || 0;
+    if (!first || tasks <= 0) continue;
+    const name = first.charAt(0).toUpperCase() + first.slice(1).toLowerCase();
+    const city = r.city?.trim() || undefined;
+    const step = STEPS.find((s) => s.toLowerCase() === (r.step ?? "").trim().toLowerCase()) ?? "Trial";
+    const hit = out.find(
+      (e) => e.firstName.toLowerCase() === name.toLowerCase() && (!e.city || !city || e.city.toLowerCase() === city.toLowerCase()),
+    );
+    const weeks = (r.active_weeks ?? []).map((w) => String(w).slice(0, 10));
+    const last = r.last_active ? String(r.last_active).slice(0, 10) : "";
+    if (hit) {
+      hit.tasks += tasks;
+      hit.monthTasks += Number(r.month_tasks) || 0;
+      if (last > hit.lastActive) hit.lastActive = last;
+      hit.activeWeeks = [...new Set([...hit.activeWeeks, ...weeks])].sort();
+      if (STEPS.indexOf(step) > STEPS.indexOf(hit.step)) hit.step = step;
+      hit.city ??= city;
+    } else {
+      out.push({
+        firstName: name,
+        city,
+        step,
+        revenueRank: 0,
+        tasks,
+        monthTasks: Number(r.month_tasks) || 0,
+        track: trackForFamily(r.family),
+        lastActive: last,
+        activeWeeks: weeks.sort(),
+      });
+    }
+  }
+  return out;
 }

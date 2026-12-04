@@ -1,9 +1,9 @@
 /**
  * Public Talent leaderboard (Bill, 26 Nov 2026), shown on /talent/leaderboard.
  *
- * Source of truth is the Finance Master "Tasker leaderboard" tab, NOT the
- * website database (Lovable doesn't hold payment data). The SEO desk refreshes
- * this file every Wednesday after payment verification.
+ * November 2026 below is the published baseline from the Finance Master "Tasker leaderboard" tab.
+ * From 1 Dec 2026 the page adds approved paid tasks live from the database on every load
+ * (public_leaderboard_live, Bill 4 Dec 2026), so nobody has to refresh this file any more.
  * Paid work only: people and tasks appear once the payment is made (approved-but-unpaid
  * work waits until it is paid). Privacy: first names and city only. Never add surnames, phone numbers or
  * individual pay. Staff and TIC centre people are left out.
@@ -52,7 +52,9 @@ export const LEADERBOARD: LeaderboardEntry[] = [
 ];
 
 /** Monthly top 3 (recognition only, no cash prize: Bill, 1 Dec 2026), added after each month closes. */
-export const HALL_OF_FAME: { month: string; winners: string[] }[] = [];
+export const HALL_OF_FAME: { month: string; winners: string[] }[] = [
+  { month: "Nov 2026", winners: ["Olisa", "Cleopatra", "Abdul-Ghaffur"] },
+];
 
 /* Daily and weekly challenges rotate automatically: see src/lib/challenges.ts. */
 

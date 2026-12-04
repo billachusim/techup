@@ -28,6 +28,7 @@ import { DesktopShell } from "./Desktop";
 import { MobileShell } from "./Mobile";
 import { registerWorkServiceWorker } from "./pwa";
 import { needsOnboarding, Onboarding } from "./Onboarding";
+import "./work.css";
 
 export type View =
   | "home"
@@ -208,7 +209,7 @@ function Signed({
   return (
     <WorkCtx.Provider value={value}>
       <div
-        className="fixed inset-0 overflow-hidden bg-white text-[#1d1c1d] antialiased"
+        className="tfw-root fixed inset-0 overflow-hidden bg-white text-[#1d1c1d] antialiased"
         style={{
           fontFamily: "Lato, 'Helvetica Neue', Helvetica, Arial, sans-serif",
         }}

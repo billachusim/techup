@@ -15,7 +15,7 @@ import {
   ChevronDown,
   ChevronLeft,
   Headphones,
-  Info,
+  ScrollText,
   Pin,
   Users,
   X,
@@ -298,54 +298,56 @@ export function ChannelView({
       {/* Header */}
       {isMobile ? (
         <div className="absolute inset-x-0 top-0 z-30 px-3 pt-[max(8px,env(safe-area-inset-top))]">
-          <div className="flex items-center gap-1 rounded-full border border-black/10 bg-white/90 p-1 shadow-[0_4px_16px_rgba(0,0,0,0.08)] backdrop-blur-xl">
+          <div className="flex items-center gap-2">
             <button
               type="button"
               aria-label="Back"
               onClick={onBack}
-              className="flex h-10 w-10 items-center justify-center rounded-full active:bg-black/5"
+              className="tfw-pop flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-black/10 bg-white/85 shadow-[0_4px_16px_rgba(0,0,0,0.10)] backdrop-blur-xl active:scale-95"
             >
               <ChevronLeft className="h-6 w-6" />
             </button>
             <button
               type="button"
               onClick={() => setDetails("about")}
-              className="min-w-0 flex-1 text-left"
+              className="tfw-pop flex h-11 min-w-0 flex-1 flex-col items-center justify-center px-4 rounded-full border border-black/10 bg-white/85 shadow-[0_4px_16px_rgba(0,0,0,0.10)] backdrop-blur-xl"
             >
-              <span className="flex items-center gap-0.5 truncate text-[16px] font-black">
+              <span className="flex max-w-full items-center gap-0.5 truncate text-[16px] font-black leading-tight">
                 {channel && !isDm && (
                   <ChannelIcon
                     isPrivate={!!row?.is_private}
-                    className="h-4 w-4"
+                    className="h-4 w-4 shrink-0"
                   />
                 )}
                 <span className="truncate">{name}</span>
                 {row?.muted && (
-                  <BellOff className="ml-1 h-3.5 w-3.5 text-[#616061]" />
+                  <BellOff className="ml-1 h-3.5 w-3.5 shrink-0 text-[#616061]" />
                 )}
               </span>
-              <span className="block truncate text-[12px] text-[#616061]">
+              <span className="block max-w-full truncate text-[12px] leading-tight text-[#616061]">
                 {isDm
                   ? "Tap for details"
-                  : `${info?.member_count ?? "…"} members${info?.pinned ? ` • ${info.pinned} pinned` : ""}`}
+                  : `${info?.member_count ?? "…"} members • ${info?.pinned ? `${info.pinned} pinned` : "2 tabs"}`}
               </span>
             </button>
-            <button
-              type="button"
-              aria-label="Channel details"
-              onClick={() => setDetails("about")}
-              className="flex h-10 w-10 items-center justify-center rounded-full active:bg-black/5"
-            >
-              <Info className="h-5 w-5" />
-            </button>
-            <button
-              type="button"
-              aria-label="Huddle"
-              onClick={() => toast("Huddles are coming soon.")}
-              className="flex h-10 w-10 items-center justify-center rounded-full active:bg-black/5"
-            >
-              <Headphones className="h-5 w-5" />
-            </button>
+            <div className="tfw-pop flex h-11 shrink-0 items-center px-0.5 rounded-full border border-black/10 bg-white/85 shadow-[0_4px_16px_rgba(0,0,0,0.10)] backdrop-blur-xl">
+              <button
+                type="button"
+                aria-label="Channel details"
+                onClick={() => setDetails("about")}
+                className="flex h-10 w-10 items-center justify-center rounded-full active:bg-black/5"
+              >
+                <ScrollText className="h-5 w-5" />
+              </button>
+              <button
+                type="button"
+                aria-label="Huddle"
+                onClick={() => toast("Huddles are coming soon.")}
+                className="flex h-10 w-10 items-center justify-center rounded-full active:bg-black/5"
+              >
+                <Headphones className="h-5 w-5" />
+              </button>
+            </div>
           </div>
           {showPill && (
             <div className="mt-2 flex justify-center">
@@ -485,10 +487,7 @@ function UnreadPill({
   onClose: () => void;
 }) {
   return (
-    <div
-      className="flex h-8 items-center overflow-hidden rounded-full text-[13px] font-bold text-white shadow-lg"
-      style={{ background: C.green }}
-    >
+    <div className="tfw-pop flex h-9 items-center overflow-hidden rounded-full border border-black/10 bg-white/90 text-[14px] font-bold text-[#1d1c1d] shadow-[0_4px_16px_rgba(0,0,0,0.12)] backdrop-blur-xl">
       <button
         type="button"
         onClick={onJump}
@@ -501,7 +500,7 @@ function UnreadPill({
         type="button"
         aria-label="Mark as read"
         onClick={onClose}
-        className="flex h-full items-center border-l border-white/30 px-2"
+        className="flex h-full items-center border-l border-black/10 px-2.5"
       >
         <X className="h-3.5 w-3.5" />
       </button>

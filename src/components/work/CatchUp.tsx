@@ -1,7 +1,7 @@
 // Catch Up: one card per unread chat. Swipe right or tap "Mark as Read"; swipe left or tap "Keep Unread".
 import { useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { ChevronRight, PartyPopper, X } from "lucide-react";
+import { ChevronDown, ChevronLeft, PartyPopper } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import {
@@ -61,10 +61,9 @@ export function CatchUp({
   return (
     <div
       className={cn(
-        "flex h-full flex-col",
+        "tfw-catchup flex h-full flex-col bg-[#f4f4f2]",
         isMobile ? "fixed inset-0 z-50" : "flex-1",
       )}
-      style={{ background: "#f4f4f2" }}
     >
       <div
         className={cn(
@@ -78,14 +77,14 @@ export function CatchUp({
           type="button"
           aria-label="Close Catch Up"
           onClick={onClose}
-          className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-black/[0.06]"
+          className="tfw-pop flex h-11 w-11 items-center justify-center rounded-full border border-black/10 bg-white/85 shadow-[0_4px_16px_rgba(0,0,0,0.10)] backdrop-blur-xl active:scale-95"
         >
-          <X className="h-6 w-6" />
+          <ChevronLeft className="h-6 w-6" />
         </button>
         <p className="flex-1 text-center text-[17px] font-black">
           {deck && left > 0 ? `${left} Left` : "Catch Up"}
         </p>
-        <span className="w-10" />
+        <span className="w-11" />
       </div>
 
       <div className="relative flex min-h-0 flex-1 items-stretch justify-center px-3 pb-3 sm:px-6 sm:py-5">
@@ -220,7 +219,7 @@ function Card({
       <button
         type="button"
         onClick={() => openChat(card.conversation_id)}
-        className="flex shrink-0 items-center gap-2 border-b border-black/10 px-4 py-3.5 text-left"
+        className="flex shrink-0 items-center justify-center gap-2 px-4 py-3.5"
       >
         {channel ? (
           <ChannelIcon
@@ -230,14 +229,11 @@ function Card({
         ) : (
           <Avatar name={card.name} size={26} rounded="rounded-md" />
         )}
-        <span className="flex-1 truncate text-[18px] font-black">
-          {card.name}
-        </span>
-        <span className="text-[13px] text-[#616061]">{card.unread} new</span>
-        <ChevronRight className="h-5 w-5 text-[#616061]" />
+        <span className="truncate text-[18px] font-black">{card.name}</span>
+        <ChevronDown className="h-5 w-5 shrink-0 text-[#616061]" />
       </button>
       <div
-        className="min-h-0 flex-1 overflow-y-auto py-2"
+        className="min-h-0 flex-1 overflow-y-auto pb-24 pt-1"
         style={{ touchAction: "pan-y" }}
       >
         {msgs.map((m, idx) => {
@@ -284,7 +280,7 @@ function Card({
           );
         })}
       </div>
-      <div className="shrink-0 border-t border-black/10 p-2">
+      <div className="absolute inset-x-2 bottom-2 z-10">
         <Composer
           conv={card.conversation_id}
           placeholder={

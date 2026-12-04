@@ -6,6 +6,7 @@ import {
   Bookmark,
   Check,
   CheckCheck,
+  ChevronLeft,
   MessageSquareText,
   Search as SearchIcon,
   X,
@@ -212,19 +213,35 @@ export function ThreadsView({
   const list = threads.filter((t) => chat(t.conversation_id));
   const unread = list.filter((t) => t.unread).length;
   return (
-    <div className="flex h-full min-w-0 flex-1 flex-col bg-[#f8f8f8]">
-      <ScreenTitle
-        title="Threads"
-        sub={unread ? `${unread} unread` : undefined}
-        isMobile={isMobile}
-        right={onBack && <BackX onClick={onBack} />}
-      />
-      <div
-        className={cn(
-          "flex-1 space-y-3 overflow-y-auto p-3 sm:p-5",
-          isMobile && "pb-28",
-        )}
-      >
+    <div className="tfw-bg flex h-full min-w-0 flex-1 flex-col bg-white">
+      {isMobile ? (
+        <div className="flex shrink-0 items-center px-3 pb-2 pt-[max(10px,env(safe-area-inset-top))]">
+          <button
+            type="button"
+            aria-label="Back"
+            onClick={onBack}
+            className="tfw-pop flex h-11 w-11 items-center justify-center rounded-full border border-black/10 bg-white/85 shadow-[0_4px_16px_rgba(0,0,0,0.10)] backdrop-blur-xl active:scale-95"
+          >
+            <ChevronLeft className="h-6 w-6" />
+          </button>
+          <div className="min-w-0 flex-1 text-center">
+            <p className="text-[17px] font-black leading-tight">Threads</p>
+            <p className="text-[12px] text-[#616061]">
+              {unread
+                ? `${unread} unread${unread === 1 ? "" : "s"}`
+                : "All read"}
+            </p>
+          </div>
+          <span className="w-11" />
+        </div>
+      ) : (
+        <ScreenTitle
+          title="Threads"
+          sub={unread ? `${unread} unread` : undefined}
+          right={onBack && <BackX onClick={onBack} />}
+        />
+      )}
+      <div className={cn("flex-1 overflow-y-auto", isMobile && "pb-28")}>
         {isLoading && <ListSkeleton />}
         {!isLoading && list.length === 0 && (
           <Empty
@@ -250,18 +267,13 @@ function ThreadCard({ t, isMobile }: { t: ThreadRow; isMobile?: boolean }) {
   const last = replies.slice(-2);
   const people = [...new Set(msgs.map((m) => m.author.name))];
   return (
-    <div
-      className={cn(
-        "overflow-hidden rounded-xl border border-black/10 bg-white",
-        t.unread && "ring-1 ring-[#00A86B]",
-      )}
-    >
+    <div className="border-b border-black/10 pb-3 pt-3">
       <button
         type="button"
         onClick={() => openThread(t.conversation_id, t.root_id)}
-        className="block w-full px-4 pt-3 text-left"
+        className="block w-full px-4 text-left"
       >
-        <p className="flex items-center gap-1 text-[15px] font-black">
+        <p className="flex items-center gap-1 text-[16px] font-black">
           {row && isChannel(row.kind) ? (
             <ChannelIcon isPrivate={row.is_private} className="h-4 w-4" />
           ) : null}
@@ -272,27 +284,28 @@ function ThreadCard({ t, isMobile }: { t: ThreadRow; isMobile?: boolean }) {
         </p>
         <p className="truncate text-[13px] text-[#616061]">
           {people.length
-            ? `${people.slice(0, 4).join(", ")}${people.length > 4 ? ` and ${people.length - 4} others` : ""}`
+            ? `${people.slice(0, 3).join(", ")}${people.length > 3 ? ` and ${people.length - 3} other${people.length - 3 === 1 ? "" : "s"}` : ""}`
             : " "}
         </p>
       </button>
-      <div className="px-1 pb-1">
-        {(root ? [root] : [])
-          .concat(last.length && replies.length > 2 ? [] : [])
-          .map((m) => (
-            <MiniMsg
-              key={m.id}
-              name={m.author.name}
-              avatar={m.author.avatar}
-              at={m.created_at}
-              body={m.body}
-            />
-          ))}
+      <div className="pt-1">
+        {root && (
+          <MiniMsg
+            name={root.author.name}
+            avatar={root.author.avatar}
+            at={root.created_at}
+            body={root.body}
+          />
+        )}
         {replies.length > 2 && (
-          <p className="px-4 py-1 text-[13px] font-bold text-[#1264a3]">
-            {replies.length - 2} more{" "}
+          <button
+            type="button"
+            onClick={() => openThread(t.conversation_id, t.root_id)}
+            className="px-4 py-1 text-[14px] font-bold text-[#1264a3]"
+          >
+            Show {replies.length - 2} more{" "}
             {replies.length - 2 === 1 ? "reply" : "replies"}
-          </p>
+          </button>
         )}
         {last.map((m) => (
           <MiniMsg
@@ -305,16 +318,16 @@ function ThreadCard({ t, isMobile }: { t: ThreadRow; isMobile?: boolean }) {
         ))}
         {!root && <p className="px-4 py-2 text-[15px]">{plain(t.root_body)}</p>}
       </div>
-      <div className="border-t border-black/10 p-2">
+      <div className="px-4 pt-2">
         <button
           type="button"
           onClick={() => openThread(t.conversation_id, t.root_id)}
           className={cn(
-            "w-full rounded-lg border border-black/15 px-3 text-left text-[#868686]",
-            isMobile ? "h-10 text-[15px]" : "h-9 text-[14px]",
+            "rounded-lg border border-black/25 px-4 font-bold text-[#1d1c1d]",
+            isMobile ? "h-9 text-[15px]" : "h-8 text-[14px]",
           )}
         >
-          Reply…
+          Reply
         </button>
       </div>
     </div>

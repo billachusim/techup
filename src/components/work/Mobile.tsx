@@ -2,9 +2,12 @@
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import {
+  AtSign,
   Bell,
   ChevronDown,
   ChevronRight,
+  ChevronUp,
+  Hash,
   Headphones,
   History,
   Home,
@@ -99,7 +102,7 @@ export function MobileShell() {
           type="button"
           aria-label="New message"
           onClick={() => setDialog(view === "home" ? "plus" : "new")}
-          className="fixed bottom-[calc(96px+env(safe-area-inset-bottom))] right-4 z-40 flex h-14 w-14 items-center justify-center rounded-2xl text-white shadow-[0_6px_20px_rgba(0,0,0,0.25)]"
+          className="fixed bottom-[calc(96px+env(safe-area-inset-bottom))] right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full text-white shadow-[0_6px_20px_rgba(0,0,0,0.25)]"
           style={{ background: C.green }}
         >
           <SquarePen className="h-6 w-6" />
@@ -197,24 +200,21 @@ function TabBar({ view, setView }: { view: View; setView: (v: View) => void }) {
             key={t.v}
             type="button"
             onClick={() => setView(t.v)}
-            className="relative flex w-20 flex-col items-center gap-0.5 py-1"
+            className={cn(
+              "relative flex min-w-[72px] flex-col items-center gap-0.5 rounded-[20px] px-3 py-1.5",
+              on ? "tfw-tab-on bg-black/[0.08]" : "",
+            )}
           >
-            <span
-              className={cn(
-                "relative flex h-8 w-14 items-center justify-center rounded-full [&_svg]:h-[22px] [&_svg]:w-[22px]",
-                on ? "text-white" : "text-[#1d1c1d]",
-              )}
-              style={on ? { background: C.ink } : undefined}
-            >
+            <span className="relative flex h-6 items-center justify-center text-[#1d1c1d] [&_svg]:h-[22px] [&_svg]:w-[22px]">
               {t.icon}
               {t.dot && (
-                <span className="absolute right-2.5 top-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-[#e01e5a]" />
+                <span className="absolute -right-1.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-[#e01e5a]" />
               )}
             </span>
             <span
               className={cn(
-                "text-[11px]",
-                on ? "font-black" : "font-semibold text-[#616061]",
+                "text-[11px] text-[#1d1c1d]",
+                on ? "font-black" : "font-semibold opacity-75",
               )}
             >
               {t.label}
@@ -281,25 +281,60 @@ function MobileHome({ open }: { open: (d: Dialog) => void }) {
     },
   ];
 
+  const sectionIcon: Record<string, React.ReactNode> = {
+    unreaddms: <MessagesSquare className="h-[18px] w-[18px]" />,
+    mentions: <AtSign className="h-[18px] w-[18px]" />,
+    channels: <Hash className="h-[18px] w-[18px]" />,
+    dms: <MessagesSquare className="h-[18px] w-[18px]" />,
+  };
+  const sectionGo: Record<string, () => void> = {
+    unreaddms: () => go({ v: "dms" }),
+    mentions: () => go({ v: "activity" }),
+    channels: () => open("browse"),
+    dms: () => go({ v: "dms" }),
+  };
+
   const section = (
     id: string,
     title: string,
     rows: SidebarRow[],
     extra?: React.ReactNode,
+    onPlus?: () => void,
   ) => (
-    <div className="mt-1">
-      <button
-        type="button"
-        onClick={() => setCollapsed((c) => ({ ...c, [id]: !c[id] }))}
-        className="flex w-full items-center gap-1 px-4 py-2 text-left"
-      >
-        <span className="text-[15px] font-black">{title}</span>
-        {collapsed[id] ? (
-          <ChevronRight className="h-4 w-4 text-[#616061]" />
-        ) : (
-          <ChevronDown className="h-4 w-4 text-[#616061]" />
+    <div className="mt-2">
+      <div className="flex w-full items-center gap-2 px-4 py-2">
+        <button
+          type="button"
+          onClick={sectionGo[id]}
+          className="flex min-w-0 flex-1 items-center gap-2 text-left text-[#1d1c1d]"
+        >
+          <span className="text-[#616061]">{sectionIcon[id]}</span>
+          <span className="truncate text-[16px] font-black">{title}</span>
+          <ChevronRight className="h-4 w-4 shrink-0 text-[#616061]" />
+        </button>
+        {onPlus && (
+          <button
+            type="button"
+            aria-label={`Add to ${title}`}
+            onClick={onPlus}
+            className="flex h-8 w-8 items-center justify-center rounded-full text-[#616061] active:bg-black/[0.06]"
+          >
+            <Plus className="h-5 w-5" />
+          </button>
         )}
-      </button>
+        <button
+          type="button"
+          aria-label={collapsed[id] ? `Expand ${title}` : `Collapse ${title}`}
+          onClick={() => setCollapsed((c) => ({ ...c, [id]: !c[id] }))}
+          className="flex h-8 w-8 items-center justify-center rounded-full text-[#616061] active:bg-black/[0.06]"
+        >
+          {collapsed[id] ? (
+            <ChevronDown className="h-5 w-5" />
+          ) : (
+            <ChevronUp className="h-5 w-5" />
+          )}
+        </button>
+      </div>
       {!collapsed[id] && (
         <>
           {rows.map((r) => (
@@ -317,46 +352,47 @@ function MobileHome({ open }: { open: (d: Dialog) => void }) {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <header
-        className="shrink-0 px-4 pb-3 pt-[max(12px,env(safe-area-inset-top))] text-white"
-        style={{ background: C.side }}
-      >
+      <header className="tfw-bg shrink-0 bg-white px-4 pb-2 pt-[max(10px,env(safe-area-inset-top))]">
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => open("workspace")}
-            className="flex min-w-0 flex-1 items-center gap-1 text-left"
+            className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
           >
-            <span className="truncate text-[22px] font-black tracking-tight">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white ring-1 ring-black/10">
+              <img src="/logo.png" alt="" className="h-7 w-7 object-contain" />
+            </span>
+            <span className="truncate text-[20px] font-black tracking-tight text-[#1d1c1d]">
               Tech Faculty
             </span>
-            <ChevronDown className="h-5 w-5 shrink-0 opacity-80" />
           </button>
-          <button
-            type="button"
-            aria-label="History"
-            onClick={() => open("history")}
-            className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-white/10"
-          >
-            <History className="h-[22px] w-[22px]" />
-          </button>
-          <button
-            type="button"
-            aria-label="You"
-            onClick={() => open("avatar")}
-            className="ml-1"
-          >
-            <Avatar
-              name={name}
-              src={avatar}
-              size={34}
-              presence={isAway() ? "away" : "active"}
-              ring="border-[#0b1510]"
-            />
-          </button>
+          <div className="flex items-center gap-1 rounded-full border border-black/10 bg-white/80 p-1 shadow-[0_2px_10px_rgba(0,0,0,0.08)] backdrop-blur-xl">
+            <button
+              type="button"
+              aria-label="History"
+              onClick={() => open("history")}
+              className="flex h-9 w-9 items-center justify-center rounded-full text-[#1d1c1d] active:bg-black/[0.06]"
+            >
+              <History className="h-[21px] w-[21px]" />
+            </button>
+            <button
+              type="button"
+              aria-label="You"
+              onClick={() => open("avatar")}
+            >
+              <Avatar
+                name={name}
+                src={avatar}
+                size={34}
+                rounded="rounded-full"
+                presence={isAway() ? "away" : "active"}
+                ring="border-white"
+              />
+            </button>
+          </div>
         </div>
         {st?.text && (
-          <p className="mt-1 truncate text-[13px] text-white/70">
+          <p className="mt-1 truncate pl-[46px] text-[13px] text-[#616061]">
             {st.emoji} {st.text}
           </p>
         )}
@@ -435,7 +471,7 @@ function MobileHome({ open }: { open: (d: Dialog) => void }) {
         )}
         {section(
           "dms",
-          "Direct messages",
+          "Direct Messages",
           dms.slice(0, 15),
           <button
             type="button"
@@ -447,6 +483,7 @@ function MobileHome({ open }: { open: (d: Dialog) => void }) {
             </span>
             Add colleagues
           </button>,
+          () => open("new"),
         )}
       </div>
     </div>

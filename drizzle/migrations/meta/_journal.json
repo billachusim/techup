@@ -939,6 +939,13 @@
       "when": 1796389392271,
       "tag": "0133_work_slack_file_messages",
       "breakpoints": true
+    },
+    {
+      "idx": 134,
+      "version": "7",
+      "when": 1796411040064,
+      "tag": "0134_work_new_members_app",
+      "breakpoints": true
     }
   ]
 }

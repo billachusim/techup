@@ -483,6 +483,43 @@ export type Database = {
         }
         Relationships: []
       }
+      app_join_feed: {
+        Row: {
+          at: string
+          event: string
+          message_id: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          at?: string
+          event: string
+          message_id?: string | null
+          user_id: string
+        }
+        Update: {
+          at?: string
+          event?: string
+          message_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_join_feed_message_id_fkey"
+            columns: ["message_id"]
+            isOneToOne: false
+            referencedRelation: "app_messages"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_join_feed_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       app_message_reactions: {
         Row: {
           created_at: string
@@ -5303,6 +5340,15 @@ export type Database = {
           root_id: string
           unread: boolean
         }[]
+      }
+      app_new_members_id: { Args: Record<PropertyKey, never>; Returns: string }
+      app_new_members_post: {
+        Args: { p_at?: string; p_event: string; p_user: string }
+        Returns: string
+      }
+      app_new_members_sync: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
       }
       app_nonce: { Args: Record<PropertyKey, never>; Returns: string }
       app_notify: {

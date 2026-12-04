@@ -129,6 +129,7 @@ import { Route as SiwesCoursesSlugRouteImport } from './routes/siwes.courses.$sl
 import { Route as TalentPoolIndexRouteImport } from './routes/talent.pool.index'
 import { Route as TalentPoolIdRouteImport } from './routes/talent.pool.$id'
 import { Route as TalentRolesSlugRouteImport } from './routes/talent.roles.$slug'
+import { Route as ApiPublicAppSplatRouteImport } from './routes/api.public.app.$'
 import { Route as ApiPublicHrApiSplatRouteImport } from './routes/api.public.hr-api.$'
 import { Route as ApiPublicJobsAutoMatchRouteImport } from './routes/api.public.jobs.auto-match'
 import { Route as ApiPublicSlackEventsRouteImport } from './routes/api/public/slack/events'
@@ -745,6 +746,11 @@ const TalentRolesSlugRoute = TalentRolesSlugRouteImport.update({
   path: '/talent/roles/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAppSplatRoute = ApiPublicAppSplatRouteImport.update({
+  id: '/api/public/app/$',
+  path: '/api/public/app/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicHrApiSplatRoute = ApiPublicHrApiSplatRouteImport.update({
   id: '/api/public/hr-api/$',
   path: '/api/public/hr-api/$',
@@ -928,6 +934,7 @@ export interface FileRoutesByFullPath {
   '/services/bundles/': typeof ServicesBundlesIndexRoute
   '/siwes/courses/': typeof SiwesCoursesIndexRoute
   '/talent/pool/': typeof TalentPoolIndexRoute
+  '/api/public/app/$': typeof ApiPublicAppSplatRoute
   '/api/public/hr-api/$': typeof ApiPublicHrApiSplatRoute
   '/api/public/jobs/auto-match': typeof ApiPublicJobsAutoMatchRoute
   '/api/public/slack/events': typeof ApiPublicSlackEventsRoute
@@ -1061,6 +1068,7 @@ export interface FileRoutesByTo {
   '/services/bundles': typeof ServicesBundlesIndexRoute
   '/siwes/courses': typeof SiwesCoursesIndexRoute
   '/talent/pool': typeof TalentPoolIndexRoute
+  '/api/public/app/$': typeof ApiPublicAppSplatRoute
   '/api/public/hr-api/$': typeof ApiPublicHrApiSplatRoute
   '/api/public/jobs/auto-match': typeof ApiPublicJobsAutoMatchRoute
   '/api/public/slack/events': typeof ApiPublicSlackEventsRoute
@@ -1195,6 +1203,7 @@ export interface FileRoutesById {
   '/services/bundles/': typeof ServicesBundlesIndexRoute
   '/siwes/courses/': typeof SiwesCoursesIndexRoute
   '/talent/pool/': typeof TalentPoolIndexRoute
+  '/api/public/app/$': typeof ApiPublicAppSplatRoute
   '/api/public/hr-api/$': typeof ApiPublicHrApiSplatRoute
   '/api/public/jobs/auto-match': typeof ApiPublicJobsAutoMatchRoute
   '/api/public/slack/events': typeof ApiPublicSlackEventsRoute
@@ -1330,6 +1339,7 @@ export interface FileRouteTypes {
     | '/services/bundles/'
     | '/siwes/courses/'
     | '/talent/pool/'
+    | '/api/public/app/$'
     | '/api/public/hr-api/$'
     | '/api/public/jobs/auto-match'
     | '/api/public/slack/events'
@@ -1463,6 +1473,7 @@ export interface FileRouteTypes {
     | '/services/bundles'
     | '/siwes/courses'
     | '/talent/pool'
+    | '/api/public/app/$'
     | '/api/public/hr-api/$'
     | '/api/public/jobs/auto-match'
     | '/api/public/slack/events'
@@ -1596,6 +1607,7 @@ export interface FileRouteTypes {
     | '/services/bundles/'
     | '/siwes/courses/'
     | '/talent/pool/'
+    | '/api/public/app/$'
     | '/api/public/hr-api/$'
     | '/api/public/jobs/auto-match'
     | '/api/public/slack/events'
@@ -1729,6 +1741,7 @@ export interface RootRouteChildren {
   ServicesBundlesIndexRoute: typeof ServicesBundlesIndexRoute
   SiwesCoursesIndexRoute: typeof SiwesCoursesIndexRoute
   TalentPoolIndexRoute: typeof TalentPoolIndexRoute
+  ApiPublicAppSplatRoute: typeof ApiPublicAppSplatRoute
   ApiPublicHrApiSplatRoute: typeof ApiPublicHrApiSplatRoute
   ApiPublicJobsAutoMatchRoute: typeof ApiPublicJobsAutoMatchRoute
   ApiPublicSlackEventsRoute: typeof ApiPublicSlackEventsRoute
@@ -2580,6 +2593,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TalentRolesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/app/$': {
+      id: '/api/public/app/$'
+      path: '/api/public/app/$'
+      fullPath: '/api/public/app/$'
+      preLoaderRoute: typeof ApiPublicAppSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/hr-api/$': {
       id: '/api/public/hr-api/$'
       path: '/api/public/hr-api/$'
@@ -2821,6 +2841,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesBundlesIndexRoute: ServicesBundlesIndexRoute,
   SiwesCoursesIndexRoute: SiwesCoursesIndexRoute,
   TalentPoolIndexRoute: TalentPoolIndexRoute,
+  ApiPublicAppSplatRoute: ApiPublicAppSplatRoute,
   ApiPublicHrApiSplatRoute: ApiPublicHrApiSplatRoute,
   ApiPublicJobsAutoMatchRoute: ApiPublicJobsAutoMatchRoute,
   ApiPublicSlackEventsRoute: ApiPublicSlackEventsRoute,

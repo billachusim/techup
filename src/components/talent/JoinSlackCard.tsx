@@ -6,7 +6,7 @@ import { SLACK_LINK } from "@/data/coursePrograms";
 type SlackState = { email: string | null; joined: boolean };
 
 /**
- * "Join our Slack" card for talent who are not in the Slack #general channel yet
+ * "Join Tech Faculty Work" card for talent who are not in the Slack #general channel yet
  * (Bill, 27 Nov 2026: about 400 sign-ups were waiting). Hidden once the sync marks them
  * as joined. It loads its own state, so it can sit on any talent page.
  * Slack is where tasks are submitted and where pay is arranged, but nobody waits for it:
@@ -43,11 +43,11 @@ export default function JoinSlackCard({ reason = "tasks" }: { reason?: "tasks" |
     >
       <Slack size={20} className="shrink-0 text-primary" />
       <span className="min-w-0 flex-1">
-        <span className="block text-sm font-semibold">Join our Slack</span>
+        <span className="block text-sm font-semibold">Join Tech Faculty Work</span>
         <span className="block text-xs text-muted-foreground">
           {reason === "pay"
-            ? "You need to be on Slack before you get paid, and it's where you submit your work."
-            : "Slack is a free work chat app, like WhatsApp for teams. Your free entry task and paid tasks come there, and it's where you submit your work."}{" "}
+            ? "You need to be on Tech Faculty Work before you get paid, and it's where you submit your work."
+            : "Tech Faculty Work is our free team chat app, like WhatsApp for teams. Your free entry task and paid tasks come there, and it's where you submit your work."}{" "}
           Join with {state.email ? <span className="font-medium">{state.email}</span> : "the email on your profile"} so we can add you automatically.
         </span>
       </span>

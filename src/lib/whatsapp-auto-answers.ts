@@ -9,7 +9,7 @@ import { PHYSICAL_FROM } from "@/data/physicalClasses";
 import { CAMPUS_COUNT, CITY_COUNT, VIRTUAL_SIWES, DOC_FEE_NOTE } from "@/data/virtualSiwes";
 import { INSTALMENTS } from "../../supabase/functions/_shared/pricing.ts";
 import { PRICE_TIERS, SERVICE_CATEGORIES } from "@/data/services";
-import { SLACK_JOIN_URL } from "@/data/coursePrograms";
+import { SLACK_LINK } from "@/data/coursePrograms";
 
 export type AutoAnswerIntent = "prices" | "location" | "siwes" | "virtual_siwes" | "jobs" | "services";
 
@@ -161,7 +161,7 @@ export function jobsAnswer(): string {
     "Tech Faculty NG connects skilled people with paid remote tech roles and pay-per-task side hustles. Here's how to start:",
     `1. Create your free talent profile (a few minutes): ${SITE_TALENT}\n2. See open roles and apply: ${SITE}/careers\n3. Side hustles: a free entry task first, then paid tasks. Trial pay is up to ₦5,000 a week across small tasks; next is Contractor, at ₦5,000 to ₦10,000 per task, up to ₦20,000 a week: ${SITE}/side-hustles`,
     "Applications are matched to roles automatically. A fuller profile ranks higher, and passing an assessment earns a Vetted badge.",
-    `Join our Slack with the same email as your profile. New roles and assessments are posted there: ${SLACK_JOIN_URL}`,
+    `Sign in to Tech Faculty Work, our team chat, with your usual Tech Faculty account. New roles and assessments are posted there: ${SLACK_LINK}`,
   ].join("\n\n");
 }
 

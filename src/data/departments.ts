@@ -388,7 +388,7 @@ const DEPARTMENT_LIST: Department[] = [
       "Week 3 — Rating chatbots (RLHF), writing ideal answers and safe red-teaming. Hands-on: rank 40 AI answers and write 10 model answers.",
       "Week 4 — Image and text labelling tools (Label Studio), quality and speed, and how to apply to Outlier, Appen and Mindrift. Capstone: a graded trial task.",
     ],
-    tools: ["Label Studio", "Google Docs & Sheets", "Audio transcription tools", "Chatbot rating interfaces", "Slack"],
+    tools: ["Label Studio", "Google Docs & Sheets", "Audio transcription tools", "Chatbot rating interfaces", "Team chat"],
     audience: [
       "Anyone with a smartphone and a laptop who reads and writes English well",
       "Speakers of Igbo, Yoruba, Hausa or Pidgin",
@@ -399,7 +399,7 @@ const DEPARTMENT_LIST: Department[] = [
     faqs: [
       {
         q: "How is the course taught?",
-        a: "Self-paced videos on your dashboard, a weekly live class and a Slack class channel where you ask questions and share hands-on work. You receive a certificate when you pass the final test.",
+        a: "Self-paced videos on your dashboard, a weekly live class and a class channel on Tech Faculty Work where you ask questions and share hands-on work. You receive a certificate when you pass the final test.",
       },
       {
         q: "Does the course guarantee a job or income?",

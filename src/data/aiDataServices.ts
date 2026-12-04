@@ -45,7 +45,7 @@ export const AI_DATA_SERVICES: AiDataService[] = [
 export const AI_DATA_QUALITY: { title: string; text: string }[] = [
   {
     title: "Real identity",
-    text: "Every AI data talent has a Faculty ID, a bank account in their own name and a Slack account. No VPNs, one account per person.",
+    text: "Every AI data talent has a Faculty ID, a bank account in their own name and a Tech Faculty Work account. No VPNs, one account per person.",
   },
   { title: "Graded entry test", text: "A graded entry test for each skill, with a 90% pass mark." },
   {

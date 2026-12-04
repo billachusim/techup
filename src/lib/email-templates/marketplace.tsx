@@ -41,7 +41,7 @@ const waApplyHref = (name?: string, roleTitle?: string) =>
   )
 const WhatsAppLine = ({ href }: { href: string }) => (
   <Text style={text}>
-    Questions? <b>Message us on WhatsApp</b> (optional): <a href={href}>tap here</a>. Your tasks come on the website and on Slack.
+    Questions? <b>Message us on WhatsApp</b> (optional): <a href={href}>tap here</a>. Your tasks come on the website and on Tech Faculty Work.
   </Text>
 )
 
@@ -65,13 +65,13 @@ const NewApplicationAdmin = ({ talentName, roleTitle, company }: { talentName?: 
 // 3. Talent: match status update
 const STATUS_COPY: Record<string, { title: string; body: string }> = {
   approved: { title: "You've been matched to a project", body: 'Our matching system and team think you are a strong fit. Open your dashboard to accept or decline.' },
-  accepted: { title: "You're selected for the project", body: 'Welcome to the team. Your work runs on the project Slack channel, with WhatsApp as a backup. Your dashboard has the project links.' },
-  trial: { title: 'Next step: your free entry task', body: 'You get a free entry task, sent to you on Slack the same day you join (no rush, do it at your own pace), then paid tasks. Submit your work there (a Google Drive link is fine), or reply to this email.' },
+  accepted: { title: "You're selected for the project", body: 'Welcome to the team. Your work runs on the project channel on Tech Faculty Work, with WhatsApp as a backup. Your dashboard has the project links.' },
+  trial: { title: 'Next step: your free entry task', body: 'You get a free entry task, sent to you on Tech Faculty Work the same day you join (no rush, do it at your own pace), then paid tasks. Submit your work there (a Google Drive link is fine), or reply to this email.' },
   trial_declined: { title: 'Update on your work trial', body: 'Thank you for the work you submitted. We have gone with other talent for this role this time. You stay in the Tech Faculty talent pool and we will match you to other roles that fit.' },
   assessment: { title: 'Next step: assessment', body: 'You have moved to the assessment stage. Our team will share the assessment on WhatsApp shortly.' },
   interview: { title: 'Next step: interview', body: 'You have moved to the interview stage. Our team will reach out on WhatsApp to schedule it.' },
-  hired: { title: "Congratulations, you're hired", body: 'You are now working on this project. Your tasks, updates and check-ins happen on the project Slack channel, with WhatsApp as a backup.' },
-  slack_link: { title: 'Join your project Slack', body: 'You have been selected for this project. Join the project Slack channel with the button below to meet the team and get your first tasks.' },
+  hired: { title: "Congratulations, you're hired", body: 'You are now working on this project. Your tasks, updates and check-ins happen on the project channel on Tech Faculty Work, with WhatsApp as a backup.' },
+  slack_link: { title: 'Join your project chat', body: 'You have been selected for this project. Join the project channel on Tech Faculty Work with the button below to meet the team and get your first tasks.' },
 }
 type MatchUpdateProps = {
   name?: string; roleTitle?: string; company?: string; status?: string;
@@ -99,11 +99,11 @@ const MatchUpdate = ({ name, roleTitle, company, status, assessmentUrl, intervie
     body = `You have moved to the interview stage. Pick a time that suits you with the button below. The interview is a ${via}.`
     cta = 'Book your interview'; href = interviewUrl
   } else if (status === 'slack_link' && slackUrl) {
-    cta = 'Join the project Slack'; href = slackUrl
+    cta = 'Join the project chat'; href = slackUrl
   } else if (status === 'trial') {
     cta = 'Open the trial brief'
   } else if ((status === 'accepted' || status === 'hired') && projectSlackUrl) {
-    cta = 'Open the project Slack'; href = projectSlackUrl
+    cta = 'Open the project chat'; href = projectSlackUrl
   } else if (status === 'trial_declined') {
     cta = 'See other open roles'; href = `${SITE}/careers`
   }
@@ -116,11 +116,11 @@ const MatchUpdate = ({ name, roleTitle, company, status, assessmentUrl, intervie
       {status === 'trial' && trialBrief && <Text style={quote}>{trialBrief}</Text>}
       {(status === 'approved' || status === 'trial') && entryTasks && entryTasks.length > 0 && (
         <>
-          <Text style={text}>Everyone starts with a free entry task, sent to you on Slack the same day you join (no rush, do it at your own pace), then paid tasks. These are the same tasks you see on your dashboard. Pick ONE:</Text>
+          <Text style={text}>Everyone starts with a free entry task, sent to you on Tech Faculty Work the same day you join (no rush, do it at your own pace), then paid tasks. These are the same tasks you see on your dashboard. Pick ONE:</Text>
           {entryTasks.map((t, i) => (
             <Text key={t.id} style={quote}>{`${i + 1}. ${taskLabel(t)}.${t.doneWhen ? ` Done when: ${t.doneWhen.replace(/\.\s*$/, '')}.` : ''}`}</Text>
           ))}
-          <Text style={text}>Send your work in your Slack DM with Tech Faculty NG (a copy on WhatsApp is fine).</Text>
+          <Text style={text}>Send your work in your Tech Faculty Work DM with Tech Faculty NG (a copy on WhatsApp is fine).</Text>
         </>
       )}
       {(status === 'accepted' || status === 'hired') && groupUrl && (
@@ -128,7 +128,7 @@ const MatchUpdate = ({ name, roleTitle, company, status, assessmentUrl, intervie
       )}
       {slackUrl && status !== 'slack_link' && status !== 'trial_declined' && (
         <Text style={text}>
-          <a href={slackUrl} style={{ color: '#000000' }}>Join the Tech Faculty Slack</a> with this same email address. We add you to the talent pool automatically once you're in.
+          <a href={slackUrl} style={{ color: '#000000' }}>Sign in to Tech Faculty Work</a> with your usual Tech Faculty account. Your tasks and updates come there.
         </Text>
       )}
       {status !== 'trial_declined' && <Text style={muted}>No task by the end of the day? Message your project manager on WhatsApp.</Text>}
@@ -138,9 +138,9 @@ const MatchUpdate = ({ name, roleTitle, company, status, assessmentUrl, intervie
 
 // 4. Talent: work log reviewed
 const DeliverableReviewed = ({ name, title, roleTitle, status, note }: { name?: string; title?: string; roleTitle?: string; status?: string; note?: string }) => (
-  <Layout preview={`Your work was ${status === 'needs_changes' ? 'returned for changes' : 'reviewed'}`} title={status === 'needs_changes' ? 'Changes requested' : 'Work reviewed'} cta="Open Slack" href="https://tech-faculty.slack.com">
+  <Layout preview={`Your work was ${status === 'needs_changes' ? 'returned for changes' : 'reviewed'}`} title={status === 'needs_changes' ? 'Changes requested' : 'Work reviewed'} cta="Open Tech Faculty Work" href="https://work.techfaculty.ng">
     <Text style={text}>{hi(name)}</Text>
-    <Text style={text}>Your work <b>{title ?? ''}</b> for <b>{roleTitle ?? 'the role'}</b> was {status === 'needs_changes' ? 'returned for changes. Send the improved version on Slack, by email or on WhatsApp' : 'reviewed'}.</Text>
+    <Text style={text}>Your work <b>{title ?? ''}</b> for <b>{roleTitle ?? 'the role'}</b> was {status === 'needs_changes' ? 'returned for changes. Send the improved version on Tech Faculty Work, by email or on WhatsApp' : 'reviewed'}.</Text>
     {note && <Text style={quote}>{note}</Text>}
   </Layout>
 )
@@ -163,30 +163,30 @@ const ProfileSubmitted = ({ name, strength, facultyId }: { name?: string; streng
     {facultyId ? (
       <Text style={text}>Your Faculty ID is <b>{facultyId}</b>. Keep it for applications and certificates.</Text>
     ) : (
-      <Text style={text}>Add your CV, skills, experience and availability: a fuller profile ranks higher in matches. You get a free entry task, sent to you on Slack the same day you join (no rush, do it at your own pace), then paid tasks; doing them well earns the Vetted badge. Tech Faculty students and alumni are vetted automatically and get priority matching in their field.</Text>
+      <Text style={text}>Add your CV, skills, experience and availability: a fuller profile ranks higher in matches. You get a free entry task, sent to you on Tech Faculty Work the same day you join (no rush, do it at your own pace), then paid tasks; doing them well earns the Vetted badge. Tech Faculty students and alumni are vetted automatically and get priority matching in their field.</Text>
     )}
     <Text style={text}>
-      Join the Tech Faculty talent Slack with this same email address. It is where we share updates, assessments and new paid tasks:{' '}
-      <a href={SLACK_JOIN}>join Slack</a>.
+      Sign in to Tech Faculty Work, our team chat, with your usual Tech Faculty account. It is where we share updates, assessments and new paid tasks:{' '}
+      <a href={SLACK_JOIN}>sign in to Tech Faculty Work</a>.
     </Text>
     <WhatsAppLine href={waApplyHref(name)} />
     <Text style={muted}>Next: browse open roles and apply with your profile.</Text>
   </Layout>
 )
 
-// 6b. Talent: join the talent Slack (daily sync, at most three reminders)
+// 6b. Talent: sign in to Tech Faculty Work (daily sync, at most three reminders)
 const TalentSlackInvite = ({ name, email, slackUrl, reminder, notice }: { name?: string; email?: string; slackUrl?: string; reminder?: boolean; notice?: string }) => (
-  <Layout preview="Join the Tech Faculty talent Slack" title={reminder ? 'Reminder: join the talent Slack' : 'Join the Tech Faculty talent Slack'} cta="Join Slack" href={slackUrl ?? SLACK_JOIN}>
+  <Layout preview="Sign in to Tech Faculty Work" title={reminder ? 'Reminder: sign in to Tech Faculty Work' : 'Sign in to Tech Faculty Work'} cta="Open Tech Faculty Work" href={slackUrl ?? SLACK_JOIN}>
     <Text style={text}>{hi(name)}</Text>
     {notice && <Text style={text}><b>{notice}</b></Text>}
     <Text style={text}>
-      Thanks for joining the Tech Faculty talent pool. Updates, assessments and new paid tasks, including our pay-per-task side hustles, are shared in our talent Slack.
+      Thanks for joining the Tech Faculty talent pool. Updates, assessments and new paid tasks, including our pay-per-task side hustles, are shared in Tech Faculty Work, our own team chat. Sign in with your usual Tech Faculty account.
     </Text>
     <Text style={text}>
       Please join with <b>{email ?? 'the email on your profile'}</b>, the same address you used on Tech Faculty, so we can add you to the talent channel automatically.
     </Text>
     <Text style={text}>
-      Once you are in, you get a free entry task, sent to you on Slack the same day you join (no rush, do it at your own pace), then paid tasks. You can also see and choose tasks on your dashboard at techfaculty.ng/talent/dashboard.
+      Once you are in, you get a free entry task, sent to you on Tech Faculty Work the same day you join (no rush, do it at your own pace), then paid tasks. You can also see and choose tasks on your dashboard at techfaculty.ng/talent/dashboard.
     </Text>
     <Text style={muted}>Already joined with another email? Reply to this email and we will link it.</Text>
   </Layout>
@@ -309,7 +309,7 @@ export const applicationReceived = { component: ApplicationReceived, subject: (d
 export const newApplicationAdmin = { component: NewApplicationAdmin, subject: (d) => `New application: ${d.roleTitle ?? 'role'}`, displayName: 'New application (staff)', to: 'nachusim@gmail.com', previewData: { talentName: 'Ada Obi', roleTitle: 'Frontend Developer', company: 'Tech Faculty' } } satisfies TemplateEntry
 export const matchUpdate = { component: MatchUpdate, subject: (d) => `${(STATUS_COPY[d.status as string] ?? STATUS_COPY.approved).title}: ${d.roleTitle ?? 'project'}`, displayName: 'Match / selection update', previewData: { name: 'Ada Obi', roleTitle: 'Tech Faculty Store', company: 'Tech Faculty', status: 'accepted' } } satisfies TemplateEntry
 export const deliverableReviewed = { component: DeliverableReviewed, subject: (d) => (d.status === 'needs_changes' ? 'Changes requested on your work' : 'Your work was reviewed'), displayName: 'Trial work reviewed', previewData: { name: 'Ada Obi', title: 'Product page UI', roleTitle: 'Tech Faculty Store', status: 'reviewed', note: 'Great work.' } } satisfies TemplateEntry
-export const talentSlackInvite = { component: TalentSlackInvite, subject: (d) => (d.notice ? 'New link: join the Tech Faculty talent Slack' : d.reminder ? 'Reminder: join the Tech Faculty talent Slack' : 'Join the Tech Faculty talent Slack'), displayName: 'Talent: join Slack', previewData: { name: 'Ada Obi', email: 'ada@example.com', reminder: false } } satisfies TemplateEntry
+export const talentSlackInvite = { component: TalentSlackInvite, subject: (d) => (d.notice ? 'We have moved to Tech Faculty Work' : d.reminder ? 'Reminder: sign in to Tech Faculty Work' : 'Sign in to Tech Faculty Work'), displayName: 'Talent: sign in to Tech Faculty Work', previewData: { name: 'Ada Obi', email: 'ada@example.com', reminder: false } } satisfies TemplateEntry
 export const serviceOrderReceived = { component: ServiceOrderReceived, subject: (d) => `We received your order: ${d.service ?? 'service'}`, displayName: 'Service order received (client)', previewData: { contactName: 'Chidi Okeke', company: 'Okeke Stores', service: 'AI Video Creation', amount: '₦22,500', payUrl: 'https://techfaculty.ng' } } satisfies TemplateEntry
 export const briefFollowup = { component: BriefFollowup, subject: (d) => (d.quoted ? `Your quote is waiting: ${d.title ?? 'your request'}` : `Following up: ${d.title ?? 'your request'}`), displayName: 'Brief / quote follow-up (client)', previewData: { contactName: 'Chidi Okeke', title: 'Online ordering website', quoted: true, amount: '₦20,000', payUrl: 'https://techfaculty.ng' } } satisfies TemplateEntry
 export const serviceQuote = { component: ServiceQuote, subject: (d) => `Your quote: ${d.title ?? 'your request'} (${d.amount ?? ''})`, displayName: 'Service quote with pay link (client)', previewData: { contactName: 'Chidi Okeke', title: 'Online ordering website', amount: '₦20,000', note: 'Includes up to 20 products and WhatsApp ordering.', payUrl: 'https://techfaculty.ng' } } satisfies TemplateEntry

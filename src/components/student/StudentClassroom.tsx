@@ -91,10 +91,10 @@ export const StudentClassroom = ({ facultyId, department, courseName, classNumbe
         if (res.joinUrl) setJoinUrl(res.joinUrl);
         if (!silent) {
           toast({
-            title: res.slackLinked ? "You're in your class group" : "Join Slack with your email",
+            title: res.slackLinked ? "You're in your class group" : "Open Tech Faculty Work with your email",
             description: res.slackLinked
               ? `Added to #${res.channelName}. Class briefings and questions happen there.`
-              : "Join the Tech Faculty Slack with the same email you registered with, then tap Connect again.",
+              : "Sign in to Tech Faculty Work with the same email you registered with, then tap Connect again.",
           });
         }
       }
@@ -190,8 +190,8 @@ export const StudentClassroom = ({ facultyId, department, courseName, classNumbe
           </p>
           <p className="text-sm text-muted-foreground">
             {slackLinked
-              ? "Class briefings, notes and questions happen in your class group on Slack."
-              : "Join the Tech Faculty Slack with the same email you registered with, then connect to be added automatically."}
+              ? "Class briefings, notes and questions happen in your class group on Tech Faculty Work."
+              : "Sign in to Tech Faculty Work with the same email you registered with, then connect to be added automatically."}
           </p>
           <div className="grid gap-2 sm:flex sm:flex-wrap">
             {slackChannelUrl(channelId) && (
@@ -200,7 +200,7 @@ export const StudentClassroom = ({ facultyId, department, courseName, classNumbe
               </Button>
             )}
             <Button className="min-h-11 w-full sm:w-auto" variant="outline" onClick={() => window.open(joinUrl, "_blank")}>
-              Tech Faculty Slack <ExternalLink className="ml-2 h-4 w-4" />
+              Tech Faculty Work <ExternalLink className="ml-2 h-4 w-4" />
             </Button>
             {meetingLink && (
               <Button className="min-h-11 w-full sm:w-auto" onClick={() => window.open(meetingLink, "_blank")}>

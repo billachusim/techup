@@ -323,7 +323,7 @@ The Bootcamp Starter track costs ₦0. It covers Intro to Programming, Intro to 
 
 ## What changes the price
 
-**Online or physical classes.** The prices above are for online classes, which are automated on your dashboard and Slack. You can add a monthly tutor meetup at a centre for ₦22,000 a month. Physical classes, taught by a tutor at one of our centres, are priced separately on each [centre page](/locations), for example ₦300,000 for three months of cybersecurity. Our [online vs physical guide](/blog/online-vs-physical-tech-bootcamp-nigeria-2026) covers which one suits you.
+**Online or physical classes.** The prices above are for online classes, which are automated on your dashboard and Tech Faculty Work. You can add a monthly tutor meetup at a centre for ₦22,000 a month. Physical classes, taught by a tutor at one of our centres, are priced separately on each [centre page](/locations), for example ₦300,000 for three months of cybersecurity. Our [online vs physical guide](/blog/online-vs-physical-tech-bootcamp-nigeria-2026) covers which one suits you.
 
 **Optional extras.** These are not needed to finish a track and are priced separately:
 

@@ -24,7 +24,7 @@ export const SERVICE_FAQS = [
 
 export const HUSTLE_STEPS = [
   "Open this side hustle's role page and tap Apply (free). If you have no talent profile yet, you build it once, then the application is sent.",
-  "Do your free entry task. We send it on Slack the same day you join, and you can take your time. Then paid tasks open up.",
+  "Do your free entry task. We send it on Tech Faculty Work the same day you join, and you can take your time. Then paid tasks open up.",
   "Pick up tasks as businesses order them. Take as many or as few as you can handle.",
   "Your first paid task is paid within 48 hours of approval (sometimes the same day), then weekly on Fridays. Trial pay is up to ₦5,000 a week; next comes Contractor, up to ₦20,000 a week at ₦5k–₦10k per task, once your approved work hits ₦20,000. Joining is free: we never charge talent a fee.",
 ];

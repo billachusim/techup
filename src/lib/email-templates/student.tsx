@@ -37,24 +37,24 @@ const StudentWelcome = ({ name, facultyId, programme, channel, slackUrl, learnin
     <Text style={text}>Your dashboard shows your next class, the topics to study, your class notes and where to submit each class&apos;s assignment.</Text>
     {channel && (
       <Text style={text}>
-        Your class group on Slack is <b>#{channel}</b>. That is where class briefings, notes and questions live.
+        Your class group on Tech Faculty Work is <b>#{channel}</b>. That is where class briefings, notes and questions live.
       </Text>
     )}
-    {slackUrl && <Text style={text}><a href={slackUrl} style={link}>Join the Tech Faculty Slack</a> with this same email address so we can add you to your class group automatically.</Text>}
+    {slackUrl && <Text style={text}><a href={slackUrl} style={link}>Sign in to Tech Faculty Work</a> with this same email address so we can add you to your class group automatically.</Text>}
     <Text style={muted}>Questions about payment, classes or your centre? Reply to this email or message us on WhatsApp.</Text>
   </Layout>
 )
 
 // 1b. Student: one-off new Slack link (old invite expired, 30 Nov 2026)
 const StudentSlackNewLink = ({ name, email, slackUrl }: { name?: string; email?: string; slackUrl?: string }) => (
-  <Layout preview="Our Slack link has changed" title="Our Slack link has changed" cta="Join Slack" href={slackUrl ?? `${SITE}/slack`}>
+  <Layout preview="We have moved to Tech Faculty Work" title="We have moved to Tech Faculty Work" cta="Open Tech Faculty Work" href={slackUrl ?? `${SITE}/slack`}>
     <Text style={text}>{hi(name)}</Text>
-    <Text style={text}><b>Our Slack link has changed: the old one expired, so here is the new one.</b></Text>
+    <Text style={text}><b>We have moved to Tech Faculty Work, our own team chat. Sign in with your usual Tech Faculty account.</b></Text>
     <Text style={text}>Please join with <b>{email ?? 'the email on your profile'}</b>, the same address you used on Tech Faculty, so we can add you to your class group automatically.</Text>
     <Text style={muted}>Already joined with another email? Reply to this email and we will link it.</Text>
   </Layout>
 )
-export const studentSlackNewLink = { component: StudentSlackNewLink, subject: 'New link: join the Tech Faculty Slack', displayName: 'Student: new Slack link', previewData: { name: 'Ada Obi', email: 'ada@example.com', slackUrl: 'https://techfaculty.ng/slack' } } satisfies TemplateEntry
+export const studentSlackNewLink = { component: StudentSlackNewLink, subject: 'New link: sign in to Tech Faculty Work', displayName: 'Student: new Slack link', previewData: { name: 'Ada Obi', email: 'ada@example.com', slackUrl: 'https://techfaculty.ng/slack' } } satisfies TemplateEntry
 
 // 1c. Physical classes pre-registration (Bill, 1 Dec 2026): sent by the site itself.
 const PhysicalClassRegistered = ({ name, course, centre, groupUrl, price, communityUrl, deptGroupUrl, deptName }: { name?: string; course?: string; centre?: string; groupUrl?: string; price?: string; communityUrl?: string; deptGroupUrl?: string; deptName?: string }) => (

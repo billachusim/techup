@@ -188,7 +188,7 @@ const TalentDashboard = () => {
               {profile && (
                 <p className="mt-2 text-sm">
                   Talent ID: <span className="font-mono font-medium">{talentIdFor(profile.id)}</span>
-                  <span className="text-muted-foreground"> · put it in your Slack message when you submit work</span>
+                  <span className="text-muted-foreground"> · put it in yTech Faculty Work message when you submit work</span>
                 </p>
               )}
               {profile?.faculty_id && (
@@ -211,14 +211,14 @@ const TalentDashboard = () => {
                 </p>
               </div>
               <div className="rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
-                <p className="text-sm font-semibold">1. Join our Slack</p>
+                <p className="text-sm font-semibold">1. Join Tech Faculty Work</p>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Slack is a free work chat app, like WhatsApp for teams. Task news comes there, and you need it to move up to Contractor.
+                  Tech Faculty Work is our free team chat app, like WhatsApp for teams. Task news comes there, and you need it to move up to Contractor.
                   Tap below, sign up with <span className="font-medium text-foreground">{profile.email ?? "your profile email"}</span>, and we add you automatically.
                   It works in your browser too, no download needed.
                 </p>
                 <a href={SLACK_LINK} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block">
-                  <Button className="min-h-11">Join Slack</Button>
+                  <Button className="min-h-11">Open Tech Faculty Work</Button>
                 </a>
               </div>
               <div>
@@ -276,7 +276,7 @@ const TalentDashboard = () => {
                 <MessageCircle size={20} className="shrink-0 text-link" />
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-semibold">Questions? Message us on WhatsApp</span>
-                  <span className="block text-xs text-muted-foreground">Optional. Your tasks come here on the website and on Slack.</span>
+                  <span className="block text-xs text-muted-foreground">Optional. Your tasks come here on the website and on Tech Faculty Work.</span>
                 </span>
               </a>
 
@@ -361,12 +361,12 @@ const TalentDashboard = () => {
                         )}
                         {match.status === "trial" && (
                           <p className="mt-3 text-xs text-muted-foreground">
-                            Your tasks come by Slack DM. Submit your work there (a Google Drive link is fine), or reply by email or WhatsApp. HR logs it for you.
+                            Your tasks come by Tech Faculty Work DM. Submit your work there (a Google Drive link is fine), or reply by email or WhatsApp. HR logs it for you.
                           </p>
                         )}
                         {MATCHED_STATUSES.includes(match.status) && match.status !== "trial" && !(match.status === "approved" && (match.talent_roles?.work_trial_works ?? 0) > 0) && (
                           <p className="mt-3 text-xs text-muted-foreground">
-                            You'll get a free entry task, sent to you on Slack the same day you join (no rush, do it at your own pace), then paid tasks. If you have not heard from us by the end of
+                            You'll get a free entry task, sent to you on Tech Faculty Work the same day you join (no rush, do it at your own pace), then paid tasks. If you have not heard from us by the end of
                             the day, reach out to the project manager yourself.
                           </p>
                         )}

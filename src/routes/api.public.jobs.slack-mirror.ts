@@ -19,6 +19,14 @@ export const Route = createFileRoute("/api/public/jobs/slack-mirror")({
         if (!data?.secret || !sameKey(given, data.secret))
           return new Response("Unauthorized", { status: 401 });
 
+        // Bill, 4 Dec 2026: Slack is frozen as a backup after the redirect week (6-13 Dec), so the copy
+        // stops by itself then: no more Slack calls. Override with SLACK_MIRROR_STOP_AT (ISO time).
+        const stopAt = Date.parse(
+          process.env["SLACK_MIRROR_STOP_AT"] || "2026-12-13T22:59:00Z",
+        );
+        if (Date.now() >= stopAt)
+          return Response.json({ stopped: true, reason: "Slack is frozen as a backup" });
+
         const started = Date.now();
         try {
           const { runSlackMirror } = await import("@/lib/slack-mirror.server");

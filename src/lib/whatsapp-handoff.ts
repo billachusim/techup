@@ -1,5 +1,5 @@
 import { COMMUNITY_WHATSAPP_URL } from "@/lib/whatsapp";
-import { SLACK_JOIN_URL } from "@/data/coursePrograms";
+import { SLACK_LINK } from "@/data/coursePrograms";
 import { jobsAnswer, servicesAnswer } from "@/lib/whatsapp-auto-answers";
 
 /** Official founder line (Mr. Bill Achusim). Claire's admissions number is never shown publicly. */
@@ -23,7 +23,7 @@ export const HANDOFF_LABEL: Record<HandoffKind, string> = {
   founder: "Speak to Mr. Bill",
   payment: "Payment help",
   community: "Join community",
-  slack: "Join Slack",
+  slack: "Open Tech Faculty Work",
 };
 
 const founderLink = (topic: string) =>
@@ -59,6 +59,6 @@ export function handoffMessage(kind: HandoffKind, opts: { name?: string | null }
     case "community":
       return `Join the Tech Faculty WhatsApp community for updates and free resources: ${COMMUNITY_WHATSAPP_URL}`;
     case "slack":
-      return `Join our Tech Faculty Slack to meet other students and mentors: ${SLACK_JOIN_URL}`;
+      return `Sign in to Tech Faculty Work to meet other students and mentors: ${SLACK_LINK}`;
   }
 }

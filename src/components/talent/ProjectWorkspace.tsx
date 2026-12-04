@@ -22,7 +22,7 @@ type Props = {
   roleTitle: string;
   company: string;
   profileId: string;
-  /** "trial": matched talent proving themselves with work submissions. "selected": on the team, work runs on Slack. */
+  /** "trial": matched talent proving themselves with work submissions. "selected": on the team, work runs on Tech Faculty Work. */
   mode?: "trial" | "selected";
   trialWorks?: number;
   trialDueAt?: string | null;
@@ -38,7 +38,7 @@ const emptyLog = { title: "", link_url: "", summary: "" };
  */
 const ProjectWorkspace = ({ roleId, roleTitle, company, profileId, mode = "selected", trialWorks = 1, trialDueAt, trialBrief }: Props) => {
   // Bill, 26 Nov 2026: talent no longer submit work on the website. Tasks and
-  // submissions run on Slack DM, email, WhatsApp or Drive, and HR logs them.
+  // submissions run on Tech Faculty Work DM, email, WhatsApp or Drive, and HR logs them.
   const isTrial = false && mode === "trial";
   const [workspace, setWorkspace] = useState<Workspace | null>(null);
   const [logs, setLogs] = useState<TalentDeliverable[]>([]);
@@ -171,7 +171,7 @@ const ProjectWorkspace = ({ roleId, roleTitle, company, profileId, mode = "selec
 
       {!isTrial && (
         <p className="text-sm text-muted-foreground">
-          Your tasks come by Slack DM. Submit your work there (a Google Drive link is fine), or reply by email or WhatsApp. HR logs it for you.
+          Your tasks come by Tech Faculty Work DM. Submit your work there (a Google Drive link is fine), or reply by email or WhatsApp. HR logs it for you.
         </p>
       )}
 

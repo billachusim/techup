@@ -175,7 +175,7 @@ const Hire = () => {
                     <div className="space-y-3 rounded-lg bg-muted/50 p-4">
                       <p className="text-sm font-medium">Looking for work? Join as talent.</p>
                       <p className="text-sm text-muted-foreground">
-                        Build your free talent profile and get a free entry task, sent to you on Slack the same day you join (no rush, do it at your own pace), then paid tasks.
+                        Build your free talent profile and get a free entry task, sent to you on Tech Faculty Work the same day you join (no rush, do it at your own pace), then paid tasks.
                       </p>
                       <div className="flex flex-wrap gap-2">
                         <Link to="/login?next=/talent/profile"><Button>Join as talent</Button></Link>

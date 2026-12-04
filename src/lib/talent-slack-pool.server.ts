@@ -71,7 +71,8 @@ export async function syncTalentPool(limit = 60, budgetMs = 40_000): Promise<Tal
       let slackUserId = p.slack_user_id;
       if (!slackUserId) {
         slackUserId = await findSlackUserByEmail(p.email);
-        if (slackUserId)
+        // TF Work ids ("tfw:...", from Sunday 6 Dec) are not Slack ids, so they are not stored here.
+        if (slackUserId && !slackUserId.startsWith("tfw:"))
           await supabaseAdmin
             .from("talent_profiles")
             .update({ slack_user_id: slackUserId })

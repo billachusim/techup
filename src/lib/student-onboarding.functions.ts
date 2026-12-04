@@ -77,7 +77,7 @@ export const onboardStudent = createServerFn({ method: "POST" })
           notes.push(`Already in #${channel.name}.`);
         }
       } else {
-        notes.push("No Slack account found on this email yet — join the workspace with the same email.");
+        notes.push("We couldn't find your Tech Faculty Work account yet. Sign in at work.techfaculty.ng with this email.");
       }
     } catch (e) {
       notes.push((e as Error).message);
@@ -86,8 +86,9 @@ export const onboardStudent = createServerFn({ method: "POST" })
     await supabaseAdmin
       .from("profiles")
       .update({
-        slack_user_id: slackUserId,
-        slack_channel_id: channelId,
+        // TF Work ids ("tfw:...", from Sunday 6 Dec) are not Slack ids: keep the stored Slack ones.
+        slack_user_id: slackUserId?.startsWith("tfw:") ? (profile.slack_user_id ?? null) : slackUserId,
+        slack_channel_id: channelId?.startsWith("tfw:") ? (profile.slack_channel_id ?? null) : channelId,
         slack_channel_name: channelName,
         slack_joined_at: joinedAt,
       })

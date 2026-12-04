@@ -3,7 +3,7 @@
 // prompt, and the checks every AI reply must pass before it is sent. The model
 // call lives in whatsapp-auto-answers.server.ts.
 import { COMMUNITY_WHATSAPP_URL } from "@/lib/whatsapp";
-import { SLACK_JOIN_URL } from "@/data/coursePrograms";
+import { SLACK_JOIN_URL, SLACK_LINK } from "@/data/coursePrograms";
 import { FOUNDER_DISPLAY, FOUNDER_WHATSAPP_NUMBER } from "@/lib/whatsapp-handoff";
 
 export const AI_SKIP = "SKIP";
@@ -49,7 +49,7 @@ const ALLOWED_LINKS = [
   /^https:\/\/(www\.)?techfaculty\.ng(\/|$|[?#])/i,
   new RegExp(`^https://wa\\.me/${FOUNDER_WHATSAPP_NUMBER}(\\b|$)`),
 ];
-const EXACT_LINKS = [SLACK_JOIN_URL, COMMUNITY_WHATSAPP_URL];
+const EXACT_LINKS = [SLACK_LINK, SLACK_JOIN_URL, COMMUNITY_WHATSAPP_URL];
 
 /** Turns the model's output into a reply we can send, or a handoff to staff. */
 export function parseClaireReply(raw: string): ClaireDecision {

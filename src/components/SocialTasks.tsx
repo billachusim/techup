@@ -6,7 +6,7 @@ import { reviewLinkFor } from "@/lib/review-location";
 import { SLACK_LINK } from "@/data/coursePrograms";
 
 /**
- * Good standing checklist (Bill, 26 Nov 2026; talent also "Join our Slack" from 28 Nov): expected of every talent, student and
+ * Good standing checklist (Bill, 26 Nov 2026; talent also "Join Tech Faculty Work" from 28 Nov): expected of every talent, student and
  * staff member to stay in good standing (checked from time to time), shown at many points:
  * dashboards, enrolment, earnings page and emails. Follows, likes and shares are simple social tasks; the review is a free,
  * honest ask (never paid, never "5 stars only") so our Google profiles stay safe.
@@ -84,7 +84,7 @@ const SocialTasks = ({ audience, showReview = true }: { audience: "talent" | "st
     })();
   }, [audience, showReview]);
   // Joining Slack is part of good standing for talent and students (Bill, 28 Nov 2026).
-  // It ticks from real data: the talent sync, or a Slack account linked to the profile.
+  // It ticks from real data: the talent sync, or a Tech Faculty Work account linked to the profile.
   const [slack, setSlack] = useState<{ email: string | null; joined: boolean } | null>(null);
   // Ticks are kept on the account (auth user metadata) as well as this browser, so a box
   // ticked on the phone stays ticked on the laptop (Bill saw his reset across devices).
@@ -111,7 +111,7 @@ const SocialTasks = ({ audience, showReview = true }: { audience: "talent" | "st
   }, []);
   const slackItem: Item = {
     id: "slack",
-    label: "Join our Slack",
+    label: "Join Tech Faculty Work",
     href: SLACK_LINK,
     note:
       audience === "talent"
@@ -167,7 +167,7 @@ const SocialTasks = ({ audience, showReview = true }: { audience: "talent" | "st
                 <a href="/talent/leaderboard" className="font-medium text-link hover:underline">See the challenges</a>
               </>
             ) : (
-              <>Watch our WhatsApp and Slack for new trainings and job openings, shared there first.</>
+              <>Watch our WhatsApp and Tech Faculty Work for new trainings and job openings, shared there first.</>
             )}
           </span>
         </p>
@@ -196,7 +196,7 @@ const SocialTasks = ({ audience, showReview = true }: { audience: "talent" | "st
         <div>
           <p className="flex items-center gap-2 font-semibold">
             <Megaphone size={18} className="text-primary" />
-            {audience === "student" ? "Student checklist: join Slack, follow and support Tech Faculty" : "Talent checklist: join Slack, follow and support Tech Faculty"}
+            {audience === "student" ? "Student checklist: sign in to Tech Faculty Work, follow and support Tech Faculty" : "Talent checklist: sign in to Tech Faculty Work, follow and support Tech Faculty"}
           </p>
           <p className="mt-0.5 text-xs text-muted-foreground">
             {audience === "student"

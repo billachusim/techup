@@ -1,4 +1,14 @@
 // Server-only Slack helpers. Calls go through the Lovable connector gateway.
+// From Sunday 6 Dec 2026 (work-post.server.ts WORK_CUTOVER_AT) the posting helpers below go to
+// Tech Faculty Work instead of Slack; Slack stays as a read-only backup (Bill, 4 Dec 2026).
+import {
+  workChannelPost,
+  workDirectMessage,
+  workEnsureChannel,
+  workFindUser,
+  workInvite,
+  workMode,
+} from "@/lib/work-post.server";
 const GATEWAY = "https://connector-gateway.lovable.dev/slack/api";
 
 /** The workspace-wide channel every vetted talent is added to. */
@@ -77,6 +87,7 @@ export async function listChannels(): Promise<SlackChannel[]> {
  * Used for rolling student course cohort channels (#course-ai-web-dev etc).
  */
 export async function ensureChannel(name: string, topic?: string, formerNames: string[] = []): Promise<SlackChannel> {
+  if (workMode()) return (await workEnsureChannel(name, topic, formerNames)) as SlackChannel;
   const clean = name.replace(/^#/, "").toLowerCase();
   const channels = await listChannels();
   // A channel that was renamed in Slack is still found under its old name, so
@@ -102,6 +113,7 @@ export async function ensureChannel(name: string, topic?: string, formerNames: s
 /** Resolves a talent's Slack member id from their email address. */
 export async function findSlackUserByEmail(email?: string | null): Promise<string | null> {
   if (!email) return null;
+  if (workMode()) return workFindUser(email);
   const res = await slackGet("users.lookupByEmail", { email });
   if (res.ok) return res.user?.id ?? null;
   if (res.error === "users_not_found") return null;
@@ -112,6 +124,7 @@ export type InviteOutcome = "invited" | "already_in_channel" | "no_slack_account
 
 /** Adds a Slack member to a channel. Treats "already there" as success. */
 export async function inviteToChannel(channelId: string, slackUserId: string): Promise<InviteOutcome> {
+  if (workMode()) return workInvite(channelId, slackUserId);
   let res = await slackPost("conversations.invite", { channel: channelId, users: slackUserId });
   if (!res.ok && res.error === "not_in_channel") {
     // Public channels: the app can add itself first, then invite.
@@ -128,6 +141,7 @@ export async function inviteToChannel(channelId: string, slackUserId: string): P
 
 /** Best-effort channel announcement; never blocks the main flow. */
 export async function postChannelMessage(channelId: string, text: string): Promise<void> {
+  if (workMode()) return workChannelPost(channelId, text);
   try {
     const res = await slackPost("chat.postMessage", {
       channel: channelId, text, unfurl_links: false,
@@ -141,6 +155,7 @@ export async function postChannelMessage(channelId: string, text: string): Promi
 
 /** Best-effort direct message from Tech Faculty NG to one Slack member. Returns whether it was delivered. */
 export async function sendDirectMessage(slackUserId: string, text: string): Promise<boolean> {
+  if (workMode()) return workDirectMessage(slackUserId, text);
   try {
     const opened = await slackPost("conversations.open", { users: slackUserId });
     if (!opened.ok || !opened.channel?.id) {

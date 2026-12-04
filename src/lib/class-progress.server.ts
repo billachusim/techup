@@ -117,7 +117,7 @@ export async function sendClassBriefing(
     let slackUserId = profile?.slack_user_id ?? null;
     if (!slackUserId && profile?.email) {
       slackUserId = await findSlackUserByEmail(profile.email).catch(() => null);
-      if (slackUserId) {
+      if (slackUserId && !slackUserId.startsWith("tfw:")) {
         await supabaseAdmin.from("profiles").update({ slack_user_id: slackUserId }).eq("id", userId);
       }
     }

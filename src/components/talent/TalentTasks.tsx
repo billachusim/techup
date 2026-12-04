@@ -248,15 +248,15 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
                       </Button>
                     </div>
                     <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-muted-foreground">
-                      <Slack size={14} className="text-primary" /> You can also send it in Slack (DM) with your Talent ID {talentIdFor(profileId)}.{" "}
-                      <a href={SLACK_LINK} target="_blank" rel="noopener noreferrer" className="text-link hover:underline">Not on Slack yet? Join here</a>.
+                      <Slack size={14} className="text-primary" /> You can also send it in Tech Faculty Work (DM) with your Talent ID {talentIdFor(profileId)}.{" "}
+                      <a href={SLACK_LINK} target="_blank" rel="noopener noreferrer" className="text-link hover:underline">Not on Tech Faculty Work yet? Sign in here</a>.
                     </p>
                     {/* Bill, 2 Dec 2026: one WhatsApp option, for Trial-level tasks only (free entry and paid).
-                        Slack is needed to move up to Contractor. */}
+                        Tech Faculty Work is needed to move up to Contractor. */}
                     {(c.is_entry || step === "Trial") && (
                       <>
                         <p className="text-muted-foreground">
-                          Trial tasks (free and paid) can also be sent on WhatsApp. Join Slack soon: you need it to move up to Contractor.
+                          Trial tasks (free and paid) can also be sent on WhatsApp. Sign in to Tech Faculty Work soon: you need it to move up to Contractor.
                         </p>
                         <Button asChild size="sm" variant="outline" className="min-h-11 gap-2">
                           <a href={taskSubmissionUrl({ id: c.task_id, title: `${c.task_title} (Talent ID ${talentIdFor(profileId)})` })} target="_blank" rel="nofollow noopener noreferrer">

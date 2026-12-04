@@ -14,9 +14,9 @@ export type TrustGuide = {
 
 const gettingStarted = `## How starting and payment work at Tech Faculty
 
-Everyone starts with a **free entry task**, sent on [Slack](https://techfaculty.ng/slack) the same day you join. There is no rush: read the brief and do it at your own pace. This is an unpaid entry assessment, not a fee you transfer to us. Paid tasks follow after your entry work is accepted; completing it is not a promise of immediate work.
+Everyone starts with a **free entry task**, sent on [Tech Faculty Work](https://work.techfaculty.ng) the same day you join. There is no rush: read the brief and do it at your own pace. This is an unpaid entry assessment, not a fee you transfer to us. Paid tasks follow after your entry work is accepted; completing it is not a promise of immediate work.
 
-You can also **start from your phone** on [/talent](/talent) and submit a starter task on WhatsApp before joining Slack. We review phone-start submissions the same day. Join Slack at your own pace, but you need Slack before you can get a Contractor contract. Once there, use Slack for your task briefs, questions and work submissions.
+You can also **start from your phone** on [/talent](/talent) and submit a starter task on WhatsApp before signing in to Tech Faculty Work. We review phone-start submissions the same day. Open Tech Faculty Work at your own pace, but you need Tech Faculty Work before you can get a Contractor contract. Once there, use Slack for your task briefs, questions and work submissions.
 
 Your **first paid task is paid within 48 hours of approval**, sometimes the same day. After that, pay comes every Friday. Approval is different from simply submitting a file: your work must meet the brief and may need corrections.
 

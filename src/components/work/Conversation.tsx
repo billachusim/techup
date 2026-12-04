@@ -453,13 +453,19 @@ export function ChannelView({
       )}
 
       <div className="shrink-0">
-        <Composer
-          conv={conv}
-          placeholder={isDm ? `Message ${name}` : `Message #${name}`}
-          canPost={row?.can_post ?? true}
-          isMobile={isMobile}
-          onSent={() => bottomRef.current?.scrollIntoView()}
-        />
+        {row?.kind === "app" ? (
+          <div className="mx-3 mb-[max(12px,env(safe-area-inset-bottom))] rounded-xl border border-black/15 px-4 py-3 text-[15px] text-[#616061]">
+            Sending messages to this app has been turned off.
+          </div>
+        ) : (
+          <Composer
+            conv={conv}
+            placeholder={isDm ? `Message ${name}` : `Message #${name}`}
+            canPost={row?.can_post ?? true}
+            isMobile={isMobile}
+            onSent={() => bottomRef.current?.scrollIntoView()}
+          />
+        )}
       </div>
 
       {details && (

@@ -1,5 +1,5 @@
 // Phone layout: Home, DMs, Activity and Search tabs, full-screen chats and threads, Catch Up.
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   AtSign,
@@ -9,6 +9,7 @@ import {
   ChevronUp,
   Hash,
   Headphones,
+  LayoutGrid,
   History,
   Home,
   ListTodo,
@@ -17,6 +18,7 @@ import {
   Plus,
   Search,
   SquarePen,
+  Star,
   Zap,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -24,6 +26,7 @@ import { cn } from "@/lib/utils";
 import { useHomeCounts, useMyStatus, type SidebarRow } from "./api";
 import { Avatar, C, ChannelIcon, isChannel } from "./format";
 import { CatchUp } from "./CatchUp";
+import { toggleStar, useStarred } from "./starred";
 import { ChannelView, ThreadView } from "./Conversation";
 import {
   ActivityView,
@@ -235,10 +238,18 @@ function MobileHome({ open }: { open: (d: Dialog) => void }) {
   const [allUnreadDms, setAllUnreadDms] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
 
-  const channels = sidebar.filter((s) => isChannel(s.kind));
+  const starredIds = useStarred();
+  const [sheet, setSheet] = useState<SidebarRow | null>(null);
+  // Starred chats get their own section (press and hold a chat to star it), apps get "Apps".
+  const starred = starredIds
+    .map((id) => sidebar.find((s) => s.id === id))
+    .filter((s): s is SidebarRow => !!s);
+  const rest = sidebar.filter((s) => !starredIds.includes(s.id));
+  const apps = rest.filter((s) => s.kind === "app");
+  const channels = rest.filter((s) => isChannel(s.kind));
   // Real DMs first (like Slack), then website desk chats (named "Name · HR desk" etc.).
-  const dms = sidebar
-    .filter((s) => !isChannel(s.kind))
+  const dms = rest
+    .filter((s) => !isChannel(s.kind) && s.kind !== "app")
     .sort(
       (a, b) =>
         Number(b.kind === "direct") - Number(a.kind === "direct") ||
@@ -289,12 +300,16 @@ function MobileHome({ open }: { open: (d: Dialog) => void }) {
     mentions: <AtSign className="h-[18px] w-[18px]" />,
     channels: <Hash className="h-[18px] w-[18px]" />,
     dms: <MessagesSquare className="h-[18px] w-[18px]" />,
+    apps: <LayoutGrid className="h-[18px] w-[18px]" />,
+    starred: <Star className="h-[18px] w-[18px]" />,
   };
   const sectionGo: Record<string, () => void> = {
     unreaddms: () => go({ v: "dms" }),
     mentions: () => go({ v: "activity" }),
     channels: () => open("browse"),
     dms: () => go({ v: "dms" }),
+    apps: () => apps[0] && openChat(apps[0].id),
+    starred: () => starred[0] && openChat(starred[0].id),
   };
 
   const section = (
@@ -345,6 +360,7 @@ function MobileHome({ open }: { open: (d: Dialog) => void }) {
               key={`${id}-${r.id}`}
               r={r}
               onClick={() => openChat(r.id)}
+              onLongPress={() => setSheet(r)}
             />
           ))}
           {extra}
@@ -457,6 +473,8 @@ function MobileHome({ open }: { open: (d: Dialog) => void }) {
           )}
         {mentionChans.length > 0 &&
           section("mentions", "Mentions", mentionChans)}
+        {apps.length > 0 && section("apps", "Apps", apps)}
+        {starred.length > 0 && section("starred", "Starred", starred)}
         {section(
           "channels",
           "Channels",
@@ -489,19 +507,104 @@ function MobileHome({ open }: { open: (d: Dialog) => void }) {
           () => open("new"),
         )}
       </div>
+      {sheet && (
+        <div
+          className="fixed inset-0 z-[60] bg-black/40"
+          onClick={() => setSheet(null)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="tfw-pop absolute inset-x-0 bottom-0 animate-in slide-in-from-bottom rounded-t-[22px] bg-white pb-[max(16px,env(safe-area-inset-bottom))] pt-2 shadow-2xl duration-200"
+          >
+            <div className="mx-auto mb-2 h-1 w-10 rounded-full bg-black/15" />
+            <p className="truncate px-5 pb-2 text-[17px] font-black text-[#1d1c1d]">
+              {sheet.name}
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                const on = toggleStar(sheet.id);
+                toast(on ? "Moved to Starred" : "Removed from Starred");
+                setSheet(null);
+              }}
+              className="flex w-full items-center gap-4 px-5 py-3.5 text-left text-[16px] text-[#1d1c1d] active:bg-black/[0.05]"
+            >
+              <Star className="h-5 w-5 text-[#616061]" />
+              {starredIds.includes(sheet.id)
+                ? "Remove from Starred"
+                : "Move to Starred"}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                openChat(sheet.id);
+                setSheet(null);
+              }}
+              className="flex w-full items-center gap-4 px-5 py-3.5 text-left text-[16px] text-[#1d1c1d] active:bg-black/[0.05]"
+            >
+              <MessagesSquare className="h-5 w-5 text-[#616061]" />
+              Open
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
 
-function HomeRow({ r, onClick }: { r: SidebarRow; onClick: () => void }) {
+function HomeRow({
+  r,
+  onClick,
+  onLongPress,
+}: {
+  r: SidebarRow;
+  onClick: () => void;
+  onLongPress?: () => void;
+}) {
   const unread = r.unread > 0 && !r.muted;
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const fired = useRef(false);
+  const cancel = () => {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = null;
+  };
   return (
     <button
       type="button"
-      onClick={onClick}
-      className="flex w-full items-center gap-3 px-4 py-[7px] text-left active:bg-black/[0.05]"
+      onClick={() => {
+        if (fired.current) {
+          fired.current = false;
+          return;
+        }
+        onClick();
+      }}
+      onPointerDown={() => {
+        if (!onLongPress) return;
+        fired.current = false;
+        cancel();
+        timer.current = setTimeout(() => {
+          fired.current = true;
+          navigator.vibrate?.(10);
+          onLongPress();
+        }, 450);
+      }}
+      onPointerUp={cancel}
+      onPointerLeave={cancel}
+      onPointerCancel={cancel}
+      onContextMenu={(e) => {
+        if (!onLongPress) return;
+        e.preventDefault();
+        cancel();
+        fired.current = true;
+        onLongPress();
+      }}
+      className="flex w-full select-none items-center gap-3 px-4 py-[7px] text-left [-webkit-touch-callout:none] active:bg-black/[0.05]"
     >
-      {isChannel(r.kind) ? (
+      {r.kind === "app" ? (
+        <span className="flex h-6 w-6 items-center justify-center overflow-hidden rounded-md bg-white ring-1 ring-black/10">
+          <img src="/logo.png" alt="" className="h-5 w-5 object-contain" />
+        </span>
+      ) : isChannel(r.kind) ? (
         <span className="flex h-6 w-6 items-center justify-center text-[#616061]">
           <ChannelIcon isPrivate={r.is_private} className="h-[18px] w-[18px]" />
         </span>
@@ -525,6 +628,11 @@ function HomeRow({ r, onClick }: { r: SidebarRow; onClick: () => void }) {
       >
         {r.name}
       </span>
+      {r.kind === "app" && (
+        <span className="rounded bg-black/[0.06] px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-[#616061]">
+          App
+        </span>
+      )}
       {r.mentions > 0 ? (
         <span
           className="flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[12px] font-bold text-white"

@@ -41,7 +41,7 @@ export type Author = {
 
 export type SidebarRow = {
   id: string;
-  kind: "channel" | "direct" | "support" | "project";
+  kind: "channel" | "direct" | "support" | "project" | "app";
   name: string;
   is_private: boolean;
   topic: string | null;

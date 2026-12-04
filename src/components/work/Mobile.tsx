@@ -385,7 +385,7 @@ function MobileHome({ open }: { open: (d: Dialog) => void }) {
                 src={avatar}
                 size={34}
                 rounded="rounded-full"
-                presence={isAway() ? "away" : "active"}
+                presence={(st?.away ?? isAway()) ? "away" : "active"}
                 ring="border-white"
               />
             </button>

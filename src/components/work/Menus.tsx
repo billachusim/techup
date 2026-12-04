@@ -31,6 +31,7 @@ import {
   refreshAll,
   setChannelTopic,
   setMuted,
+  setPresence,
   setStatus,
   startDirect,
   useChannel,
@@ -502,7 +503,7 @@ export function AvatarMenu({
   const qc = useQueryClient();
   const { logout } = useUser();
   const { data: st } = useMyStatus(userId);
-  const [away, setAway] = useState(isAway());
+  const [away, setAway] = useState(st?.away ?? isAway());
   const [pause, setPause] = useState(false);
   const paused = st?.dnd_until && new Date(st.dnd_until) > new Date();
 
@@ -510,12 +511,19 @@ export function AvatarMenu({
     const until =
       mins === null ? null : new Date(Date.now() + mins * 60_000).toISOString();
     try {
-      await setStatus(
-        st?.emoji ?? null,
-        st?.text ?? null,
-        st?.clear_at ?? null,
-        until,
-      );
+      try {
+        await setPresence(
+          mins === null ? { clearPause: true } : { pauseUntil: until },
+        );
+      } catch {
+        // Older database without app_work_set_presence: keep the status row in step.
+        await setStatus(
+          st?.emoji ?? null,
+          st?.text ?? null,
+          st?.clear_at ?? null,
+          until,
+        );
+      }
       qc.invalidateQueries({ queryKey: keys.status });
       toast.success(
         mins === null
@@ -576,6 +584,11 @@ export function AvatarMenu({
               /* storage blocked */
             }
             setAway(next);
+            void setPresence({ away: next })
+              .then(() => qc.invalidateQueries({ queryKey: keys.status }))
+              .catch(() => {
+                /* the local flag still shows it on this device */
+              });
             toast.success(next ? "You're set as away" : "You're active");
           }}
         >

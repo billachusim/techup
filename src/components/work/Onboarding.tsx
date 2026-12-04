@@ -16,6 +16,14 @@ export const needsOnboarding = () => {
   }
 };
 
+export const markOnboarded = () => {
+  try {
+    localStorage.setItem(KEY, "1");
+  } catch {
+    /* storage blocked */
+  }
+};
+
 const ROLES = [
   {
     id: "talent",
@@ -61,12 +69,8 @@ export function Onboarding({
         p_business_role: picked.has("business") ? bizRole : null,
       });
     } catch {
-      /* falls back to the channels the account already has */
-    }
-    try {
-      await rpc("app_join_my_channels");
-    } catch {
-      /* ignore */
+      // Falls back to joining the channels the account already qualifies for.
+      await rpc("app_join_my_channels").catch(() => undefined);
     }
     try {
       localStorage.setItem(KEY, "1");

@@ -6,6 +6,8 @@
   .tfw-root .tfw-tab-on { background-color:rgba(255,255,255,.14); }
   .tfw-root .tfw-catchup { background-color:#111315; }
   .tfw-root img[src="/logo.png"] { background:#fff; }
+  /* Black (ink) fills become Slack's dark grey so they stay visible. */
+  .tfw-root [style*="rgb(17, 17, 17)"] { background-color:#3b3d42 !important; }
   .tfw-root [class~="bg-white"] { background-color:#1a1d21; }
   .tfw-root [class~="bg-white/95"] { background-color:rgba(34,37,41,.95); }
   .tfw-root [class~="bg-white/90"] { background-color:rgba(34,37,41,.9); }

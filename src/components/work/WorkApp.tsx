@@ -11,7 +11,6 @@ import {
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useUser } from "@/contexts/UserContext";
-import { useIsMobile } from "@/hooks/use-mobile";
 import { useIsStaff } from "@/hooks/useIsStaff";
 import { getSupabase } from "@/integrations/supabase/lazy";
 import {
@@ -22,12 +21,13 @@ import {
   useSidebar,
   useWorkRealtime,
   type SidebarRow,
+  useMyRoles,
 } from "./api";
 import { C } from "./format";
 import { DesktopShell } from "./Desktop";
 import { MobileShell } from "./Mobile";
 import { registerWorkServiceWorker } from "./pwa";
-import { needsOnboarding, Onboarding } from "./Onboarding";
+import { markOnboarded, needsOnboarding, Onboarding } from "./Onboarding";
 import "./work.css";
 
 export type View =
@@ -128,6 +128,22 @@ export function WorkApp() {
   );
 }
 
+/** Phone layout under 768px, decided on the first render so phones never flash the desktop view. */
+function usePhoneLayout() {
+  const q = "(max-width: 767px)";
+  const [phone, setPhone] = useState(
+    () => typeof window !== "undefined" && window.matchMedia(q).matches,
+  );
+  useEffect(() => {
+    const m = window.matchMedia(q);
+    const on = () => setPhone(m.matches);
+    on();
+    m.addEventListener("change", on);
+    return () => m.removeEventListener("change", on);
+  }, []);
+  return phone;
+}
+
 function Signed({
   userId,
   name,
@@ -137,7 +153,7 @@ function Signed({
   name: string;
   slackId: string | null;
 }) {
-  const isMobile = useIsMobile();
+  const isMobile = usePhoneLayout();
   const { isStaff } = useIsStaff();
   const avatar = useSlackAvatar(slackId);
   const search = useSearch({ strict: false }) as WorkSearch;
@@ -146,6 +162,14 @@ function Signed({
   const { data: sidebar = [] } = useSidebar();
   const { data: settings } = useSettings();
   const [onboard, setOnboard] = useState(() => needsOnboarding());
+  const { data: myRoles } = useMyRoles(userId);
+  // The server knows if this account already picked its roles (on any device).
+  useEffect(() => {
+    if (myRoles?.onboarded) {
+      setOnboard(false);
+      markOnboarded();
+    } else if (myRoles && !myRoles.onboarded) setOnboard(true);
+  }, [myRoles]);
   useWorkRealtime(userId);
 
   const view: View = search.v ?? "home";

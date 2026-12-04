@@ -350,6 +350,7 @@ export type MyStatus = {
   text: string | null;
   clear_at: string | null;
   dnd_until: string | null;
+  away?: boolean;
 };
 
 export const useMyStatus = (userId: string | undefined) =>
@@ -361,7 +362,7 @@ export const useMyStatus = (userId: string | undefined) =>
       // eslint-disable-next-line @typescript-eslint/no-explicit-any -- app_* tables newer than generated types
       const { data } = await (sb as unknown as { from: (t: string) => any })
         .from("app_user_status")
-        .select("emoji,text,clear_at,dnd_until")
+        .select("*")
         .eq("user_id", userId)
         .maybeSingle();
       return (data ?? {
@@ -369,9 +370,70 @@ export const useMyStatus = (userId: string | undefined) =>
         text: null,
         clear_at: null,
         dnd_until: null,
+        away: false,
       }) as MyStatus;
     },
   });
+
+/** Away and paused notifications, stored on the server so pushes respect them. */
+export const setPresence = (p: {
+  away?: boolean;
+  pauseUntil?: string | null;
+  clearPause?: boolean;
+}) =>
+  rpc("app_work_set_presence", {
+    p_away: p.away ?? null,
+    p_pause_until: p.pauseUntil ?? null,
+    p_clear_pause: !!p.clearPause,
+  });
+
+export type MyRoles = {
+  roles: string[];
+  business_role: string | null;
+  onboarded: boolean;
+  audiences: string[];
+};
+export const useMyRoles = (userId: string | undefined) =>
+  useQuery({
+    queryKey: ["work", "my-roles", userId],
+    enabled: !!userId,
+    staleTime: 5 * 60_000,
+    queryFn: () => rpc<MyRoles>("app_work_my_roles"),
+  });
+
+export type ReactionAlert = {
+  id: string;
+  title: string;
+  body: string | null;
+  link: string | null;
+  read_at: string | null;
+  created_at: string;
+};
+export const useReactionAlerts = (userId: string | undefined) =>
+  useQuery({
+    queryKey: ["work", "reaction-alerts", userId],
+    enabled: !!userId,
+    queryFn: async () => {
+      const sb = await getSupabase();
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- app_* tables newer than generated types
+      const { data } = await (sb as unknown as { from: (t: string) => any })
+        .from("app_notifications")
+        .select("id,title,body,link,read_at,created_at")
+        .eq("user_id", userId)
+        .eq("kind", "reaction")
+        .order("created_at", { ascending: false })
+        .limit(50);
+      return (data ?? []) as ReactionAlert[];
+    },
+  });
+
+/** "/chat/<conv>?thread=<root>" from a notification into the chat and thread ids. */
+export const parseChatLink = (link: string | null) => {
+  const m = link?.match(
+    /\/chat\/([0-9a-f-]{36})(?:\?thread=([0-9a-f-]{36}))?/i,
+  );
+  return m ? { conv: m[1]!, thread: m[2] ?? null } : null;
+};
 
 /** The signed-in person's Slack photo, when their account is linked to a Slack profile. */
 export const useSlackAvatar = (slackId: string | null) =>

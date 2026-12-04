@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
-import { useHomeCounts, type SidebarRow } from "./api";
+import { useHomeCounts, useMyStatus, type SidebarRow } from "./api";
 import { Avatar, C, ChannelIcon, isChannel } from "./format";
 import { CatchUp } from "./CatchUp";
 import { ChannelView, ThreadView } from "./Conversation";
@@ -53,7 +53,9 @@ type Dialog =
   | "prefs";
 
 export function DesktopShell() {
-  const { view, conv, thread, go, closeThread, name, avatar } = useWork();
+  const { view, conv, thread, go, closeThread, name, avatar, userId } =
+    useWork();
+  const { data: st } = useMyStatus(userId);
   const [dialog, setDialog] = useState<Dialog>(null);
   const { data: counts } = useHomeCounts();
   const { sidebar } = useWork();
@@ -210,7 +212,7 @@ export function DesktopShell() {
               name={name}
               src={avatar}
               size={36}
-              presence={isAway() ? "away" : "active"}
+              presence={(st?.away ?? isAway()) ? "away" : "active"}
               ring="border-[#0b1510]"
             />
           </button>

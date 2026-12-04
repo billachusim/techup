@@ -19,8 +19,10 @@ import {
   refreshAll,
   saveMessage,
   setRead,
+  parseChatLink,
   useMentions,
   useMessages,
+  useReactionAlerts,
   useSaved,
   useSearch,
   useThreads,
@@ -31,6 +33,7 @@ import {
   Avatar,
   C,
   ChannelIcon,
+  emojiFor,
   isChannel,
   plain,
   Rich,
@@ -78,10 +81,13 @@ export function ScreenTitle({
 // ---- Activity ----------------------------------------------------------------------------------
 
 export function ActivityView({ isMobile }: { isMobile?: boolean }) {
-  const { openChat, openThread, chat } = useWork();
-  const [tab, setTab] = useState<"all" | "mentions" | "threads">("all");
+  const { openChat, openThread, chat, userId } = useWork();
+  const [tab, setTab] = useState<"all" | "mentions" | "threads" | "reactions">(
+    "all",
+  );
   const { data: mentions = [], isLoading: l1 } = useMentions();
   const { data: threads = [], isLoading: l2 } = useThreads();
+  const { data: reactions = [] } = useReactionAlerts(userId);
   const items = useMemo(() => {
     const a = mentions.map((m) => ({
       kind: "mention" as const,
@@ -95,30 +101,53 @@ export function ActivityView({ isMobile }: { isMobile?: boolean }) {
       key: `t-${t.root_id}`,
       t,
     }));
-    const all = tab === "mentions" ? a : tab === "threads" ? b : [...a, ...b];
+    const c = reactions.map((r) => ({
+      kind: "reaction" as const,
+      at: r.created_at,
+      key: `r-${r.id}`,
+      r,
+    }));
+    const all =
+      tab === "mentions"
+        ? a
+        : tab === "threads"
+          ? b
+          : tab === "reactions"
+            ? c
+            : [...a, ...b, ...c];
     return all
-      .filter((x) =>
-        chat(x.kind === "mention" ? x.m.conversation_id : x.t.conversation_id),
+      .filter(
+        (x) =>
+          x.kind === "reaction" ||
+          chat(
+            x.kind === "mention" ? x.m.conversation_id : x.t.conversation_id,
+          ),
       )
       .sort((x, y) => y.at.localeCompare(x.at));
-  }, [mentions, threads, tab, chat]);
+  }, [mentions, threads, reactions, tab, chat]);
 
   return (
     <div className="flex h-full min-w-0 flex-1 flex-col bg-white">
       <ScreenTitle title="Activity" isMobile={isMobile} />
-      <div className="flex shrink-0 gap-2 px-4 py-2">
-        {(["all", "mentions", "threads"] as const).map((t) => (
+      <div className="flex shrink-0 gap-2 overflow-x-auto px-4 py-2 [scrollbar-width:none]">
+        {(["all", "mentions", "threads", "reactions"] as const).map((t) => (
           <button
             key={t}
             type="button"
             onClick={() => setTab(t)}
             className={cn(
-              "h-8 rounded-full px-3.5 text-[14px] font-bold capitalize",
+              "h-8 shrink-0 rounded-full px-3.5 text-[14px] font-bold capitalize",
               tab === t ? "text-white" : "bg-black/[0.06] text-[#1d1c1d]",
             )}
             style={tab === t ? { background: C.ink } : undefined}
           >
-            {t === "all" ? "All" : t === "mentions" ? "@ Mentions" : "Threads"}
+            {t === "all"
+              ? "All"
+              : t === "mentions"
+                ? "@ Mentions"
+                : t === "threads"
+                  ? "Threads"
+                  : "Reactions"}
           </button>
         ))}
       </div>
@@ -132,6 +161,48 @@ export function ActivityView({ isMobile }: { isMobile?: boolean }) {
           />
         )}
         {items.map((x) => {
+          if (x.kind === "reaction") {
+            const to = parseChatLink(x.r.link);
+            const raw = x.r.title.match(/ reacted (\S+) /)?.[1] ?? "";
+            const shown = /^:?[a-z0-9_+-]+:?$/i.test(raw)
+              ? emojiFor(raw.replace(/:/g, ""))
+              : raw || "🙂";
+            return (
+              <button
+                key={x.key}
+                type="button"
+                onClick={() =>
+                  to &&
+                  (to.thread
+                    ? openThread(to.conv, to.thread)
+                    : openChat(to.conv))
+                }
+                className="flex w-full gap-3 border-b border-black/[0.06] px-4 py-3 text-left hover:bg-[#f8f8f8]"
+              >
+                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-black/[0.06] text-[20px]">
+                  {shown}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-baseline gap-2">
+                    <span className="truncate text-[13px] text-[#616061]">
+                      Reaction
+                    </span>
+                    <span className="ml-auto shrink-0 text-[12px] text-[#616061]">
+                      {shortAgo(x.at)}
+                    </span>
+                  </span>
+                  <span className="block text-[15px] font-black">
+                    {raw ? x.r.title.replace(raw, shown) : x.r.title}
+                  </span>
+                  {x.r.body && (
+                    <span className="line-clamp-2 text-[15px] text-[#1d1c1d]">
+                      {plain(x.r.body)}
+                    </span>
+                  )}
+                </span>
+              </button>
+            );
+          }
           const conv =
             x.kind === "mention" ? x.m.conversation_id : x.t.conversation_id;
           const row = chat(conv);

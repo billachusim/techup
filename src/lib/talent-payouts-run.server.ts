@@ -229,6 +229,9 @@ export async function gateQueued(runId: string) {
   const activeIds = active.map((a) => a.id);
   const { data: usedAccounts } = activeIds.length ? await sb.from("payout_items").select("account_id").in("account_id", activeIds).in("status", ["sent", "paid"]) : { data: [] };
   const used = new Set((usedAccounts ?? []).map((r: any) => r.account_id));
+  // A talent we have paid before (any live paid row) is not a first-time payee.
+  const { data: paidTalentRows } = tids.length ? await sb.from("payout_items").select("talent_profile_id").in("talent_profile_id", tids).eq("live", true).eq("status", "paid") : { data: [] };
+  const paidTalents = new Set((paidTalentRows ?? []).map((r: any) => r.talent_profile_id));
 
   const since30 = Date.now() - 30 * 86_400_000;
   const payees = new Map<string, PayeeFacts>();
@@ -252,11 +255,10 @@ export async function gateQueued(runId: string) {
             holder: a.holder,
             guardianName: a.guardian_name,
             guardianWhatsapp: a.guardian_whatsapp,
-            // Accounts HQ has already paid by hand (seeded by the CAO) are not "new".
-            activeSince: a.entered_via === "finance-paid-before" ? "2000-01-01T00:00:00Z" : a.created_at,
+            activeSince: a.created_at,
             // The first account is not a change.
             changesLast30Days: Math.max(0, recent - (mine.length === recent ? 1 : 0)),
-            firstTime: !used.has(a.id) && a.entered_via !== "finance-paid-before",
+            firstTime: !used.has(a.id) && !paidTalents.has(p.id),
           }
         : null,
     });

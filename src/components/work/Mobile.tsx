@@ -31,6 +31,7 @@ import {
 } from "./api";
 import { Avatar, C, ChannelIcon, isChannel, Rich, time } from "./format";
 import { CatchUp } from "./CatchUp";
+import { NotifyBanner } from "./NotifyBanner";
 import { useSections, useStarred } from "./starred";
 import { useChatActions, type ChatAction } from "./chatActions";
 import { ChannelView, ThreadView } from "./Conversation";
@@ -440,6 +441,7 @@ function MobileHome({ open }: { open: (d: Dialog) => void }) {
           }
         }}
       >
+        <NotifyBanner />
         <div className="flex gap-2.5 overflow-x-auto px-4 pb-2 pt-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {cards.map((c) => (
             <button

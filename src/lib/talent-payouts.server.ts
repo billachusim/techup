@@ -1,5 +1,5 @@
 // Server-only: upserts Finance Master payment rows into talent_payouts.
-import { emailKey, isPeoplePayRow, mapKind, mapStatus, parseAmount, phoneKey, type SheetPayoutRow } from "@/lib/talent-payouts";
+import { emailKey, isPeoplePayRow, mapKind, mapStatus, parseAmount, payeeLabel, phoneKey, type SheetPayoutRow } from "@/lib/talent-payouts";
 
 export async function syncTalentPayouts(rows: SheetPayoutRow[]) {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -13,6 +13,24 @@ export async function syncTalentPayouts(rows: SheetPayoutRow[]) {
       const k = phoneKey(ph);
       if (k.length === 10 && !byPhone.has(k)) byPhone.set(k, p.id);
     }
+  }
+
+  // Someone we pay who never got a talent profile (seeded before sign-up, or staff) could not
+  // see their earnings (Olisa, Dave; Bill 4 Dec 2026). Give every paid email a profile; it
+  // attaches to their login by email when they open the dashboard (claim_my_talent_profile).
+  const created: string[] = [];
+  for (const r of rows.slice(0, 2000)) {
+    if (!mapStatus(String(r.status ?? "")) || !isPeoplePayRow(r.category, r.payee)) continue;
+    const e = emailKey(String(r.contact ?? "").split(/[,;/\s]+/).find((x) => x.includes("@")) ?? "");
+    if (!e || !e.includes("@") || byEmail.has(e)) continue;
+    const { data: made, error } = await supabaseAdmin
+      .from("talent_profiles")
+      .insert({ full_name: payeeLabel(r.payee).slice(0, 120), email: e } as never)
+      .select("id")
+      .single();
+    if (error || !made) continue;
+    byEmail.set(e, (made as { id: string }).id);
+    created.push(e);
   }
 
   const upserts: Record<string, unknown>[] = [];
@@ -51,5 +69,5 @@ export async function syncTalentPayouts(rows: SheetPayoutRow[]) {
     // Rejected / held in the sheet: take them off the talent's page.
     await supabaseAdmin.from("talent_payouts").delete().in("source_ref", removed);
   }
-  return { synced: upserts.length, unmatched, skipped, removed };
+  return { synced: upserts.length, unmatched, skipped, removed, created };
 }

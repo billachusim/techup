@@ -45,7 +45,12 @@ const TalentEarnings = () => {
       }
       // Personal page: always filter to this user's own talent profile. Admins can read every
       // payout (RLS), so the role must never widen this view (Bill, 27 Nov 2026).
-      const { data: me } = await supabase.from("talent_profiles").select("id").eq("user_id", auth.user.id).maybeSingle();
+      let { data: me } = await supabase.from("talent_profiles").select("id").eq("user_id", auth.user.id).maybeSingle();
+      if (!me) {
+        // A profile we made before they signed up (same email): attach it now, as the dashboard does.
+        const { data: claimedId } = await supabase.rpc("claim_my_talent_profile");
+        if (claimedId) me = { id: claimedId as string };
+      }
       if (!me) {
         setRows([]);
         return;

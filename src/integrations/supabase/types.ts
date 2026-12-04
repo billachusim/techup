@@ -5424,6 +5424,7 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: number
       }
+      app_work_admins: { Args: Record<PropertyKey, never>; Returns: Json }
       app_work_author: {
         Args: {
           p_desk: string
@@ -5493,6 +5494,7 @@ export type Database = {
         }[]
       }
       app_work_my_roles: { Args: Record<PropertyKey, never>; Returns: Json }
+      app_work_owner_id: { Args: Record<PropertyKey, never>; Returns: string }
       app_work_search: {
         Args: { p_limit?: number; p_query: string }
         Returns: {
@@ -5504,6 +5506,10 @@ export type Database = {
           message_id: string
           thread_root: string
         }[]
+      }
+      app_work_set_admin: {
+        Args: { p_email: string; p_on: boolean }
+        Returns: Json
       }
       app_work_set_presence: {
         Args: {

@@ -5946,6 +5946,19 @@ export type Database = {
         }
         Returns: number
       }
+      public_leaderboard_live: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          active_weeks: string[]
+          city: string
+          family: string
+          first_name: string
+          last_active: string
+          month_tasks: number
+          step: string
+          tasks: number
+        }[]
+      }
       rate_task_fit: {
         Args: { p_claim: string; p_score: number }
         Returns: undefined

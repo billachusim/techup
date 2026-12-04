@@ -13,6 +13,11 @@ import { isWhatsAppOptOutMessage } from "@/lib/whatsapp-followups";
 import { claireInstructions, conversationInput, parseClaireReply, type ChatTurn, type ClaireDecision } from "@/lib/whatsapp-ai-reply";
 
 const HOUR = 3600 * 1000;
+// Credit savings (Bill, 4 Dec 2026): Ms. Claire is the most-used AI call. Plain
+// acknowledgements never reach her, and each contact gets at most this many AI
+// replies a day; after that the chat goes to staff as usual.
+const AI_MAX_PER_DAY = 10;
+const ACK_ONLY = /^[\s.!,]*(?:ok(?:ay)?|okk+|k+|alright|all right|noted|thanks?(?: you| u| so much| a lot)?|thank you(?: so much| very much)?|thx|tnx|tanks|tank you|done|sure|fine|cool|great|nice|good|seen|received|got it|i will|will do|no problem|np|amen|(?:[\u{1F44D}\u{1F64F}\u{2764}\u{1F60A}\u{1F642}\u{1F600}\u{1F44C}\u{2705}\u{1F4AF}]\u{FE0F}?)+)(?:[\s.!,]+(?:sir|ma|madam|boss|bro|dear|o|oo|ooo|(?:[\u{1F44D}\u{1F64F}\u{2764}\u{1F60A}\u{1F642}\u{1F600}\u{1F44C}\u{2705}\u{1F4AF}]\u{FE0F}?)+))*[\s.!,]*$/iu;
 const MODEL = "openai/gpt-6-astra";
 const SITE = "https://techfaculty.ng";
 
@@ -59,6 +64,21 @@ async function run(db: SupabaseClient, m: Inbound) {
   else if (staffMsgs?.length) quiet = "Staff are already chatting with this contact";
   else if (now - sentAt > RULES.staleMinutes * 60 * 1000) quiet = "Message arrived late";
   else if (sentToday >= RULES.maxPerDay) quiet = "Daily limit of automatic messages reached";
+
+  const aiToday = (recent ?? []).filter((r) => r.intent === "ai").length;
+  if (!quiet && decision.kind === "handoff" && decision.canTryAi && aiToday >= AI_MAX_PER_DAY) {
+    quiet = "Daily limit of AI replies reached";
+  }
+
+  // "ok", "thanks", a thumbs up: no reply needed, and no AI call to find that out.
+  if (!quiet && decision.kind === "handoff" && decision.canTryAi && ACK_ONLY.test(m.text.trim())) {
+    await db.from("whatsapp_auto_replies").insert({
+      inbound_wa_message_id: m.waMessageId, contact_phone: m.from, contact_name: m.name,
+      inbound_text: m.text.slice(0, 1000), intent: "ack", outcome: "handed_off",
+      reason: "No reply needed (just an acknowledgement)", acknowledged: false, resolved_at: new Date().toISOString(),
+    });
+    return;
+  }
 
   // Not a common question and not staff-only: Ms. Claire (AI) takes it after the webhook answers.
   if (!quiet && decision.kind === "handoff" && decision.canTryAi) {

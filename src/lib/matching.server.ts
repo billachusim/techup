@@ -93,6 +93,61 @@ Score every candidate. Judge on skill fit, seniority fit, location/remote fit an
   }
 }
 
+
+// Credit savings (Bill, 4 Dec 2026): the scheduled scan used to re-score the same
+// role/talent pairs with AI on every run. Scores are now cached for 14 days per
+// pair, keyed on everything the prompt uses, so a changed role or profile is
+// scored again but an unchanged pair never is. Cloudflare Cache API (no table).
+const SCORE_TTL_S = 14 * 24 * 3600;
+type Scored = { id: string; score: number; reason: string };
+
+async function pairKey(role: FullRole, c: Candidate): Promise<Request> {
+  const basis = JSON.stringify([
+    role.id, role.title, role.company, role.city, role.is_remote, role.seniority, role.summary,
+    role.description?.slice(0, 2000), role.required_skills, role.nice_to_have,
+    c.id, c.city, c.country, c.headline, c.skills, c.tools, c.years_experience, c.hours_per_week, c.work_mode, c.is_vetted,
+  ]);
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(basis));
+  const hex = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return new Request(`https://techfaculty.ng/__ai-cache/match-score-v1/${hex}`);
+}
+
+async function cachedAiScore(role: FullRole, shortlist: Candidate[]): Promise<Scored[] | null> {
+  const cache = (globalThis as typeof globalThis & { caches?: CacheStorage & { default?: Cache } }).caches?.default;
+  if (!cache) return aiScore(role, shortlist);
+  const keys = await Promise.all(shortlist.map((c) => pairKey(role, c)));
+  const hits: Scored[] = [];
+  const misses: Candidate[] = [];
+  await Promise.all(
+    shortlist.map(async (c, i) => {
+      try {
+        const hit = await cache.match(keys[i]);
+        if (hit) return void hits.push((await hit.json()) as Scored);
+      } catch {
+        /* a cache failure just means we score it */
+      }
+      misses.push(c);
+    }),
+  );
+  if (!misses.length) return hits;
+  const fresh = await aiScore(role, misses);
+  // AI unavailable: the caller falls back to keyword scores for the whole shortlist.
+  if (!fresh) return null;
+  await Promise.all(
+    fresh.map(async (s) => {
+      const i = shortlist.findIndex((c) => c.id === s.id);
+      if (i < 0) return;
+      try {
+        const headers = { "content-type": "application/json", "cache-control": `max-age=${SCORE_TTL_S}` };
+        await cache.put(keys[i], new Response(JSON.stringify(s), { headers }));
+      } catch {
+        /* not cached: scored again next time */
+      }
+    }),
+  );
+  return [...hits, ...fresh];
+}
+
 export type AutoMatchResult = {
   rolesChecked: number;
   created: number;
@@ -196,7 +251,7 @@ export async function runAutoMatch(opts: { roleIds?: string[]; talentIds?: strin
       .slice(0, 15);
     if (!shortlist.length) continue;
 
-    const ai = await aiScore(role, shortlist.map((x) => x.c));
+    const ai = await cachedAiScore(role, shortlist.map((x) => x.c));
     const scored =
       ai ??
       shortlist.map(({ c, base }) => ({

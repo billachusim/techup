@@ -26,7 +26,7 @@ import {
 import { C } from "./format";
 import { DesktopShell } from "./Desktop";
 import { MobileShell } from "./Mobile";
-import { registerWorkServiceWorker } from "./pwa";
+import { fitStandaloneViewport, registerWorkServiceWorker } from "./pwa";
 import { markOnboarded, needsOnboarding, Onboarding } from "./Onboarding";
 import "./work.css";
 
@@ -113,6 +113,7 @@ export function WorkApp() {
     };
   }, [isLoggedIn]);
 
+  useEffect(() => fitStandaloneViewport(), []);
   useEffect(() => {
     registerWorkServiceWorker();
   }, []);

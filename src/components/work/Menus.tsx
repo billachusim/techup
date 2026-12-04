@@ -16,6 +16,7 @@ import {
   Plus,
   Search,
   Settings,
+  ShieldCheck,
   Smartphone,
   X,
 } from "lucide-react";
@@ -29,6 +30,7 @@ import {
   joinChannel,
   keys,
   refreshAll,
+  rpc,
   setChannelTopic,
   setMuted,
   setPresence,
@@ -430,6 +432,9 @@ export function WorkspaceSheet({
   isMobile?: boolean;
   onPrefs: () => void;
 }) {
+  const { isStaff } = useWork();
+  const [admins, setAdmins] = useState(false);
+  if (admins) return <AdminsDialog isMobile={isMobile} onClose={onClose} />;
   return (
     <Modal
       onClose={onClose}
@@ -456,6 +461,11 @@ export function WorkspaceSheet({
         >
           Add a Workspace
         </SheetRow>
+        {isStaff && (
+          <SheetRow icon={<ShieldCheck />} onClick={() => setAdmins(true)}>
+            Workspace settings
+          </SheetRow>
+        )}
         <SheetRow
           icon={<Settings />}
           onClick={() => {
@@ -473,6 +483,134 @@ export function WorkspaceSheet({
         >
           Help
         </SheetRow>
+      </div>
+    </Modal>
+  );
+}
+
+// ---- Workspace settings: who is an admin (HR, GM, team and anyone Bill adds by email) -----------
+
+type AdminRow = {
+  user_id: string;
+  name: string | null;
+  email: string | null;
+  role: string;
+  is_owner?: boolean;
+};
+
+function AdminsDialog({
+  onClose,
+  isMobile,
+}: {
+  onClose: () => void;
+  isMobile?: boolean;
+}) {
+  const { userId } = useWork();
+  const [rows, setRows] = useState<AdminRow[] | null>(null);
+  const [missing, setMissing] = useState(false);
+  const [email, setEmail] = useState("");
+  const [busy, setBusy] = useState(false);
+  const load = () =>
+    rpc<AdminRow[]>("app_work_admins").then(
+      (r) => setRows(r ?? []),
+      () => {
+        setMissing(true);
+        setRows([]);
+      },
+    );
+  useEffect(() => {
+    void load();
+  }, []);
+  const change = async (mail: string, on: boolean) => {
+    setBusy(true);
+    try {
+      await rpc("app_work_set_admin", {
+        p_email: mail.trim().toLowerCase(),
+        p_on: on,
+      });
+      toast.success(
+        on ? `${mail} is now an admin` : `${mail} is no longer an admin`,
+      );
+      setEmail("");
+      await load();
+    } catch (e) {
+      toast.error(friendlyError(e));
+    }
+    setBusy(false);
+  };
+  const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  return (
+    <Modal onClose={onClose} isMobile={isMobile} title="Workspace settings">
+      <div className="px-6 pb-6">
+        <p className="text-[15px] font-black">Admins</p>
+        <p className="mt-0.5 text-[13px] text-[#616061]">
+          Admins (HR, GM and the team) see every channel, get the Team badge and
+          can manage channels. Add someone by the email they sign in with.
+        </p>
+        {missing ? (
+          <p className="mt-4 rounded-lg bg-[#fef9ec] px-3 py-2.5 text-[14px]">
+            Admin management is being switched on. Check back shortly.
+          </p>
+        ) : (
+          <>
+            <form
+              className="mt-4 flex gap-2"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (valid && !busy) void change(email, true);
+              }}
+            >
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="name@example.com"
+                className="h-10 min-w-0 flex-1 rounded-lg border border-black/30 bg-transparent px-3 text-[15px] outline-none focus:border-[#00A86B]"
+              />
+              <button
+                type="submit"
+                disabled={!valid || busy}
+                className="h-10 rounded-lg px-4 text-[14px] font-bold text-white disabled:opacity-50"
+                style={{ background: C.green }}
+              >
+                Add admin
+              </button>
+            </form>
+            <div className="mt-4 divide-y divide-black/10">
+              {rows === null && (
+                <p className="py-3 text-[14px] text-[#616061]">Loading…</p>
+              )}
+              {rows?.map((r) => (
+                <div key={r.user_id} className="flex items-center gap-3 py-2.5">
+                  <Avatar name={r.name || r.email || "?"} size={32} />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-[15px] font-bold">
+                      {r.name || r.email}
+                      {r.is_owner && (
+                        <span className="ml-1.5 rounded bg-black/[0.06] px-1.5 py-px text-[11px] font-bold text-[#616061]">
+                          Workspace Owner
+                        </span>
+                      )}
+                    </p>
+                    <p className="truncate text-[13px] text-[#616061]">
+                      {r.email} · {r.role === "admin" ? "Admin" : "Team"}
+                    </p>
+                  </div>
+                  {!r.is_owner && r.user_id !== userId && r.email && (
+                    <button
+                      type="button"
+                      disabled={busy}
+                      onClick={() => void change(r.email!, false)}
+                      className="rounded-md border border-black/15 px-2.5 py-1 text-[13px] font-bold hover:bg-black/[0.04]"
+                    >
+                      Remove
+                    </button>
+                  )}
+                </div>
+              ))}
+            </div>
+          </>
+        )}
       </div>
     </Modal>
   );

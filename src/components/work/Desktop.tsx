@@ -22,6 +22,7 @@ import { cn } from "@/lib/utils";
 import { useHomeCounts, useMyStatus, type SidebarRow } from "./api";
 import { Avatar, C, ChannelIcon, isChannel } from "./format";
 import { CatchUp } from "./CatchUp";
+import { NotifyBanner } from "./NotifyBanner";
 import { useSections, useStarred } from "./starred";
 import { useChatActions } from "./chatActions";
 import { ChannelView, ThreadView } from "./Conversation";
@@ -475,6 +476,7 @@ function Sidebar({ open }: { open: (d: Dialog) => void }) {
         </button>
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto pb-6">
+        <NotifyBanner dark />
         <div className="space-y-0.5 pt-1">
           {nav("catchup", "Catch Up", <Zap />, counts?.catch_up)}
           {nav("threads", "Threads", <MessageSquareText />, counts?.threads)}

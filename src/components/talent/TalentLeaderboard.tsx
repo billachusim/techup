@@ -3,7 +3,7 @@ import { Crown, Medal, Trophy, Flame, Target, Star } from "lucide-react";
 import ProofStrip from "@/components/ProofStrip";
 import { supabase } from "@/integrations/supabase/client";
 import { CHALLENGE_WINNERS, CHALLENGES_NOTE, dailyChallenge, drawPosition, lagosDate, weeklyChallenge } from "@/lib/challenges";
-import { BADGES, badgesFor, filterBoard, findMe, nextMilestone, weeklyStreak, type Board } from "@/lib/leaderboard-game";
+import { BADGES, badgesFor, filterBoard, findMe, mergeLiveBoard, monthLabel, nextMilestone, weeklyStreak, type Board, type LiveLeaderboardRow } from "@/lib/leaderboard-game";
 import type { ShareMoment } from "@/components/talent/ShareCards";
 const ShareCards = lazy(() => import("@/components/talent/ShareCards"));
 import { Link } from "@/lib/router-compat";
@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import {
   HALL_OF_FAME,
   LEADERBOARD_STATS,
-  LEADERBOARD_UPDATED,
+  LEADERBOARD,
   type LeaderboardEntry,
   type Track,
   LADDER,
@@ -27,8 +27,21 @@ const podiumIcon = [Crown, Trophy, Medal];
 
 /** Public Talent leaderboard: proof that talent are working and getting paid. */
 const TalentLeaderboard = () => {
-  const ranked = rankedLeaderboard();
   const today = lagosDate();
+  const thisMonth = monthLabel(today);
+  // Live from December: approved paid tasks straight from the database (Bill, 4 Dec 2026).
+  const [live, setLive] = useState<LiveLeaderboardRow[]>([]);
+  useEffect(() => {
+    (async () => {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const { data } = await (supabase as any).rpc("public_leaderboard_live");
+      if (Array.isArray(data)) setLive(data as LiveLeaderboardRow[]);
+    })();
+  }, []);
+  const ranked = useMemo(
+    () => rankedLeaderboard(mergeLiveBoard(LEADERBOARD, LEADERBOARD_STATS.month, live, thisMonth)),
+    [live, thisMonth],
+  );
   const [drawDate, setDrawDate] = useState(today);
   const [drawCount, setDrawCount] = useState("");
   const [board, setBoard] = useState<Board>("month");
@@ -57,7 +70,7 @@ const TalentLeaderboard = () => {
   const myMoments: ShareMoment[] = me
     ? [
         {
-          id: `rank:${LEADERBOARD_UPDATED}:${me.rank}`,
+          id: `rank:${thisMonth}:${me.rank}`,
           label: `You're #${me.rank} this week`,
           card: {
             kicker: "Tech Faculty Talent Leaderboard",
@@ -229,7 +242,7 @@ const TalentLeaderboard = () => {
         <div className="flex flex-wrap items-center gap-2">
           <div className="inline-flex rounded-full border border-border bg-background p-1" role="tablist" aria-label="Board">
             {([
-              ["month", `This month (${LEADERBOARD_STATS.month})`],
+              ["month", `This month (${thisMonth})`],
               ["all", "All time"],
             ] as [Board, string][]).map(([id, label]) => (
               <button

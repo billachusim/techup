@@ -1187,6 +1187,82 @@ export type Database = {
         }
         Relationships: []
       }
+      app_work_api_audit: {
+        Row: {
+          created_at: string
+          detail: NonNullable<Json>
+          endpoint: string
+          id: number
+          key_id: string | null
+          method: string
+          status: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          detail?: NonNullable<Json>
+          endpoint: string
+          id?: number
+          key_id?: string | null
+          method: string
+          status: number
+        }
+        Update: {
+          created_at?: string
+          detail?: NonNullable<Json>
+          endpoint?: string
+          id?: number
+          key_id?: string | null
+          method?: string
+          status?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_work_api_audit_key_id_fkey"
+            columns: ["key_id"]
+            isOneToOne: false
+            referencedRelation: "app_work_api_keys"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_work_api_keys: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          key_hash: string
+          key_hint: string
+          label: string
+          last_used_at: string | null
+          revoked_at: string | null
+          sender_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          key_hash: string
+          key_hint: string
+          label: string
+          last_used_at?: string | null
+          revoked_at?: string | null
+          sender_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          key_hash?: string
+          key_hint?: string
+          label?: string
+          last_used_at?: string | null
+          revoked_at?: string | null
+          sender_id?: string | null
+        }
+        Relationships: []
+      }
       app_work_roles: {
         Row: {
           business_role: string | null
@@ -5426,6 +5502,18 @@ export type Database = {
         Returns: number
       }
       app_work_admins: { Args: Record<PropertyKey, never>; Returns: Json }
+      app_work_api_direct: {
+        Args: { p_sender: string; p_user: string }
+        Returns: string
+      }
+      app_work_api_find_user: {
+        Args: { p_email: string }
+        Returns: {
+          email: string
+          name: string
+          user_id: string
+        }[]
+      }
       app_work_author: {
         Args: {
           p_desk: string

@@ -1,5 +1,5 @@
 // Text, emoji, time and avatar helpers for Tech Faculty Work.
-import { Fragment, type ReactNode } from "react";
+import { Fragment, useSyncExternalStore, type ReactNode } from "react";
 import { Hash, Lock } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Author } from "./api";
@@ -294,8 +294,44 @@ export const emojiFor = (name: string) => {
 
 // ---- time --------------------------------------------------------------------------------------
 
+// 12-hour clock by default (9:36 PM); Preferences can switch to 24-hour. Saved per device.
+export type Clock = "12" | "24";
+const CLOCK_KEY = "tfwork.clock";
+const clockSubs = new Set<() => void>();
+export function getClock(): Clock {
+  try {
+    return localStorage.getItem(CLOCK_KEY) === "24" ? "24" : "12";
+  } catch {
+    return "12";
+  }
+}
+export function setClock(c: Clock) {
+  try {
+    localStorage.setItem(CLOCK_KEY, c);
+  } catch {
+    /* private mode: keep the default */
+  }
+  clockSubs.forEach((f) => f());
+}
+export function useClock(): Clock {
+  return useSyncExternalStore(
+    (f) => {
+      clockSubs.add(f);
+      return () => clockSubs.delete(f);
+    },
+    getClock,
+    () => "12",
+  );
+}
+/** Spread into toLocale*String options so every time follows the clock preference. */
+export const hourOpts = () => ({ hour12: getClock() === "12" });
+
 export const time = (iso: string) =>
-  new Date(iso).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  new Date(iso).toLocaleTimeString([], {
+    hour: "numeric",
+    minute: "2-digit",
+    ...hourOpts(),
+  });
 
 export function dayLabel(iso: string) {
   const d = new Date(iso);

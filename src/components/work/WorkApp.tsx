@@ -23,7 +23,7 @@ import {
   type SidebarRow,
   useMyRoles,
 } from "./api";
-import { C } from "./format";
+import { C, useClock } from "./format";
 import { DesktopShell } from "./Desktop";
 import { MobileShell } from "./Mobile";
 import { registerWorkServiceWorker } from "./pwa";
@@ -95,6 +95,7 @@ function pushRecent(r: Recent) {
 }
 
 export function WorkApp() {
+  useClock(); // the whole app re-renders when the 12/24-hour preference changes
   const { user, userData, isLoggedIn } = useUser();
   const [checked, setChecked] = useState(false);
   const [hasSession, setHasSession] = useState(false);

@@ -1,7 +1,7 @@
 // Dialogs and menus: channel details, workspace switcher, your avatar menu, history,
 // new message, channel browser and status.
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   BellOff,
   Check,
@@ -474,6 +474,105 @@ const LEVEL_CHOICES: { id: NotifyLevel; label: string }[] = [
 ];
 
 /** Preferences "Notify me about", like Slack. Each channel can still choose its own in its settings. */
+// Quiet hours: no phone or desktop alerts between two hours every day (like Slack's notification schedule).
+// Uses app_my_notify_prefs / app_set_notify_prefs (20261204210000); alerts still land in Activity.
+type NotifyPrefs = {
+  muted: string[];
+  quiet_from: number | null;
+  quiet_to: number | null;
+  utc_offset_min: number;
+};
+const hourLabel = (h: number) =>
+  new Date(2000, 0, 1, h).toLocaleTimeString([], {
+    hour: "numeric",
+    minute: "2-digit",
+    ...hourOpts(),
+  });
+
+function QuietHours() {
+  const qc = useQueryClient();
+  const { data } = useQuery({
+    queryKey: ["work", "notify-prefs"],
+    queryFn: () => rpc<NotifyPrefs>("app_my_notify_prefs", {}),
+  });
+  const on = data?.quiet_from != null && data?.quiet_to != null;
+  const from = data?.quiet_from ?? 22;
+  const to = data?.quiet_to ?? 7;
+  const save = async (f: number | null, t: number | null) => {
+    try {
+      await rpc("app_set_notify_prefs", {
+        p_muted: data?.muted ?? [],
+        p_quiet_from: f,
+        p_quiet_to: t,
+        p_utc_offset_min: -new Date().getTimezoneOffset(),
+      });
+      qc.invalidateQueries({ queryKey: ["work", "notify-prefs"] });
+      toast.success(
+        f === null
+          ? "Quiet hours off"
+          : `No notifications from ${hourLabel(f)} to ${hourLabel(t!)}`,
+      );
+    } catch (e) {
+      toast.error(friendlyError(e));
+    }
+  };
+  const select = (
+    value: number,
+    onChange: (h: number) => void,
+    label: string,
+  ) => (
+    <select
+      aria-label={label}
+      value={value}
+      onChange={(e) => onChange(Number(e.target.value))}
+      className="h-10 flex-1 rounded-lg border border-black/15 bg-white px-2 text-[14px]"
+    >
+      {Array.from({ length: 24 }, (_, h) => (
+        <option key={h} value={h}>
+          {hourLabel(h)}
+        </option>
+      ))}
+    </select>
+  );
+  return (
+    <div className="rounded-lg border border-black/10 p-4">
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-[15px] font-bold">Quiet hours</p>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={on}
+          aria-label="Quiet hours"
+          disabled={!data}
+          onClick={() => void (on ? save(null, null) : save(from, to))}
+          className={cn(
+            "relative h-6 w-11 shrink-0 rounded-full transition-colors",
+            on ? "bg-[#00A86B]" : "bg-black/20",
+          )}
+        >
+          <span
+            className={cn(
+              "absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all",
+              on ? "left-[22px]" : "left-0.5",
+            )}
+          />
+        </button>
+      </div>
+      <p className="mt-1 text-[14px] text-[#616061]">
+        No notifications during these hours, every day. Messages still wait for
+        you in Activity.
+      </p>
+      {on && (
+        <div className="mt-3 flex items-center gap-2 text-[14px]">
+          {select(from, (h) => h !== to && void save(h, to), "Quiet from")}
+          <span className="text-[#616061]">to</span>
+          {select(to, (h) => h !== from && void save(from, h), "Quiet until")}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function NotifyLevelChoices() {
   const qc = useQueryClient();
   const { data } = useNotify(null);
@@ -1221,6 +1320,7 @@ export function PrefsDialog({
           )}
         </div>
         <NotifyLevelChoices />
+        <QuietHours />
         <div className="rounded-lg border border-black/10 p-4">
           <p className="text-[15px] font-bold">Time format</p>
           <p className="mt-1 text-[14px] text-[#616061]">

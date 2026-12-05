@@ -1065,6 +1065,13 @@
       "when": 1796462173955,
       "tag": "0151_work_search_names",
       "breakpoints": true
+    },
+    {
+      "idx": 152,
+      "version": "7",
+      "when": 1796462634927,
+      "tag": "0152_work_profile_email_like_slack",
+      "breakpoints": true
     }
   ]
 }

@@ -1023,6 +1023,13 @@
       "when": 1796460416849,
       "tag": "0145_work_thread_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 146,
+      "version": "7",
+      "when": 1796460537216,
+      "tag": "0146_work_slack_sync_fixes",
+      "breakpoints": true
     }
   ]
 }

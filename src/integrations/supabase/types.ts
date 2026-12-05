@@ -5564,6 +5564,10 @@ export type Database = {
       }
       app_slack_import_people: { Args: { p_rows: Json }; Returns: number }
       app_slack_link_people: { Args: { p_only?: string }; Returns: number }
+      app_slack_merge_attachments: {
+        Args: { p_new: Json; p_old: Json }
+        Returns: Json
+      }
       app_staff_desk_list: {
         Args: Record<PropertyKey, never>
         Returns: {

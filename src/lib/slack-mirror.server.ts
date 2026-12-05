@@ -355,11 +355,14 @@ export async function runSlackMirror(db: SupabaseClient) {
   const channelInfo = new Map(channels.map((c) => [c.id, c]));
 
   // ---------- 3. Work through what was checked longest ago ----------
+  // Channels only: with 700+ owner DMs in the same table, "the 400 checked longest ago" left out any channel
+  // read recently, so #general was read once at 08:24 and then never again (5 Dec audit, 10:01 post missing).
   const { data: state } = await db
     .from("app_slack_mirror")
     .select("*")
+    .eq("kind", "channel")
     .order("checked_at", { ascending: true, nullsFirst: true })
-    .limit(400);
+    .limit(1000);
   // The website's Slack connection is the Tech Faculty bot, so its DMs are the bot's welcome DMs, not
   // the Tech Faculty NG account's conversations. Those need the owner's own Slack access, so bot DMs
   // are not copied here.

@@ -743,7 +743,13 @@ export async function runSlackMirror(db: SupabaseClient) {
             .is("pinned_at", null)
             .in("source_ref", refs);
         pinsChecked = new Date().toISOString();
-      } else report.errors.push(`${s.channel_id} pins: ${r.error}`);
+      } else {
+        // Pins are a nice-to-have: a channel the app can't read pins in (missing_scope, not_in_channel)
+        // is skipped for 6 hours instead of failing every run.
+        pinsChecked = new Date().toISOString();
+        if (r.error !== "missing_scope" && r.error !== "not_in_channel")
+          report.errors.push(`${s.channel_id} pins: ${r.error}`);
+      }
     }
 
     await db

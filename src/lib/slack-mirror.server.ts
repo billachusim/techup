@@ -148,7 +148,8 @@ export function slackToText(text: string, names: Map<string, string>): string {
       .replace(/<!(here|channel|everyone)>/g, "@$1")
       .replace(/<(https?:[^|>]+)\|([^>]+)>/g, "$2 ($1)")
       .replace(/<(https?:[^>]+)>/g, "$1")
-      .replace(/<mailto:[^|>]+\|([^>]+)>/g, "$1"),
+      .replace(/<mailto:[^|>]+\|([^>]+)>/g, "$1")
+      .replace(/<tel:[^|>]+\|([^>]+)>/g, "$1"),
   ).trim();
 }
 

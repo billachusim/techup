@@ -409,7 +409,10 @@ const collapseSlackLinks = (text: string) => {
 };
 
 function inline(raw: string, key: string, mentionNames: string[]): ReactNode[] {
-  const { text, short } = collapseSlackLinks(raw);
+  // Slack's <tel:...|label> and <mailto:...|label> (older copies kept them raw) show as their label.
+  const { text, short } = collapseSlackLinks(
+    raw.replace(/<(?:tel|mailto):[^|>]+\|([^>]+)>/g, "$1"),
+  );
   // Tokenise: `code`, *bold*, _italic_, ~strike~, :emoji:, @mention, URLs.
   // @mentions take up to three capitalised words and any letters (5 Dec audit: "@Tech Faculty NG" lit up
   // only "@Tech Faculty", and "@Mr. Autômator." broke at the ô).

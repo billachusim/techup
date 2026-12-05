@@ -4,6 +4,7 @@ import { Hash, Lock } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Author } from "./api";
 import { EMOJI_FULL } from "./emojiFull";
+import { ContactChip, CopyNumber } from "./contact";
 
 // Brand: green, white and black (Slack's layout, our colours).
 export const C = {
@@ -414,7 +415,7 @@ function inline(raw: string, key: string, mentionNames: string[]): ReactNode[] {
   // only "@Tech Faculty", and "@Mr. Autômator." broke at the ô).
   const out: ReactNode[] = [];
   const re =
-    /(`[^`\n]+`)|(\*[^*\n]+\*)|(\b_[^_\n]+_\b)|(~[^~\n]+~)|(:[a-z0-9_+-]+:(?::skin-tone-[2-6]:)?)|(@\p{L}[\p{L}\p{N}_.'-]*(?: \p{Lu}[\p{L}\p{N}_.'-]*){0,2})|(https?:\/\/[^\s<>()]+[^\s<>().,!?;:'"])/gu;
+    /(`[^`\n]+`)|(\*[^*\n]+\*)|(\b_[^_\n]+_\b)|(~[^~\n]+~)|(:[a-z0-9_+-]+:(?::skin-tone-[2-6]:)?)|(@\p{L}[\p{L}\p{N}_.'-]*(?: \p{Lu}[\p{L}\p{N}_.'-]*){0,2})|(https?:\/\/[^\s<>()]+[^\s<>().,!?;:'"])|([A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,})|((?<![\w+/.])(?:(?:\+?234|0)[\s-]?[789][01]\d|\+[1-9]\d{0,2})(?:[\s-]?\d){7,10}(?![\w/]))|((?<![\w+/.,₦$])\d{10,16}(?![\w/.,]\d))|((?<![\w@./-])(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:ng|com|org|net|io|co|app|dev|ai|me|edu|gov|uk|africa)(?:\/[^\s<>()]*[^\s<>().,!?;:'"])?(?![\w@-]))/gu;
   let last = 0;
   let m: RegExpExecArray | null;
   let i = 0;
@@ -471,6 +472,24 @@ function inline(raw: string, key: string, mentionNames: string[]): ReactNode[] {
           className="text-[#1264a3] hover:underline break-all"
         >
           {short.has(t) ? t.replace(/^https?:\/\//i, "") : t}
+        </a>,
+      );
+    } else if (m[8]) {
+      out.push(<ContactChip key={k} text={t} kind="email" />);
+    } else if (m[9]) {
+      out.push(<ContactChip key={k} text={t} kind="phone" />);
+    } else if (m[10]) {
+      out.push(<CopyNumber key={k} text={t} />);
+    } else if (m[11]) {
+      out.push(
+        <a
+          key={k}
+          href={`https://${t}`}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="text-[#1264a3] hover:underline break-all"
+        >
+          {t}
         </a>,
       );
     }

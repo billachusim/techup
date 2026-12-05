@@ -48,6 +48,7 @@ import {
 } from "./format";
 import { useWork } from "./WorkApp";
 import { workPath } from "./host";
+import { ImageViewer } from "./contact";
 
 type Props = {
   m: Msg;
@@ -603,21 +604,30 @@ function FileCard({ f }: { f: Attachment }) {
   useEffect(() => {
     if (f.path) fileUrl(f.path).then(setUrl, () => setUrl(null));
   }, [f.path]);
+  const [view, setView] = useState(false);
   const kind = f.kind ?? (f.mime?.split("/")[0] || "file");
   if (f.path && url && kind === "image")
     return (
-      <a
-        href={url}
-        target="_blank"
-        rel="noreferrer"
-        className="block overflow-hidden rounded-lg border border-black/10"
-      >
-        <img
-          src={url}
-          alt={f.name}
-          className="max-h-[300px] max-w-[360px] object-contain"
-        />
-      </a>
+      <>
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            setView(true);
+          }}
+          className="block overflow-hidden rounded-lg border border-black/10"
+          aria-label={`Open ${f.name}`}
+        >
+          <img
+            src={url}
+            alt={f.name}
+            className="max-h-[300px] max-w-full object-contain sm:max-w-[360px]"
+          />
+        </button>
+        {view && (
+          <ImageViewer src={url} name={f.name} onClose={() => setView(false)} />
+        )}
+      </>
     );
   if (f.path && url && kind === "video")
     return (

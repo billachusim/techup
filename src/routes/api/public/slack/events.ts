@@ -115,6 +115,41 @@ export const Route = createFileRoute("/api/public/slack/events")({
           );
         }
 
+        // TF Work copy (5 Dec 2026 audit, part 2): new messages, edits and deletions are copied within
+        // one run instead of waiting for the chat's turn in the round robin.
+        if (
+          body.type === "event_callback" &&
+          e &&
+          (e as { type?: string }).type === "message" &&
+          typeof e.channel === "string" &&
+          !(typeof e.thread_ts === "string" && e.thread_ts !== e.ts)
+        ) {
+          const ev = e as {
+            subtype?: string;
+            deleted_ts?: string;
+            previous_message?: { ts?: string };
+            message?: { ts?: string; thread_ts?: string };
+          };
+          const editedReplyThread =
+            ev.subtype === "message_changed" &&
+            ev.message?.thread_ts &&
+            ev.message.thread_ts !== ev.message.ts
+              ? ev.message.thread_ts
+              : undefined;
+          const deletedTs =
+            ev.subtype === "message_deleted"
+              ? ev.deleted_ts || ev.previous_message?.ts
+              : undefined;
+          const { runAfterResponse } = await import("@/lib/worker-ctx");
+          const { noteSlackChange, queueSlackThread } =
+            await import("@/lib/slack-mirror.server");
+          await runAfterResponse(async () => {
+            await noteSlackChange(e.channel as string, { deletedTs });
+            if (editedReplyThread)
+              await queueSlackThread(e.channel as string, editedReplyThread);
+          });
+        }
+
         // Bill, 27 Nov 2026 (Slack audit): one answerer in Slack. The Slack desk routine answers;
         // the website assistant only runs when SLACK_ASSISTANT_ENABLED is "true".
         if (process.env["SLACK_ASSISTANT_ENABLED"] !== "true")

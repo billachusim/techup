@@ -326,7 +326,12 @@ function Sidebar({ open }: { open: (d: Dialog) => void }) {
     (b.last_message_at ?? "").localeCompare(a.last_message_at ?? "");
   // Real one-to-one and group DMs, like Slack. Website desk chats (HR, Accounts, support, task work) are
   // listed apart, so one person doesn't appear several times among the DMs.
-  const dms = rest.filter((s) => s.kind === "direct").sort(byRecent);
+  // Like Slack, a DM shows once it has messages (or is open), so empty duplicates stay out of the list.
+  const dms = rest
+    .filter(
+      (s) => s.kind === "direct" && (!!s.last_message_at || s.id === conv),
+    )
+    .sort(byRecent);
   const desks = rest
     .filter(
       (s) => !isChannel(s.kind) && s.kind !== "direct" && s.kind !== "app",

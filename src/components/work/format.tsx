@@ -3,6 +3,7 @@ import { Fragment, useSyncExternalStore, type ReactNode } from "react";
 import { Hash, Lock } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Author } from "./api";
+import { EMOJI_FULL } from "./emojiFull";
 
 // Brand: green, white and black (Slack's layout, our colours).
 export const C = {
@@ -287,9 +288,13 @@ export const PICKER: { name: string; emoji: string }[] = Object.entries(EMOJI)
   .filter(([k], i, all) => all.findIndex(([, v]) => v === EMOJI[k]) === i)
   .map(([name, emoji]) => ({ name, emoji }));
 
+/** Our short list first, then every Slack/GitHub shortcode. */
+export const emojiChar = (name: string): string | undefined =>
+  EMOJI[name] ?? EMOJI_FULL[name];
+
 export const emojiFor = (name: string) => {
   const base = name.replace(/::skin-tone-\d/, "");
-  return EMOJI[base] ?? `:${base}:`;
+  return emojiChar(base) ?? `:${base}:`;
 };
 
 // ---- time --------------------------------------------------------------------------------------
@@ -402,7 +407,7 @@ function inline(
     else if (m[4])
       out.push(<s key={k}>{inline(t.slice(1, -1), k, mentionNames)}</s>);
     else if (m[5]) {
-      const e = EMOJI[t.slice(1, -1)];
+      const e = emojiChar(t.slice(1, -1));
       out.push(
         e ? (
           <span key={k} title={t}>
@@ -513,7 +518,7 @@ export const plain = (text: string) =>
   text
     .replace(/```/g, "")
     .replace(/[*_~`]/g, "")
-    .replace(/:([a-z0-9_+-]+):/g, (s, n) => EMOJI[n] ?? s)
+    .replace(/:([a-z0-9_+-]+):/g, (s, n) => emojiChar(n) ?? s)
     .trim();
 
 export const firstUrl = (text: string) => text.match(URL_RE)?.[0] ?? null;

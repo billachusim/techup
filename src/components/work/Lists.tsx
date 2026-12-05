@@ -739,7 +739,10 @@ export function DMsView({
   const { sidebar } = useWork();
   const [unreadOnly, setUnreadOnly] = useState(false);
   const dms = sidebar
-    .filter((s) => !isChannel(s.kind))
+    // Like Slack: a DM shows once it has messages, so empty duplicates stay out of the list.
+    .filter(
+      (s) => !isChannel(s.kind) && (s.kind !== "direct" || !!s.last_message_at),
+    )
     .filter((s) => !unreadOnly || s.unread > 0)
     .sort((a, b) =>
       (b.last_message_at ?? "").localeCompare(a.last_message_at ?? ""),

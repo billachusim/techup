@@ -22,12 +22,19 @@ import {
   useWorkRealtime,
   type SidebarRow,
   useMyRoles,
+  useWorkProfile,
 } from "./api";
 import { C, useClock } from "./format";
 import { DesktopShell } from "./Desktop";
 import { MobileShell } from "./Mobile";
 import { registerWorkServiceWorker } from "./pwa";
-import { markOnboarded, needsOnboarding, Onboarding } from "./Onboarding";
+import {
+  markOnboarded,
+  NameStep,
+  needsOnboarding,
+  Onboarding,
+} from "./Onboarding";
+import { ProfileCard } from "./ProfileCard";
 import "./work.css";
 
 export type View =
@@ -164,6 +171,9 @@ function Signed({
   const { data: settings } = useSettings();
   const [onboard, setOnboard] = useState(() => needsOnboarding());
   const { data: myRoles } = useMyRoles(userId);
+  // Everyone confirms the name others see once (new people at sign-up, Slack people with their Slack name filled in).
+  const { data: me } = useWorkProfile({ user_id: userId });
+  const [nameDone, setNameDone] = useState(false);
   // The server knows if this account already picked its roles (on any device).
   useEffect(() => {
     if (myRoles?.onboarded) {
@@ -249,9 +259,27 @@ function Signed({
             }}
           />
         )}
-        {onboard && !isStaff && settings?.rules_accepted && (
-          <Onboarding name={name} onDone={() => setOnboard(false)} />
-        )}
+        {me &&
+          !me.name_set &&
+          !nameDone &&
+          !isStaff &&
+          settings?.rules_accepted && (
+            <NameStep
+              suggested={me.name === "Member" ? "" : me.name}
+              fromSlack={!!me.slack_user_id}
+              onDone={() => setNameDone(true)}
+            />
+          )}
+        {onboard &&
+          !isStaff &&
+          settings?.rules_accepted &&
+          (me?.name_set || nameDone) && (
+            <Onboarding
+              name={me?.name ?? name}
+              onDone={() => setOnboard(false)}
+            />
+          )}
+        <ProfileCard />
       </div>
     </WorkCtx.Provider>
   );

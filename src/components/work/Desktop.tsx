@@ -324,6 +324,17 @@ function Sidebar({ open }: { open: (d: Dialog) => void }) {
   const channels = rest.filter((s) => isChannel(s.kind));
   const byRecent = (a: SidebarRow, b: SidebarRow) =>
     (b.last_message_at ?? "").localeCompare(a.last_message_at ?? "");
+  // The same order as the Tech Faculty NG Slack sidebar (Bill, 5 Dec: "mirror the original Slack"):
+  // unread DMs on top, then everyone A to Z by name, so a person is always where you expect them.
+  const slackDmOrder = (a: SidebarRow, b: SidebarRow) => {
+    const ua = a.unread > 0 && !a.muted ? 0 : 1;
+    const ub = b.unread > 0 && !b.muted ? 0 : 1;
+    if (ua !== ub) return ua - ub;
+    return (a.name ?? "").localeCompare(b.name ?? "", undefined, {
+      sensitivity: "base",
+      numeric: true,
+    });
+  };
   // Real one-to-one and group DMs, like Slack. Website desk chats (HR, Accounts, support, task work) are
   // listed apart, so one person doesn't appear several times among the DMs.
   // Like Slack, a DM shows once it has messages (or is open), so empty duplicates stay out of the list.
@@ -331,7 +342,7 @@ function Sidebar({ open }: { open: (d: Dialog) => void }) {
     .filter(
       (s) => s.kind === "direct" && (!!s.last_message_at || s.id === conv),
     )
-    .sort(byRecent);
+    .sort(slackDmOrder);
   const desks = rest
     .filter(
       (s) => !isChannel(s.kind) && s.kind !== "direct" && s.kind !== "app",

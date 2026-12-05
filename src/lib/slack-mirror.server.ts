@@ -371,6 +371,7 @@ export async function runSlackMirror(db: SupabaseClient) {
   // Tech Faculty NG account (SLACK_USER_TOKEN). It only runs when that token is saved and belongs to
   // the owner, so nobody else's DMs are ever filed as the owner's.
   if (process.env["SLACK_USER_TOKEN"]) await mirrorOwnerDms();
+  if (process.env["SLACK_USER_TOKEN"]) await copySlackFiles(db, report);
   return report;
 
   async function mirrorOwnerDms() {
@@ -772,4 +773,120 @@ export async function queueSlackThread(channel: string, threadTs: string) {
     .from("app_slack_mirror")
     .update({ threads_pending: [...pending].slice(-2000), checked_at: null })
     .eq("channel_id", channel);
+}
+
+/**
+ * Copies Slack files into TF Work's own storage (bucket chat-files, "<chat id>/slack-<file id>-<name>", the same folder as files sent in TF Work) so
+ * screenshots and PDFs show inline and keep working after Slack's trial ends (free Slack hides files over 90 days
+ * old). Uses the Tech Faculty NG account's read-only token, which can open the files in its channels and DMs.
+ * A bounded number per run, newest first; the Slack link stays on the attachment as a fallback.
+ */
+const FILES_PER_RUN = 15;
+const MAX_FILE_BYTES = 50 * 1024 * 1024;
+type FileAtt = {
+  name?: string;
+  mime?: string;
+  size?: number | null;
+  kind?: string;
+  url?: string | null;
+  path?: string | null;
+  slack_file_id?: string | null;
+  source?: string;
+  copy_error?: string;
+};
+async function copySlackFiles(
+  db: SupabaseClient,
+  report: { filesCopied?: number; errors: string[] },
+) {
+  const { data: rows, error } = await db
+    .from("app_messages")
+    .select("id, conversation_id, attachments")
+    .eq("source", "slack")
+    .contains("attachments", [{ source: "slack" }])
+    .order("created_at", { ascending: false })
+    .limit(400);
+  if (error) {
+    report.errors.push(`files: ${error.message}`);
+    return;
+  }
+  let done = 0;
+  for (const row of (rows ?? []) as {
+    id: string;
+    conversation_id: string;
+    attachments: FileAtt[];
+  }[]) {
+    if (done >= FILES_PER_RUN) break;
+    const atts = [...(row.attachments ?? [])];
+    let changed = false;
+    for (let i = 0; i < atts.length && done < FILES_PER_RUN; i++) {
+      const a = atts[i];
+      if (a.source !== "slack" || a.path || a.copy_error || !a.slack_file_id)
+        continue;
+      done++;
+      changed = true;
+      try {
+        const info = (await userGet("files.info", {
+          file: a.slack_file_id,
+        })) as SlackAny & {
+          file?: {
+            url_private_download?: string;
+            url_private?: string;
+            size?: number;
+            mimetype?: string;
+          };
+        };
+        if (!info.ok || !info.file) {
+          if (info.error === "ratelimited") return;
+          atts[i] = { ...a, copy_error: info.error ?? "no file" };
+          continue;
+        }
+        const size = info.file.size ?? a.size ?? 0;
+        if (size > MAX_FILE_BYTES) {
+          atts[i] = { ...a, copy_error: "too_big" };
+          continue;
+        }
+        const src = info.file.url_private_download || info.file.url_private;
+        if (!src) {
+          atts[i] = { ...a, copy_error: "no link" };
+          continue;
+        }
+        const res = await fetch(src, {
+          headers: {
+            Authorization: `Bearer ${process.env["SLACK_USER_TOKEN"]}`,
+          },
+        });
+        const type = res.headers.get("content-type") ?? "";
+        if (!res.ok || type.startsWith("text/html")) {
+          atts[i] = { ...a, copy_error: `download ${res.status}` };
+          continue;
+        }
+        const blob = await res.blob();
+        const safe = (a.name || "file").replace(/[^\w.-]+/g, "_").slice(-80);
+        const path = `${row.conversation_id}/slack-${a.slack_file_id}-${safe}`;
+        const mime =
+          a.mime ||
+          info.file.mimetype ||
+          blob.type ||
+          "application/octet-stream";
+        const up = await db.storage
+          .from("chat-files")
+          .upload(path, blob, { contentType: mime, upsert: true });
+        if (up.error) {
+          atts[i] = { ...a, copy_error: up.error.message.slice(0, 80) };
+          continue;
+        }
+        atts[i] = { ...a, path, size: a.size ?? blob.size };
+        report.filesCopied = (report.filesCopied ?? 0) + 1;
+      } catch (e) {
+        atts[i] = { ...a, copy_error: (e as Error).message.slice(0, 80) };
+      }
+    }
+    if (changed) {
+      const { error: ue } = await db
+        .from("app_messages")
+        .update({ attachments: atts })
+        .eq("id", row.id);
+      if (ue) report.errors.push(`files ${row.id}: ${ue.message}`);
+    }
+  }
 }

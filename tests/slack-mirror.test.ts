@@ -58,14 +58,16 @@ const slack: Record<string, (q: Record<string, string>) => unknown> = {
   }),
 };
 const calls: string[] = [];
+const queries: { m: string; q: Record<string, string> }[] = [];
 vi.mock("@/lib/slack.server", () => ({
   slackGet: async (m: string, q: Record<string, string> = {}) => {
     calls.push(m + (q.channel ? ":" + q.channel : ""));
+    queries.push({ m, q });
     return slack[m]!(q);
   },
 }));
 
-function fakeDb() {
+function fakeDb(preset?: Record<string, unknown>[]) {
   const rpcs: { fn: string; args: Record<string, unknown> }[] = [];
   const updates: Record<string, unknown>[] = [];
   let mirror: Record<string, unknown>[] = [];
@@ -80,6 +82,10 @@ function fakeDb() {
       is: () => chain,
       in: () => chain,
       upsert: (rows: Record<string, unknown>[]) => {
+        if (preset) {
+          mirror = preset;
+          return Promise.resolve({});
+        }
         mirror = rows.map((r) => ({
           ...r,
           backfill_done: false,
@@ -174,5 +180,32 @@ describe("runSlackMirror", () => {
           (u.threads_pending as unknown[]).length === 0,
       ),
     ).toBe(true);
+  });
+
+  it("copies new messages while a chat's history is still being copied, a few pages a run", async () => {
+    const { runSlackMirror } = await import("@/lib/slack-mirror.server");
+    queries.length = 0;
+    const { db } = fakeDb([
+      {
+        channel_id: "CDEAL",
+        kind: "channel",
+        last_ts: "200.1",
+        backfill_done: false,
+        backfill_cursor: "older-page",
+        checked_at: "2026-12-05T08:00:00Z",
+        threads_pending: [],
+        copied: 0,
+      },
+    ]);
+    const res = await runSlackMirror(db as never);
+    expect(res.errors).toEqual([]);
+    const hist = queries.filter(
+      (x) => x.m === "conversations.history" && x.q.channel === "CDEAL",
+    );
+    // First the new messages (from the last copied one or a week back), then the older page.
+    expect(hist[0]!.q.oldest).toBeDefined();
+    expect(Number(hist[0]!.q.oldest)).toBeLessThanOrEqual(200.1);
+    expect(hist[1]!.q.cursor).toBe("older-page");
+    expect(hist.length).toBeLessThanOrEqual(3);
   });
 });

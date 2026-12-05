@@ -15,6 +15,7 @@ const RANDOM_ID = process.env["SLACK_RANDOM_ID"] || "C05DB1ZBAG7"; // never copi
 const MAX_CALLS = 40;
 const OWNER_MAX_CALLS = 60; // the owner token has its own Slack rate limit
 const RECHECK_DAYS = 7;
+const BACKFILL_PAGES = 2; // history pages per chat per run, so one long chat can't use the whole run
 const QUIET_DM_EVERY = 30 * 60; // seconds between re-reads of a DM with no message in the last day // new thread replies on messages up to a week old are picked up
 
 type SlackFile = {
@@ -38,6 +39,7 @@ type SlackMsg = {
   reply_count?: number;
   latest_reply?: string;
   reactions?: { name: string; count: number; users?: string[] }[];
+  edited?: { ts?: string };
 };
 type SlackChannel = {
   id: string;
@@ -204,6 +206,7 @@ function channelRow(m: SlackMsg, names: Map<string, string>) {
       count: r.count,
       users: r.users ?? [],
     })),
+    edited: m.edited?.ts ?? null,
   };
 }
 
@@ -358,7 +361,9 @@ export async function runSlackMirror(db: SupabaseClient) {
   );
   // Channels still being copied, and channels with threads waiting, go first.
   const rank = (s: MirrorRow) =>
-    !s.backfill_done || (s.threads_pending ?? []).length ? 0 : 1;
+    !s.checked_at || !s.backfill_done || (s.threads_pending ?? []).length
+      ? 0
+      : 1;
   queue.sort((a, b) => rank(a) - rank(b));
 
   for (const s of queue) {
@@ -471,11 +476,15 @@ export async function runSlackMirror(db: SupabaseClient) {
     // ~55 calls a run. Round robin made new DM messages show up 45-60+ minutes late (5 Dec audit:
     // sommy, Ultimate, Goodness). So busy DMs (a message in the last day) go first on every run and
     // are re-read about every 12 minutes; quiet DMs are re-read at most every 30 minutes.
+    // 5 Dec audit, part 2: while the full DM history was being re-copied, those DMs went first and
+    // only paged backwards, so busy DMs (kaylee, Ultimate) were 20+ minutes behind. Now: DMs a Slack
+    // event flagged (checked_at cleared) and DMs with a message in the last day go first; DMs still
+    // copying their history come next (a few pages each run); quiet DMs every 30 minutes.
     const now = Date.now() / 1000;
     const tier = (s: MirrorRow) => {
-      if (rank(s) === 0) return 0;
-      if (Number(s.last_ts ?? 0) > now - 86400) return 1;
-      const checked = s.checked_at ? Date.parse(s.checked_at) / 1000 : 0;
+      if (!s.checked_at || Number(s.last_ts ?? 0) > now - 86400) return 0;
+      if (rank(s) === 0) return 1;
+      const checked = Date.parse(s.checked_at) / 1000;
       return now - checked >= QUIET_DM_EVERY ? 2 : 3;
     };
     const q = ((rows ?? []) as MirrorRow[])
@@ -620,34 +629,9 @@ export async function runSlackMirror(db: SupabaseClient) {
         m.subtype !== "thread_broadcast"
       );
 
-    if (!backfillDone) {
-      // Whole history, newest page first, one page per call, resumed next run from the saved cursor.
-      while (room()) {
-        const r = await api("conversations.history", {
-          channel: s.channel_id,
-          limit: "200",
-          ...(backfillCursor ? { cursor: backfillCursor } : {}),
-        });
-        if (!r.ok) {
-          if (await regainAccess(s, r.error)) continue;
-          report.errors.push(`${s.channel_id}: ${r.error}`);
-          break;
-        }
-        const msgs = (r.messages ?? []).filter(keep);
-        msgs.forEach(note);
-        copied += await importRows(
-          convId,
-          msgs.map((m) => channelRow(m, names)).reverse(),
-        );
-        backfillCursor = r.response_metadata?.next_cursor || null;
-        if (!r.has_more || !backfillCursor) {
-          backfillDone = true;
-          backfillCursor = null;
-          break;
-        }
-      }
-    } else if (room()) {
-      // New messages, plus a look back a week so new replies on recent threads are found.
+    if ((s.last_ts || backfillDone) && room()) {
+      // New messages first (also while the history is still being copied), plus a look back a week
+      // so new replies on recent threads and recent edits are found.
       const since = Math.min(
         Number(s.last_ts ?? 0) || Infinity,
         Date.now() / 1000 - RECHECK_DAYS * 86400,
@@ -673,6 +657,34 @@ export async function runSlackMirror(db: SupabaseClient) {
         );
         c = r.response_metadata?.next_cursor ?? "";
         if (!r.has_more || !c) break;
+      }
+    }
+
+    if (!backfillDone) {
+      // Whole history, newest page first, one page per call, resumed next run from the saved cursor.
+      for (let page = 0; page < BACKFILL_PAGES && room(); page++) {
+        const r = await api("conversations.history", {
+          channel: s.channel_id,
+          limit: "200",
+          ...(backfillCursor ? { cursor: backfillCursor } : {}),
+        });
+        if (!r.ok) {
+          if (await regainAccess(s, r.error)) continue;
+          report.errors.push(`${s.channel_id}: ${r.error}`);
+          break;
+        }
+        const msgs = (r.messages ?? []).filter(keep);
+        msgs.forEach(note);
+        copied += await importRows(
+          convId,
+          msgs.map((m) => channelRow(m, names)).reverse(),
+        );
+        backfillCursor = r.response_metadata?.next_cursor || null;
+        if (!r.has_more || !backfillCursor) {
+          backfillDone = true;
+          backfillCursor = null;
+          break;
+        }
       }
     }
 
@@ -750,6 +762,31 @@ export async function runSlackMirror(db: SupabaseClient) {
       .eq("channel_id", s.channel_id);
     report.channelsChecked++;
   }
+}
+
+/**
+ * A Slack event said a chat changed (new message, edit): the next copy run (every 3 minutes) reads it
+ * first. A deleted Slack message is hidden in TF Work straight away, like Slack.
+ */
+export async function noteSlackChange(
+  channel: string,
+  change: { deletedTs?: string },
+) {
+  if (channel === RANDOM_ID) return;
+  const { supabaseAdmin } =
+    await import("@/integrations/supabase/client.server");
+  const db = supabaseAdmin as unknown as SupabaseClient;
+  if (change.deletedTs)
+    await db
+      .from("app_messages")
+      .update({ deleted_at: new Date().toISOString() })
+      .eq("source", "slack")
+      .eq("source_ref", `${channel}:${change.deletedTs}`)
+      .is("deleted_at", null);
+  await db
+    .from("app_slack_mirror")
+    .update({ checked_at: null })
+    .eq("channel_id", channel);
 }
 
 /** Queues one Slack thread to be re-read by the next copy run (called from the Slack events endpoint). */

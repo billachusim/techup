@@ -54,6 +54,7 @@ import {
 } from "./Menus";
 import { Sheet, SheetItem } from "./Message";
 import { useWork, type View } from "./WorkApp";
+import { useKeepScroll } from "./keepScroll";
 
 type Dialog =
   | null
@@ -244,6 +245,7 @@ function MobileHome({ open }: { open: (d: Dialog) => void }) {
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
   const [allUnreadDms, setAllUnreadDms] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
+  const keep = useKeepScroll<HTMLDivElement>("home");
 
   const starredIds = useStarred();
   const [sheet, setSheet] = useState<SidebarRow | null>(null);
@@ -435,8 +437,10 @@ function MobileHome({ open }: { open: (d: Dialog) => void }) {
       </header>
 
       <div
+        ref={keep.ref}
         className="min-h-0 flex-1 overflow-y-auto pb-32"
         onScroll={(e) => {
+          keep.onScroll();
           const el = e.currentTarget;
           if (el.scrollTop < -60 && !refreshing) {
             setRefreshing(true);

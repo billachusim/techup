@@ -45,6 +45,7 @@ import {
 } from "./format";
 import { useSwipe } from "./Message";
 import { Empty, useWork } from "./WorkApp";
+import { useKeepScroll } from "./keepScroll";
 import { ListSkeleton } from "./Conversation";
 
 export function ScreenTitle({
@@ -818,6 +819,7 @@ export function DMsView({
 }) {
   const { sidebar } = useWork();
   const [unreadOnly, setUnreadOnly] = useState(false);
+  const keep = useKeepScroll<HTMLDivElement>("dms");
   const dms = sidebar
     // Like Slack: a DM shows once it has messages, so empty duplicates stay out of the list.
     .filter(
@@ -846,7 +848,11 @@ export function DMsView({
           </button>
         }
       />
-      <div className={cn("flex-1 overflow-y-auto", isMobile && "pb-28")}>
+      <div
+        ref={keep.ref}
+        onScroll={keep.onScroll}
+        className={cn("flex-1 overflow-y-auto", isMobile && "pb-28")}
+      >
         {dms.length === 0 && (
           <Empty
             icon={<MessageSquareText className="h-10 w-10" />}

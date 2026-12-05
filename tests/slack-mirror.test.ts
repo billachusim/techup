@@ -24,6 +24,7 @@ const slack: Record<string, (q: Record<string, string>) => unknown> = {
     ],
   }),
   "conversations.members": () => ({ ok: true, members: ["UADA", "UBOB"] }),
+  "pins.list": () => ({ ok: true, items: [{ message: { ts: "200.1" } }] }),
   "conversations.history": (q) =>
     q.channel === "CDEAL"
       ? {
@@ -75,7 +76,9 @@ function fakeDb() {
       not: () => chain,
       order: () => chain,
       limit: () => chain,
-      eq: () => Promise.resolve({}),
+      eq: () => chain,
+      is: () => chain,
+      in: () => chain,
       upsert: (rows: Record<string, unknown>[]) => {
         mirror = rows.map((r) => ({
           ...r,

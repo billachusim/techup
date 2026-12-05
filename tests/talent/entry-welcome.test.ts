@@ -30,7 +30,7 @@ describe("uniform entry-task copy", () => {
 
 describe("task label", () => {
   it("puts the task name first and the code in brackets", () => {
-    expect(taskLabel({ id: "COM-02", title: "Engagement crew: follow our 6 pages" })).toBe("Engagement crew (code COM-02): follow our 6 pages");
+    expect(taskLabel({ id: "COM-02", title: "Engagement crew: comment on 3 posts" })).toBe("Engagement crew (code COM-02): comment on 3 posts");
     expect(taskLabel({ id: "SAL-03", title: "Recruit: 10 real talent sign-ups." })).toBe("Recruit (code SAL-03): 10 real talent sign-ups");
     expect(taskLabel({ id: "DEV-02", title: "3-day app test" })).toBe("3-day app test (code DEV-02)");
   });

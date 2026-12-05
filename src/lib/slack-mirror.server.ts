@@ -13,12 +13,15 @@ import { slackGet } from "@/lib/slack.server";
 
 const RANDOM_ID = process.env["SLACK_RANDOM_ID"] || "C05DB1ZBAG7"; // never copied, never touched
 const MAX_CALLS = 40;
-const OWNER_MAX_CALLS = 60; // the owner token has its own Slack rate limit
+// The owner token has its own Slack rate limit: conversations.history allows about 50 calls a minute, and a run
+// every 3 minutes at 130 calls is about 43 a minute. 60 a run left ~680 DMs re-read only every 1-2 hours (5 Dec).
+const OWNER_MAX_CALLS = 130;
+const OWNER_PARALLEL = 4; // chats read at the same time, so a bigger run doesn't take longer
 const RECHECK_DAYS = 7;
 const BACKFILL_PAGES = 2; // history pages per chat per run, so one long chat can't use the whole run
 const HOT_SECS = 2 * 3600; // a chat with a message in the last 2 hours is re-read on every run
 const MEMBERS_EVERY = 6 * 3600_000; // owner-read channels: member list refreshed every 6 hours
-const QUIET_DM_EVERY = 30 * 60; // seconds between re-reads of a DM with no message in the last day // new thread replies on messages up to a week old are picked up
+const QUIET_DM_EVERY = 10 * 60; // seconds between re-reads of a DM with no message in the last day // new thread replies on messages up to a week old are picked up
 
 type SlackFile = {
   id?: string;
@@ -383,11 +386,18 @@ export async function runSlackMirror(db: SupabaseClient) {
   return report;
 
   async function mirrorOwnerDms() {
+    let limited = false;
     api = async (m, q) => {
       report.ownerCalls++;
-      return userGet(m, q);
+      const r = await userGet(m, q);
+      // Slack said slow down: stop this run's owner reads at once; the next run carries on.
+      if (r.error === "ratelimited" && !limited) {
+        limited = true;
+        report.errors.push("owner token rate limited: stopped early");
+      }
+      return r;
     };
-    room = () => report.ownerCalls < OWNER_MAX_CALLS;
+    room = () => !limited && report.ownerCalls < OWNER_MAX_CALLS;
     const who = await api("auth.test");
     if (!who.ok) {
       report.errors.push(`owner auth.test: ${who.error}`);
@@ -508,10 +518,12 @@ export async function runSlackMirror(db: SupabaseClient) {
       .sort((a, b) => a.t - b.t || checkedAt(a.s) - checkedAt(b.s))
       .map((x) => x.s);
     report.ownerHot = q.filter((s) => tier(s) === 0).length;
-    for (const s of q) {
-      if (!room()) break;
-      await mirrorChannel(s);
-    }
+    let next = 0;
+    await Promise.all(
+      Array.from({ length: OWNER_PARALLEL }, async () => {
+        while (next < q.length && room()) await mirrorChannel(q[next++]!);
+      }),
+    );
   }
 
   // ---------- Channels ----------

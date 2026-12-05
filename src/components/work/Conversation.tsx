@@ -643,6 +643,14 @@ export function ThreadView({
   const row = chat(conv);
   const { data: messages = [], isLoading } = useMessages(conv, root);
   const bottomRef = useRef<HTMLDivElement>(null);
+  const qc = useQueryClient();
+  // Opening a thread (or a new reply arriving while it is open) marks it read, like Slack.
+  useEffect(() => {
+    if (isLoading) return;
+    rpc("app_mark_thread_read", { p_root: root })
+      .then(() => qc.invalidateQueries({ queryKey: keys.threads }))
+      .catch(() => {});
+  }, [root, messages.length, isLoading, qc]);
   const name = row?.name ?? "";
   const isDm = row && !isChannel(row.kind);
   return (

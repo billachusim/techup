@@ -18,6 +18,9 @@ const MAX_CALLS = 40;
 const OWNER_MAX_CALLS = 130;
 const OWNER_PARALLEL = 4; // chats read at the same time, so a bigger run doesn't take longer
 const RECHECK_DAYS = 7;
+// Every 6 hours (with the pins check) a channel is looked back 90 days, so a new reply on an older thread
+// is still found: 5 Dec, a 09:20 reply under a September thread in #general never reached TF Work.
+const DEEP_RECHECK_DAYS = 90;
 const BACKFILL_PAGES = 2; // history pages per chat per run, so one long chat can't use the whole run
 const HOT_SECS = 2 * 3600; // a chat with a message in the last 2 hours is re-read on every run
 const MEMBERS_EVERY = 6 * 3600_000; // owner-read channels: member list refreshed every 6 hours
@@ -44,6 +47,7 @@ type SlackMsg = {
   thread_ts?: string;
   reply_count?: number;
   latest_reply?: string;
+  pinned_to?: string[];
   reactions?: { name: string; count: number; users?: string[] }[];
   edited?: { ts?: string };
 };
@@ -662,16 +666,34 @@ export async function runSlackMirror(db: SupabaseClient) {
     const convId = conv as string;
     const checkedEpoch = s.checked_at ? Date.parse(s.checked_at) / 1000 : 0;
     const pending = new Set(s.threads_pending ?? []);
+    // The 6-hourly deep look back, due when the pins are. Replies since a day before the last deep look
+    // (or ever, the first time) count as new there, so nothing slips between two looks.
+    const pinsDue =
+      s.kind === "channel" &&
+      (!s.pins_checked_at ||
+        Date.now() - Date.parse(s.pins_checked_at) > 6 * 3600_000);
+    const deepEpoch = s.pins_checked_at
+      ? Date.parse(s.pins_checked_at) / 1000 - 86400
+      : 0;
+    // Pinned messages seen while reading (Slack marks them with pinned_to). The bot has no pins:read, so
+    // pins.list alone never found any (0 pins copied by 5 Dec).
+    const pinnedRefs = new Set<string>();
     let newest = s.last_ts;
     let copied = 0;
     let backfillCursor = s.backfill_cursor;
     let backfillDone = s.backfill_done;
     const note = (m: SlackMsg) => {
+      const since =
+        pinsDue && Number(m.ts) < Date.now() / 1000 - RECHECK_DAYS * 86400
+          ? Math.min(checkedEpoch, deepEpoch)
+          : checkedEpoch;
       if (
         (m.reply_count ?? 0) > 0 &&
-        (!backfillDone || Number(m.latest_reply ?? 0) > checkedEpoch)
+        (!backfillDone || Number(m.latest_reply ?? 0) > since)
       )
         pending.add(m.ts);
+      if (m.pinned_to?.includes(s.channel_id))
+        pinnedRefs.add(`${s.channel_id}:${m.ts}`);
       if (!newest || Number(m.ts) > Number(newest)) newest = m.ts;
     };
     const keep = (m: SlackMsg) =>
@@ -687,7 +709,8 @@ export async function runSlackMirror(db: SupabaseClient) {
       // so new replies on recent threads and recent edits are found.
       const since = Math.min(
         Number(s.last_ts ?? 0) || Infinity,
-        Date.now() / 1000 - RECHECK_DAYS * 86400,
+        Date.now() / 1000 -
+          (pinsDue ? DEEP_RECHECK_DAYS : RECHECK_DAYS) * 86400,
       );
       let c = "";
       while (room()) {
@@ -775,12 +798,15 @@ export async function runSlackMirror(db: SupabaseClient) {
     }
 
     // Pinned messages, like Slack's pins (checked every 6 hours per channel).
+    if (pinnedRefs.size)
+      await db
+        .from("app_messages")
+        .update({ pinned_at: new Date().toISOString() })
+        .eq("conversation_id", convId)
+        .is("pinned_at", null)
+        .in("source_ref", [...pinnedRefs]);
     let pinsChecked = s.pins_checked_at ?? null;
-    if (
-      s.kind === "channel" &&
-      room() &&
-      (!pinsChecked || Date.now() - Date.parse(pinsChecked) > 6 * 3600_000)
-    ) {
+    if (pinsDue && room()) {
       const r = await api("pins.list", { channel: s.channel_id });
       if (r.ok) {
         const refs = (r.items ?? [])

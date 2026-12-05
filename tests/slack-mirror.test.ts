@@ -273,4 +273,52 @@ describe("runSlackMirror", () => {
       delete process.env["SLACK_USER_TOKEN"];
     }
   });
+  it("every 6 hours finds new replies on older threads and copies Slack pins", async () => {
+    const { runSlackMirror } = await import("@/lib/slack-mirror.server");
+    const now = Date.now() / 1000;
+    const old = (now - 60 * 86400).toFixed(6); // a thread started two months ago
+    const reply = (now - 3600).toFixed(6); // replied an hour ago
+    const saved = slack["conversations.history"]!;
+    slack["conversations.history"] = (q) =>
+      q.channel === "CDEAL"
+        ? {
+            ok: true,
+            has_more: false,
+            messages: [
+              {
+                ts: old,
+                user: "UADA",
+                text: "welcome",
+                reply_count: 3,
+                latest_reply: reply,
+                pinned_to: ["CDEAL"],
+              },
+            ],
+          }
+        : { ok: true, has_more: false, messages: [] };
+    queries.length = 0;
+    const { db, updates } = fakeDb([
+      {
+        channel_id: "CDEAL",
+        kind: "channel",
+        last_ts: reply,
+        backfill_done: true,
+        checked_at: new Date().toISOString(), // read a moment ago, after the reply
+        pins_checked_at: new Date(Date.now() - 7 * 3600_000).toISOString(),
+        threads_pending: [],
+        copied: 0,
+      },
+    ]);
+    try {
+      await runSlackMirror(db as never);
+    } finally {
+      slack["conversations.history"] = saved;
+    }
+    const hist = queries.find((x) => x.m === "conversations.history")!;
+    expect(Number(hist.q.oldest)).toBeLessThan(now - 89 * 86400);
+    expect(
+      queries.some((x) => x.m === "conversations.replies" && x.q.ts === old),
+    ).toBe(true);
+    expect(updates.some((u) => typeof u.pinned_at === "string")).toBe(true);
+  });
 });

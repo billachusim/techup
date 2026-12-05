@@ -21,6 +21,7 @@ const RECHECK_DAYS = 7;
 const BACKFILL_PAGES = 2; // history pages per chat per run, so one long chat can't use the whole run
 const HOT_SECS = 2 * 3600; // a chat with a message in the last 2 hours is re-read on every run
 const MEMBERS_EVERY = 6 * 3600_000; // owner-read channels: member list refreshed every 6 hours
+const BUSY_DM_EVERY = 6 * 60; // seconds between re-reads of a chat with a message today (not the last 2 hours)
 const QUIET_DM_EVERY = 10 * 60; // seconds between re-reads of a DM with no message in the last day // new thread replies on messages up to a week old are picked up
 
 type SlackFile = {
@@ -505,13 +506,18 @@ export async function runSlackMirror(db: SupabaseClient) {
     // and chats with a message in the last 2 hours first (every run), then the rest of the day's busy
     // chats, then chats still copying their history, then quiet chats every 30 minutes.
     const now = Date.now() / 1000;
+    // Part 4 (after Publish, 10:33): with every chat active today and every chat still copying its history
+    // read on every run, the 130 calls ran out before quiet chats (Racheal Naza: last read 07:42 UTC).
+    // Now only the last 2 hours' chats are read every run; today's are due every 6 minutes, quiet ones
+    // every 10, and old-history copying only uses what's left.
     const tier = (s: MirrorRow) => {
       const last = Number(s.last_ts ?? 0);
       if (!s.checked_at || last > now - HOT_SECS) return 0;
-      if (last > now - 86400) return 1;
-      if (rank(s) === 0) return 2;
-      const checked = Date.parse(s.checked_at) / 1000;
-      return now - checked >= QUIET_DM_EVERY ? 3 : 4;
+      const age = now - Date.parse(s.checked_at) / 1000;
+      if (last > now - 86400)
+        return age >= BUSY_DM_EVERY ? 1 : rank(s) === 0 ? 3 : 4;
+      if (age >= QUIET_DM_EVERY) return 2;
+      return rank(s) === 0 ? 3 : 4;
     };
     const checkedAt = (s: MirrorRow) =>
       s.checked_at ? Date.parse(s.checked_at) : 0;

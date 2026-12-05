@@ -382,11 +382,33 @@ export function shortAgo(iso: string | null | undefined) {
 
 const URL_RE = /(https?:\/\/[^\s<>()]+[^\s<>().,!?;:'"])/g;
 
-function inline(
-  text: string,
-  key: string,
-  mentionNames: string[],
-): ReactNode[] {
+const bareUrl = (u: string) =>
+  u
+    .replace(/^https?:\/\//i, "")
+    .replace(/^www\./i, "")
+    .replace(/\/$/, "")
+    .toLowerCase();
+
+/**
+ * Slack links copied from Slack arrive as "techfaculty.ng/x (http://techfaculty.ng/x)". When the
+ * label is just the address, keep one link, shown the way Slack shows it. Returns the new text and
+ * the addresses to show without "https://".
+ */
+const collapseSlackLinks = (text: string) => {
+  const short = new Set<string>();
+  const out = text.replace(
+    /(^|[\s(])([^\s()]+) \((https?:\/\/[^\s()]+)\)/g,
+    (s, pre: string, label: string, url: string) => {
+      if (bareUrl(label) !== bareUrl(url)) return s;
+      short.add(url);
+      return pre + url;
+    },
+  );
+  return { text: out, short };
+};
+
+function inline(raw: string, key: string, mentionNames: string[]): ReactNode[] {
+  const { text, short } = collapseSlackLinks(raw);
   // Tokenise: `code`, *bold*, _italic_, ~strike~, :emoji:, @mention, URLs.
   const out: ReactNode[] = [];
   const re =
@@ -446,7 +468,7 @@ function inline(
           rel="noreferrer noopener"
           className="text-[#1264a3] hover:underline break-all"
         >
-          {t}
+          {short.has(t) ? t.replace(/^https?:\/\//i, "") : t}
         </a>,
       );
     }
@@ -526,8 +548,8 @@ export function Rich({
 }
 
 export const plain = (text: string) =>
-  text
-    .replace(
+  collapseSlackLinks(text)
+    .text.replace(
       /:([a-z0-9_+-]+(?:::skin-tone-[2-6])?):/g,
       (s, n) => emojiChar(n) ?? s,
     )

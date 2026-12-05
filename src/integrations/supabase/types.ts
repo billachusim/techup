@@ -1162,6 +1162,40 @@ export type Database = {
         }
         Relationships: []
       }
+      app_thread_reads: {
+        Row: {
+          read_at: string
+          root_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          read_at?: string
+          root_id: string
+          user_id: string
+        }
+        Update: {
+          read_at?: string
+          root_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_thread_reads_root_id_fkey"
+            columns: ["root_id"]
+            isOneToOne: false
+            referencedRelation: "app_messages"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_thread_reads_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       app_user_bans: {
         Row: {
           banned_by: string | null
@@ -5295,6 +5329,7 @@ export type Database = {
       }
       app_log_activity: { Args: { p_kind: string }; Returns: undefined }
       app_mark_read: { Args: { p_conv: string }; Returns: undefined }
+      app_mark_thread_read: { Args: { p_root: string }; Returns: undefined }
       app_mirror_slack_rows: { Args: { p_rows: Json }; Returns: Json }
       app_my_audiences: { Args: Record<PropertyKey, never>; Returns: string[] }
       app_my_briefs: {

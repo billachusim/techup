@@ -1016,6 +1016,13 @@
       "when": 1796459711260,
       "tag": "0144_work_one_chat_per_person",
       "breakpoints": true
+    },
+    {
+      "idx": 145,
+      "version": "7",
+      "when": 1796460416849,
+      "tag": "0145_work_thread_reads",
+      "breakpoints": true
     }
   ]
 }

@@ -667,14 +667,16 @@ export async function runSlackMirror(db: SupabaseClient) {
     const checkedEpoch = s.checked_at ? Date.parse(s.checked_at) / 1000 : 0;
     const pending = new Set(s.threads_pending ?? []);
     // The 6-hourly deep look back, due when the pins are. Replies since a day before the last deep look
-    // (or ever, the first time) count as new there, so nothing slips between two looks.
+    // count as new there, so nothing slips between two looks. The first time, replies from the last 2 days:
+    // "ever" re-read every thread of 90 days, never finished, and held up the other channels (5 Dec).
     const pinsDue =
       s.kind === "channel" &&
       (!s.pins_checked_at ||
         Date.now() - Date.parse(s.pins_checked_at) > 6 * 3600_000);
     const deepEpoch = s.pins_checked_at
       ? Date.parse(s.pins_checked_at) / 1000 - 86400
-      : 0;
+      : Date.now() / 1000 - 2 * 86400;
+    let deepDone = false;
     // Pinned messages seen while reading (Slack marks them with pinned_to). The bot has no pins:read, so
     // pins.list alone never found any (0 pins copied by 5 Dec).
     const pinnedRefs = new Set<string>();
@@ -732,7 +734,10 @@ export async function runSlackMirror(db: SupabaseClient) {
           msgs.map((m) => channelRow(m, names)).reverse(),
         );
         c = r.response_metadata?.next_cursor ?? "";
-        if (!r.has_more || !c) break;
+        if (!r.has_more || !c) {
+          deepDone = pinsDue;
+          break;
+        }
       }
     }
 
@@ -805,30 +810,11 @@ export async function runSlackMirror(db: SupabaseClient) {
         .eq("conversation_id", convId)
         .is("pinned_at", null)
         .in("source_ref", [...pinnedRefs]);
-    let pinsChecked = s.pins_checked_at ?? null;
-    if (pinsDue && room()) {
-      const r = await api("pins.list", { channel: s.channel_id });
-      if (r.ok) {
-        const refs = (r.items ?? [])
-          .map((it) => it.message?.ts)
-          .filter((t): t is string => !!t)
-          .map((t) => `${s.channel_id}:${t}`);
-        if (refs.length)
-          await db
-            .from("app_messages")
-            .update({ pinned_at: new Date().toISOString() })
-            .eq("conversation_id", convId)
-            .is("pinned_at", null)
-            .in("source_ref", refs);
-        pinsChecked = new Date().toISOString();
-      } else {
-        // Pins are a nice-to-have: a channel the app can't read pins in (missing_scope, not_in_channel)
-        // is skipped for 6 hours instead of failing every run.
-        pinsChecked = new Date().toISOString();
-        if (r.error !== "missing_scope" && r.error !== "not_in_channel")
-          report.errors.push(`${s.channel_id} pins: ${r.error}`);
-      }
-    }
+    // The deep look back is done once its history pages are all read (pins come from pinned_to above;
+    // pins.list needs pins:read, which neither Slack token has, so it isn't called any more).
+    const pinsChecked = deepDone
+      ? new Date().toISOString()
+      : (s.pins_checked_at ?? null);
 
     await db
       .from("app_slack_mirror")

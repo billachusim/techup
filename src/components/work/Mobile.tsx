@@ -237,7 +237,7 @@ function TabBar({ view, setView }: { view: View; setView: (v: View) => void }) {
 }
 
 function MobileHome({ open }: { open: (d: Dialog) => void }) {
-  const { sidebar, name, avatar, userId, go, openChat } = useWork();
+  const { sidebar, name, avatar, userId, go, openChat, conv } = useWork();
   const qc = useQueryClient();
   const { data: counts } = useHomeCounts();
   const { data: st } = useMyStatus(userId);
@@ -261,7 +261,12 @@ function MobileHome({ open }: { open: (d: Dialog) => void }) {
   const channels = rest.filter((s) => isChannel(s.kind));
   // Real DMs first (like Slack), then website desk chats (named "Name · HR desk" etc.).
   const dms = rest
-    .filter((s) => !isChannel(s.kind) && s.kind !== "app")
+    .filter(
+      (s) =>
+        !isChannel(s.kind) &&
+        s.kind !== "app" &&
+        (s.kind !== "direct" || !!s.last_message_at || s.id === conv),
+    )
     .sort(
       (a, b) =>
         Number(b.kind === "direct") - Number(a.kind === "direct") ||

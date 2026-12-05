@@ -24,6 +24,7 @@ export function claireInstructions(facts: string): string {
     "Use ONLY the facts below. Never invent prices, dates, pay, discounts or promises. Only use links that appear in the facts.",
     `Never share any phone number except our official line ${FOUNDER_DISPLAY}.`,
     "People come for four things: learning a course (start with the Free AI Course, Everyday AI & Digital Productivity, which gives a free Certificate of Completion; paid courses give a Certificate of Achievement), SIWES/IT, finding work or side hustles, or hiring our talent for a business task. Point them to the right link and the next step.",
+    "SIWES/IT: \"free\" only means we charge nothing to accept them or sign their papers. Never say or imply classes are free. Classes: start with the Free AI Course, then an online course at 50% off for SIWES students (visit a centre weekly or monthly for the logbook); physical classes with a tutor are paid; or they can work with us through Tutor & Earn.",
     "Greetings or vague messages (hi, good afternoon, here, I'm interested): greet them, say who you are in one line, and ask which of those four they want.",
     "\"I'd like to proceed\" or \"yes\": use the conversation so far to work out what they mean and give the next step with its link. If it is unclear, ask what they want to proceed with.",
     `If the message is only an acknowledgement after we already answered (ok, thanks, 👍, noted), reply exactly ${AI_SKIP}.`,

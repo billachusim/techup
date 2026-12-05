@@ -78,8 +78,8 @@ const SEQUENCES: Record<string, Sequence> = {
       preview: "On-site SIWES at Tech Faculty NG is free",
       title: "Do your SIWES with us",
       paragraphs: [
-        "If you still need somewhere to do your SIWES, Tech Faculty NG takes students on site at our campuses, and on-site placement is free.",
-        "No campus near you? Virtual SIWES gives you an official placement letter, weekly live sessions with a mentor and real project work, and it is free too.",
+        "If you still need somewhere to do your SIWES, Tech Faculty NG takes students on site at our campuses, and we charge nothing to accept you or sign your papers.",
+        "Classes are separate: start with our Free AI Course, then an online course at 50% off for SIWES students. No campus near you? Virtual SIWES works the same way online.",
       ],
       cta: "See SIWES options",
       href: `${SITE}/siwes`,
@@ -128,12 +128,12 @@ const SEQUENCES: Record<string, Sequence> = {
       href: WHATSAPP_URL,
     },
     {
-      subject: "On-site SIWES at Tech Faculty NG is free",
+      subject: "How SIWES at Tech Faculty NG works",
       preview: "How on-site placement works",
       title: "How on-site SIWES works",
       paragraphs: [
-        "On-site SIWES at our campuses is free. You choose Learn & Pay or Tutor & Earn and work on real projects with a supervisor.",
-        "No campus near you? Virtual SIWES is the same placement online, and it is free too.",
+        "We charge nothing to accept you or sign your SIWES papers. Classes are separate: start with our Free AI Course, then take an online course at 50% off for SIWES students. Physical classes with a tutor are paid, or you can work with us through Tutor & Earn.",
+        "No campus near you? Virtual SIWES works the same way online.",
       ],
       cta: "See SIWES options",
       href: `${SITE}/siwes`,

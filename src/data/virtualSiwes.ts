@@ -25,13 +25,23 @@ export const formatNaira = (amount: number) => `₦${amount.toLocaleString("en-N
 /** Bill, 1 Dec 2026: SIWES/IT is free. No fee figure is published; this one line covers remote document handling. */
 export const DOC_FEE_NOTE = "Remote signing, stamping or courier of your documents may attract a small processing fee, agreed when we talk.";
 
+/**
+ * Bill, 5 Dec 2026: "SIWES is free" means we charge nothing to accept you or sign. Classes are not free.
+ * Start with the Free AI Course, then an online course at 50% off for SIWES students (visit a centre
+ * weekly or monthly for your logbook). Physical classes with a tutor are paid. Or work with us on tasks.
+ */
+export const SIWES_FREE_MEANS =
+  "SIWES/IT with Tech Faculty is free: we charge nothing to accept you, write your acceptance letter, supervise your placement or sign your logbook.";
+export const SIWES_CLASSES_NOTE =
+  "Classes are separate and are not free. Start with our Free AI Course (Everyday AI & Digital Productivity), then take an online course at 50% off for SIWES students and visit a centre weekly or monthly to fill your logbook. Physical classes with a tutor are paid. If you would rather work, we can give you paid work at the centre or online, based on your skills.";
+
 export const placementIncludes: string[] = [
-  "Official acceptance and placement letter addressed to your school",
-  "Choice of Learn & Pay or Tutor & Earn — the same two tracks we run on site",
-  "Weekly live online sessions with a mentor from your department",
-  "Real client and product work, not exercises, so your logbook has something to say",
-  "Attendance and supervision records kept for your school and the ITF",
-  "Completion certificate, recommendation letter and a project portfolio link",
+  "Free: official acceptance and placement letter addressed to your school",
+  "Free: supervision and attendance records kept for your school and the ITF",
+  "Free: logbook signing and company stamping by your supervisor",
+  "Start with our Free AI Course, then an online course at 50% off for SIWES students (classes are not free)",
+  "Or Tutor & Earn: work with us and get paid, based on your skills",
+  "Completion certificate and recommendation letter at the end",
 ];
 
 export const logbookIncludes: string[] = [
@@ -52,12 +62,12 @@ export const virtualSteps: { title: string; detail: string }[] = [
   {
     title: "Get your slot confirmed",
     detail:
-      "A coordinator confirms your slot on WhatsApp or email. The placement is free. Cohorts are capped, so apply early.",
+      "A coordinator confirms your slot on WhatsApp or email. Accepting you and signing your papers is free. Classes are separate: start with the Free AI Course, then an online course at 50% off for SIWES students.",
   },
   {
     title: "Get your placement letter and onboarding",
     detail:
-      "Within 48 hours of confirmation you receive your acceptance letter for your school, your mentor, your schedule and your first project brief.",
+      "Within 48 hours of confirmation you receive your acceptance letter for your school and your start on the Free AI Course.",
   },
   {
     title: "Do the work weekly, online",
@@ -79,11 +89,11 @@ export const virtualSteps: { title: string; detail: string }[] = [
 export const virtualFaqs: { q: string; a: string }[] = [
   {
     q: "Can I do my SIWES or IT online in Nigeria?",
-    a: `Yes. Many institutions accept a remote or hybrid placement for Computer Science, IT, Software Engineering, Data Science and related courses, provided the host is real, registered, relevant and willing to supervise and stamp your logbook. Tech Faculty NG is licensed by the Federal Ministry of Science, Technology and Innovation through NBTI. Virtual SIWES with Tech Faculty is free.`,
+    a: `Yes. Many institutions accept a remote or hybrid placement for Computer Science, IT, Software Engineering, Data Science and related courses, provided the host is real, registered, relevant and willing to supervise and stamp your logbook. Tech Faculty NG is licensed by the Federal Ministry of Science, Technology and Innovation through NBTI. ${SIWES_FREE_MEANS}`,
   },
   {
     q: "How much does Virtual SIWES cost?",
-    a: `Virtual SIWES/IT with Tech Faculty is free for the full duration of your training, whether that is three or six months. ${DOC_FEE_NOTE}`,
+    a: `${SIWES_FREE_MEANS} ${SIWES_CLASSES_NOTE} ${DOC_FEE_NOTE}`,
   },
   {
     q: "Who signs and stamps my SIWES logbook?",
@@ -99,15 +109,15 @@ export const virtualFaqs: { q: string; a: string }[] = [
   },
   {
     q: "What if my school insists on a physical placement?",
-    a: `Then use one of our ${CAMPUS_COUNT} physical centres instead, including Nnewi, Onitsha, Owerri, Aba, Enugu, Abakaliki and Abuja, with the same tracks and mentors. Some students also do a hybrid: weekly online work with a few on-site weeks. We write your placement letter to match whatever arrangement your school approved.`,
+    a: `Then use one of our ${CAMPUS_COUNT} physical centres instead, including Nnewi, Onitsha, Owerri, Aba, Enugu, Abakaliki and Abuja, with the same tracks. Some students also do a hybrid: weekly online work with a few on-site weeks. We write your placement letter to match whatever arrangement your school approved.`,
   },
   {
     q: "Which tracks can I do virtually?",
-    a: `Both. Learn & Pay is for students who want structured, mentored experience across web development, data analytics, AI, cybersecurity, design or digital marketing. Tutor & Earn is for students already skilled enough to teach: you tutor other learners online, gain teaching experience and earn money while completing your industrial training.`,
+    a: `Both. Learn & Pay is for students who want to learn: start with the Free AI Course, then take an online course in web development, data analytics, AI, cybersecurity, design or digital marketing at 50% off for SIWES students. Tutor & Earn is for students already skilled enough to teach: you tutor other learners online, gain teaching experience and earn money while completing your industrial training.`,
   },
   {
     q: "Do I still get a placement letter and completion certificate?",
-    a: `Yes. You receive an official acceptance and placement letter addressed to your institution within 48 hours of payment, before you resume. At the end you receive a completion certificate, a recommendation letter and a project portfolio link. Virtual interns are documented exactly like on-site interns, so your school sees the same paperwork.`,
+    a: `Yes. You receive an official acceptance and placement letter addressed to your institution within 48 hours of confirmation, before you resume. At the end you receive a completion certificate, a recommendation letter and a project portfolio link. Virtual interns are documented exactly like on-site interns, so your school sees the same paperwork.`,
   },
   {
     q: "Will my ITF allowance be affected?",
@@ -115,7 +125,7 @@ export const virtualFaqs: { q: string; a: string }[] = [
   },
   {
     q: "Can final-year and part-time students use this?",
-    a: `Yes. Virtual IT is built for students who cannot relocate: those studying far from our centres, those already working, part-time and sandwich students, and anyone whose approved host fell through late in the session. The same placement letter, weekly mentoring and logbook service apply to every one of them.`,
+    a: `Yes. Virtual IT is built for students who cannot relocate: those studying far from our centres, those already working, part-time and sandwich students, and anyone whose approved host fell through late in the session. The same placement letter and logbook service apply to every one of them.`,
   },
   {
     q: "What do I need before I start?",

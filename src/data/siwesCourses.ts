@@ -209,7 +209,7 @@ export const siwesCourses: SiwesCourse[] = [
     ],
     skills: ["Content planning", "Copywriting and editing", "Canva and Figma", "CapCut video editing", "Meta Business Suite", "Google Analytics", "Press releases", "Campaign reporting"],
     virtualFit:
-      "Digital media work is done online anyway, so Virtual SIWES fits this course well. You join weekly live sessions, work on client briefs from wherever you are, and your logbook is signed and stamped through the logbook service without you travelling.",
+      "Digital media work is done online anyway, so Virtual SIWES fits this course well. You start with the Free AI Course, then take the online course at 50% off for SIWES students, and your logbook is signed and stamped through the logbook service without you travelling.",
     guides: [
       "how-to-find-siwes-placement-tech-nigeria-2026",
       "siwes-logbook-mistakes-nigeria-fix",
@@ -301,7 +301,7 @@ export const siwesCourses: SiwesCourse[] = [
     ],
     skills: ["Excel", "SQL", "Python and pandas", "Power BI", "Looker Studio", "Survey analysis", "Regression", "Presenting findings"],
     virtualFit:
-      "Data work runs on a laptop, so Virtual SIWES fits statistics and mathematics well. You get datasets, weekly live sessions and mentor reviews online, and the logbook service handles signing and stamping by courier.",
+      "Data work runs on a laptop, so Virtual SIWES fits statistics and mathematics well. You start with the Free AI Course, then take the online data course at 50% off for SIWES students, and the logbook service handles signing and stamping by courier.",
     guides: [
       "siwes-placement-ai-data-science-nigeria-2026",
       "how-to-find-siwes-placement-tech-nigeria-2026",

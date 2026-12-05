@@ -77,7 +77,7 @@ const HubDetail = () => {
     },
     {
       q: `Can I do my SIWES or industrial training from ${hub.city}?`,
-      a: `Yes. We place SIWES students nationwide. If you cannot attend in person, Virtual SIWES is free for your full placement, with a mentor, weekly live sessions and a placement letter. We also handle courier pickup, signing, stamping and the company sections of your ITF forms. ${DOC_FEE_NOTE}`,
+      a: `Yes. We place SIWES students nationwide. If you cannot attend in person, Virtual SIWES is free to join: your placement letter and logbook signing cost nothing. Classes are separate: start with our Free AI Course, then an online course at 50% off for SIWES students. We also handle courier pickup, signing, stamping and the company sections of your ITF forms. ${DOC_FEE_NOTE}`,
     },
   ];
 

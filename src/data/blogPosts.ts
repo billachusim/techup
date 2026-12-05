@@ -342,7 +342,7 @@ The Bootcamp Starter track costs ₦0. It covers Intro to Programming, Intro to 
 Computer science and ICT students on industrial training have separate options:
 
 - **On-site SIWES at our campuses:** no separate placement fee. Learn & Pay students pay the regular course fee for their department, with up to 50% off for SIWES and IT students (ask us for your SIWES discount); Tutor & Earn students are paid.
-- **Virtual IT placement:** free for the full duration of the placement.
+- **Virtual IT placement:** free to join and sign; online classes at 50% off for SIWES students.
 - **Logbook review, signing and stamping:** Remote signing, stamping or courier of your documents may attract a small processing fee, agreed when we talk.
 
 Details are on the [Virtual SIWES page](/virtual-siwes), and our [SIWES guide for computer science and ICT students](/blog/siwes-computer-science-ict-students-nigeria-2026) explains how it fits your school's requirements.
@@ -556,7 +556,7 @@ For how the ITF allowance works, see our [SIWES allowance guide](/blog/siwes-all
 
 Many institutions now accept remote or hybrid industrial training for computer science, IT, software engineering and data courses, as long as the host is real, relevant and supervises you properly. Online IT suits students who study far from a suitable host, who already work, or whose host fell through late.
 
-At Tech Faculty NG, the [virtual IT placement](/virtual-siwes) is free for the full duration of your training. It includes a placement letter for your school, weekly live sessions with a mentor and real project work. We also arrange courier pickup, review, signing, stamping and return delivery of your logbook from any Nigerian city. Remote signing, stamping or courier of your documents may attract a small processing fee, agreed when we talk.
+At Tech Faculty NG, the [virtual IT placement](/virtual-siwes) is free to join: we charge nothing to accept you, write your placement letter or sign your logbook. Classes are separate. You start with our Free AI Course, then take an online course at 50% off for SIWES students. We also arrange courier pickup, review, signing, stamping and return delivery of your logbook from any Nigerian city. Remote signing, stamping or courier of your documents may attract a small processing fee, agreed when we talk.
 
 ## Doing SIWES on site with Tech Faculty NG
 
@@ -4191,7 +4191,7 @@ We arrange both delivery legs, so you never travel to Nnewi. Turnaround is 5–7
 
 ## What it costs
 
-- **Virtual IT placement — free** for the full duration of your training. Includes the acceptance and placement letter addressed to your school, weekly live sessions, a mentor in your department, real project work, attendance and supervision records, a completion certificate and a recommendation letter. Both tracks are available online: **Learn & Pay** and **Tutor & Earn** (tutor other learners and earn while completing your IT).
+- **Virtual IT placement: free to join.** We charge nothing for the acceptance and placement letter addressed to your school, attendance and supervision records, logbook signing, the completion certificate or the recommendation letter. Classes are separate and are not free: start with our Free AI Course, then take an online course at 50% off for SIWES students (**Learn & Pay**), or work with us through **Tutor & Earn** (tutor other learners and earn while completing your IT).
 - **Logbook &amp; documents service**, covering courier pickup, review, supervisor comments, official signing and stamping, ITF form sections, and the return delivery. Remote signing, stamping or courier of your documents may attract a small processing fee, agreed when we talk.
 
 Apply with the form and a coordinator confirms your slot. See the details on the [Virtual SIWES page](/virtual-siwes).
@@ -4203,7 +4203,7 @@ Apply with the form and a coordinator confirms your slot. See the details on the
 | Best for | Students far from our centres, working or part-time students, late placements | Students who want daily in-person supervision and lab access |
 | Location | Anywhere in Nigeria | 22 cities including Nnewi, Onitsha, Owerri, Aba, Enugu, Abakaliki, Abuja |
 | Logbook | Reviewed, signed, stamped and delivered both ways | Signed and stamped in person |
-| Cost | Free placement (small processing fee only for remote document handling, agreed when we talk) | No separate placement fee; Learn & Pay pays the course fee, up to 50% off for SIWES students |
+| Cost | Free to join and sign (small processing fee only for remote document handling, agreed when we talk); online classes 50% off for SIWES students | Free to join and sign; physical classes with a tutor are paid, online classes 50% off |
 
 Some students do a hybrid: online weekly work with a few on-site weeks. We write the acceptance letter to match whatever your department approved.
 

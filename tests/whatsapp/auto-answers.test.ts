@@ -44,11 +44,12 @@ describe("decideAutoAnswer", () => {
     expect(answer("where is your PH office").reply).toContain("Port Harcourt");
   });
 
-  it("explains on-site SIWES is free and quotes virtual SIWES", () => {
+  it("explains SIWES is free to join but classes are not", () => {
     const d = answer("I need SIWES placement, how much?");
     expect(d.intents).toEqual(["siwes"]);
-    expect(d.reply).toContain("no placement fee");
-    expect(d.reply).toContain("free too");
+    expect(d.reply).toContain("free to join");
+    expect(d.reply).toContain("Classes are separate");
+    expect(d.reply).toContain("50% off");
     expect(d.reply).not.toContain("₦45,000");
     expect(d.reply).toContain("Tutor & Earn");
   });

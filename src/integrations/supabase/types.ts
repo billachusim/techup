@@ -1300,6 +1300,25 @@ export type Database = {
         }
         Relationships: []
       }
+      app_work_names: {
+        Row: {
+          name: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          name: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          name?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       app_work_roles: {
         Row: {
           business_role: string | null
@@ -5633,6 +5652,8 @@ export type Database = {
         }[]
       }
       app_work_my_roles: { Args: Record<PropertyKey, never>; Returns: Json }
+      app_work_name: { Args: { p_user: string }; Returns: string }
+      app_work_name_key: { Args: { p: string }; Returns: string }
       app_work_owner_id: { Args: Record<PropertyKey, never>; Returns: string }
       app_work_people: {
         Args: { p_limit?: number; p_query: string }
@@ -5643,6 +5664,22 @@ export type Database = {
           joined: boolean
           name: string
           slack_user_id: string
+          user_id: string
+        }[]
+      }
+      app_work_person: {
+        Args: { p_slack?: string; p_user?: string }
+        Returns: {
+          avatar: string
+          dm_id: string
+          email: string
+          full_name: string
+          is_staff: boolean
+          name: string
+          name_set: boolean
+          on_work: boolean
+          slack_user_id: string
+          title: string
           user_id: string
         }[]
       }
@@ -5662,6 +5699,7 @@ export type Database = {
         Args: { p_email: string; p_on: boolean }
         Returns: Json
       }
+      app_work_set_name: { Args: { p_name: string }; Returns: string }
       app_work_set_presence: {
         Args: {
           p_away?: boolean

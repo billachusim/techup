@@ -97,6 +97,38 @@ function MessageList({
     lastLen.current = 0;
   }, [conv, thread]);
 
+  // Opening a search result, mention or saved item: page back until that message is loaded, like Slack's jump.
+  const seeking = useRef<string | null>(null);
+  const pagesBack = useRef(0);
+  useEffect(() => {
+    if (
+      !focus ||
+      !onLoadOlder ||
+      done ||
+      loading.current ||
+      messages.length === 0
+    )
+      return;
+    if (messages.some((m) => m.id === focus)) {
+      seeking.current = null;
+      return;
+    }
+    if (seeking.current !== focus) {
+      seeking.current = focus;
+      pagesBack.current = 0;
+    }
+    if (pagesBack.current >= 40) return;
+    pagesBack.current++;
+    loading.current = true;
+    onLoadOlder()
+      .then((more) => {
+        if (!more) setDone(true);
+      })
+      .finally(() => {
+        loading.current = false;
+      });
+  }, [focus, messages, onLoadOlder, done]);
+
   const onScroll = async () => {
     const el = box.current;
     if (!el) return;

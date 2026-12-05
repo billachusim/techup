@@ -642,7 +642,7 @@ export function SearchView({
               (window as unknown as { __tfs?: number }).__tfs =
                 window.setTimeout(() => setDebounced(v), 350);
             }}
-            placeholder="Search messages, channels and people"
+            placeholder="Search messages, people, channels (try from:name or in:channel)"
             className="h-10 w-full rounded-lg bg-black/[0.06] pl-9 pr-3 text-[15px] outline-none focus:bg-white focus:ring-2 focus:ring-[#00A86B]"
           />
           {onBack && <BackX onClick={onBack} />}
@@ -777,9 +777,10 @@ export function SearchView({
 
 function Highlight({ text: full, q }: { text: string; q: string }) {
   let text = full;
-  const words = q
-    .trim()
-    .split(/\s+/)
+  // Words to mark: "quoted phrases" stay whole; from:/in: filters are not marked.
+  const words = (q.match(/"[^"]+"|\S+/g) ?? [])
+    .filter((w) => !/^(from|in):/i.test(w))
+    .map((w) => w.replace(/^"|"$/g, ""))
     .filter((w) => w.length > 1)
     .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   if (!words.length)

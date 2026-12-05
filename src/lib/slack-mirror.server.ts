@@ -743,10 +743,13 @@ export async function runSlackMirror(db: SupabaseClient) {
             .is("pinned_at", null)
             .in("source_ref", refs);
         pinsChecked = new Date().toISOString();
-      } else if (r.error === "missing_scope") {
-        // The owner's Slack token can't read pins (private channels only it is in): skip them quietly.
+      } else {
+        // Pins are a nice-to-have: a channel the app can't read pins in (missing_scope, not_in_channel)
+        // is skipped for 6 hours instead of failing every run.
         pinsChecked = new Date().toISOString();
-      } else report.errors.push(`${s.channel_id} pins: ${r.error}`);
+        if (r.error !== "missing_scope" && r.error !== "not_in_channel")
+          report.errors.push(`${s.channel_id} pins: ${r.error}`);
+      }
     }
 
     await db

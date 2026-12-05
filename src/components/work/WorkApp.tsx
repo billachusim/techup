@@ -60,6 +60,8 @@ type Ctx = {
   sidebar: SidebarRow[];
   chat: (id: string | null) => SidebarRow | undefined;
   go: (to: WorkSearch, opts?: { replace?: boolean }) => void;
+  /** Back like Slack: to the screen you came from inside TF Work, else to `fallback`. */
+  back: (fallback: WorkSearch) => void;
   openChat: (
     id: string,
     opts?: { thread?: string | null; focus?: string | null },
@@ -70,6 +72,15 @@ type Ctx = {
 };
 
 const WorkCtx = createContext<Ctx | null>(null);
+
+// How many TF Work screens deep this tab is (pushes made by go()). Back uses the browser history while
+// it is above 0, so Back from a DM opened off a profile in #general returns to #general (Bill, 5 Dec 2026),
+// and falls back to a fixed screen after a reload or when the chat was opened from a link.
+let navDepth = 0;
+if (typeof window !== "undefined")
+  window.addEventListener("popstate", () => {
+    navDepth = Math.max(0, navDepth - 1);
+  });
 export const useWork = () => {
   const c = useContext(WorkCtx);
   if (!c) throw new Error("useWork outside WorkApp");
@@ -189,9 +200,17 @@ function Signed({
 
   const go = useCallback(
     (to: WorkSearch, opts?: { replace?: boolean }) => {
+      if (!opts?.replace) navDepth++;
       navigate({ to: "/work", search: to as never, replace: opts?.replace });
     },
     [navigate],
+  );
+  const back = useCallback(
+    (fallback: WorkSearch) => {
+      if (navDepth > 0) history.back();
+      else go(fallback, { replace: true });
+    },
+    [go],
   );
 
   const value = useMemo<Ctx>(
@@ -207,6 +226,7 @@ function Signed({
       sidebar,
       chat: (id) => (id ? sidebar.find((s) => s.id === id) : undefined),
       go,
+      back,
       openChat: (id, o) => {
         pushRecent({ conv: id, thread: o?.thread ?? null, at: Date.now() });
         go({
@@ -237,6 +257,7 @@ function Signed({
       search.m,
       sidebar,
       go,
+      back,
       isMobile,
     ],
   );

@@ -4591,8 +4591,176 @@ export type Database = {
         }
         Relationships: []
       }
+      talent_sheet_evidence: {
+        Row: {
+          key: string
+          sub_id: string
+          synced_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          key: string
+          sub_id: string
+          synced_at?: string
+        }
+        Update: {
+          key?: string
+          sub_id?: string
+          synced_at?: string
+        }
+        Relationships: []
+      }
+      talent_submission_items: {
+        Row: {
+          created_at: string
+          id: number
+          key: string
+          kind: string
+          raw: string
+          sheet_synced: boolean
+          submission_id: string
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: never
+          key: string
+          kind: string
+          raw: string
+          sheet_synced?: boolean
+          submission_id: string
+          version?: number
+        }
+        Update: {
+          created_at?: string
+          id?: never
+          key?: string
+          kind?: string
+          raw?: string
+          sheet_synced?: boolean
+          submission_id?: string
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "talent_submission_items_submission_id_fkey"
+            columns: ["submission_id"]
+            isOneToOne: false
+            referencedRelation: "talent_submissions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      talent_submissions: {
+        Row: {
+          ai_approved_at: string | null
+          ai_note: string | null
+          ai_status: string
+          claim_id: string | null
+          client: string | null
+          created_at: string
+          dup_other_talent: string[]
+          dup_same_talent: string[]
+          files: NonNullable<Json>
+          id: string
+          is_entry: boolean
+          links: string[]
+          logged_by: string | null
+          note: string | null
+          sheet_state: Json | null
+          sheet_synced_at: string | null
+          source: string
+          spot_check: boolean
+          status: string
+          sub_id: string | null
+          sub_no: number
+          talent_profile_id: string | null
+          task_id: string
+          task_title: string
+          updated_at: string
+          versions: number
+          work_message_ids: string[]
+        }
+        ComputedFields: never
+        Insert: {
+          ai_approved_at?: string | null
+          ai_note?: string | null
+          ai_status?: string
+          claim_id?: string | null
+          client?: string | null
+          created_at?: string
+          dup_other_talent?: string[]
+          dup_same_talent?: string[]
+          files?: NonNullable<Json>
+          id?: string
+          is_entry?: boolean
+          links?: string[]
+          logged_by?: string | null
+          note?: string | null
+          sheet_state?: Json | null
+          sheet_synced_at?: string | null
+          source?: string
+          spot_check?: boolean
+          status?: string
+          sub_id?: never
+          sub_no?: number
+          talent_profile_id?: string | null
+          task_id: string
+          task_title: string
+          updated_at?: string
+          versions?: number
+          work_message_ids?: string[]
+        }
+        Update: {
+          ai_approved_at?: string | null
+          ai_note?: string | null
+          ai_status?: string
+          claim_id?: string | null
+          client?: string | null
+          created_at?: string
+          dup_other_talent?: string[]
+          dup_same_talent?: string[]
+          files?: NonNullable<Json>
+          id?: string
+          is_entry?: boolean
+          links?: string[]
+          logged_by?: string | null
+          note?: string | null
+          sheet_state?: Json | null
+          sheet_synced_at?: string | null
+          source?: string
+          spot_check?: boolean
+          status?: string
+          sub_id?: never
+          sub_no?: number
+          talent_profile_id?: string | null
+          task_id?: string
+          task_title?: string
+          updated_at?: string
+          versions?: number
+          work_message_ids?: string[]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "talent_submissions_claim_id_fkey"
+            columns: ["claim_id"]
+            isOneToOne: false
+            referencedRelation: "task_claims"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "talent_submissions_talent_profile_id_fkey"
+            columns: ["talent_profile_id"]
+            isOneToOne: false
+            referencedRelation: "talent_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       task_bank: {
         Row: {
+          client: string | null
           contractor_pay: string | null
           done_when: string | null
           family: string
@@ -4607,6 +4775,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          client?: string | null
           contractor_pay?: string | null
           done_when?: string | null
           family: string
@@ -4620,6 +4789,7 @@ export type Database = {
           use_as?: string
         }
         Update: {
+          client?: string | null
           contractor_pay?: string | null
           done_when?: string | null
           family?: string
@@ -4653,6 +4823,7 @@ export type Database = {
           source_ref: string | null
           status: string
           status_at: string
+          sub_id: string | null
           submit_count: number
           submitted_at: string | null
           talent_profile_id: string
@@ -4678,6 +4849,7 @@ export type Database = {
           source_ref?: string | null
           status?: string
           status_at?: string
+          sub_id?: string | null
           submit_count?: number
           submitted_at?: string | null
           talent_profile_id: string
@@ -4702,6 +4874,7 @@ export type Database = {
           source_ref?: string | null
           status?: string
           status_at?: string
+          sub_id?: string | null
           submit_count?: number
           submitted_at?: string | null
           talent_profile_id?: string
@@ -6090,6 +6263,20 @@ export type Database = {
         Args: { _department: string; _old_id: string }
         Returns: string
       }
+      record_task_submission: {
+        Args: {
+          p_claim: string
+          p_client: string
+          p_files: Json
+          p_links: string[]
+          p_logged_by: string
+          p_message_ids: string[]
+          p_note: string
+          p_source: string
+          p_user: string
+        }
+        Returns: Json
+      }
       referral_code_exists: { Args: { _code: string }; Returns: boolean }
       refresh_class_schedule: {
         Args: Record<PropertyKey, never>
@@ -6142,6 +6329,7 @@ export type Database = {
         Returns: undefined
       }
       talent_ambassador_code: { Args: { p_id: string }; Returns: string }
+      talent_submission_bump: { Args: { p_highest: number }; Returns: number }
       verify_certificate: {
         Args: { cert_number: string }
         Returns: {

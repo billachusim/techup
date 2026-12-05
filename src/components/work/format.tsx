@@ -289,10 +289,21 @@ export const PICKER: { name: string; emoji: string }[] = Object.entries(EMOJI)
   .map(([name, emoji]) => ({ name, emoji }));
 
 /** Our short list first, then every Slack/GitHub shortcode. */
-export const emojiChar = (name: string): string | undefined =>
-  EMOJI[name] ?? EMOJI_FULL[name];
+export const emojiChar = (name: string): string | undefined => {
+  // Slack writes skin tones as a suffix: ":wave::skin-tone-3:" -> 👋🏼 (tones 2-6 = 🏻..🏿).
+  const tone = name.match(/^(?:(.*?)::?)?skin-tone-([2-6])$/);
+  if (tone) {
+    const mod = String.fromCodePoint(0x1f3fb + Number(tone[2]) - 2);
+    if (!tone[1]) return mod;
+    const base = EMOJI[tone[1]] ?? EMOJI_FULL[tone[1]];
+    return base ? base.replace(/\ufe0f$/, "") + mod : undefined;
+  }
+  return EMOJI[name] ?? EMOJI_FULL[name];
+};
 
 export const emojiFor = (name: string) => {
+  const e = emojiChar(name);
+  if (e) return e;
   const base = name.replace(/::skin-tone-\d/, "");
   return emojiChar(base) ?? `:${base}:`;
 };
@@ -379,7 +390,7 @@ function inline(
   // Tokenise: `code`, *bold*, _italic_, ~strike~, :emoji:, @mention, URLs.
   const out: ReactNode[] = [];
   const re =
-    /(`[^`\n]+`)|(\*[^*\n]+\*)|(\b_[^_\n]+_\b)|(~[^~\n]+~)|(:[a-z0-9_+-]+:)|(@[A-Za-z][\w.-]*(?: [A-Z][\w.-]*)?)|(https?:\/\/[^\s<>()]+[^\s<>().,!?;:'"])/g;
+    /(`[^`\n]+`)|(\*[^*\n]+\*)|(\b_[^_\n]+_\b)|(~[^~\n]+~)|(:[a-z0-9_+-]+:(?::skin-tone-[2-6]:)?)|(@[A-Za-z][\w.-]*(?: [A-Z][\w.-]*)?)|(https?:\/\/[^\s<>()]+[^\s<>().,!?;:'"])/g;
   let last = 0;
   let m: RegExpExecArray | null;
   let i = 0;
@@ -516,9 +527,12 @@ export function Rich({
 
 export const plain = (text: string) =>
   text
+    .replace(
+      /:([a-z0-9_+-]+(?:::skin-tone-[2-6])?):/g,
+      (s, n) => emojiChar(n) ?? s,
+    )
     .replace(/```/g, "")
     .replace(/[*_~`]/g, "")
-    .replace(/:([a-z0-9_+-]+):/g, (s, n) => emojiChar(n) ?? s)
     .trim();
 
 export const firstUrl = (text: string) => text.match(URL_RE)?.[0] ?? null;

@@ -1,6 +1,6 @@
 // A person's profile, like Slack's: click a name or photo in a message. Shows the name everyone sees in
-// TF Work (their Slack display name), then their full name and title as Slack shows them, and their email
-// for staff. On your own card you can change the name others see (Bill, 5 Dec 2026).
+// TF Work (their Slack display name), then their full name, title and email as Slack shows them (website-only
+// emails for staff). On your own card you can change the name others see (Bill, 5 Dec 2026).
 import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { MessageSquare, X } from "lucide-react";

@@ -1018,6 +1018,7 @@ export type Database = {
           last_ts: string | null
           name: string | null
           note: string | null
+          pins_checked_at: string | null
           seeded: boolean
           slack_user_id: string | null
           threads_pending: string[]
@@ -1033,6 +1034,7 @@ export type Database = {
           last_ts?: string | null
           name?: string | null
           note?: string | null
+          pins_checked_at?: string | null
           seeded?: boolean
           slack_user_id?: string | null
           threads_pending?: string[]
@@ -1047,6 +1049,7 @@ export type Database = {
           last_ts?: string | null
           name?: string | null
           note?: string | null
+          pins_checked_at?: string | null
           seeded?: boolean
           slack_user_id?: string | null
           threads_pending?: string[]
@@ -5513,6 +5516,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      app_slack_decode: { Args: { p: string }; Returns: string }
       app_slack_import_channel: { Args: { p: Json }; Returns: string }
       app_slack_import_dm: { Args: { p: Json }; Returns: string }
       app_slack_import_dm_base: { Args: { p: Json }; Returns: string }

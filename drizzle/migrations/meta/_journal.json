@@ -1009,6 +1009,13 @@
       "when": 1796459052055,
       "tag": "0143_work_slack_text_pins",
       "breakpoints": true
+    },
+    {
+      "idx": 144,
+      "version": "7",
+      "when": 1796459711260,
+      "tag": "0144_work_one_chat_per_person",
+      "breakpoints": true
     }
   ]
 }

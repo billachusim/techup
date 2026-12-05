@@ -620,6 +620,7 @@ export type Database = {
           last_reply_at: string | null
           mention_all: boolean
           mentions: string[]
+          moved_from: string | null
           pinned_at: string | null
           pinned_by: string | null
           reply_count: number
@@ -649,6 +650,7 @@ export type Database = {
           last_reply_at?: string | null
           mention_all?: boolean
           mentions?: string[]
+          moved_from?: string | null
           pinned_at?: string | null
           pinned_by?: string | null
           reply_count?: number
@@ -677,6 +679,7 @@ export type Database = {
           last_reply_at?: string | null
           mention_all?: boolean
           mentions?: string[]
+          moved_from?: string | null
           pinned_at?: string | null
           pinned_by?: string | null
           reply_count?: number
@@ -5636,6 +5639,10 @@ export type Database = {
       app_work_home_counts: { Args: Record<PropertyKey, never>; Returns: Json }
       app_work_import_slack_dm: {
         Args: { p_dm: Json; p_rows: Json }
+        Returns: Json
+      }
+      app_work_merge_desk_chats: {
+        Args: Record<PropertyKey, never>
         Returns: Json
       }
       app_work_merge_duplicate_dms: {

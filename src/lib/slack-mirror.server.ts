@@ -370,7 +370,17 @@ export async function runSlackMirror(db: SupabaseClient) {
     !s.checked_at || !s.backfill_done || (s.threads_pending ?? []).length
       ? 0
       : 1;
-  queue.sort((a, b) => rank(a) - rank(b));
+  // 5 Dec audit: #general sat unread for over an hour (a 10:01 post missing at 10:30) because channels still
+  // copying history or threads always went first. Now channels a Slack event flagged or with a message in
+  // the last 2 hours go first, then channels still copying, then the rest (oldest checked first in each).
+  const nowSec = Date.now() / 1000;
+  const botTier = (s: MirrorRow) =>
+    !s.checked_at || Number(s.last_ts ?? 0) > nowSec - HOT_SECS
+      ? 0
+      : rank(s) === 0
+        ? 1
+        : 2;
+  queue.sort((a, b) => botTier(a) - botTier(b));
 
   for (const s of queue) {
     if (!room()) break;
@@ -583,10 +593,9 @@ export async function runSlackMirror(db: SupabaseClient) {
         p: { id: s.channel_id, user: s.slack_user_id },
       });
     const info = channelInfo.get(s.channel_id)!;
-    // Owner-token channels: the member list changes rarely, so it is refreshed every 6 hours, not on
-    // every read (it cost one of the owner's calls each time). Kept as-is in between.
+    // The member list changes rarely, so it is refreshed every 6 hours (and when a Slack event flags the
+    // channel), not on every read: it cost a call each time. Kept as-is in between.
     const membersDue =
-      api === call ||
       !s.checked_at ||
       !s.pins_checked_at ||
       Date.now() - Date.parse(s.pins_checked_at) > MEMBERS_EVERY;

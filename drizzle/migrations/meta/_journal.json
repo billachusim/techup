@@ -1037,6 +1037,13 @@
       "when": 1796460657014,
       "tag": "0147_work_search_words",
       "breakpoints": true
+    },
+    {
+      "idx": 148,
+      "version": "7",
+      "when": 1796460842090,
+      "tag": "0148_work_slackbot_dm",
+      "breakpoints": true
     }
   ]
 }

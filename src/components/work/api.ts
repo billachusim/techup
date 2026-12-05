@@ -229,11 +229,35 @@ export const keys = {
   status: ["work", "status"] as const,
 };
 
+/** The server hands back at most 1,000 rows per request, and staff can see more chats than that (the owner sees
+ *  every desk chat), so the sidebar is read page by page until a short page comes back. */
+const SIDEBAR_PAGE = 1000;
+async function loadSidebar(): Promise<SidebarRow[]> {
+  type Paged = {
+    rpc: (fn: string) => {
+      range: (
+        from: number,
+        to: number,
+      ) => Promise<{ data: unknown; error: { message: string; code?: string } | null }>;
+    };
+  };
+  const sb = (await getSupabase()) as unknown as Paged;
+  const rows: SidebarRow[] = [];
+  for (let from = 0; from < 20 * SIDEBAR_PAGE; from += SIDEBAR_PAGE) {
+    const { data, error } = await sb.rpc("app_work_sidebar").range(from, from + SIDEBAR_PAGE - 1);
+    if (error)
+      throw Object.assign(new Error(error.message), { code: error.code });
+    const page = (data ?? []) as SidebarRow[];
+    rows.push(...page);
+    if (page.length < SIDEBAR_PAGE) break;
+  }
+  return rows;
+}
+
 export const useSidebar = () =>
   useQuery({
     queryKey: keys.sidebar,
-    queryFn: async () =>
-      (await rpc<SidebarRow[]>("app_work_sidebar")).filter(visible),
+    queryFn: async () => (await loadSidebar()).filter(visible),
     staleTime: 15_000,
   });
 

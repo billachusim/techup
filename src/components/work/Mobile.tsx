@@ -473,8 +473,8 @@ function MobileHome({ open }: { open: (d: Dialog) => void }) {
           section(
             "unreaddms",
             "Unread DMs",
-            allUnreadDms ? unreadDms : unreadDms.slice(0, 3),
-            unreadDms.length > 3 && !allUnreadDms ? (
+            allUnreadDms ? unreadDms : unreadDms.slice(0, 7),
+            unreadDms.length > 7 && !allUnreadDms ? (
               <button
                 type="button"
                 onClick={() => setAllUnreadDms(true)}
@@ -695,10 +695,10 @@ function HomeRow({
         className={cn(
           "min-w-0 flex-1 truncate text-[16px]",
           unread || r.mentions
-            ? "font-black text-[#1d1c1d]"
+            ? "tfw-row-unread font-black text-[#1d1c1d]"
             : r.muted
               ? "text-[#a0a0a0]"
-              : "text-[#454245]",
+              : "tfw-row-read",
         )}
       >
         {r.name}

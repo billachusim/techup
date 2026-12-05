@@ -249,6 +249,7 @@ const TalentDashboard = () => {
             </div>
           ) : (
             <>
+              <JoinSlackCard />
               <div className="grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-3">
                 {[
                   { to: "/talent/earnings", icon: Wallet, title: "Earnings", text: "Your pay, what is approved for Friday and what is paid" },
@@ -264,8 +265,6 @@ const TalentDashboard = () => {
                   </Link>
                 ))}
               </div>
-
-              <JoinSlackCard />
 
               <a
                 href={talentWhatsAppUrl(waHelp)}

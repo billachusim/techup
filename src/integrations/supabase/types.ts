@@ -5555,6 +5555,14 @@ export type Database = {
         Returns: undefined
       }
       app_slack_decode: { Args: { p: string }; Returns: string }
+      app_slack_files_pending: {
+        Args: { p_limit?: number }
+        Returns: {
+          attachments: Json
+          conversation_id: string
+          id: string
+        }[]
+      }
       app_slack_import_channel: { Args: { p: Json }; Returns: string }
       app_slack_import_dm: { Args: { p: Json }; Returns: string }
       app_slack_import_dm_base: { Args: { p: Json }; Returns: string }

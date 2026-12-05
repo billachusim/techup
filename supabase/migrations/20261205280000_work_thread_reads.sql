@@ -1,7 +1,7 @@
 -- TF Work: threads stop showing as new once you open them, like Slack (Bill, 5 Dec 2026 audit: "threads stay new").
 -- Before, a thread counted as read only when its whole chat was read, so opening the thread itself changed nothing.
 CREATE TABLE IF NOT EXISTS public.app_thread_reads (
-  user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  user_id uuid NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
   root_id uuid NOT NULL REFERENCES public.app_messages(id) ON DELETE CASCADE,
   read_at timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (user_id, root_id)

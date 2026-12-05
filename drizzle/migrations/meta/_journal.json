@@ -1100,6 +1100,13 @@
       "when": 1796551503723,
       "tag": "0156_talent_submissions",
       "breakpoints": true
+    },
+    {
+      "idx": 157,
+      "version": "7",
+      "when": 1796551503724,
+      "tag": "0157_work_attachment_dots",
+      "breakpoints": true
     }
   ]
 }

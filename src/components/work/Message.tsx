@@ -530,7 +530,9 @@ export const MessageRow = memo(function MessageRow({
 
 const isAutoLabel = (b: string) =>
   /^(📷|🎥|🎤|📎|\[Shared a file)/.test(b) ||
-  /^(Photo|Video|Voice note|File)s?\b/.test(b);
+  /^(Photo|Video|Voice note|File)s?\b/.test(b) ||
+  // Slack files sent with no text are stored as "(file)"; Slack shows just the files.
+  b.trim() === "(file)";
 
 function Reactions({
   m,

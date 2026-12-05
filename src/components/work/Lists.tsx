@@ -84,10 +84,10 @@ export function ScreenTitle({
 // ---- Activity ----------------------------------------------------------------------------------
 
 export function ActivityView({ isMobile }: { isMobile?: boolean }) {
-  const { openChat, openThread, chat, userId } = useWork();
-  const [tab, setTab] = useState<"all" | "mentions" | "threads" | "reactions">(
-    "all",
-  );
+  const { openChat, openThread, chat, userId, sidebar } = useWork();
+  const [tab, setTab] = useState<
+    "all" | "dms" | "mentions" | "threads" | "reactions"
+  >("all");
   const { data: mentions = [], isLoading: l1 } = useMentions();
   const { data: threads = [], isLoading: l2 } = useThreads();
   const { data: reactions = [] } = useReactionAlerts(userId);
@@ -110,6 +110,18 @@ export function ActivityView({ isMobile }: { isMobile?: boolean }) {
       key: `r-${r.id}`,
       r,
     }));
+    // Unread direct messages, like Slack's Activity > DMs.
+    const d = sidebar
+      .filter(
+        (s) =>
+          s.kind === "direct" && s.unread > 0 && !s.muted && s.last_message_at,
+      )
+      .map((s) => ({
+        kind: "dm" as const,
+        at: s.last_message_at as string,
+        key: `d-${s.id}`,
+        s,
+      }));
     const all =
       tab === "mentions"
         ? a
@@ -117,42 +129,49 @@ export function ActivityView({ isMobile }: { isMobile?: boolean }) {
           ? b
           : tab === "reactions"
             ? c
-            : [...a, ...b, ...c];
+            : tab === "dms"
+              ? d
+              : [...a, ...b, ...c, ...d];
     return all
       .filter(
         (x) =>
           x.kind === "reaction" ||
+          x.kind === "dm" ||
           chat(
             x.kind === "mention" ? x.m.conversation_id : x.t.conversation_id,
           ),
       )
       .sort((x, y) => y.at.localeCompare(x.at));
-  }, [mentions, threads, reactions, tab, chat]);
+  }, [mentions, threads, reactions, sidebar, tab, chat]);
 
   return (
     <div className="flex h-full min-w-0 flex-1 flex-col bg-white">
       <ScreenTitle title="Activity" isMobile={isMobile} />
       <div className="flex shrink-0 gap-2 overflow-x-auto px-4 py-2 [scrollbar-width:none]">
-        {(["all", "mentions", "threads", "reactions"] as const).map((t) => (
-          <button
-            key={t}
-            type="button"
-            onClick={() => setTab(t)}
-            className={cn(
-              "h-8 shrink-0 rounded-full px-3.5 text-[14px] font-bold capitalize",
-              tab === t ? "text-white" : "bg-black/[0.06] text-[#1d1c1d]",
-            )}
-            style={tab === t ? { background: C.ink } : undefined}
-          >
-            {t === "all"
-              ? "All"
-              : t === "mentions"
-                ? "@ Mentions"
-                : t === "threads"
-                  ? "Threads"
-                  : "Reactions"}
-          </button>
-        ))}
+        {(["all", "dms", "mentions", "threads", "reactions"] as const).map(
+          (t) => (
+            <button
+              key={t}
+              type="button"
+              onClick={() => setTab(t)}
+              className={cn(
+                "h-8 shrink-0 rounded-full px-3.5 text-[14px] font-bold capitalize",
+                tab === t ? "text-white" : "bg-black/[0.06] text-[#1d1c1d]",
+              )}
+              style={tab === t ? { background: C.ink } : undefined}
+            >
+              {t === "all"
+                ? "All"
+                : t === "dms"
+                  ? "DMs"
+                  : t === "mentions"
+                    ? "@ Mentions"
+                    : t === "threads"
+                      ? "Threads"
+                      : "Reactions"}
+            </button>
+          ),
+        )}
       </div>
       <div className={cn("flex-1 overflow-y-auto", isMobile && "pb-28")}>
         {(l1 || l2) && <ListSkeleton />}
@@ -164,6 +183,41 @@ export function ActivityView({ isMobile }: { isMobile?: boolean }) {
           />
         )}
         {items.map((x) => {
+          if (x.kind === "dm") {
+            return (
+              <button
+                key={x.key}
+                type="button"
+                onClick={() => openChat(x.s.id)}
+                className="flex w-full gap-3 border-b border-black/[0.06] bg-[#00A86B]/[0.06] px-4 py-3 text-left hover:bg-[#f8f8f8]"
+              >
+                <Avatar name={x.s.name ?? "Member"} size={40} />
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-baseline gap-2">
+                    <span className="truncate text-[13px] text-[#616061]">
+                      Direct message
+                    </span>
+                    <span className="ml-auto shrink-0 text-[12px] text-[#616061]">
+                      {shortAgo(x.at)}
+                    </span>
+                  </span>
+                  <span className="block text-[15px] font-black">
+                    {x.s.name ?? "Member"}
+                    {x.s.unread > 1 && (
+                      <span className="ml-2 text-[13px] font-bold text-[#616061]">
+                        {x.s.unread} new
+                      </span>
+                    )}
+                  </span>
+                  {x.s.last_message_preview && (
+                    <span className="line-clamp-2 text-[15px] text-[#1d1c1d]">
+                      {plain(x.s.last_message_preview)}
+                    </span>
+                  )}
+                </span>
+              </button>
+            );
+          }
           if (x.kind === "reaction") {
             const to = parseChatLink(x.r.link);
             const raw = x.r.title.match(/ reacted (\S+) /)?.[1] ?? "";

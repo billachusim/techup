@@ -1,5 +1,5 @@
 // Phone layout: Home, DMs, Activity and Search tabs, full-screen chats and threads, Catch Up.
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   AtSign,
@@ -236,8 +236,24 @@ function TabBar({ view, setView }: { view: View; setView: (v: View) => void }) {
   );
 }
 
+// Where the Home list was scrolled to, so going back from a chat lands on the same spot, like Slack
+// (5 Dec, Bill: Home jumped to the top or the bottom after opening a chat).
+let homeScrollTop = 0;
+
 function MobileHome({ open }: { open: (d: Dialog) => void }) {
   const { sidebar, name, avatar, userId, go, openChat, conv } = useWork();
+  const listRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = listRef.current;
+    if (!el) return;
+    const want = homeScrollTop;
+    el.scrollTop = want;
+    // Rows can still be laying out on the first frame; try again once they have.
+    const id = requestAnimationFrame(() => {
+      if (listRef.current) listRef.current.scrollTop = want;
+    });
+    return () => cancelAnimationFrame(id);
+  }, []);
   const qc = useQueryClient();
   const { data: counts } = useHomeCounts();
   const { data: st } = useMyStatus(userId);
@@ -435,9 +451,11 @@ function MobileHome({ open }: { open: (d: Dialog) => void }) {
       </header>
 
       <div
-        className="min-h-0 flex-1 overflow-y-auto pb-32"
+        ref={listRef}
+        className="min-h-0 flex-1 overflow-y-auto pb-32 [overflow-anchor:none]"
         onScroll={(e) => {
           const el = e.currentTarget;
+          homeScrollTop = Math.max(0, el.scrollTop);
           if (el.scrollTop < -60 && !refreshing) {
             setRefreshing(true);
             qc.invalidateQueries({ queryKey: ["work"] }).finally(() =>

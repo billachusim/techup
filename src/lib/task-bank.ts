@@ -122,7 +122,7 @@ export function entryTaskMenu(tasks: EntryTaskRow[], family?: string | null, max
 
 /**
  * Task name first, code at the end in brackets (Bill, 27 Nov 2026):
- * "Engagement crew: follow our 6 pages" -> "Engagement crew (code COM-02): follow our 6 pages".
+ * "Engagement crew: comment on 3 posts" -> "Engagement crew (code COM-02): comment on 3 posts".
  * Same on the dashboard, Slack, email and WhatsApp copies.
  */
 export function taskLabel(t: { id: string; title: string }): string {

@@ -10,9 +10,9 @@ describe("talent trust", () => {
     expect(decodeURIComponent(taskSubmissionUrl(task))).not.toContain("INTERNAL");
   });
   it("opens the official WhatsApp number with the exact task and unfinished name field", () => {
-    const url = new URL(taskSubmissionUrl({ id: "COM-02", title: "Engagement crew: follow our 6 pages" }));
+    const url = new URL(taskSubmissionUrl({ id: "COM-02", title: "Engagement crew: comment on 3 posts" }));
     expect(url.origin + url.pathname).toBe("https://wa.me/2348068597140");
-    expect(url.searchParams.get("text")).toBe("Task submission: COM-02 Engagement crew: follow our 6 pages - my name: ");
+    expect(url.searchParams.get("text")).toBe("Task submission: COM-02 Engagement crew: comment on 3 posts - my name: ");
   });
   it("offers the three synced default entry tasks only, excluding retired or paid-only work", () => {
     const task = (id: string, extra: Partial<EntryTaskRow> = {}): EntryTaskRow => ({ id, family: "Sales & field", title: "Real synced task", done_when: null, use_as: "both", status: "live", ...extra });

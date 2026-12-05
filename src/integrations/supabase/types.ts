@@ -377,6 +377,7 @@ export type Database = {
           kind: string
           last_message_at: string | null
           last_message_preview: string | null
+          merged_into: string | null
           owner_user_id: string | null
           slack_channel_id: string | null
           slug: string | null
@@ -400,6 +401,7 @@ export type Database = {
           kind: string
           last_message_at?: string | null
           last_message_preview?: string | null
+          merged_into?: string | null
           owner_user_id?: string | null
           slack_channel_id?: string | null
           slug?: string | null
@@ -422,6 +424,7 @@ export type Database = {
           kind?: string
           last_message_at?: string | null
           last_message_preview?: string | null
+          merged_into?: string | null
           owner_user_id?: string | null
           slack_channel_id?: string | null
           slug?: string | null
@@ -435,6 +438,13 @@ export type Database = {
             columns: ["claim_id"]
             isOneToOne: false
             referencedRelation: "task_claims"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_conversations_merged_into_fkey"
+            columns: ["merged_into"]
+            isOneToOne: false
+            referencedRelation: "app_conversations"
             referencedColumns: ["id"]
           },
         ]
@@ -5505,6 +5515,7 @@ export type Database = {
       }
       app_slack_import_channel: { Args: { p: Json }; Returns: string }
       app_slack_import_dm: { Args: { p: Json }; Returns: string }
+      app_slack_import_dm_base: { Args: { p: Json }; Returns: string }
       app_slack_import_messages: {
         Args: { p_conv: string; p_rows: Json }
         Returns: Json
@@ -5621,6 +5632,10 @@ export type Database = {
       app_work_home_counts: { Args: Record<PropertyKey, never>; Returns: Json }
       app_work_import_slack_dm: {
         Args: { p_dm: Json; p_rows: Json }
+        Returns: Json
+      }
+      app_work_merge_duplicate_dms: {
+        Args: Record<PropertyKey, never>
         Returns: Json
       }
       app_work_messages: {

@@ -1030,6 +1030,13 @@
       "when": 1796460537216,
       "tag": "0146_work_slack_sync_fixes",
       "breakpoints": true
+    },
+    {
+      "idx": 147,
+      "version": "7",
+      "when": 1796460657014,
+      "tag": "0147_work_search_words",
+      "breakpoints": true
     }
   ]
 }

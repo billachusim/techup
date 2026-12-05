@@ -331,6 +331,7 @@ export type Database = {
           joined_at: string
           last_read_at: string
           muted: boolean
+          notify: string | null
           role: string
           user_id: string
         }
@@ -340,6 +341,7 @@ export type Database = {
           joined_at?: string
           last_read_at?: string
           muted?: boolean
+          notify?: string | null
           role?: string
           user_id: string
         }
@@ -348,6 +350,7 @@ export type Database = {
           joined_at?: string
           last_read_at?: string
           muted?: boolean
+          notify?: string | null
           role?: string
           user_id?: string
         }
@@ -773,6 +776,7 @@ export type Database = {
       }
       app_notify_prefs: {
         Row: {
+          level: string
           muted: string[]
           quiet_from: number | null
           quiet_to: number | null
@@ -782,6 +786,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          level?: string
           muted?: string[]
           quiet_from?: number | null
           quiet_to?: number | null
@@ -790,6 +795,7 @@ export type Database = {
           utc_offset_min?: number
         }
         Update: {
+          level?: string
           muted?: string[]
           quiet_from?: number | null
           quiet_to?: number | null
@@ -5727,6 +5733,7 @@ export type Database = {
       app_work_my_roles: { Args: Record<PropertyKey, never>; Returns: Json }
       app_work_name: { Args: { p_user: string }; Returns: string }
       app_work_name_key: { Args: { p: string }; Returns: string }
+      app_work_notify: { Args: { p_conv?: string }; Returns: Json }
       app_work_owner_id: { Args: Record<PropertyKey, never>; Returns: string }
       app_work_people: {
         Args: { p_limit?: number; p_query: string }
@@ -5772,7 +5779,12 @@ export type Database = {
         Args: { p_email: string; p_on: boolean }
         Returns: Json
       }
+      app_work_set_chat_notify: {
+        Args: { p_conv: string; p_level: string }
+        Returns: string
+      }
       app_work_set_name: { Args: { p_name: string }; Returns: string }
+      app_work_set_notify_level: { Args: { p_level: string }; Returns: string }
       app_work_set_presence: {
         Args: {
           p_away?: boolean

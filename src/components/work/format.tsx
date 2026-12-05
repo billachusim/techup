@@ -410,9 +410,11 @@ const collapseSlackLinks = (text: string) => {
 function inline(raw: string, key: string, mentionNames: string[]): ReactNode[] {
   const { text, short } = collapseSlackLinks(raw);
   // Tokenise: `code`, *bold*, _italic_, ~strike~, :emoji:, @mention, URLs.
+  // @mentions take up to three capitalised words and any letters (5 Dec audit: "@Tech Faculty NG" lit up
+  // only "@Tech Faculty", and "@Mr. Autômator." broke at the ô).
   const out: ReactNode[] = [];
   const re =
-    /(`[^`\n]+`)|(\*[^*\n]+\*)|(\b_[^_\n]+_\b)|(~[^~\n]+~)|(:[a-z0-9_+-]+:(?::skin-tone-[2-6]:)?)|(@[A-Za-z][\w.-]*(?: [A-Z][\w.-]*)?)|(https?:\/\/[^\s<>()]+[^\s<>().,!?;:'"])/g;
+    /(`[^`\n]+`)|(\*[^*\n]+\*)|(\b_[^_\n]+_\b)|(~[^~\n]+~)|(:[a-z0-9_+-]+:(?::skin-tone-[2-6]:)?)|(@\p{L}[\p{L}\p{N}_.'-]*(?: \p{Lu}[\p{L}\p{N}_.'-]*){0,2})|(https?:\/\/[^\s<>()]+[^\s<>().,!?;:'"])/gu;
   let last = 0;
   let m: RegExpExecArray | null;
   let i = 0;

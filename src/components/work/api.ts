@@ -358,12 +358,17 @@ export const useSettings = () =>
     staleTime: 300_000,
   });
 
-export const useSearch = (q: string) =>
+/** Message search; `limit` grows with "Show more" (the server returns at most 200). */
+export const useSearch = (q: string, limit = 50) =>
   useQuery({
-    queryKey: keys.search(q),
+    queryKey: [...keys.search(q), limit],
     enabled: q.trim().length >= 2,
+    placeholderData: (prev) => prev,
     queryFn: () =>
-      rpc<SearchRow[]>("app_work_search", { p_query: q.trim(), p_limit: 50 }),
+      rpc<SearchRow[]>("app_work_search", {
+        p_query: q.trim(),
+        p_limit: limit,
+      }),
   });
 
 export const useDirectory = (enabled: boolean) =>

@@ -451,7 +451,8 @@ export async function runSlackMirror(db: SupabaseClient) {
         await mirrorChannel(s);
       }
     }
-    const ownerSkip = new Set([...skip, OWNER_SLACK_ID, "USLACKBOT"]);
+    // Slackbot shows as "USLACK" to the owner's token in this workspace (5 Dec: its 625 notices became a "Member" DM).
+    const ownerSkip = new Set([...skip, OWNER_SLACK_ID, "USLACKBOT", "USLACK"]);
     const mine = dms.filter(
       (d) => d.is_mpim || (d.user && !ownerSkip.has(d.user)),
     );

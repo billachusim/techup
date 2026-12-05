@@ -1,6 +1,7 @@
 // One message, Slack style: avatar, bold name, time, body, files, reactions and thread summary.
 import { memo, useEffect, useRef, useState, type ReactNode } from "react";
 import { openProfile } from "./ProfileCard";
+import { ImageViewer, type ViewerImage } from "./ImageViewer";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   Bookmark,
@@ -587,16 +588,45 @@ function Reactions({
 }
 
 function Files({ files }: { files: Attachment[] }) {
+  // Image links as they load, so the viewer can move between all the images of this message.
+  const [urls, setUrls] = useState<Record<number, string>>({});
+  const [view, setView] = useState<number | null>(null);
+  const images: (ViewerImage & { i: number })[] = files.flatMap((f, i) =>
+    urls[i] ? [{ url: urls[i]!, name: f.name, i }] : [],
+  );
   return (
     <div className="mt-1.5 flex flex-wrap gap-2">
       {files.map((f, i) => (
-        <FileCard key={i} f={f} />
+        <FileCard
+          key={i}
+          f={f}
+          onImage={(u) => setUrls((m) => (m[i] === u ? m : { ...m, [i]: u }))}
+          onOpen={() => setView(i)}
+        />
       ))}
+      {view != null && images.length > 0 && (
+        <ImageViewer
+          images={images}
+          start={Math.max(
+            0,
+            images.findIndex((x) => x.i === view),
+          )}
+          onClose={() => setView(null)}
+        />
+      )}
     </div>
   );
 }
 
-function FileCard({ f }: { f: Attachment }) {
+function FileCard({
+  f,
+  onImage,
+  onOpen,
+}: {
+  f: Attachment;
+  onImage?: (url: string) => void;
+  onOpen?: () => void;
+}) {
   const [url, setUrl] = useState<string | null>(
     f.path ? null : (f.url ?? null),
   );
@@ -604,20 +634,24 @@ function FileCard({ f }: { f: Attachment }) {
     if (f.path) fileUrl(f.path).then(setUrl, () => setUrl(null));
   }, [f.path]);
   const kind = f.kind ?? (f.mime?.split("/")[0] || "file");
-  if (f.path && url && kind === "image")
+  const isImage = !!(f.path && url && kind === "image");
+  useEffect(() => {
+    if (isImage && url) onImage?.(url);
+  }, [isImage, url, onImage]);
+  if (isImage && url)
     return (
-      <a
-        href={url}
-        target="_blank"
-        rel="noreferrer"
-        className="block overflow-hidden rounded-lg border border-black/10"
+      <button
+        type="button"
+        onClick={onOpen}
+        aria-label={`View ${f.name}`}
+        className="block cursor-zoom-in overflow-hidden rounded-lg border border-black/10"
       >
         <img
           src={url}
           alt={f.name}
           className="max-h-[300px] max-w-[360px] object-contain"
         />
-      </a>
+      </button>
     );
   if (f.path && url && kind === "video")
     return (

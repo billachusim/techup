@@ -4,6 +4,7 @@ import { Hash, Lock } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Author } from "./api";
 import { EMOJI_FULL } from "./emojiFull";
+import { ContactLink } from "./ContactLink";
 
 // Brand: green, white and black (Slack's layout, our colours).
 export const C = {
@@ -408,13 +409,16 @@ const collapseSlackLinks = (text: string) => {
 };
 
 function inline(raw: string, key: string, mentionNames: string[]): ReactNode[] {
-  const { text, short } = collapseSlackLinks(raw);
+  // Slack's <tel:...|label> and <mailto:...|label> show as their label (phone/email menus pick them up).
+  const { text, short } = collapseSlackLinks(
+    raw.replace(/<(?:tel|mailto):[^|>]+\|([^>]+)>/g, "$1"),
+  );
   // Tokenise: `code`, *bold*, _italic_, ~strike~, :emoji:, @mention, URLs.
   // @mentions take up to three capitalised words and any letters (5 Dec audit: "@Tech Faculty NG" lit up
   // only "@Tech Faculty", and "@Mr. Autômator." broke at the ô).
   const out: ReactNode[] = [];
   const re =
-    /(`[^`\n]+`)|(\*[^*\n]+\*)|(\b_[^_\n]+_\b)|(~[^~\n]+~)|(:[a-z0-9_+-]+:(?::skin-tone-[2-6]:)?)|(@\p{L}[\p{L}\p{N}_.'-]*(?: \p{Lu}[\p{L}\p{N}_.'-]*){0,2})|(https?:\/\/[^\s<>()]+[^\s<>().,!?;:'"])/gu;
+    /(`[^`\n]+`)|(\*[^*\n]+\*)|(\b_[^_\n]+_\b)|(~[^~\n]+~)|(:[a-z0-9_+-]+:(?::skin-tone-[2-6]:)?)|(@\p{L}[\p{L}\p{N}_.'-]*(?: \p{Lu}[\p{L}\p{N}_.'-]*){0,2})|(https?:\/\/[^\s<>()]+[^\s<>().,!?;:'"])|([\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,})|((?<![\w+])(?:(?:\+?234[\s-]?|0)[789][01]\d(?:[\s-]?\d){7}|[789][01]\d{8}|\+[1-9]\d{0,2}[\s-]?\d(?:[\s-]?\d){6,11})(?![\w]))/gu;
   let last = 0;
   let m: RegExpExecArray | null;
   let i = 0;
@@ -473,6 +477,10 @@ function inline(raw: string, key: string, mentionNames: string[]): ReactNode[] {
           {short.has(t) ? t.replace(/^https?:\/\//i, "") : t}
         </a>,
       );
+    } else if (m[8]) {
+      out.push(<ContactLink key={k} kind="email" value={t} />);
+    } else if (m[9]) {
+      out.push(<ContactLink key={k} kind="phone" value={t} />);
     }
     last = m.index + t.length;
   }

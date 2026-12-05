@@ -32,7 +32,8 @@ function submissionsTick() {
   if (!lock.tryLock(20000)) return;
   try {
     const sheet = subSheet_();
-    const rows = sheet.getLastRow() > 1 ? sheet.getRange(2, 1, sheet.getLastRow() - 1, COL.check).getValues() : [];
+    const last = lastRowA_(sheet);
+    const rows = last > 1 ? sheet.getRange(2, 1, last - 1, COL.check).getValues() : [];
     const props = PropertiesService.getScriptProperties();
     const pending = JSON.parse(props.getProperty("subPendingAck") || "{}");
     const res = subPost_(token, "/api/talent-submissions-sync", {
@@ -72,6 +73,26 @@ function subSheet_() {
   const sheet = SpreadsheetApp.getActive().getSheetByName(SUB_TAB);
   if (!sheet) throw new Error("No Submissions tab");
   return sheet;
+}
+
+/**
+ * Last row with something in column A. getLastRow() can't be used: the auto columns are
+ * ARRAYFORMULAs that fill every row to the bottom of the tab, so new rows would land
+ * there, far below the rows the desks work on (5 Dec: SUB-00400 went to row 2003).
+ */
+function lastRowA_(sheet) {
+  const n = sheet.getMaxRows();
+  const vals = sheet.getRange(1, 1, n, 1).getValues();
+  for (let i = n - 1; i >= 0; i--) if (String(vals[i][0]).trim() !== "") return i + 1;
+  return 1;
+}
+
+/** Next free row (by column A), adding rows at the bottom only when the tab is full. */
+function nextRow_(sheet, count) {
+  const row = lastRowA_(sheet) + 1;
+  const need = row + count - 1 - sheet.getMaxRows();
+  if (need > 0) sheet.insertRowsAfter(sheet.getMaxRows(), need);
+  return row;
 }
 
 function subNo_(v) {
@@ -127,9 +148,12 @@ function markDecisionsSent_() {
 /** Evidence items of hand-numbered SUBs not sent yet (rows are only ever appended). */
 function newHandEvidence_(props) {
   const ev = SpreadsheetApp.getActive().getSheetByName(EVIDENCE_TAB);
-  if (!ev || ev.getLastRow() < 2) return [];
-  const from = Number(props.getProperty("subEvidenceSentRows") || "1") + 1;
-  const last = Math.min(ev.getLastRow(), from + 2999);
+  if (!ev) return [];
+  const end = lastRowA_(ev);
+  // The first runs counted to the bottom of the tab: every real row up to now was sent.
+  const sentTo = Math.min(Number(props.getProperty("subEvidenceSentRows") || "1"), end);
+  const from = sentTo + 1;
+  const last = Math.min(end, from + 2999);
   if (from > last) return [];
   const vals = ev.getRange(from, 1, last - from + 1, 5).getValues();
   props.setProperty("subEvidenceSentRows", String(last));
@@ -169,7 +193,7 @@ function writeSubmissions_(sheet, rows, subs, acked) {
     let row = rowOf[s.sub];
     const isNew = !row;
     if (isNew) {
-      row = sheet.getLastRow() + 1;
+      row = nextRow_(sheet, 1);
       sheet.getRange(row, 1, 1, 9).setValues([[s.sub, wat_(s.received), s.talent, s.contact, s.slackId, s.taskId, s.claimId || "", s.level, evidence]]);
       rowOf[s.sub] = row;
     } else {
@@ -190,7 +214,7 @@ function writeSubmissions_(sheet, rows, subs, acked) {
     }
 
     if (ev && (s.items || []).length) {
-      const start = ev.getLastRow() + 1;
+      const start = nextRow_(ev, s.items.length);
       ev.getRange(start, 1, s.items.length, 4).setValues(s.items.map((it) => [s.sub, s.contact, it.kind, it.raw]));
       const dups = (s.dupOtherTalent || []).concat(s.dupSameTalent || []);
       if (dups.length) ev.getRange(start, 9, s.items.length, 1).setValues(s.items.map(() => ["Website check: same evidence as " + dups.join(", ")]));

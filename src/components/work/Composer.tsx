@@ -47,6 +47,37 @@ type Props = {
   onSent?: () => void;
 };
 
+// Drag files anywhere onto TF Work to attach them, like Slack. They go to the composer you used last
+// (a thread's reply box once you click into it), else the main chat's. Without this, a dropped file made
+// the browser open it and leave the app.
+type DropTarget = { id: number; add: (f: File[]) => void; thread: boolean };
+const dropTargets: DropTarget[] = [];
+let lastUsed = 0;
+let dropWired = false;
+const wireDrop = () => {
+  if (dropWired || typeof window === "undefined") return;
+  dropWired = true;
+  const hasFiles = (e: DragEvent) =>
+    Array.from(e.dataTransfer?.types ?? []).includes("Files");
+  window.addEventListener("dragover", (e) => {
+    if (!hasFiles(e) || !dropTargets.length) return;
+    e.preventDefault();
+    if (e.dataTransfer) e.dataTransfer.dropEffect = "copy";
+  });
+  window.addEventListener("drop", (e) => {
+    if (!hasFiles(e) || !dropTargets.length) return;
+    e.preventDefault();
+    const files = Array.from(e.dataTransfer?.files ?? []);
+    if (!files.length) return;
+    const t =
+      dropTargets.find((d) => d.id === lastUsed) ??
+      dropTargets.find((d) => !d.thread) ??
+      dropTargets[0];
+    t.add(files);
+  });
+};
+let nextDropId = 1;
+
 const draftKey = (conv: string, thread?: string | null) =>
   `tfwork.draft.${conv}.${thread ?? ""}`;
 
@@ -78,6 +109,27 @@ export function Composer({
     null,
   );
   const [recTick, setRecTick] = useState(0);
+
+  const dropId = useRef(0);
+  useEffect(() => {
+    wireDrop();
+    const id = nextDropId++;
+    dropId.current = id;
+    const t: DropTarget = {
+      id,
+      thread: !!thread,
+      add: (f) => {
+        setFiles((cur) => [...cur, ...f]);
+        ta.current?.focus();
+      },
+    };
+    dropTargets.push(t);
+    return () => {
+      const i = dropTargets.indexOf(t);
+      if (i >= 0) dropTargets.splice(i, 1);
+      if (lastUsed === id) lastUsed = 0;
+    };
+  }, [thread]);
 
   // Drafts survive switching chats, like Slack.
   useEffect(() => {
@@ -493,6 +545,9 @@ export function Composer({
               value={text}
               rows={1}
               onChange={(e) => onChange(e.target.value)}
+              onFocus={() => {
+                lastUsed = dropId.current;
+              }}
               onPaste={(e) => {
                 const pasted = [...e.clipboardData.files];
                 if (pasted.length) {

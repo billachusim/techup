@@ -1,4 +1,6 @@
 /* Tech Faculty Work: follows the phone/computer dark mode, like Slack. Scoped to .tfw-root. */
+/* Sidebar rows: chats with something new are bold and full colour, the rest clearly dimmer (Slack's contrast). */
+.tfw-root .tfw-row-read { color:#696969; }
 /* The page behind the app matches it, so the iPhone status bar and home-bar areas never show white. */
 html:has(.tfw-root), body:has(.tfw-root) { background-color:#fff; }
 /* iPhone Home Screen app: iOS 26+ draws a blur band about 40pt below the status bar over whatever sits there,
@@ -52,6 +54,8 @@ html:has(.tfw-root), body:has(.tfw-root) { background-color:#fff; }
   .tfw-root [class~="bg-black/20"] { background-color:rgba(255,255,255,.2); }
   .tfw-root [class~="text-[#1d1c1d]"] { color:#d1d2d3; }
   .tfw-root [class~="text-[#454245]"] { color:#d1d2d3; }
+  .tfw-root .tfw-row-read { color:#8b8c8f; }
+  .tfw-root .tfw-row-unread { color:#ffffff; }
   .tfw-root [class~="text-[#616061]"] { color:#ababad; }
   .tfw-root [class~="text-[#868686]"] { color:#9a9b9e; }
   .tfw-root [class~="text-[#a0a0a0]"] { color:#7c7d80; }

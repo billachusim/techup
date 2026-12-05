@@ -1086,6 +1086,13 @@
       "when": 1796465103722,
       "tag": "0154_work_notify_levels",
       "breakpoints": true
+    },
+    {
+      "idx": 155,
+      "version": "7",
+      "when": 1796551503722,
+      "tag": "0155_talent_submissions",
+      "breakpoints": true
     }
   ]
 }

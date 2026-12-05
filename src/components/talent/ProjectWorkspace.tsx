@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Loader2, MessageCircle, Slack, ListChecks, FolderOpen, Plus, Trash2 } from "lucide-react";
+import { Loader2, MessageCircle, ListChecks, FolderOpen, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -149,7 +149,7 @@ const ProjectWorkspace = ({ roleId, roleTitle, company, profileId, mode = "selec
           )}
           {workspace?.slack_channel_url && (
             <a href={workspace.slack_channel_url} target="_blank" rel="noopener noreferrer">
-              <Button size="sm" variant="outline"><Slack className="mr-1.5" size={14} /> Slack channel</Button>
+              <Button size="sm" variant="outline"><img src="/work-icons/icon-192.png" alt="" className="mr-1.5 h-3.5 w-3.5 rounded-sm" /> Project chat (TF Work)</Button>
             </a>
           )}
           {workspace?.task_board_url && (

@@ -94,7 +94,12 @@ export async function aiReviewTaskClaim(id: string): Promise<TaskReviewOutcome> 
     console.error("AI task review failed", (e as Error).message);
   }
   if (!review) {
-    await db.from("task_claims").update({ ai_status: attempts >= MAX_ATTEMPTS ? "needs_staff" : "failed" }).eq("id", id);
+    const gaveUp = attempts >= MAX_ATTEMPTS;
+    await db.from("task_claims").update({ ai_status: gaveUp ? "needs_staff" : "failed" }).eq("id", id);
+    if (gaveUp) {
+      const { afterAiDecision } = await import("@/lib/talent-submissions.server");
+      await afterAiDecision(id, "submitted", null).catch(() => undefined);
+    }
     return "failed";
   }
 
@@ -118,6 +123,13 @@ export async function aiReviewTaskClaim(id: string): Promise<TaskReviewOutcome> 
   if (!applied) {
     await db.from("task_claims").update({ ai_status: "skipped" }).eq("id", id);
     return "not_claimed";
+  }
+
+  try {
+    const { afterAiDecision } = await import("@/lib/talent-submissions.server");
+    await afterAiDecision(id, decision.status, review);
+  } catch (e) {
+    console.error("submission update after AI failed", (e as Error).message);
   }
 
   await db.from("admin_audit_log").insert({

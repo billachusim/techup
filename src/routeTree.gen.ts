@@ -76,12 +76,14 @@ import { Route as ApiLeadFollowupsRouteImport } from './routes/api.lead-followup
 import { Route as ApiLeadUnsubscribeRouteImport } from './routes/api.lead-unsubscribe'
 import { Route as ApiPaymentFollowupsRouteImport } from './routes/api.payment-followups'
 import { Route as ApiSlackCommunityUpdateRouteImport } from './routes/api.slack-community-update'
+import { Route as ApiSubFileRouteImport } from './routes/api.sub-file'
 import { Route as ApiSuccessKitRouteImport } from './routes/api.success-kit'
 import { Route as ApiTalentPayoutsLockRouteImport } from './routes/api.talent-payouts-lock'
 import { Route as ApiTalentPayoutsResultsRouteImport } from './routes/api.talent-payouts-results'
 import { Route as ApiTalentPayoutsRunRouteImport } from './routes/api.talent-payouts-run'
 import { Route as ApiTalentPayoutsSyncRouteImport } from './routes/api.talent-payouts-sync'
 import { Route as ApiTalentSlackSyncRouteImport } from './routes/api.talent-slack-sync'
+import { Route as ApiTalentSubmissionsSyncRouteImport } from './routes/api.talent-submissions-sync'
 import { Route as ApiTaskBankSyncRouteImport } from './routes/api.task-bank-sync'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
@@ -489,6 +491,11 @@ const ApiSlackCommunityUpdateRoute = ApiSlackCommunityUpdateRouteImport.update({
   path: '/api/slack-community-update',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiSubFileRoute = ApiSubFileRouteImport.update({
+  id: '/api/sub-file',
+  path: '/api/sub-file',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiSuccessKitRoute = ApiSuccessKitRouteImport.update({
   id: '/api/success-kit',
   path: '/api/success-kit',
@@ -519,6 +526,12 @@ const ApiTalentSlackSyncRoute = ApiTalentSlackSyncRouteImport.update({
   path: '/api/talent-slack-sync',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiTalentSubmissionsSyncRoute =
+  ApiTalentSubmissionsSyncRouteImport.update({
+    id: '/api/talent-submissions-sync',
+    path: '/api/talent-submissions-sync',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiTaskBankSyncRoute = ApiTaskBankSyncRouteImport.update({
   id: '/api/task-bank-sync',
   path: '/api/task-bank-sync',
@@ -942,12 +955,14 @@ export interface FileRoutesByFullPath {
   '/api/lead-unsubscribe': typeof ApiLeadUnsubscribeRoute
   '/api/payment-followups': typeof ApiPaymentFollowupsRoute
   '/api/slack-community-update': typeof ApiSlackCommunityUpdateRoute
+  '/api/sub-file': typeof ApiSubFileRoute
   '/api/success-kit': typeof ApiSuccessKitRoute
   '/api/talent-payouts-lock': typeof ApiTalentPayoutsLockRoute
   '/api/talent-payouts-results': typeof ApiTalentPayoutsResultsRoute
   '/api/talent-payouts-run': typeof ApiTalentPayoutsRunRoute
   '/api/talent-payouts-sync': typeof ApiTalentPayoutsSyncRoute
   '/api/talent-slack-sync': typeof ApiTalentSlackSyncRoute
+  '/api/talent-submissions-sync': typeof ApiTalentSubmissionsSyncRoute
   '/api/task-bank-sync': typeof ApiTaskBankSyncRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/category/$': typeof CategorySplatRoute
@@ -1086,12 +1101,14 @@ export interface FileRoutesByTo {
   '/api/lead-unsubscribe': typeof ApiLeadUnsubscribeRoute
   '/api/payment-followups': typeof ApiPaymentFollowupsRoute
   '/api/slack-community-update': typeof ApiSlackCommunityUpdateRoute
+  '/api/sub-file': typeof ApiSubFileRoute
   '/api/success-kit': typeof ApiSuccessKitRoute
   '/api/talent-payouts-lock': typeof ApiTalentPayoutsLockRoute
   '/api/talent-payouts-results': typeof ApiTalentPayoutsResultsRoute
   '/api/talent-payouts-run': typeof ApiTalentPayoutsRunRoute
   '/api/talent-payouts-sync': typeof ApiTalentPayoutsSyncRoute
   '/api/talent-slack-sync': typeof ApiTalentSlackSyncRoute
+  '/api/talent-submissions-sync': typeof ApiTalentSubmissionsSyncRoute
   '/api/task-bank-sync': typeof ApiTaskBankSyncRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/category/$': typeof CategorySplatRoute
@@ -1231,12 +1248,14 @@ export interface FileRoutesById {
   '/api/lead-unsubscribe': typeof ApiLeadUnsubscribeRoute
   '/api/payment-followups': typeof ApiPaymentFollowupsRoute
   '/api/slack-community-update': typeof ApiSlackCommunityUpdateRoute
+  '/api/sub-file': typeof ApiSubFileRoute
   '/api/success-kit': typeof ApiSuccessKitRoute
   '/api/talent-payouts-lock': typeof ApiTalentPayoutsLockRoute
   '/api/talent-payouts-results': typeof ApiTalentPayoutsResultsRoute
   '/api/talent-payouts-run': typeof ApiTalentPayoutsRunRoute
   '/api/talent-payouts-sync': typeof ApiTalentPayoutsSyncRoute
   '/api/talent-slack-sync': typeof ApiTalentSlackSyncRoute
+  '/api/talent-submissions-sync': typeof ApiTalentSubmissionsSyncRoute
   '/api/task-bank-sync': typeof ApiTaskBankSyncRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/category/$': typeof CategorySplatRoute
@@ -1377,12 +1396,14 @@ export interface FileRouteTypes {
     | '/api/lead-unsubscribe'
     | '/api/payment-followups'
     | '/api/slack-community-update'
+    | '/api/sub-file'
     | '/api/success-kit'
     | '/api/talent-payouts-lock'
     | '/api/talent-payouts-results'
     | '/api/talent-payouts-run'
     | '/api/talent-payouts-sync'
     | '/api/talent-slack-sync'
+    | '/api/talent-submissions-sync'
     | '/api/task-bank-sync'
     | '/blog/$slug'
     | '/category/$'
@@ -1521,12 +1542,14 @@ export interface FileRouteTypes {
     | '/api/lead-unsubscribe'
     | '/api/payment-followups'
     | '/api/slack-community-update'
+    | '/api/sub-file'
     | '/api/success-kit'
     | '/api/talent-payouts-lock'
     | '/api/talent-payouts-results'
     | '/api/talent-payouts-run'
     | '/api/talent-payouts-sync'
     | '/api/talent-slack-sync'
+    | '/api/talent-submissions-sync'
     | '/api/task-bank-sync'
     | '/blog/$slug'
     | '/category/$'
@@ -1665,12 +1688,14 @@ export interface FileRouteTypes {
     | '/api/lead-unsubscribe'
     | '/api/payment-followups'
     | '/api/slack-community-update'
+    | '/api/sub-file'
     | '/api/success-kit'
     | '/api/talent-payouts-lock'
     | '/api/talent-payouts-results'
     | '/api/talent-payouts-run'
     | '/api/talent-payouts-sync'
     | '/api/talent-slack-sync'
+    | '/api/talent-submissions-sync'
     | '/api/task-bank-sync'
     | '/blog/$slug'
     | '/category/$'
@@ -1810,12 +1835,14 @@ export interface RootRouteChildren {
   ApiLeadUnsubscribeRoute: typeof ApiLeadUnsubscribeRoute
   ApiPaymentFollowupsRoute: typeof ApiPaymentFollowupsRoute
   ApiSlackCommunityUpdateRoute: typeof ApiSlackCommunityUpdateRoute
+  ApiSubFileRoute: typeof ApiSubFileRoute
   ApiSuccessKitRoute: typeof ApiSuccessKitRoute
   ApiTalentPayoutsLockRoute: typeof ApiTalentPayoutsLockRoute
   ApiTalentPayoutsResultsRoute: typeof ApiTalentPayoutsResultsRoute
   ApiTalentPayoutsRunRoute: typeof ApiTalentPayoutsRunRoute
   ApiTalentPayoutsSyncRoute: typeof ApiTalentPayoutsSyncRoute
   ApiTalentSlackSyncRoute: typeof ApiTalentSlackSyncRoute
+  ApiTalentSubmissionsSyncRoute: typeof ApiTalentSubmissionsSyncRoute
   ApiTaskBankSyncRoute: typeof ApiTaskBankSyncRoute
   BlogSlugRoute: typeof BlogSlugRoute
   CategorySplatRoute: typeof CategorySplatRoute
@@ -2354,6 +2381,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiSlackCommunityUpdateRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/sub-file': {
+      id: '/api/sub-file'
+      path: '/api/sub-file'
+      fullPath: '/api/sub-file'
+      preLoaderRoute: typeof ApiSubFileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/success-kit': {
       id: '/api/success-kit'
       path: '/api/success-kit'
@@ -2394,6 +2428,13 @@ declare module '@tanstack/react-router' {
       path: '/api/talent-slack-sync'
       fullPath: '/api/talent-slack-sync'
       preLoaderRoute: typeof ApiTalentSlackSyncRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/talent-submissions-sync': {
+      id: '/api/talent-submissions-sync'
+      path: '/api/talent-submissions-sync'
+      fullPath: '/api/talent-submissions-sync'
+      preLoaderRoute: typeof ApiTalentSubmissionsSyncRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/task-bank-sync': {
@@ -2990,12 +3031,14 @@ const rootRouteChildren: RootRouteChildren = {
   ApiLeadUnsubscribeRoute: ApiLeadUnsubscribeRoute,
   ApiPaymentFollowupsRoute: ApiPaymentFollowupsRoute,
   ApiSlackCommunityUpdateRoute: ApiSlackCommunityUpdateRoute,
+  ApiSubFileRoute: ApiSubFileRoute,
   ApiSuccessKitRoute: ApiSuccessKitRoute,
   ApiTalentPayoutsLockRoute: ApiTalentPayoutsLockRoute,
   ApiTalentPayoutsResultsRoute: ApiTalentPayoutsResultsRoute,
   ApiTalentPayoutsRunRoute: ApiTalentPayoutsRunRoute,
   ApiTalentPayoutsSyncRoute: ApiTalentPayoutsSyncRoute,
   ApiTalentSlackSyncRoute: ApiTalentSlackSyncRoute,
+  ApiTalentSubmissionsSyncRoute: ApiTalentSubmissionsSyncRoute,
   ApiTaskBankSyncRoute: ApiTaskBankSyncRoute,
   BlogSlugRoute: BlogSlugRoute,
   CategorySplatRoute: CategorySplatRoute,

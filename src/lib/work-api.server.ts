@@ -133,7 +133,10 @@ export const Inputs = {
     since: Since,
     limit: Limit,
     include_slack_copies: z
-      .union([z.boolean(), z.enum(["true", "false"]).transform((v) => v === "true")])
+      .union([
+        z.boolean(),
+        z.enum(["true", "false"]).transform((v) => v === "true"),
+      ])
       .optional(),
   }),
   search: z.object({
@@ -164,6 +167,29 @@ export const Inputs = {
     message_id: UUID,
     emoji: z.string().trim().min(1).max(16),
     remove: z.boolean().default(false),
+  }),
+  // Talent work (Bill, 5 Dec 2026): one SUB counter for the website and TF Work.
+  logSubmission: z
+    .object({
+      email: z.string().trim().email().max(200),
+      task_id: z.string().trim().min(2).max(40),
+      task_title: z.string().trim().max(300).optional(),
+      entry: z.boolean().optional(),
+      links: z.array(z.string().trim().max(600)).max(10).optional(),
+      message_ids: z.array(UUID).max(20).optional(),
+      note: z.string().trim().max(1000).optional(),
+      client: z.string().trim().max(120).optional(),
+      desk: z.string().trim().min(2).max(40).optional(),
+    })
+    .refine(
+      (v) => (v.links?.length ?? 0) > 0 || (v.message_ids?.length ?? 0) > 0,
+      "Give links or message_ids",
+    ),
+  getSubmission: z.object({
+    sub: z
+      .string()
+      .trim()
+      .regex(/^SUB-\d{1,7}$/i, "A SUB id like SUB-00412"),
   }),
 };
 
@@ -340,6 +366,44 @@ const convOut = (c: Conv) => ({
 // Actions (shared by REST and MCP)
 // ---------------------------------------------------------------------------------------------
 export const actions = {
+  async logSubmission(ctx: Ctx, input: z.infer<typeof Inputs.logSubmission>) {
+    const { logFromWork } = await import("@/lib/talent-submissions.server");
+    const r = await logFromWork({
+      email: input.email,
+      taskId: input.task_id,
+      taskTitle: input.task_title,
+      entry: input.entry,
+      links: input.links,
+      messageIds: input.message_ids,
+      note: input.note,
+      client: input.client,
+      desk: (input.desk || ctx.key.label).slice(0, 80),
+    });
+    if (!r.ok) throw new ApiError(400, r.error);
+    return {
+      sub: r.subId,
+      version: r.version,
+      claim_id: r.claimId,
+      duplicates_same_talent: r.dupSameTalent,
+      duplicates_other_talents: r.dupOtherTalent,
+      next:
+        r.version > 1
+          ? `Resubmission of ${r.subId} (fix ${r.version - 1}). It goes back to the desk in the Finance Master.`
+          : `Logged as ${r.subId}. It reaches the Finance Master Submissions tab within minutes; decide it there.`,
+    };
+  },
+
+  async getSubmission(_ctx: Ctx, input: z.infer<typeof Inputs.getSubmission>) {
+    const { getSubmission } = await import("@/lib/talent-submissions.server");
+    const s = await getSubmission(input.sub);
+    if (!s)
+      throw new ApiError(
+        404,
+        `No ${input.sub.toUpperCase()} issued by the website (SUB-00399 and below were numbered by hand in the sheet)`,
+      );
+    return s;
+  },
+
   async me(ctx: Ctx) {
     const { data } = await ctx.admin
       .from("profiles")
@@ -789,6 +853,21 @@ const ROUTES: {
     method: "POST",
     path: /^\/dm$/,
     run: async (c, _m, _q, b) => actions.dm(c, Inputs.dm.parse(await b())),
+  },
+  {
+    method: "POST",
+    path: /^\/submissions$/,
+    run: async (c, _m, _q, b) =>
+      actions.logSubmission(c, Inputs.logSubmission.parse(await b())),
+  },
+  {
+    method: "GET",
+    path: /^\/submissions\/([^/]+)$/,
+    run: (c, m) =>
+      actions.getSubmission(
+        c,
+        Inputs.getSubmission.parse({ sub: decodeURIComponent(m[1]!) }),
+      ),
   },
   {
     method: "POST",

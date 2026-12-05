@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Slack } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { SLACK_LINK } from "@/data/coursePrograms";
 
@@ -41,9 +40,7 @@ export default function JoinSlackCard({ reason = "tasks" }: { reason?: "tasks" |
       rel="noopener noreferrer"
       className="grid min-h-11 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-2xl border-2 border-primary bg-primary/10 p-5 shadow-md transition-colors hover:bg-primary/15"
     >
-      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-        <Slack size={24} />
-      </span>
+      <img src="/work-icons/icon-192.png" alt="" className="h-12 w-12 shrink-0 rounded-xl" />
       <span className="min-w-0 flex-1">
         <span className="block text-base font-bold">{state.joined ? "Open Tech Faculty Work" : "Join Tech Faculty Work"}</span>
         <span className="mt-0.5 block text-sm text-muted-foreground">

@@ -2,6 +2,7 @@
 // Bill, 3 Dec 2026: the AI approves a FREE ENTRY task by itself when it is sure; unsure work
 // goes to HR. Paid tasks are never approved by the AI: its check is only a note for HR/GM/CAO.
 import { MIN_CONFIDENCE, PASS_MARK, type AiReview } from "@/lib/ai-work-review";
+import { aiOutcome } from "@/lib/talent-submissions";
 
 export { MIN_CONFIDENCE, PASS_MARK };
 /** Submissions per claim: the first plus 3 redos (HR rule: max 3 redos). */
@@ -46,11 +47,14 @@ export type ClaimDecision =
   /** Paid task (any verdict) or unsure: stays submitted for HR/GM/CAO. */
   | { status: "submitted"; aiStatus: "done" | "needs_staff" };
 
-/** What the AI's review does to a claim. Paid work is never approved by the AI. */
+/**
+ * What the AI's review does to a claim. Paid work is never approved by the AI, and since
+ * 5 Dec 2026 a free entry is approved only when clearly good (score 80+, confidence 0.8+).
+ */
 export function decideClaim(review: AiReview, isEntry: boolean): ClaimDecision {
-  const confident = review.confidence >= MIN_CONFIDENCE;
-  if (!confident) return { status: "submitted", aiStatus: "needs_staff" };
-  if (review.verdict === "needs_changes") return { status: "claimed", aiStatus: "done" };
+  const outcome = aiOutcome(review);
+  if (outcome === "desk") return { status: "submitted", aiStatus: "needs_staff" };
+  if (outcome === "needs_changes") return { status: "claimed", aiStatus: "done" };
   if (isEntry) return { status: "approved", aiStatus: "done" };
   return { status: "submitted", aiStatus: "done" };
 }

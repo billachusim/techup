@@ -68,7 +68,7 @@ type Dialog =
   | "plus";
 
 export function MobileShell() {
-  const { view, conv, thread, go, setView } = useWork();
+  const { view, conv, thread, go, back, setView } = useWork();
   const [dialog, setDialog] = useState<Dialog>(null);
   const tabView =
     view === "home" ||
@@ -85,23 +85,21 @@ export function MobileShell() {
         conv={conv}
         root={thread}
         isMobile
-        onClose={() =>
-          history.length > 1 ? history.back() : go({ v: view, c: conv })
-        }
+        onClose={() => back({ v: view, c: conv })}
       />
     );
   else if (conv)
     screen = (
-      <ChannelView conv={conv} isMobile onBack={() => go({ v: view })} />
+      <ChannelView conv={conv} isMobile onBack={() => back({ v: view })} />
     );
   else if (view === "dms")
     screen = <DMsView isMobile onNew={() => setDialog("new")} />;
   else if (view === "activity") screen = <ActivityView isMobile />;
   else if (view === "search") screen = <SearchView isMobile />;
   else if (view === "threads")
-    screen = <ThreadsView isMobile onBack={() => go({ v: "home" })} />;
+    screen = <ThreadsView isMobile onBack={() => back({ v: "home" })} />;
   else if (view === "later")
-    screen = <LaterView isMobile onBack={() => go({ v: "home" })} />;
+    screen = <LaterView isMobile onBack={() => back({ v: "home" })} />;
   else screen = <MobileHome open={setDialog} />;
 
   const showTabs = !conv && tabView;

@@ -14,7 +14,8 @@ import { slackGet } from "@/lib/slack.server";
 const RANDOM_ID = process.env["SLACK_RANDOM_ID"] || "C05DB1ZBAG7"; // never copied, never touched
 const MAX_CALLS = 40;
 const OWNER_MAX_CALLS = 60; // the owner token has its own Slack rate limit
-const RECHECK_DAYS = 7; // new thread replies on messages up to a week old are picked up
+const RECHECK_DAYS = 7;
+const QUIET_DM_EVERY = 30 * 60; // seconds between re-reads of a DM with no message in the last day // new thread replies on messages up to a week old are picked up
 
 type SlackFile = {
   id?: string;
@@ -450,10 +451,23 @@ export async function runSlackMirror(db: SupabaseClient) {
       .eq("kind", "im")
       .order("checked_at", { ascending: true, nullsFirst: true })
       .limit(1000);
-    const q = ((rows ?? []) as MirrorRow[]).filter((s) =>
-      ownerInfo.has(s.channel_id),
-    );
-    q.sort((a, b) => rank(a) - rank(b));
+    // Slack gives no cheap "this DM changed" signal for a user token, and there are ~500 DMs but only
+    // ~55 calls a run. Round robin made new DM messages show up 45-60+ minutes late (5 Dec audit:
+    // sommy, Ultimate, Goodness). So busy DMs (a message in the last day) go first on every run and
+    // are re-read about every 12 minutes; quiet DMs are re-read at most every 30 minutes.
+    const now = Date.now() / 1000;
+    const tier = (s: MirrorRow) => {
+      if (rank(s) === 0) return 0;
+      if (Number(s.last_ts ?? 0) > now - 86400) return 1;
+      const checked = s.checked_at ? Date.parse(s.checked_at) / 1000 : 0;
+      return now - checked >= QUIET_DM_EVERY ? 2 : 3;
+    };
+    const q = ((rows ?? []) as MirrorRow[])
+      .filter((s) => ownerInfo.has(s.channel_id))
+      .map((s) => ({ s, t: tier(s) }))
+      .filter((x) => x.t < 3)
+      .sort((a, b) => a.t - b.t) // stable: oldest checked first inside each tier
+      .map((x) => x.s);
     for (const s of q) {
       if (!room()) break;
       await mirrorChannel(s);

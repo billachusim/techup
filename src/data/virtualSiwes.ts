@@ -72,7 +72,7 @@ export const virtualSteps: { title: string; detail: string }[] = [
   {
     title: "Do the work weekly, online",
     detail:
-      "Live sessions, real tasks and mentor reviews. You log every week as you go — that is what makes the logbook honest and easy to sign later.",
+      "Take your course online (the Free AI Course first, then a course at 50% off for SIWES students) or do paid work with us. You log every week as you go — that is what makes the logbook honest and easy to sign later.",
   },
   {
     title: "Book the logbook pickup",

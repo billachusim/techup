@@ -20,7 +20,7 @@ import {
   Stamp,
 } from "lucide-react";
 import LastUpdated from "@/components/LastUpdated";
-import { DOC_FEE_NOTE, formatNaira } from "@/data/virtualSiwes";
+import { DOC_FEE_NOTE, SIWES_FREE_MEANS, SIWES_CLASSES_NOTE, formatNaira } from "@/data/virtualSiwes";
 import { LOWEST_PAID_PLAN, SIWES_MAX_DISCOUNT_PCT } from "@/lib/fees";
 import { siwesCourses } from "@/data/siwesCourses";
 
@@ -72,7 +72,7 @@ const whatYouGet = [
 const siwesFaqs = [
   {
     q: "How much does SIWES with Tech Faculty NG cost?",
-    a: `There is no separate placement fee for on-site SIWES. On the Learn & Pay track you pay your department's regular course fee, from ${formatNaira(LOWEST_PAID_PLAN)}, and SIWES and IT students can get up to ${SIWES_MAX_DISCOUNT_PCT}% off it at checkout, so ask us on WhatsApp for your SIWES discount. Tutor & Earn pays you instead. Virtual SIWES/IT is free too. ${DOC_FEE_NOTE}`,
+    a: `${SIWES_FREE_MEANS} ${SIWES_CLASSES_NOTE} Course fees start from ${formatNaira(LOWEST_PAID_PLAN)} before the SIWES discount. ${DOC_FEE_NOTE}`,
   },
   {
     q: "How long is a SIWES placement at Tech Faculty NG?",
@@ -84,7 +84,7 @@ const siwesFaqs = [
   },
   {
     q: "What is the difference between Learn & Pay and Tutor & Earn?",
-    a: `Learn & Pay is for students who want structured mentorship and real client projects, and you pay your department's regular course fee, with up to ${SIWES_MAX_DISCOUNT_PCT}% off for SIWES students. Tutor & Earn is for students already skilled in a tech area: you teach other learners and get paid while completing your IT. Both tracks end with a certificate and a recommendation letter.`,
+    a: `Learn & Pay is for students who want structured mentorship and real client projects, and you start with the Free AI Course, then pay for an online course at ${SIWES_MAX_DISCOUNT_PCT}% off for SIWES students (physical classes with a tutor are paid in full). Tutor & Earn is for students already skilled in a tech area: you teach other learners and get paid while completing your IT. Both tracks end with a certificate and a recommendation letter.`,
   },
   {
     q: "How do I apply for SIWES at Tech Faculty NG?",
@@ -148,7 +148,7 @@ const SIWES = () => {
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
               Over 120 university students have completed their SIWES/IT placement with us since 2022.
               Our program is regulated under Federal Ministry of Education policies.
-              Your placement is free. Choose Learn &amp; Pay or Tutor &amp; Earn — either way, you leave with real skills, a certificate, and industry connections.
+              We charge nothing to accept you or sign your papers. Classes are separate: start with our Free AI Course, then learn online at 50% off, or work with us through Tutor &amp; Earn.
             </p>
             <LastUpdated date={SIWES_UPDATED} className="-mt-4 mb-8" />
             <FindNearestCentre className="mx-auto mb-8 max-w-xl text-left" />
@@ -266,10 +266,10 @@ const SIWES = () => {
                   <div className="p-3 rounded-xl bg-primary/10 w-fit">
                     <Monitor className="h-5 w-5 text-primary" />
                   </div>
-                  <h3 className="font-semibold text-lg">Virtual IT placement — free</h3>
+                  <h3 className="font-semibold text-lg">Virtual IT placement, free to join</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
-                    Placement letter for your school, weekly live sessions, a mentor, real project
-                    work, attendance records and your completion certificate — all online.
+                    Free placement letter, supervision records and logbook signing. Start with the Free AI
+                    Course, then take an online course at 50% off for SIWES students.
                   </p>
                 </CardContent>
               </Card>

@@ -23,7 +23,7 @@ const faqs = [
   },
   {
     q: "How much does SIWES at Tech Faculty NG cost for my course?",
-    a: `The same for every course. On-site SIWES has no separate placement fee: on Learn & Pay you pay your department's regular course fee with up to ${SIWES_MAX_DISCOUNT_PCT}% off for SIWES students, and Tutor & Earn pays you. Virtual SIWES is free too. ${DOC_FEE_NOTE}`,
+    a: `The same for every course. Accepting you and signing your logbook is free, online or on site. Classes are separate: start with the Free AI Course, then take an online course at ${SIWES_MAX_DISCOUNT_PCT}% off for SIWES students. Physical classes with a tutor are paid, and Tutor & Earn pays you. ${DOC_FEE_NOTE}`,
   },
   {
     q: "My course is not listed. Can I still apply?",
@@ -182,10 +182,10 @@ const SiwesCourses = () => {
             </Card>
             <Card className="border-primary/40">
               <CardContent className="p-6 space-y-2">
-                <p className="font-semibold">Online: Virtual SIWES, free</p>
+                <p className="font-semibold">Online: Virtual SIWES, free to join</p>
                 <p className="text-sm text-muted-foreground">
-                  Full placement from any Nigerian city, with logbook signing, stamping and courier
-                  delivery. {DOC_FEE_NOTE}
+                  Free placement and logbook signing from any Nigerian city. Classes are separate,
+                  at 50% off online for SIWES students. {DOC_FEE_NOTE}
                 </p>
                 <Link to="/virtual-siwes" className="text-sm text-link font-medium hover:underline inline-flex items-center gap-1">
                   How Virtual SIWES works <ArrowRight size={14} />

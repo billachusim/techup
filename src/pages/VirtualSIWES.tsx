@@ -27,7 +27,7 @@ import {
 import {
   VIRTUAL_SIWES,
   CITY_COUNT,
-  DOC_FEE_NOTE,
+  DOC_FEE_NOTE, SIWES_FREE_MEANS, SIWES_CLASSES_NOTE,
   placementIncludes,
   logbookIncludes,
   virtualSteps,
@@ -142,7 +142,7 @@ const VirtualSIWES = () => {
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Button size="lg" asChild>
                 <a href="#reserve-virtual-it">
-                  Apply for a free virtual IT slot <ArrowRight className="ml-2" size={18} />
+                  Apply for a virtual IT slot <ArrowRight className="ml-2" size={18} />
                 </a>
               </Button>
               <Button size="lg" variant="outline" asChild>
@@ -202,10 +202,10 @@ const VirtualSIWES = () => {
         <section className="py-16 px-4 bg-muted/30">
           <div className="container mx-auto max-w-5xl">
             <h2 className="text-2xl md:text-3xl font-bold text-center mb-4">
-              Free placement, and what you get
+              What is free, and what you pay for
             </h2>
             <p className="text-center text-muted-foreground max-w-2xl mx-auto mb-10 text-sm md:text-base">
-              Your virtual IT placement is free for the full duration. {DOC_FEE_NOTE}
+              {SIWES_FREE_MEANS} {SIWES_CLASSES_NOTE} {DOC_FEE_NOTE}
             </p>
 
             <div className="grid gap-6 md:grid-cols-2">
@@ -362,7 +362,7 @@ const VirtualSIWES = () => {
         <section className="py-16 px-4">
           <div className="container mx-auto max-w-5xl grid gap-8 lg:grid-cols-2">
             <div id="reserve-virtual-it" className="scroll-mt-24 space-y-4">
-              <h2 className="text-2xl font-bold">Apply for your free virtual IT slot</h2>
+              <h2 className="text-2xl font-bold">Apply for your virtual IT slot</h2>
               <p className="text-sm text-muted-foreground">
                 Cohorts are capped so every intern gets mentor time. Apply here and a coordinator
                 confirms your slot; your acceptance letter follows within 48 hours.

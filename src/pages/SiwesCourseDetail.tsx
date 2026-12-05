@@ -206,7 +206,7 @@ const SiwesCourseDetail = () => {
                 <CardContent className="p-5 space-y-2">
                   <p className="font-semibold">Online with Virtual SIWES</p>
                   <p className="text-sm text-muted-foreground">
-                    Free for your full IT, with online supervision, logbook signing, stamping and courier delivery.{" "}
+                    Free to accept you, supervise you online and sign and stamp your logbook. Classes are separate: start with the Free AI Course, then an online course at 50% off for SIWES students.{" "}
                     {DOC_FEE_NOTE}
                   </p>
                   <p className="text-sm text-muted-foreground">{course.virtualFit}</p>

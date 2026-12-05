@@ -137,17 +137,17 @@ function locationAnswer(t: string): string {
 
 function siwesAnswer(): string {
   return [
-    `On-site SIWES (IT) at any of our ${CAMPUS_COUNT} campuses has no placement fee. You choose one of two tracks:`,
-    "• Learn & Pay: structured mentorship and real client projects. You pay your department's course fee, with a discount for SIWES students.\n• Tutor & Earn: for students already skilled in tech. You teach other learners and get paid during your IT.",
+    `SIWES (IT) at any of our ${CAMPUS_COUNT} campuses or online is free to join: we charge nothing to accept you or sign your logbook. Classes are separate. You choose one of two tracks:`,
+    "• Learn & Pay: start with our Free AI Course, then an online course at 50% off for SIWES students. Physical classes with a tutor are paid.\n• Tutor & Earn: for students already skilled in tech. You teach other learners and get paid during your IT.",
     "Both tracks end with a certificate and a recommendation letter. ITF accepts placements with any registered business.",
-    `Can't attend in person? Virtual SIWES is free too. ${DOC_FEE_NOTE}`,
+    `Can't attend in person? Virtual SIWES works the same way online. ${DOC_FEE_NOTE}`,
     `To apply, send your full name, school, department and preferred track here. Details: ${SITE}/siwes`,
   ].join("\n\n");
 }
 
 function virtualSiwesAnswer(): string {
   return [
-    `Virtual SIWES is free. It includes your placement letter for your school, weekly live sessions with a mentor from your department, real project work, supervision records for your school and the ITF, and a completion certificate with a recommendation letter.`,
+    `Virtual SIWES is free to join: your placement letter, supervision records for your school and the ITF, and logbook signing cost nothing. Classes are separate: start with our Free AI Course, then an online course at 50% off for SIWES students.`,
     `We review, sign and stamp your logbook, with courier pickup and return. It takes ${VIRTUAL_SIWES.turnaround}. ${DOC_FEE_NOTE}`,
     `Apply online: ${SITE}/virtual-siwes`,
   ].join("\n\n");

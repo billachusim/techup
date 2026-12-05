@@ -24,9 +24,9 @@ const whatsappHref = (source: string, channel?: Props["channel"]) =>
 
 const OFFER_POINTS = [
   "Official placement letter addressed to your school within 48 hours of confirmation",
-  "Weekly live sessions and real project work with a mentor from your department",
+  "Start with our Free AI Course, then an online course at 50% off for SIWES students",
   "Logbook reviewed, signed and stamped, with courier pickup and return to your city",
-  "Completion certificate, recommendation letter and a project portfolio link",
+  "Completion certificate and recommendation letter at the end",
 ];
 
 const VirtualSiwesOffer = ({ source, channel = "blog", variant = "full" }: Props) => {
@@ -41,8 +41,8 @@ const VirtualSiwesOffer = ({ source, channel = "blog", variant = "full" }: Props
               NG.
             </p>
             <p className="text-sm text-muted-foreground mt-1">
-              Virtual SIWES is free for your full IT, from any Nigerian city, with
-              your logbook signed and stamped.
+              Virtual SIWES is free to join from any Nigerian city, with your logbook
+              signed and stamped. Classes are separate, at 50% off for SIWES students.
             </p>
           </div>
         </div>
@@ -98,8 +98,9 @@ const VirtualSiwesOffer = ({ source, channel = "blog", variant = "full" }: Props
 
       <div className="rounded-lg bg-muted/50 p-4 mb-6 text-sm">
         <p>
-          <span className="font-semibold">Free</span> for the placement, whether
-          your IT is three or six months, online or at one of our campuses.
+          <span className="font-semibold">Free</span> to accept you and sign your papers, whether
+          your IT is three or six months. Classes are separate: start with the Free AI Course,
+          then an online course at 50% off for SIWES students.
         </p>
         <p className="text-muted-foreground mt-2">{DOC_FEE_NOTE}</p>
       </div>

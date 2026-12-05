@@ -825,7 +825,7 @@ export async function queueSlackThread(channel: string, threadTs: string) {
  * old). Uses the Tech Faculty NG account's read-only token, which can open the files in its channels and DMs.
  * A bounded number per run, newest first; the Slack link stays on the attachment as a fallback.
  */
-const FILES_PER_RUN = 15;
+const FILES_PER_RUN = 20; // ~400 an hour at one run every 3 minutes
 const MAX_FILE_BYTES = 50 * 1024 * 1024;
 type FileAtt = {
   name?: string;
@@ -842,13 +842,21 @@ async function copySlackFiles(
   db: SupabaseClient,
   report: { filesCopied?: number; errors: string[] },
 ) {
-  const { data: rows, error } = await db
-    .from("app_messages")
-    .select("id, conversation_id, attachments")
-    .eq("source", "slack")
-    .contains("attachments", [{ source: "slack" }])
-    .order("created_at", { ascending: false })
-    .limit(400);
+  // Only messages whose Slack files are still to copy (app_slack_files_pending). Until that function
+  // exists, the same filter through the API: a jsonb `contains` needs the JSON as text, because an array
+  // is sent as a Postgres array ("{[object Object]}") and refused (5 Dec audit: 0 files had been copied).
+  let { data: rows, error } = await db.rpc("app_slack_files_pending", {
+    p_limit: 40,
+  });
+  if (error) {
+    ({ data: rows, error } = await db
+      .from("app_messages")
+      .select("id, conversation_id, attachments")
+      .eq("source", "slack")
+      .contains("attachments", JSON.stringify([{ source: "slack" }]))
+      .order("created_at", { ascending: false })
+      .limit(400));
+  }
   if (error) {
     report.errors.push(`files: ${error.message}`);
     return;

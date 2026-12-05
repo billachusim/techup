@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import {
-  Bell,
   BellOff,
   Check,
   ChevronRight,
@@ -34,7 +33,11 @@ import {
   refreshAll,
   rpc,
   setChannelTopic,
-  setMuted,
+  setChatNotify,
+  setNotifyLevel,
+  useNotify,
+  type ChatNotify,
+  type NotifyLevel,
   setPresence,
   setStatus,
   startDirect,
@@ -191,19 +194,6 @@ export function ChannelDetails({
   const [topic, setTopic] = useState("");
   const name = dmName ?? info?.name ?? sidebarRow?.name ?? "";
 
-  const toggleMute = async () => {
-    try {
-      await setMuted(conv, userId, !sidebarRow?.muted);
-      refreshAll(qc);
-      toast.success(
-        sidebarRow?.muted
-          ? "Unmuted"
-          : "Muted. You won't get alerts from here.",
-      );
-    } catch (e) {
-      toast.error(friendlyError(e));
-    }
-  };
   const leave = async () => {
     if (!confirm(`Leave #${name}?`)) return;
     try {
@@ -397,12 +387,10 @@ export function ChannelDetails({
 
       {tab === "settings" && (
         <div className="p-4">
-          <SheetRow
-            icon={sidebarRow?.muted ? <Bell /> : <BellOff />}
-            onClick={toggleMute}
-          >
-            {sidebarRow?.muted ? "Unmute conversation" : "Mute conversation"}
-          </SheetRow>
+          <ChatNotifyChoices
+            conv={conv}
+            channel={!!sidebarRow && isChannel(sidebarRow.kind)}
+          />
           <SheetRow
             icon={<Smartphone />}
             onClick={() => void enablePush().then((r) => toast(r))}
@@ -412,6 +400,124 @@ export function ChannelDetails({
         </div>
       )}
     </Modal>
+  );
+}
+
+const CHAT_CHOICES: { id: ChatNotify; label: string; channelOnly?: boolean }[] =
+  [
+    { id: "default", label: "Use my default (Preferences)" },
+    { id: "all", label: "Every new message" },
+    {
+      id: "mentions",
+      label: "Only @mentions and replies",
+      channelOnly: true,
+    },
+    { id: "nothing", label: "Nothing (muted)" },
+  ];
+
+/** "Notify me about…" for one channel or DM, like Slack's per-channel notification setting. */
+function ChatNotifyChoices({
+  conv,
+  channel,
+}: {
+  conv: string;
+  channel: boolean;
+}) {
+  const qc = useQueryClient();
+  const { data } = useNotify(conv);
+  const current = data?.chat ?? "default";
+  const pick = async (level: ChatNotify) => {
+    try {
+      await setChatNotify(conv, level);
+      refreshAll(qc);
+      qc.invalidateQueries({ queryKey: ["work", "notify"] });
+      toast.success("Notifications updated");
+    } catch (e) {
+      toast.error(friendlyError(e));
+    }
+  };
+  return (
+    <div className="mb-3 rounded-lg border border-black/10 p-3">
+      <p className="text-[15px] font-bold">Notify me about</p>
+      <div className="mt-2 space-y-1" role="radiogroup">
+        {CHAT_CHOICES.filter((c) => channel || !c.channelOnly).map((c) => (
+          <button
+            key={c.id}
+            type="button"
+            role="radio"
+            aria-checked={current === c.id}
+            onClick={() => void pick(c.id)}
+            className="flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-[15px] hover:bg-black/5"
+          >
+            <span
+              className={cn(
+                "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2",
+                current === c.id ? "border-[#00A86B]" : "border-black/30",
+              )}
+            >
+              {current === c.id && (
+                <span className="h-2 w-2 rounded-full bg-[#00A86B]" />
+              )}
+            </span>
+            {c.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const LEVEL_CHOICES: { id: NotifyLevel; label: string }[] = [
+  { id: "all", label: "All new messages, in every channel" },
+  { id: "mentions", label: "DMs, @mentions and replies (recommended)" },
+  { id: "nothing", label: "Nothing" },
+];
+
+/** Preferences "Notify me about", like Slack. Each channel can still choose its own in its settings. */
+function NotifyLevelChoices() {
+  const qc = useQueryClient();
+  const { data } = useNotify(null);
+  const current = data?.level ?? "mentions";
+  const pick = async (level: NotifyLevel) => {
+    try {
+      await setNotifyLevel(level);
+      qc.invalidateQueries({ queryKey: ["work", "notify"] });
+      toast.success("Notifications updated");
+    } catch (e) {
+      toast.error(friendlyError(e));
+    }
+  };
+  return (
+    <div className="rounded-lg border border-black/10 p-4">
+      <p className="text-[15px] font-bold">Notify me about</p>
+      <p className="mt-1 text-[14px] text-[#616061]">
+        To change one channel or DM, open it, tap its name, then Settings.
+      </p>
+      <div className="mt-2 space-y-1" role="radiogroup">
+        {LEVEL_CHOICES.map((c) => (
+          <button
+            key={c.id}
+            type="button"
+            role="radio"
+            aria-checked={current === c.id}
+            onClick={() => void pick(c.id)}
+            className="flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-[15px] hover:bg-black/5"
+          >
+            <span
+              className={cn(
+                "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2",
+                current === c.id ? "border-[#00A86B]" : "border-black/30",
+              )}
+            >
+              {current === c.id && (
+                <span className="h-2 w-2 rounded-full bg-[#00A86B]" />
+              )}
+            </span>
+            {c.label}
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -1114,6 +1220,7 @@ export function PrefsDialog({
             </button>
           )}
         </div>
+        <NotifyLevelChoices />
         <div className="rounded-lg border border-black/10 p-4">
           <p className="text-[15px] font-bold">Time format</p>
           <p className="mt-1 text-[14px] text-[#616061]">

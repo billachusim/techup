@@ -812,3 +812,25 @@ export const useWorkProfile = (
 /** The name everyone sees in TF Work. Empty goes back to the Slack name (or first name). */
 export const setWorkName = (name: string) =>
   rpc<string>("app_work_set_name", { p_name: name });
+
+// ---- Notification choices, like Slack (Bill, 5 Dec 2026) ------------------------------------------------------
+/** Preferences "Notify me about": every new message, DMs + mentions + replies (default), or nothing. */
+export type NotifyLevel = "all" | "mentions" | "nothing";
+/** One chat: follow Preferences, every new message, only mentions and replies, or nothing (muted). */
+export type ChatNotify = "default" | NotifyLevel;
+
+export const useNotify = (conv?: string | null) =>
+  useQuery({
+    queryKey: ["work", "notify", conv ?? null],
+    queryFn: () =>
+      rpc<{ level: NotifyLevel; chat: ChatNotify | null } | null>(
+        "app_work_notify",
+        { p_conv: conv ?? null },
+      ),
+  });
+
+export const setChatNotify = (conv: string, level: ChatNotify) =>
+  rpc<string>("app_work_set_chat_notify", { p_conv: conv, p_level: level });
+
+export const setNotifyLevel = (level: NotifyLevel) =>
+  rpc<string>("app_work_set_notify_level", { p_level: level });

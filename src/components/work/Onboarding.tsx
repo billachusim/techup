@@ -186,3 +186,75 @@ export function Onboarding({
     </div>
   );
 }
+
+/**
+ * "What should people call you?" (Bill, 5 Dec 2026), like Slack's join step. Every new person answers it when they
+ * sign up, and everyone who came over from Slack sees it once with their Slack name already filled in.
+ * The answer is the only name others see in TF Work; full names stay in the profile card.
+ */
+export function NameStep({
+  suggested,
+  fromSlack,
+  onDone,
+}: {
+  suggested: string;
+  fromSlack: boolean;
+  onDone: () => void;
+}) {
+  const qc = useQueryClient();
+  const [name, setName] = useState(suggested);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const ok = name.trim().length >= 2 && name.trim().length <= 40;
+
+  const save = async () => {
+    setBusy(true);
+    setErr(null);
+    try {
+      await rpc("app_work_set_name", { p_name: name.trim() });
+      refreshAll(qc);
+      qc.invalidateQueries({ queryKey: ["work", "profile"] });
+      onDone();
+    } catch (e) {
+      setErr((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 z-[76] flex items-end justify-center bg-black/50 sm:items-center">
+      <div className="w-full max-w-md rounded-t-2xl bg-white p-6 pb-[max(24px,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-2xl">
+        <h2 className="text-[24px] font-black leading-tight">
+          What should people call you?
+        </h2>
+        <p className="mt-1 text-[15px] text-[#616061]">
+          {fromSlack
+            ? "This is your name from our Slack. Keep it or change it. It's the name everyone sees here."
+            : "This is the name everyone sees in Tech Faculty Work. A first name or nickname is fine."}
+        </p>
+        <input
+          autoFocus
+          value={name}
+          maxLength={40}
+          onChange={(e) => setName(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && ok && !busy) void save();
+          }}
+          aria-label="Display name"
+          className="mt-5 h-12 w-full rounded-lg border-2 border-black/15 px-3 text-[17px] outline-none focus:border-[#00A86B]"
+        />
+        {err && <p className="mt-2 text-[13px] text-[#e01e5a]">{err}</p>}
+        <button
+          type="button"
+          disabled={!ok || busy}
+          onClick={save}
+          className="mt-5 h-12 w-full rounded-lg text-[16px] font-bold text-white disabled:opacity-50"
+          style={{ background: C.green }}
+        >
+          {busy ? "Saving…" : "Continue"}
+        </button>
+      </div>
+    </div>
+  );
+}

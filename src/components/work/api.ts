@@ -238,13 +238,18 @@ async function loadSidebar(): Promise<SidebarRow[]> {
       range: (
         from: number,
         to: number,
-      ) => Promise<{ data: unknown; error: { message: string; code?: string } | null }>;
+      ) => Promise<{
+        data: unknown;
+        error: { message: string; code?: string } | null;
+      }>;
     };
   };
   const sb = (await getSupabase()) as unknown as Paged;
   const rows: SidebarRow[] = [];
   for (let from = 0; from < 20 * SIDEBAR_PAGE; from += SIDEBAR_PAGE) {
-    const { data, error } = await sb.rpc("app_work_sidebar").range(from, from + SIDEBAR_PAGE - 1);
+    const { data, error } = await sb
+      .rpc("app_work_sidebar")
+      .range(from, from + SIDEBAR_PAGE - 1);
     if (error)
       throw Object.assign(new Error(error.message), { code: error.code });
     const page = (data ?? []) as SidebarRow[];
@@ -764,3 +769,41 @@ export function friendlyError(e: unknown): string {
     return "You're offline. Check your connection and try again.";
   return m.length > 160 ? "Something went wrong. Please try again." : m;
 }
+
+/** A person's profile card, like Slack's (TF Work name, full name, title, photo; email for staff). */
+export type WorkProfile = {
+  user_id: string | null;
+  slack_user_id: string | null;
+  name: string;
+  full_name: string | null;
+  title: string | null;
+  avatar: string | null;
+  email: string | null;
+  is_staff: boolean;
+  on_work: boolean;
+  dm_id: string | null;
+  name_set: boolean;
+};
+export const useWorkProfile = (
+  who: { user_id?: string | null; slack_user_id?: string | null } | null,
+) =>
+  useQuery({
+    queryKey: [
+      "work",
+      "profile",
+      who?.user_id ?? null,
+      who?.slack_user_id ?? null,
+    ] as const,
+    enabled: !!(who?.user_id || who?.slack_user_id),
+    queryFn: async () => {
+      const rows = await rpc<WorkProfile[]>("app_work_person", {
+        p_user: who?.user_id ?? null,
+        p_slack: who?.user_id ? null : (who?.slack_user_id ?? null),
+      });
+      return rows?.[0] ?? null;
+    },
+    staleTime: 60_000,
+  });
+/** The name everyone sees in TF Work. Empty goes back to the Slack name (or first name). */
+export const setWorkName = (name: string) =>
+  rpc<string>("app_work_set_name", { p_name: name });

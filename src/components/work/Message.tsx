@@ -1,5 +1,6 @@
 // One message, Slack style: avatar, bold name, time, body, files, reactions and thread summary.
 import { memo, useEffect, useRef, useState, type ReactNode } from "react";
+import { openProfile } from "./ProfileCard";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   Bookmark,
@@ -182,7 +183,16 @@ export const MessageRow = memo(function MessageRow({
             {time(m.created_at).replace(/\s?[AP]M$/i, "")}
           </span>
         ) : (
-          <Avatar author={m.author} size={36} />
+          <button
+            type="button"
+            aria-label={`${m.author.name}'s profile`}
+            onClick={(e) => {
+              e.stopPropagation();
+              openProfile(m.author);
+            }}
+          >
+            <Avatar author={m.author} size={36} />
+          </button>
         )}
       </div>
 
@@ -199,9 +209,16 @@ export const MessageRow = memo(function MessageRow({
         )}
         {!compact && (
           <div className="flex items-baseline gap-2">
-            <span className="truncate text-[15px] font-black text-[#1d1c1d] hover:underline">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                openProfile(m.author);
+              }}
+              className="truncate text-left text-[15px] font-black text-[#1d1c1d] hover:underline"
+            >
               {m.author.name}
-            </span>
+            </button>
             {m.author.is_staff && m.author.user_id && (
               <span
                 className="rounded px-1 text-[10px] font-bold uppercase tracking-wide"

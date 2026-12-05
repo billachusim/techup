@@ -710,3 +710,26 @@ export async function runSlackMirror(db: SupabaseClient) {
     report.channelsChecked++;
   }
 }
+
+/** Queues one Slack thread to be re-read by the next copy run (called from the Slack events endpoint). */
+export async function queueSlackThread(channel: string, threadTs: string) {
+  if (channel === RANDOM_ID) return;
+  const { supabaseAdmin } =
+    await import("@/integrations/supabase/client.server");
+  const db = supabaseAdmin as unknown as SupabaseClient;
+  const { data } = await db
+    .from("app_slack_mirror")
+    .select("threads_pending")
+    .eq("channel_id", channel)
+    .maybeSingle();
+  if (!data) return;
+  const pending = new Set<string>(
+    (data as { threads_pending: string[] | null }).threads_pending ?? [],
+  );
+  if (pending.has(threadTs)) return;
+  pending.add(threadTs);
+  await db
+    .from("app_slack_mirror")
+    .update({ threads_pending: [...pending].slice(-2000), checked_at: null })
+    .eq("channel_id", channel);
+}

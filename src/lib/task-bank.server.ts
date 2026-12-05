@@ -38,7 +38,7 @@ async function findProfile(contact: string) {
 }
 
 // Bill, 27 Nov 2026: the private role channel opens once the free entry task is approved.
-async function afterEntryApproved(profileId: string | null | undefined) {
+export async function afterEntryApproved(profileId: string | null | undefined) {
   if (!profileId) return;
   try {
     const { addToRoleChannelsAfterEntry } = await import("@/lib/match-slack.server");
@@ -86,8 +86,9 @@ export async function syncTaskBank(input: { tasks?: SheetTask[]; claims?: SheetC
     if (c.claimId) {
       // The dashboard moves claims forward too (talent submit, the AI approves entry tasks), so the
       // sheet only moves a claim forward, or releases it (rejected / dropped).
-      const { data: cur } = await db.from("task_claims").select("status").eq("id", c.claimId).maybeSingle();
-      if (!cur || !sheetMayMoveClaim(cur.status as ClaimStatus, status)) continue;
+      const { data: cur } = await db.from("task_claims").select("status, sub_id").eq("id", c.claimId).maybeSingle();
+      // Work with a SUB is moved by the Submissions tab (talent-submissions sync), not here.
+      if (!cur || cur.sub_id || !sheetMayMoveClaim(cur.status as ClaimStatus, status)) continue;
       const { data } = await db.from("task_claims").update({ status, status_at: new Date().toISOString() }).eq("id", c.claimId).eq("status", cur.status).select("id, is_entry, talent_profile_id");
       out.statusUpdates += data?.length ?? 0;
       for (const row of data ?? []) if (status === "approved" && row.is_entry) await afterEntryApproved(row.talent_profile_id);

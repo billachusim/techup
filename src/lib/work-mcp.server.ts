@@ -103,7 +103,7 @@ const TOOLS: Tool[] = [
   {
     name: "inbox",
     description:
-      "New messages for this desk since a time (default: last 24 hours): its DMs, support and project chats, mentions of it, and replies in its threads. Excludes the desk's own messages, and messages copied from Slack (Slack's own desks answer those) unless include_slack_copies is true. Each message has source: \"app\" (written in TF Work) or \"slack\" (copied from Slack).",
+      'New messages for this desk since a time (default: last 24 hours): its DMs, support and project chats, mentions of it, and replies in its threads. Excludes the desk\'s own messages, and messages copied from Slack (Slack\'s own desks answer those) unless include_slack_copies is true. Each message has source: "app" (written in TF Work) or "slack" (copied from Slack).',
     schema: Inputs.inbox,
     inputSchema: obj({
       since: SINCE,
@@ -206,6 +206,56 @@ const TOOLS: Tool[] = [
     ),
     readOnly: false,
     run: (ctx, i) => actions.react(ctx, i),
+  },
+  {
+    name: "log_submission",
+    description:
+      "Log talent work sent in TF Work as a submission. The website gives it the next SUB number (never number SUBs by hand), runs the duplicate check, and sends it to the Finance Master Submissions tab for the normal review. Pass the talent's sign-in email, the task id (e.g. COM-02), and the ids of the talent's messages that hold the work (their files and links are taken from them) and/or links. Work sent back for a fix and logged again keeps the same SUB. Never approves anything.",
+    schema: Inputs.logSubmission,
+    inputSchema: obj(
+      {
+        email: str("The talent's sign-in email"),
+        task_id: str("Task id from the task bank, e.g. COM-02 or WRI-03"),
+        task_title: str("Task name, only if the task is not in the task bank"),
+        entry: {
+          type: "boolean",
+          description:
+            "Free entry task? (default: from the task bank and whether the talent has an approved task)",
+        },
+        links: {
+          type: "array",
+          items: { type: "string" },
+          maxItems: 10,
+          description: "Links to the work",
+        },
+        message_ids: {
+          type: "array",
+          items: { type: "string" },
+          maxItems: 20,
+          description:
+            "Ids of the talent's own messages holding the work (files up to 10)",
+        },
+        note: str("Short note for the reviewer"),
+        client: str(
+          "Client the work is for, or a potential client (e.g. Kelmoor)",
+        ),
+        desk: str(
+          'Which desk is logging it, e.g. "HR Desk" (default: this connection\'s name)',
+        ),
+      },
+      ["email", "task_id"],
+    ),
+    readOnly: false,
+    run: (ctx, i) => actions.logSubmission(ctx, i),
+  },
+  {
+    name: "get_submission",
+    description:
+      "Open one SUB issued by the website: talent, task, status, links, note, client, duplicate matches, AI note and its photos (shown to you as images, up to 4; every file also has a link).",
+    schema: Inputs.getSubmission,
+    inputSchema: obj({ sub: str("SUB id, e.g. SUB-00412") }, ["sub"]),
+    readOnly: true,
+    run: (ctx, i) => actions.getSubmission(ctx, i),
   },
 ];
 
@@ -324,8 +374,25 @@ export async function handleWorkMcp(
         ({ status, out } = errorOut(e));
       }
       await auditCall(supabaseAdmin, key.id, "MCP", name, status);
+      // A SUB's photos go to the desk's AI as images, so it can judge them.
+      const images: { type: "image"; data: string; mimeType: string }[] = [];
+      if (name === "get_submission" && status === 200) {
+        const { submissionImages } =
+          await import("@/lib/talent-submissions.server");
+        const files =
+          (
+            out as {
+              files?: { bucket?: string; path?: string; mime: string | null }[];
+            }
+          ).files ?? [];
+        for (const img of await submissionImages(files).catch(() => []))
+          images.push({ type: "image", ...img });
+      }
       return ok({
-        content: [{ type: "text", text: JSON.stringify(out, null, 1) }],
+        content: [
+          { type: "text", text: JSON.stringify(out, null, 1) },
+          ...images,
+        ],
         ...(status === 200 ? { structuredContent: out } : { isError: true }),
       });
     }

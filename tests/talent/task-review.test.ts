@@ -17,6 +17,8 @@ describe("decideClaim", () => {
   });
   it("leaves unsure checks for HR", () => {
     expect(decideClaim(review("reviewed", 0.4), true)).toEqual({ status: "submitted", aiStatus: "needs_staff" });
+    // 5 Dec 2026: a 76% pass is not clearly good: HR decides.
+    expect(decideClaim(review("reviewed", 0.9, 76), true)).toEqual({ status: "submitted", aiStatus: "needs_staff" });
     expect(decideClaim(review("needs_changes", 0.3), false)).toEqual({ status: "submitted", aiStatus: "needs_staff" });
   });
 });

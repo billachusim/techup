@@ -214,7 +214,7 @@ const TalentDashboard = () => {
                 <p className="text-sm font-semibold">1. Join Tech Faculty Work</p>
                 <p className="mt-1 text-sm text-muted-foreground">
                   Tech Faculty Work is our free team chat app, like WhatsApp for teams. Task news comes there, and you need it to move up to Contractor.
-                  Tap below, sign up with <span className="font-medium text-foreground">{profile.email ?? "your profile email"}</span>, and we add you automatically.
+                  Tap below and sign in with your existing Tech Faculty account (<span className="font-medium text-foreground">{profile.email ?? "your profile email"}</span>); we add you automatically.
                   It works in your browser too, no download needed.
                 </p>
                 <a href={SLACK_LINK} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block">

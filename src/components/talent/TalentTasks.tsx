@@ -1,9 +1,8 @@
 import { SLACK_LINK } from "@/data/coursePrograms";
 import { talentIdFor } from "@/lib/talent";
 import { useCallback, useEffect, useState } from "react";
-import { CheckCircle2, Circle, ClipboardList, Loader2, MessageCircle, Send, Slack, Sparkles } from "lucide-react";
+import { CheckCircle2, Circle, ClipboardList, ImagePlus, Loader2, MessageCircle, Send, Sparkles, X } from "lucide-react";
 import { useServerFn } from "@tanstack/react-start";
-import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { submitTaskWork } from "@/lib/talent-tasks.functions";
 import { MAX_SUBMISSIONS } from "@/lib/talent-task-review";
@@ -12,7 +11,11 @@ import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { CLAIM_STEPS, TASK_FAMILIES, ladderRank, levelPayNote, naira, normaliseStep, payFor, taskLabel, type ClaimStatus } from "@/lib/task-bank";
 import { cn } from "@/lib/utils";
-import { taskSubmissionUrl } from "@/lib/talent-trust";
+import { cleanLinks } from "@/lib/talent-submissions";
+
+const WHATSAPP_COMMUNITY = "https://chat.whatsapp.com/C11MoicGernLS5dYqnhcbj";
+const MAX_PHOTOS = 10;
+type Photo = { path: string; name: string; mime: string; preview: string };
 
 // task_bank / task_claims are new and not in the generated types yet.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -33,17 +36,20 @@ type Claim = {
   ai_verdict?: string | null;
   ai_feedback?: string | null;
   reviewed_by?: string | null;
+  sub_id?: string | null;
 };
-const CLAIM_COLS = "id, task_id, task_title, status, is_entry, fit_score, claimed_at, proof_url, submit_count, ai_status, ai_verdict, ai_feedback, reviewed_by";
+const CLAIM_COLS = "id, task_id, task_title, status, is_entry, fit_score, claimed_at, proof_url, submit_count, ai_status, ai_verdict, ai_feedback, reviewed_by, sub_id";
 
-const STEP_LABEL: Record<ClaimStatus, string> = { claimed: "Claimed", submitted: "Submitted", approved: "Approved", paid: "Paid", released: "Released" };
+const STEP_LABEL: Record<ClaimStatus, string> = { claimed: "Claimed", submitted: "In review", approved: "Approved", paid: "Paid", released: "Not approved" };
+/** Sent back by the AI or a desk: the claim is open again and already has a SUB. */
+const needsFix = (c: Claim) => c.status === "claimed" && !!c.sub_id;
 
 /**
  * Tasks on the talent dashboard. Claimed -> Submitted -> Approved -> Paid.
- * Bill, 3 Dec 2026: talent submit their work here (link + note) and the AI checks it at once.
- * A confident pass approves a free entry task (paid tasks open); "needs changes" comes back
- * here with the fix; paid work and unsure checks go to HR, who approve in the Finance Master.
- * Slack and WhatsApp stay as other ways to send work.
+ * Bill, 5 Dec 2026: this page is the main place to submit work (links and/or up to 10 photos).
+ * Every submission gets a SUB number. The AI checks only text free entries; everything else
+ * goes to the desk, who decide in the Finance Master, and the status here follows. TF Work is
+ * where talents ask questions and get reviews; WhatsApp is only to keep in touch.
  */
 const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { profileId: string; family: string | null; step?: string | null }) => {
   const step = normaliseStep(rawStep);
@@ -53,6 +59,8 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
   const [claims, setClaims] = useState<Claim[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
   const [drafts, setDrafts] = useState<Record<string, { url: string; note: string }>>({});
+  const [photos, setPhotos] = useState<Record<string, Photo[]>>({});
+  const [uploading, setUploading] = useState<string | null>(null);
   const sendWork = useServerFn(submitTaskWork);
 
   const load = useCallback(async () => {
@@ -91,24 +99,60 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
     load();
   };
 
+  const addPhotos = async (c: Claim, list: FileList | null) => {
+    const files = [...(list ?? [])].filter((f) => f.type.startsWith("image/"));
+    if (!files.length) return;
+    const have = photos[c.id] ?? [];
+    if (have.length + files.length > MAX_PHOTOS) {
+      toast({ title: `Up to ${MAX_PHOTOS} photos`, description: "Put the rest in a Google Doc and add its link.", variant: "destructive" });
+      return;
+    }
+    setUploading(c.id);
+    try {
+      const { data: auth } = await supabase.auth.getUser();
+      const uid = auth.user?.id;
+      if (!uid) throw new Error("Please sign in again");
+      const added: Photo[] = [];
+      for (const f of files) {
+        if (f.size > 15 * 1024 * 1024) throw new Error(`${f.name} is over 15 MB`);
+        const ext = (f.name.match(/\.(jpe?g|png|webp|heic)$/i)?.[1] ?? (f.type.split("/")[1] || "jpg")).toLowerCase().replace("jpeg", "jpg");
+        const path = `${uid}/${c.id}/${crypto.randomUUID()}.${ext}`;
+        const { error } = await supabase.storage.from("task-proofs").upload(path, f, { contentType: f.type, upsert: false });
+        if (error) throw new Error(error.message);
+        added.push({ path, name: f.name.slice(0, 200), mime: f.type, preview: URL.createObjectURL(f) });
+      }
+      setPhotos((p) => ({ ...p, [c.id]: [...(p[c.id] ?? []), ...added] }));
+    } catch (e) {
+      toast({ title: "Could not add the photo", description: (e as Error).message, variant: "destructive" });
+    } finally {
+      setUploading(null);
+    }
+  };
+
   const submit = async (c: Claim) => {
     const d = drafts[c.id] ?? { url: "", note: "" };
-    if (!/^https?:\/\/\S+\.\S+/i.test(d.url.trim())) {
-      toast({ title: "Paste a link to your work", description: "A Google Doc, Drive folder, post or video link that anyone can open.", variant: "destructive" });
+    const links = cleanLinks(d.url);
+    const pics = photos[c.id] ?? [];
+    if (!links.length && !pics.length) {
+      toast({ title: "Add your work", description: "Paste a link anyone can open (Google Doc, Drive, post or video), or add photos.", variant: "destructive" });
       return;
     }
     setBusy(c.id);
     setClaims((cs) => cs.map((x) => (x.id === c.id ? { ...x, status: "submitted", ai_status: "running", ai_feedback: null, ai_verdict: null } : x)));
     try {
-      const res = await sendWork({ data: { claimId: c.id, url: d.url.trim(), note: d.note.trim() } });
+      const res = await sendWork({ data: { claimId: c.id, links, files: pics.map(({ path, name, mime }) => ({ path, name, mime })), note: d.note.trim() } });
       if (!res.ok) {
         toast({ title: "Could not submit", description: res.error, variant: "destructive" });
-      } else if (res.outcome === "approved") {
-        toast({ title: "Approved", description: "Your free entry task passed. Paid tasks are open for you now." });
-      } else if (res.outcome === "needs_changes") {
-        toast({ title: "Almost there", description: "See the fix below, then submit again." });
       } else {
-        toast({ title: "Submitted", description: c.is_entry ? "HR will look at it today." : "HR will review it and approve it for pay." });
+        setPhotos((p) => ({ ...p, [c.id]: [] }));
+        setDrafts((x) => ({ ...x, [c.id]: { url: "", note: "" } }));
+        if (res.outcome === "approved") {
+          toast({ title: `Approved (${res.subId})`, description: "Your free entry task passed. Paid tasks are open for you now." });
+        } else if (res.outcome === "needs_changes") {
+          toast({ title: "Almost there", description: "See the fix below, then submit again." });
+        } else {
+          toast({ title: `Submitted as ${res.subId}`, description: c.is_entry ? "HR will look at it today." : "HR will review it and approve it for pay." });
+        }
       }
     } catch (e) {
       toast({ title: "Submitted", description: "We are checking it. Refresh this page in a few minutes.", variant: "default" });
@@ -186,7 +230,10 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
                     </p>
                     <h3 className="mt-0.5 font-semibold leading-snug">{taskLabel({ id: c.task_id, title: c.task_title })}</h3>
                   </div>
-                  <span className="rounded-full bg-primary/15 px-2.5 py-0.5 text-xs font-semibold text-foreground">{STEP_LABEL[c.status]}</span>
+                  <span className="flex flex-col items-end gap-0.5">
+                    <span className="rounded-full bg-primary/15 px-2.5 py-0.5 text-xs font-semibold text-foreground">{needsFix(c) ? "Needs a fix" : STEP_LABEL[c.status]}</span>
+                    {c.sub_id && <span className="text-[11px] text-muted-foreground">{c.sub_id}</span>}
+                  </span>
                 </div>
                 <ol className="mt-3 flex items-center gap-1 text-[11px] sm:text-xs" aria-label="Task status">
                   {CLAIM_STEPS.map((s, i) => (
@@ -210,6 +257,13 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
                         <span className="font-medium">Pay:</span> <span className="text-muted-foreground">{naira(payFor(t, step))}</span>
                       </p>
                     )}
+                    {needsFix(c) && !(c.ai_verdict === "needs_changes" && c.ai_feedback) && (
+                      <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3">
+                        <p className="font-medium">Needs a fix</p>
+                        <p className="mt-1 text-muted-foreground">HR sent you what to fix in Tech Faculty Work. Fix it, then submit again here: it stays {c.sub_id}.</p>
+                        <p className="mt-1 text-xs text-muted-foreground">Redos left: {Math.max(0, MAX_SUBMISSIONS - (c.submit_count ?? 0))}</p>
+                      </div>
+                    )}
                     {c.ai_verdict === "needs_changes" && c.ai_feedback && (
                       <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3">
                         <p className="font-medium">Needs a small fix</p>
@@ -223,14 +277,47 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
                       <label htmlFor={`proof-${c.id}`} className="font-medium">
                         Submit your work here
                       </label>
-                      <Input
+                      <Textarea
                         id={`proof-${c.id}`}
                         inputMode="url"
-                        placeholder="Link to your work (Google Doc, Drive, post or video)"
+                        placeholder="Link(s) to your work: Google Doc, Drive, post or video. One per line."
                         value={drafts[c.id]?.url ?? ""}
                         onChange={(e) => setDrafts((d) => ({ ...d, [c.id]: { url: e.target.value, note: d[c.id]?.note ?? "" } }))}
                         className="min-h-11"
+                        rows={2}
                       />
+                      <div className="flex flex-wrap items-center gap-2">
+                        {(photos[c.id] ?? []).map((ph) => (
+                          <span key={ph.path} className="relative">
+                            <img src={ph.preview} alt={ph.name} className="h-14 w-14 rounded-md border border-border object-cover" />
+                            <button
+                              type="button"
+                              aria-label={`Remove ${ph.name}`}
+                              className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full border border-border bg-card"
+                              onClick={() => setPhotos((p) => ({ ...p, [c.id]: (p[c.id] ?? []).filter((x) => x.path !== ph.path) }))}
+                            >
+                              <X size={12} />
+                            </button>
+                          </span>
+                        ))}
+                        {(photos[c.id] ?? []).length < MAX_PHOTOS && (
+                          <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-dashed border-border px-3 text-sm text-muted-foreground hover:border-primary">
+                            {uploading === c.id ? <Loader2 size={14} className="animate-spin" /> : <ImagePlus size={14} />}
+                            Add photos ({(photos[c.id] ?? []).length}/{MAX_PHOTOS})
+                            <input
+                              type="file"
+                              accept="image/*"
+                              multiple
+                              className="sr-only"
+                              disabled={uploading !== null || busy !== null}
+                              onChange={(e) => {
+                                addPhotos(c, e.target.files);
+                                e.target.value = "";
+                              }}
+                            />
+                          </label>
+                        )}
+                      </div>
                       <Textarea
                         aria-label="Short note (optional)"
                         placeholder="Short note (optional): what you did, where it is posted"
@@ -240,31 +327,27 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
                         maxLength={1000}
                       />
                       <p className="text-xs text-muted-foreground">
-                        Google Docs and Drive files must be shared as "Anyone with the link". For posts and videos, a Google Doc with the links and screenshots works best.
+                        Google Docs and Drive files must be shared as "Anyone with the link". Screenshots and photos can go straight in above. Videos: paste the Drive or post link.
                       </p>
-                      <Button className="min-h-11 w-full gap-2 sm:w-auto" disabled={busy !== null} onClick={() => submit(c)}>
+                      <Button className="min-h-11 w-full gap-2 sm:w-auto" disabled={busy !== null || uploading !== null} onClick={() => submit(c)}>
                         {busy === c.id ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} />}
-                        {c.ai_verdict === "needs_changes" ? "Submit again" : "Submit for review"}
+                        {needsFix(c) ? "Submit again" : "Submit for review"}
                       </Button>
                     </div>
-                    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-muted-foreground">
-                      <Slack size={14} className="text-primary" /> You can also send it in Tech Faculty Work (DM) with your Talent ID {talentIdFor(profileId)}.{" "}
-                      <a href={SLACK_LINK} target="_blank" rel="noopener noreferrer" className="text-link hover:underline">Not on Tech Faculty Work yet? Sign in here</a>.
+                    <div className="flex flex-wrap items-center gap-2 pt-1">
+                      <Button asChild variant="outline" className="min-h-11 gap-2">
+                        <a href={SLACK_LINK} target="_blank" rel="noopener noreferrer">
+                          <img src="/work-icons/icon-192.png" alt="" className="h-4 w-4 rounded-sm" /> Questions about this task? Tech Faculty Work
+                        </a>
+                      </Button>
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      Sign in to Tech Faculty Work with your existing Tech Faculty account. Your Talent ID is {talentIdFor(profileId)}.{" "}
+                      <a href={WHATSAPP_COMMUNITY} target="_blank" rel="nofollow noopener noreferrer" className="inline-flex items-center gap-1 text-link hover:underline">
+                        <MessageCircle size={12} /> Keep in touch on WhatsApp: discuss your tasks and join the community
+                      </a>
+                      .
                     </p>
-                    {/* Bill, 2 Dec 2026: one WhatsApp option, for Trial-level tasks only (free entry and paid).
-                        Tech Faculty Work is needed to move up to Contractor. */}
-                    {(c.is_entry || step === "Trial") && (
-                      <>
-                        <p className="text-muted-foreground">
-                          Trial tasks (free and paid) can also be sent on WhatsApp. Sign in to Tech Faculty Work soon: you need it to move up to Contractor.
-                        </p>
-                        <Button asChild size="sm" variant="outline" className="min-h-11 gap-2">
-                          <a href={taskSubmissionUrl({ id: c.task_id, title: `${c.task_title} (Talent ID ${talentIdFor(profileId)})` })} target="_blank" rel="nofollow noopener noreferrer">
-                            <MessageCircle size={16} /> Submit via WhatsApp
-                          </a>
-                        </Button>
-                      </>
-                    )}
                   </div>
                 )}
                 {c.status === "submitted" && (

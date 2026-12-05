@@ -424,7 +424,25 @@ function inline(raw: string, key: string, mentionNames: string[]): ReactNode[] {
   let i = 0;
   while ((m = re.exec(text))) {
     if (m.index > last) out.push(text.slice(last, m.index));
-    const t = m[0];
+    let t = m[0];
+    // A mention's extra words stop after a word ending in "." (except a title like "Mr."), so
+    // "@Salamat Alege. Your free entry task" lights up only "@Salamat Alege.".
+    if (m[6]) {
+      const words = t.split(" ");
+      let n = 1;
+      while (
+        n < words.length &&
+        !(
+          words[n - 1]!.endsWith(".") &&
+          !/^@?(mr|mrs|ms|miss|dr|engr|prof|sir)\.$/i.test(words[n - 1]!)
+        )
+      )
+        n++;
+      if (n < words.length) {
+        t = words.slice(0, n).join(" ");
+        re.lastIndex = m.index + t.length;
+      }
+    }
     const k = `${key}-${i++}`;
     if (m[1])
       out.push(

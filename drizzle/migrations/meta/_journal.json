@@ -974,6 +974,13 @@
       "when": 1796435547686,
       "tag": "0138_work_sidebar_fast",
       "breakpoints": true
+    },
+    {
+      "idx": 139,
+      "version": "7",
+      "when": 1796456668623,
+      "tag": "0139_work_slack_names_desk_unread",
+      "breakpoints": true
     }
   ]
 }

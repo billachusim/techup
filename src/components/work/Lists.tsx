@@ -1,5 +1,5 @@
 // Activity, Threads, Later, Search and DMs: shared by the phone and desktop layouts.
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   AtSign,
@@ -550,7 +550,10 @@ export function SearchView({
   const { openChat, openThread, sidebar } = useWork();
   const [q, setQ] = useState(initial);
   const [debounced, setDebounced] = useState(initial);
-  const { data = [], isFetching } = useSearch(debounced);
+  const [limit, setLimit] = useState(50);
+  useEffect(() => setLimit(50), [debounced]);
+  const { data = [], isFetching } = useSearch(debounced, limit);
+  const capped = data.length >= limit;
   const { data: people = [] } = usePeopleSearch(debounced);
   const qc = useQueryClient();
   const chats = q.trim()
@@ -663,9 +666,9 @@ export function SearchView({
         )}
         {debounced.trim().length >= 2 && (
           <p className="px-4 pb-1 pt-3 text-[13px] font-bold text-[#616061]">
-            {isFetching
+            {isFetching && !data.length
               ? "Searching…"
-              : `${data.length} message${data.length === 1 ? "" : "s"}`}
+              : `${data.length}${capped ? "+" : ""} message${data.length === 1 ? "" : "s"}`}
           </p>
         )}
         {data.map((r) => (
@@ -691,6 +694,21 @@ export function SearchView({
             </span>
           </button>
         ))}
+        {capped && limit < 200 && (
+          <button
+            type="button"
+            disabled={isFetching}
+            onClick={() => setLimit((n) => Math.min(n * 2, 200))}
+            className="mx-4 my-3 rounded-lg border border-black/15 px-4 py-2 text-[14px] font-bold hover:bg-[#f8f8f8] disabled:opacity-50"
+          >
+            {isFetching ? "Loading…" : "Show more results"}
+          </button>
+        )}
+        {capped && limit >= 200 && (
+          <p className="px-4 py-3 text-[13px] text-[#616061]">
+            Showing the newest 200. Add another word to narrow it down.
+          </p>
+        )}
         {!q && (
           <Empty
             icon={<SearchIcon className="h-10 w-10" />}
@@ -703,7 +721,8 @@ export function SearchView({
   );
 }
 
-function Highlight({ text, q }: { text: string; q: string }) {
+function Highlight({ text: full, q }: { text: string; q: string }) {
+  let text = full;
   const words = q
     .trim()
     .split(/\s+/)
@@ -711,6 +730,12 @@ function Highlight({ text, q }: { text: string; q: string }) {
     .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   if (!words.length)
     return <span className="line-clamp-3 text-[15px]">{text}</span>;
+  // Like Slack, start the snippet near the first match so it is always visible.
+  const at = text.search(new RegExp(words.join("|"), "i"));
+  if (at > 120) {
+    const from = text.lastIndexOf(" ", at - 60);
+    text = "…" + text.slice(from > 0 ? from + 1 : at - 60);
+  }
   const parts = text.split(new RegExp(`(${words.join("|")})`, "gi"));
   return (
     <span className="line-clamp-3 text-[15px]">

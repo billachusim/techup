@@ -12,7 +12,9 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { slackGet } from "@/lib/slack.server";
 
 const RANDOM_ID = process.env["SLACK_RANDOM_ID"] || "C05DB1ZBAG7"; // never copied, never touched
-const MAX_CALLS = 40;
+// Bot calls a run: 40 left quiet channels unread for 30+ minutes while hot ones and look backs took the run
+// (5 Dec). 100 every 3 minutes is about 33 a minute, under Slack's ~50 a minute for conversations.history.
+const MAX_CALLS = 100;
 // The owner token has its own Slack rate limit: conversations.history allows about 50 calls a minute, and a run
 // every 3 minutes at 130 calls is about 43 a minute. 60 a run left ~680 DMs re-read only every 1-2 hours (5 Dec).
 const OWNER_MAX_CALLS = 130;
@@ -383,12 +385,15 @@ export async function runSlackMirror(db: SupabaseClient) {
   // copying history or threads always went first. Now channels a Slack event flagged or with a message in
   // the last 2 hours go first, then channels still copying, then the rest (oldest checked first in each).
   const nowSec = Date.now() / 1000;
+  // A channel not read for 15 minutes moves up, so quiet channels still get a new message within ~15 min.
   const botTier = (s: MirrorRow) =>
     !s.checked_at || Number(s.last_ts ?? 0) > nowSec - HOT_SECS
       ? 0
-      : rank(s) === 0
+      : nowSec - Date.parse(s.checked_at) / 1000 > 15 * 60
         ? 1
-        : 2;
+        : rank(s) === 0
+          ? 2
+          : 3;
   queue.sort((a, b) => botTier(a) - botTier(b));
 
   for (const s of queue) {

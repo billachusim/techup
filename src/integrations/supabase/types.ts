@@ -5600,6 +5600,10 @@ export type Database = {
         }[]
       }
       app_work_home_counts: { Args: Record<PropertyKey, never>; Returns: Json }
+      app_work_home_counts_v2: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       app_work_import_slack_dm: {
         Args: { p_dm: Json; p_rows: Json }
         Returns: Json
@@ -5679,6 +5683,24 @@ export type Database = {
         Returns: Json
       }
       app_work_sidebar: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          can_post: boolean
+          desk: string
+          id: string
+          is_private: boolean
+          kind: string
+          last_message_at: string
+          last_message_preview: string
+          mentions: number
+          muted: boolean
+          name: string
+          topic: string
+          unread: number
+        }[]
+      }
+      app_work_sidebar_check: { Args: { p_user: string }; Returns: Json }
+      app_work_sidebar_v2: {
         Args: Record<PropertyKey, never>
         Returns: {
           can_post: boolean

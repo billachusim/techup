@@ -960,6 +960,13 @@
       "when": 1796421986894,
       "tag": "0136_leaderboard_from_task_pay",
       "breakpoints": true
+    },
+    {
+      "idx": 137,
+      "version": "7",
+      "when": 1796435355571,
+      "tag": "0137_work_sidebar_fast_check",
+      "breakpoints": true
     }
   ]
 }

@@ -172,7 +172,7 @@ function Signed({
   const [onboard, setOnboard] = useState(() => needsOnboarding());
   const { data: myRoles } = useMyRoles(userId);
   // Everyone confirms the name others see once (new people at sign-up, Slack people with their Slack name filled in).
-  const { data: me } = useWorkProfile({ user_id: userId });
+  const { data: me, isError: meFailed } = useWorkProfile({ user_id: userId });
   const [nameDone, setNameDone] = useState(false);
   // The server knows if this account already picked its roles (on any device).
   useEffect(() => {
@@ -273,7 +273,7 @@ function Signed({
         {onboard &&
           !isStaff &&
           settings?.rules_accepted &&
-          (me?.name_set || nameDone) && (
+          (me?.name_set || nameDone || meFailed) && (
             <Onboarding
               name={me?.name ?? name}
               onDone={() => setOnboard(false)}

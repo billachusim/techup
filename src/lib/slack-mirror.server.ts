@@ -59,6 +59,7 @@ type SlackAny = {
   messages?: SlackMsg[];
   has_more?: boolean;
   response_metadata?: { next_cursor?: string };
+  items?: { message?: { ts?: string } }[];
 };
 type SlackUser = {
   id: string;
@@ -82,6 +83,7 @@ type MirrorRow = {
   name: string | null;
   slack_user_id: string | null;
   last_ts: string | null;
+  pins_checked_at?: string | null;
   seeded: boolean;
   copied: number;
   checked_at: string | null;
@@ -112,22 +114,34 @@ async function userGet(
   }
 }
 
+/** Slack channel ids -> names, filled in by each copy run, so "<#C0CK6Q2HUCC>" reads "#general". */
+const channelNames = new Map<string, string>();
+
+/** Slack escapes &, < and >; some texts came through escaped twice ("&amp;amp;"). */
+export function decodeSlackEntities(text: string): string {
+  let t = text;
+  for (let i = 0; i < 3 && /&amp;/.test(t); i++) t = t.replace(/&amp;/g, "&");
+  return t.replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+}
+
 /** Slack mrkdwn -> plain text the app shows. */
 export function slackToText(text: string, names: Map<string, string>): string {
-  return text
-    .replace(
-      /<@([UW][A-Z0-9]+)(?:\|[^>]*)?>/g,
-      (_, id: string) => `@${names.get(id) ?? "someone"}`,
-    )
-    .replace(/<#[A-Z0-9]+\|([^>]+)>/g, "#$1")
-    .replace(/<!(here|channel|everyone)>/g, "@$1")
-    .replace(/<(https?:[^|>]+)\|([^>]+)>/g, "$2 ($1)")
-    .replace(/<(https?:[^>]+)>/g, "$1")
-    .replace(/<mailto:[^|>]+\|([^>]+)>/g, "$1")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&amp;/g, "&")
-    .trim();
+  return decodeSlackEntities(
+    text
+      .replace(
+        /<@([UW][A-Z0-9]+)(?:\|[^>]*)?>/g,
+        (_, id: string) => `@${names.get(id) ?? "someone"}`,
+      )
+      .replace(/<#[A-Z0-9]+\|([^>]+)>/g, "#$1")
+      .replace(
+        /<#([CG][A-Z0-9]+)>/g,
+        (_, id: string) => `#${channelNames.get(id) ?? "channel"}`,
+      )
+      .replace(/<!(here|channel|everyone)>/g, "@$1")
+      .replace(/<(https?:[^|>]+)\|([^>]+)>/g, "$2 ($1)")
+      .replace(/<(https?:[^>]+)>/g, "$1")
+      .replace(/<mailto:[^|>]+\|([^>]+)>/g, "$1"),
+  ).trim();
 }
 
 function kindFor(mime: string): string {
@@ -298,6 +312,7 @@ export async function runSlackMirror(db: SupabaseClient) {
     cursor = r.response_metadata?.next_cursor ?? "";
     if (!cursor) break;
   }
+  for (const c of channels) if (c.name) channelNames.set(c.id, c.name);
   report.channels = channels.length;
   report.ims = ims.length;
 
@@ -540,8 +555,8 @@ export async function runSlackMirror(db: SupabaseClient) {
       p: {
         id: info.id,
         name: info.name,
-        topic: info.topic?.value ?? "",
-        purpose: info.purpose?.value ?? "",
+        topic: decodeSlackEntities(info.topic?.value ?? ""),
+        purpose: decodeSlackEntities(info.purpose?.value ?? ""),
         is_private: !!info.is_private,
         is_archived: !!info.is_archived,
         ...(mem ? { members: mem } : {}),
@@ -693,11 +708,36 @@ export async function runSlackMirror(db: SupabaseClient) {
       report.threadsRead++;
     }
 
+    // Pinned messages, like Slack's pins (checked every 6 hours per channel).
+    let pinsChecked = s.pins_checked_at ?? null;
+    if (
+      s.kind === "channel" &&
+      room() &&
+      (!pinsChecked || Date.now() - Date.parse(pinsChecked) > 6 * 3600_000)
+    ) {
+      const r = await api("pins.list", { channel: s.channel_id });
+      if (r.ok) {
+        const refs = (r.items ?? [])
+          .map((it) => it.message?.ts)
+          .filter((t): t is string => !!t)
+          .map((t) => `${s.channel_id}:${t}`);
+        if (refs.length)
+          await db
+            .from("app_messages")
+            .update({ pinned_at: new Date().toISOString() })
+            .eq("conversation_id", convId)
+            .is("pinned_at", null)
+            .in("source_ref", refs);
+        pinsChecked = new Date().toISOString();
+      } else report.errors.push(`${s.channel_id} pins: ${r.error}`);
+    }
+
     await db
       .from("app_slack_mirror")
       .update({
         checked_at: new Date().toISOString(),
         name: info?.name ?? s.name ?? null,
+        pins_checked_at: pinsChecked,
         last_ts: newest,
         seeded: backfillDone,
         backfill_cursor: backfillCursor,

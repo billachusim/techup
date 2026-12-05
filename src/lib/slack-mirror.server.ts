@@ -982,7 +982,10 @@ async function copySlackFiles(
           continue;
         }
         const blob = await res.blob();
-        const safe = (a.name || "file").replace(/[^\w.-]+/g, "_").slice(-80);
+        const safe = (a.name || "file")
+          .replace(/[^\w.-]+/g, "_")
+          .replace(/\.{2,}/g, ".")
+          .slice(-80);
         const path = `${row.conversation_id}/slack-${a.slack_file_id}-${safe}`;
         const mime =
           a.mime ||

@@ -124,6 +124,7 @@ function fakeDb(preset?: Record<string, unknown>[]) {
             skipped: 0,
           },
         };
+      if (fn === "app_slack_files_pending") return { data: [] };
       if (fn === "app_mirror_slack_rows")
         return { data: { added: 0, duplicates: 0, skipped: 0 } };
       return { data: 1 };
@@ -207,5 +208,69 @@ describe("runSlackMirror", () => {
     expect(Number(hist[0]!.q.oldest)).toBeLessThanOrEqual(200.1);
     expect(hist[1]!.q.cursor).toBe("older-page");
     expect(hist.length).toBeLessThanOrEqual(3);
+  });
+
+  it("reads the owner's chats with a message in the last 2 hours first", async () => {
+    const { runSlackMirror } = await import("@/lib/slack-mirror.server");
+    queries.length = 0;
+    const now = Date.now() / 1000;
+    const ownerCalls: string[] = [];
+    process.env["SLACK_USER_TOKEN"] = "test-token";
+    const realFetch = globalThis.fetch;
+    globalThis.fetch = (async (url: string) => {
+      const u = new URL(url);
+      const m = u.pathname.replace("/api/", "");
+      const q = Object.fromEntries(u.searchParams);
+      ownerCalls.push(m + (q.channel ? ":" + q.channel : ""));
+      const body =
+        m === "auth.test"
+          ? { ok: true, user_id: "U05DRHRLT42" }
+          : m === "conversations.list"
+            ? {
+                ok: true,
+                channels: [
+                  { id: "DBUSY", is_im: true, user: "UBOB" },
+                  { id: "DHOT", is_im: true, user: "UADA" },
+                ],
+              }
+            : { ok: true, has_more: false, messages: [] };
+      return new Response(JSON.stringify(body), { status: 200 });
+    }) as typeof fetch;
+    try {
+      const { db } = fakeDb([
+        {
+          channel_id: "DBUSY", // a message 5 hours ago, checked 10 minutes ago
+          kind: "im",
+          slack_user_id: "UBOB",
+          last_ts: String(now - 5 * 3600),
+          backfill_done: true,
+          checked_at: new Date((now - 600) * 1000).toISOString(),
+          threads_pending: [],
+          copied: 0,
+        },
+        {
+          channel_id: "DHOT", // a message 10 minutes ago, checked 1 minute ago
+          kind: "im",
+          slack_user_id: "UADA",
+          last_ts: String(now - 600),
+          backfill_done: true,
+          checked_at: new Date((now - 60) * 1000).toISOString(),
+          threads_pending: [],
+          copied: 0,
+        },
+      ]);
+      const res = await runSlackMirror(db as never);
+      const order = ownerCalls.filter((c) =>
+        c.startsWith("conversations.history"),
+      );
+      expect(order).toEqual([
+        "conversations.history:DHOT",
+        "conversations.history:DBUSY",
+      ]);
+      expect(res.ownerHot).toBe(1);
+    } finally {
+      globalThis.fetch = realFetch;
+      delete process.env["SLACK_USER_TOKEN"];
+    }
   });
 });

@@ -16,6 +16,8 @@ const MAX_CALLS = 40;
 const OWNER_MAX_CALLS = 60; // the owner token has its own Slack rate limit
 const RECHECK_DAYS = 7;
 const BACKFILL_PAGES = 2; // history pages per chat per run, so one long chat can't use the whole run
+const HOT_SECS = 2 * 3600; // a chat with a message in the last 2 hours is re-read on every run
+const MEMBERS_EVERY = 6 * 3600_000; // owner-read channels: member list refreshed every 6 hours
 const QUIET_DM_EVERY = 30 * 60; // seconds between re-reads of a DM with no message in the last day // new thread replies on messages up to a week old are picked up
 
 type SlackFile = {
@@ -222,6 +224,7 @@ export async function runSlackMirror(db: SupabaseClient) {
     ownerCalls: 0,
     ownerDms: 0,
     ownerChannels: 0,
+    ownerHot: 0,
     added: 0,
     updated: 0,
     duplicates: 0,
@@ -396,11 +399,6 @@ export async function runSlackMirror(db: SupabaseClient) {
       );
       return;
     }
-    // Channels the bot can't read (private ones it isn't in) are copied with the owner's access.
-    for (const s of needOwner) {
-      if (!room()) return;
-      await mirrorChannel(s);
-    }
     const dms: SlackChannel[] = [];
     let c = "";
     for (let i = 0; i < 10 && room(); i++) {
@@ -437,19 +435,6 @@ export async function runSlackMirror(db: SupabaseClient) {
         })),
         { onConflict: "channel_id", ignoreDuplicates: true },
       );
-      const { data: prow } = await db
-        .from("app_slack_mirror")
-        .select("*")
-        .in(
-          "channel_id",
-          privates.map((d) => d.id),
-        );
-      const pq = (prow ?? []) as MirrorRow[];
-      pq.sort((a, b) => rank(a) - rank(b));
-      for (const s of pq) {
-        if (!room()) return;
-        await mirrorChannel(s);
-      }
     }
     // Slackbot shows as "USLACK" to the owner's token in this workspace (5 Dec: its 625 notices became a "Member" DM).
     const ownerSkip = new Set([...skip, OWNER_SLACK_ID, "USLACKBOT", "USLACK"]);
@@ -473,6 +458,19 @@ export async function runSlackMirror(db: SupabaseClient) {
       .eq("kind", "im")
       .order("checked_at", { ascending: true, nullsFirst: true })
       .limit(1000);
+    // Private channels only the owner is in, and channels the bot lost access to, share the same queue.
+    const ownerChannelIds = [
+      ...new Set([
+        ...privates.map((d) => d.id),
+        ...needOwner.map((s) => s.channel_id),
+      ]),
+    ];
+    const { data: crows } = ownerChannelIds.length
+      ? await db
+          .from("app_slack_mirror")
+          .select("*")
+          .in("channel_id", ownerChannelIds)
+      : { data: [] };
     // Slack gives no cheap "this DM changed" signal for a user token, and there are ~500 DMs but only
     // ~55 calls a run. Round robin made new DM messages show up 45-60+ minutes late (5 Dec audit:
     // sommy, Ultimate, Goodness). So busy DMs (a message in the last day) go first on every run and
@@ -481,19 +479,35 @@ export async function runSlackMirror(db: SupabaseClient) {
     // only paged backwards, so busy DMs (kaylee, Ultimate) were 20+ minutes behind. Now: DMs a Slack
     // event flagged (checked_at cleared) and DMs with a message in the last day go first; DMs still
     // copying their history come next (a few pages each run); quiet DMs every 30 minutes.
+    // 5 Dec audit, part 3: every run spent all 60 owner calls, and private channels were re-read on
+    // every run (each with a member-list call too), so kaylee's 9:51 message was still missing 15
+    // minutes later. Now one queue for everything the owner token reads: chats a Slack event flagged
+    // and chats with a message in the last 2 hours first (every run), then the rest of the day's busy
+    // chats, then chats still copying their history, then quiet chats every 30 minutes.
     const now = Date.now() / 1000;
     const tier = (s: MirrorRow) => {
-      if (!s.checked_at || Number(s.last_ts ?? 0) > now - 86400) return 0;
-      if (rank(s) === 0) return 1;
+      const last = Number(s.last_ts ?? 0);
+      if (!s.checked_at || last > now - HOT_SECS) return 0;
+      if (last > now - 86400) return 1;
+      if (rank(s) === 0) return 2;
       const checked = Date.parse(s.checked_at) / 1000;
-      return now - checked >= QUIET_DM_EVERY ? 2 : 3;
+      return now - checked >= QUIET_DM_EVERY ? 3 : 4;
     };
-    const q = ((rows ?? []) as MirrorRow[])
-      .filter((s) => ownerInfo.has(s.channel_id))
+    const checkedAt = (s: MirrorRow) =>
+      s.checked_at ? Date.parse(s.checked_at) : 0;
+    const q = [
+      ...((crows ?? []) as MirrorRow[]).filter((s) =>
+        channelInfo.has(s.channel_id),
+      ),
+      ...((rows ?? []) as MirrorRow[]).filter((s) =>
+        ownerInfo.has(s.channel_id),
+      ),
+    ]
       .map((s) => ({ s, t: tier(s) }))
-      .filter((x) => x.t < 3)
-      .sort((a, b) => a.t - b.t) // stable: oldest checked first inside each tier
+      .filter((x) => x.t < 4)
+      .sort((a, b) => a.t - b.t || checkedAt(a.s) - checkedAt(b.s))
       .map((x) => x.s);
+    report.ownerHot = q.filter((s) => tier(s) === 0).length;
     for (const s of q) {
       if (!room()) break;
       await mirrorChannel(s);
@@ -557,7 +571,14 @@ export async function runSlackMirror(db: SupabaseClient) {
         p: { id: s.channel_id, user: s.slack_user_id },
       });
     const info = channelInfo.get(s.channel_id)!;
-    const mem = await channelMembers(s.channel_id);
+    // Owner-token channels: the member list changes rarely, so it is refreshed every 6 hours, not on
+    // every read (it cost one of the owner's calls each time). Kept as-is in between.
+    const membersDue =
+      api === call ||
+      !s.checked_at ||
+      !s.pins_checked_at ||
+      Date.now() - Date.parse(s.pins_checked_at) > MEMBERS_EVERY;
+    const mem = membersDue ? await channelMembers(s.channel_id) : null;
     if (info.is_mpim)
       return db.rpc("app_slack_import_dm", {
         p: { id: s.channel_id, members: mem ?? [] },

@@ -805,6 +805,15 @@ export async function markRead(
   userId: string,
   at: string,
 ): Promise<void> {
+  // Only one-to-one chats (DMs, desk chats). In channels, automated desk and website posts (welcomes,
+  // announcements) must not clear the channel's unread state for the person using the Tech Faculty account
+  // (Bill 6 Dec: #general stopped turning bold after PR 421).
+  const { data: conv } = await admin
+    .from("app_conversations")
+    .select("kind")
+    .eq("id", convId)
+    .maybeSingle();
+  if (!conv || (conv as { kind: string }).kind === "channel") return;
   const { error } = await admin
     .from("app_conversation_members")
     .update({ last_read_at: at })

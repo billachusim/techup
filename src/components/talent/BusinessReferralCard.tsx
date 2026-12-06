@@ -32,7 +32,8 @@ export default function BusinessReferralCard() {
   }, []);
 
   if (!link) return null;
-  const message = `Do you run a business? Register it free on Tech Faculty in 2 minutes and see affordable services for it: flyers, videos, Google listing, website, WhatsApp replies and more. Use code FIRST20 for 20% off your first order.\n\n${link}`;
+  // Bill, 6 Dec 2026: outreach names Tech Faculty and leaves our official contacts, never "message me".
+  const message = `Hello, I'm reaching out for Tech Faculty. Do you run a business? Register it free in 2 minutes and see affordable services for it: flyers, videos, Google listing, website, WhatsApp replies and more. Use code FIRST20 for 20% off your first order.\n\n${link}\n\nTech Faculty will reach you from our official contacts: WhatsApp 0806 859 7140, thetechfaculty@gmail.com, techfaculty.ng`;
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(message);

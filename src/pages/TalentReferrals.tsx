@@ -39,7 +39,7 @@ const TalentReferrals = () => {
   }, []);
 
   const total = data?.total ?? 0;
-  const message = `Join me on Tech Faculty and earn from small paid tasks (posting, video, research, sales and more).\n\nSign up here: ${JOIN_URL}\n\nIn the "Who invited you?" box, type: ${name || "my full name"}`;
+  const message = `Hello, I'm reaching out for Tech Faculty. Join us and earn from small paid tasks (posting, video, research, sales and more).\n\nSign up here: ${JOIN_URL}\n\nIn the "Who invited you?" box, type: ${name || "my full name"}\n\nTech Faculty's official contacts: WhatsApp 0806 859 7140, thetechfaculty@gmail.com, techfaculty.ng`;
 
   const copy = async () => {
     try {

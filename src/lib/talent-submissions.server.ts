@@ -449,6 +449,8 @@ export type SubmissionSyncInput = {
   ackItems?: number[];
   /** Evidence items of hand-numbered SUBs: {sub, key}. */
   evidence?: { sub: string; key: string }[];
+  /** Reviews tab rows the script wrote (review job ids), so each review is paid once. */
+  ackReviews?: string[];
 };
 
 type SubRow = {
@@ -460,6 +462,7 @@ type SubRow = {
   status: SubmissionStatus;
   client: string | null;
   sheet_state: SheetDecision | null;
+  staff_grade?: number | null;
 };
 
 const decisionKey = (d: SheetDecision | null | undefined) =>
@@ -480,7 +483,7 @@ async function applyDecision(
   const { data: s } = (await db
     .from("talent_submissions")
     .select(
-      "id, sub_id, claim_id, talent_profile_id, is_entry, status, client, sheet_state",
+      "id, sub_id, claim_id, talent_profile_id, is_entry, status, client, sheet_state, staff_grade",
     )
     .eq(
       "sub_id",
@@ -493,6 +496,10 @@ async function applyDecision(
   const update: Record<string, unknown> = {};
   const client = String(d.client ?? "").trim();
   if (client && client !== s.client) update.client = client.slice(0, 120);
+  // Our grade /10 from the sheet: only for reviewer trials, never shown to talents or reviewers.
+  const grade = Number(String(d.grade ?? "").replace(/\/\s*10$/, "").trim());
+  if (String(d.grade ?? "").trim() && Number.isFinite(grade) && grade >= 0 && grade <= 10 && grade !== Number(s.staff_grade ?? NaN))
+    update.staff_grade = grade;
   let moved = false;
   if (decisionKey(d) !== decisionKey(s.sheet_state)) {
     update.sheet_state = {
@@ -595,6 +602,8 @@ export async function syncSubmissions(input: SubmissionSyncInput) {
       .update({ sheet_synced: true })
       .in("id", itemIds.slice(i, i + 500));
   }
+  const reviewsMod = await import("@/lib/reviewers.server");
+  if (input.ackReviews?.length) await reviewsMod.ackReviews(input.ackReviews.map(String));
   for (const d of input.decisions ?? []) {
     const r = await applyDecision(d);
     if (r === "moved") out.moved++;
@@ -605,7 +614,7 @@ export async function syncSubmissions(input: SubmissionSyncInput) {
   const { data: rows } = await db
     .from("talent_submissions")
     .select(
-      "id, sub_id, claim_id, task_id, task_title, is_entry, source, links, note, files, status, versions, client, dup_same_talent, dup_other_talent, ai_status, ai_note, spot_check, logged_by, created_at, updated_at, talent_profiles(full_name, email, phone, whatsapp, slack_user_id, ladder_step)",
+      "id, sub_id, claim_id, task_id, task_title, is_entry, source, links, note, files, status, versions, client, dup_same_talent, dup_other_talent, ai_status, ai_note, spot_check, logged_by, review_grade, review_reason, reviewed_by, created_at, updated_at, talent_profiles(full_name, email, phone, whatsapp, slack_user_id, ladder_step)",
     )
     .is("sheet_synced_at", null)
     .order("sub_no", { ascending: true })
@@ -664,6 +673,10 @@ export async function syncSubmissions(input: SubmissionSyncInput) {
       aiStatus: r.ai_status,
       aiNote: r.ai_note ?? "",
       spotCheck: r.spot_check,
+      // Reviewer's final grade (Bill 6 Dec: reviewers grade talents' work, desks decide pay).
+      reviewer: await reviewsMod.reviewerName(r.reviewed_by as string | null),
+      reviewGrade: r.review_grade ?? "",
+      reviewNote: r.review_reason ?? "",
       // Evidence items the sheet hasn't got yet; a photo shows as a link a desk can open.
       items: (
         (items ?? []) as {
@@ -686,7 +699,7 @@ export async function syncSubmissions(input: SubmissionSyncInput) {
         })),
     });
   }
-  return { ...out, submissions };
+  return { ...out, submissions, reviews: await reviewsMod.reviewsForSheet() };
 }
 
 /** For TF Work desks: one SUB with its evidence. */

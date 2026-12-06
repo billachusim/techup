@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Compass, Gift, Home, Trophy, User, Users, Wallet, Shield } from "lucide-react";
+import { ClipboardCheck, Compass, Gift, Home, Trophy, User, Users, Wallet, Shield } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Link, useLocation } from "@/lib/router-compat";
 import { useIsStaff } from "@/hooks/useIsStaff";
@@ -38,6 +38,7 @@ const TalentNav = () => {
   const secondary: NavItem[] = [
     { to: "/talent/referrals", label: "Referrals", icon: Gift },
     { to: "/talent/pool", label: "Talent directory", icon: Users },
+    { to: "/talent/reviews", label: "Reviews", icon: ClipboardCheck },
   ];
   if (isStaff) secondary.push({ to: "/admin/talent", label: "Admin", icon: Shield });
 

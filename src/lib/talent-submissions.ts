@@ -93,6 +93,7 @@ export type SheetDecision = {
   status?: string; // S (auto): "paid in RUN-...", "on request PR-..." ...
   payReview?: string; // X: pass / redo
   client?: string; // client column
+  grade?: string | number; // our own grade /10 (Bill's bar), used only for reviewer trials
 };
 
 /**

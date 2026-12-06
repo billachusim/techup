@@ -118,6 +118,7 @@ import { Route as TalentEarningsRouteImport } from './routes/talent.earnings'
 import { Route as TalentLeaderboardRouteImport } from './routes/talent.leaderboard'
 import { Route as TalentProfileRouteImport } from './routes/talent.profile'
 import { Route as TalentReferralsRouteImport } from './routes/talent.referrals'
+import { Route as TalentReviewsRouteImport } from './routes/talent.reviews'
 import { Route as TeamBillAchusimRouteImport } from './routes/team.bill-achusim'
 import { Route as VerifySplatRouteImport } from './routes/verify.$'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
@@ -704,6 +705,11 @@ const TalentReferralsRoute = TalentReferralsRouteImport.update({
   path: '/talent/referrals',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TalentReviewsRoute = TalentReviewsRouteImport.update({
+  id: '/talent/reviews',
+  path: '/talent/reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TeamBillAchusimRoute = TeamBillAchusimRouteImport.update({
   id: '/team/bill-achusim',
   path: '/team/bill-achusim',
@@ -991,6 +997,7 @@ export interface FileRoutesByFullPath {
   '/talent/leaderboard': typeof TalentLeaderboardRoute
   '/talent/profile': typeof TalentProfileRoute
   '/talent/referrals': typeof TalentReferralsRoute
+  '/talent/reviews': typeof TalentReviewsRoute
   '/team/bill-achusim': typeof TeamBillAchusimRoute
   '/verify/$': typeof VerifySplatRoute
   '/admin/': typeof AdminIndexRoute
@@ -1138,6 +1145,7 @@ export interface FileRoutesByTo {
   '/talent/leaderboard': typeof TalentLeaderboardRoute
   '/talent/profile': typeof TalentProfileRoute
   '/talent/referrals': typeof TalentReferralsRoute
+  '/talent/reviews': typeof TalentReviewsRoute
   '/team/bill-achusim': typeof TeamBillAchusimRoute
   '/verify/$': typeof VerifySplatRoute
   '/admin': typeof AdminIndexRoute
@@ -1286,6 +1294,7 @@ export interface FileRoutesById {
   '/talent/leaderboard': typeof TalentLeaderboardRoute
   '/talent/profile': typeof TalentProfileRoute
   '/talent/referrals': typeof TalentReferralsRoute
+  '/talent/reviews': typeof TalentReviewsRoute
   '/team/bill-achusim': typeof TeamBillAchusimRoute
   '/verify/$': typeof VerifySplatRoute
   '/admin/': typeof AdminIndexRoute
@@ -1435,6 +1444,7 @@ export interface FileRouteTypes {
     | '/talent/leaderboard'
     | '/talent/profile'
     | '/talent/referrals'
+    | '/talent/reviews'
     | '/team/bill-achusim'
     | '/verify/$'
     | '/admin/'
@@ -1582,6 +1592,7 @@ export interface FileRouteTypes {
     | '/talent/leaderboard'
     | '/talent/profile'
     | '/talent/referrals'
+    | '/talent/reviews'
     | '/team/bill-achusim'
     | '/verify/$'
     | '/admin'
@@ -1729,6 +1740,7 @@ export interface FileRouteTypes {
     | '/talent/leaderboard'
     | '/talent/profile'
     | '/talent/referrals'
+    | '/talent/reviews'
     | '/team/bill-achusim'
     | '/verify/$'
     | '/admin/'
@@ -1876,6 +1888,7 @@ export interface RootRouteChildren {
   TalentLeaderboardRoute: typeof TalentLeaderboardRoute
   TalentProfileRoute: typeof TalentProfileRoute
   TalentReferralsRoute: typeof TalentReferralsRoute
+  TalentReviewsRoute: typeof TalentReviewsRoute
   TeamBillAchusimRoute: typeof TeamBillAchusimRoute
   VerifySplatRoute: typeof VerifySplatRoute
   AdminIndexRoute: typeof AdminIndexRoute
@@ -2688,6 +2701,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TalentReferralsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/talent/reviews': {
+      id: '/talent/reviews'
+      path: '/talent/reviews'
+      fullPath: '/talent/reviews'
+      preLoaderRoute: typeof TalentReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/team/bill-achusim': {
       id: '/team/bill-achusim'
       path: '/team/bill-achusim'
@@ -3080,6 +3100,7 @@ const rootRouteChildren: RootRouteChildren = {
   TalentLeaderboardRoute: TalentLeaderboardRoute,
   TalentProfileRoute: TalentProfileRoute,
   TalentReferralsRoute: TalentReferralsRoute,
+  TalentReviewsRoute: TalentReviewsRoute,
   TeamBillAchusimRoute: TeamBillAchusimRoute,
   VerifySplatRoute: VerifySplatRoute,
   AdminIndexRoute: AdminIndexRoute,

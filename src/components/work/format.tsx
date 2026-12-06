@@ -2,7 +2,8 @@
 import { Fragment, useSyncExternalStore, type ReactNode } from "react";
 import { Hash, Lock } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { Author } from "./api";
+import { useQuery } from "@tanstack/react-query";
+import { rpc, type Author } from "./api";
 import { EMOJI_FULL } from "./emojiFull";
 import { ContactChip, CopyNumber } from "./contact";
 
@@ -408,6 +409,26 @@ const collapseSlackLinks = (text: string) => {
   return { text: out, short };
 };
 
+/** A raw "<@tfw:user id>" mention (website posts before the 6 Dec fix) shows as "@Name". */
+function TfwMention({ id }: { id: string }) {
+  const { data } = useQuery({
+    queryKey: ["work", "name", id],
+    staleTime: 60 * 60 * 1000,
+    queryFn: async () => {
+      try {
+        return (await rpc<string>("app_work_member_name", { p_user: id })) || "Member";
+      } catch {
+        return "Member";
+      }
+    },
+  });
+  return (
+    <span className="rounded bg-[#00A86B]/15 px-0.5 font-medium text-[#007a4d]">
+      @{data ?? "Member"}
+    </span>
+  );
+}
+
 function inline(raw: string, key: string, mentionNames: string[]): ReactNode[] {
   // Slack's <tel:...|label> and <mailto:...|label> (older copies kept them raw) show as their label.
   const { text, short } = collapseSlackLinks(
@@ -418,7 +439,7 @@ function inline(raw: string, key: string, mentionNames: string[]): ReactNode[] {
   // only "@Tech Faculty", and "@Mr. Autômator." broke at the ô).
   const out: ReactNode[] = [];
   const re =
-    /(`[^`\n]+`)|(\*[^*\n]+\*)|(\b_[^_\n]+_\b)|(~[^~\n]+~)|(:[a-z0-9_+-]+:(?::skin-tone-[2-6]:)?)|(@\p{L}[\p{L}\p{N}_.'-]*(?: \p{Lu}[\p{L}\p{N}_.'-]*){0,2})|(https?:\/\/[^\s<>()]+[^\s<>().,!?;:'"])|([A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,})|((?<![\w+/.])(?:(?:\+?234|0)[\s-]?[789][01]\d|\+[1-9]\d{0,2})(?:[\s-]?\d){7,10}(?![\w/]))|((?<![\w+/.,₦$])\d{10,16}(?![\w/.,]\d))|((?<![\w@./-])(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:ng|com|org|net|io|co|app|dev|ai|me|edu|gov|uk|africa)(?:\/[^\s<>()]*[^\s<>().,!?;:'"])?(?![\w@-]))/gu;
+    /(`[^`\n]+`)|(\*[^*\n]+\*)|(\b_[^_\n]+_\b)|(~[^~\n]+~)|(:[a-z0-9_+-]+:(?::skin-tone-[2-6]:)?)|(@\p{L}[\p{L}\p{N}_.'-]*(?: \p{Lu}[\p{L}\p{N}_.'-]*){0,2})|(https?:\/\/[^\s<>()]+[^\s<>().,!?;:'"])|([A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,})|((?<![\w+/.])(?:(?:\+?234|0)[\s-]?[789][01]\d|\+[1-9]\d{0,2})(?:[\s-]?\d){7,10}(?![\w/]))|((?<![\w+/.,₦$])\d{10,16}(?![\w/.,]\d))|((?<![\w@./-])(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:ng|com|org|net|io|co|app|dev|ai|me|edu|gov|uk|africa)(?:\/[^\s<>()]*[^\s<>().,!?;:'"])?(?![\w@-]))|(<@tfw:[0-9a-f-]{36}>)/gu;
   let last = 0;
   let m: RegExpExecArray | null;
   let i = 0;
@@ -501,6 +522,8 @@ function inline(raw: string, key: string, mentionNames: string[]): ReactNode[] {
       out.push(<ContactChip key={k} text={t} kind="phone" />);
     } else if (m[10]) {
       out.push(<CopyNumber key={k} text={t} />);
+    } else if (m[12]) {
+      out.push(<TfwMention key={k} id={t.slice(6, -1)} />);
     } else if (m[11]) {
       out.push(
         <a

@@ -194,6 +194,9 @@ const Footer = () => {
               <Link to="/lovable" className={linkClass}>
                 Lovable
               </Link>
+              <a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer" className={linkClass}>
+                Claude (Anthropic)
+              </a>
             </nav>
           </div>
 

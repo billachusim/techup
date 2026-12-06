@@ -278,9 +278,7 @@
 - [Ask Ethos Jobs](https://techfaculty.ng/careers/platforms/ask-ethos): AI agent work and expert tasks you can take on remotely. Guide for Nigerians and Africans.
 - [Atlas Capture Jobs](https://techfaculty.ng/careers/platforms/atlas-capture): Paid data capture and audit projects, done from your phone or laptop. Guide for Nigerians and Africans.
 - [Mercor Jobs](https://techfaculty.ng/careers/platforms/mercor): Expert AI training and remote contract roles with top AI labs. Guide for Nigerians and Africans.
-- [Outlier AI Jobs](https://techfaculty.ng/careers/platforms/outlier): Flexible AI training tasks for writers, coders and subject experts. Guide for Nigerians and Africans.
 - [Handshake AI Jobs](https://techfaculty.ng/careers/platforms/handshake-ai): AI training fellowships for students, graduates and PhD experts. Guide for Nigerians and Africans.
-- [Alignerr Jobs](https://techfaculty.ng/careers/platforms/alignerr): Remote AI training work for experts across many subjects. Guide for Nigerians and Africans.
 - [Toloka Jobs](https://techfaculty.ng/careers/platforms/toloka): Data labelling and AI tasks, from simple micro-tasks to expert projects. Guide for Nigerians and Africans.
 - [Turing Remote Jobs](https://techfaculty.ng/careers/platforms/turing): Remote software engineering and AI training roles with US companies. Guide for Nigerians and Africans.
 - [AI Video Creator](https://techfaculty.ng/side-hustles/ai-video-creation): Content & Creative side hustle. Earn ₦5,000 per task (per video), paid weekly.

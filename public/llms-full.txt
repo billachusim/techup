@@ -834,23 +834,6 @@ A: Most Mercor roles pay hourly in USD. Expert roles in law, medicine, finance a
 Q: Can Nigerians apply to Mercor?
 A: Yes. Mercor accepts remote contributors from many countries, including Nigeria. Availability varies by project, so create your account and check which roles are open to your country.
 
-#### Outlier
-
-Page: https://techfaculty.ng/careers/platforms/outlier
-Flexible AI training tasks for writers, coders and subject experts. Outlier pays people to improve AI models by writing, reviewing and rating responses. There are generalist projects and expert tracks in coding, maths, biology, chemistry and other subjects. Work is flexible and paid per hour.
-
-Q: Is Outlier AI legit?
-A: Yes. Outlier is run by Scale AI and pays contributors to train AI models. Projects come and go, so availability changes.
-
-Q: How much does Outlier pay?
-A: Pay is hourly and depends on the project and your location. Expert tracks such as coding, maths and biology usually pay more.
-
-Q: What are Outlier expert jobs?
-A: Expert jobs need a degree or strong experience in a field such as biology, chemistry, physics, law or software. You help AI answer hard questions in that field.
-
-Q: Can Nigerians apply to Outlier?
-A: Yes. Outlier accepts remote contributors from many countries, including Nigeria. Availability varies by project, so create your account and check which roles are open to your country.
-
 #### Handshake AI
 
 Page: https://techfaculty.ng/careers/platforms/handshake-ai
@@ -864,17 +847,6 @@ A: Pay is hourly and depends on your field and level of study. Graduate and PhD 
 
 Q: Can Nigerians apply to Handshake AI?
 A: Yes. Handshake AI accepts remote contributors from many countries, including Nigeria. Availability varies by project, so create your account and check which roles are open to your country.
-
-#### Alignerr
-
-Page: https://techfaculty.ng/careers/platforms/alignerr
-Remote AI training work for experts across many subjects. Alignerr, run by Labelbox, hires experts to train and evaluate AI models. Projects cover coding, writing, maths, science and languages, and pay hourly.
-
-Q: Is Alignerr legit?
-A: Yes. Alignerr is operated by Labelbox, an established AI data company.
-
-Q: Can Nigerians apply to Alignerr?
-A: Yes. Alignerr accepts remote contributors from many countries, including Nigeria. Availability varies by project, so create your account and check which roles are open to your country.
 
 #### Toloka
 

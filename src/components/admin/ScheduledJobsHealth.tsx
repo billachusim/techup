@@ -36,7 +36,7 @@ const KNOWN = [
   {
     fn: "scrape-jobs",
     title: "Jobs board",
-    source: "Mercor, Micro1, Outlier and other job platforms",
+    source: "Mercor, Micro1, Turing and other job platforms",
     unit: "jobs",
     defaultSchedule: "0 5 1,15 * *",
   },

@@ -1,9 +1,12 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import ExternalPlatformJobs from "@/pages/ExternalPlatformJobs";
-import { platformBySlug } from "@/data/jobPlatforms";
+import { platformBySlug, REMOVED_PLATFORM_SLUGS } from "@/data/jobPlatforms";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/careers/platforms/$platformSlug")({
+  beforeLoad: ({ params }) => {
+    if (REMOVED_PLATFORM_SLUGS.has(params.platformSlug)) throw redirect({ to: "/careers", statusCode: 301 });
+  },
   head: ({ params }) => {
     const platform = platformBySlug(params.platformSlug);
     return pageHead({

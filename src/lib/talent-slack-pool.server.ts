@@ -61,6 +61,9 @@ export async function syncTalentPool(limit = 60, budgetMs = 40_000): Promise<Tal
     failed: 0,
   };
   const now = Date.now();
+  // One batched welcome per run, like Slack's "Welcome, A, B and C" (Bill 6 Dec: one post per person
+  // flooded #general).
+  const newcomers: string[] = [];
 
   for (const p of data ?? []) {
     // Stop well before the host's time limit; the next run (2 hours later) picks up the rest.
@@ -90,10 +93,7 @@ export async function syncTalentPool(limit = 60, budgetMs = 40_000): Promise<Tal
           .eq("id", p.id);
         if (outcome === "invited") {
           result.added++;
-          await postChannelMessage(
-            SLACK_GENERAL_CHANNEL_ID,
-            `Welcome <@${slackUserId}> to the Tech Faculty talent pool. Updates, assessments and new paid tasks are shared here.`,
-          );
+          newcomers.push(slackUserId);
         }
         // Bill, 27 Nov 2026: Slack is primary, so everyone in the pool gets the free entry task by DM
         // (once; the same Task bank copy as the dashboard and emails).
@@ -142,6 +142,19 @@ export async function syncTalentPool(limit = 60, budgetMs = 40_000): Promise<Tal
       }
       result.failed++;
       console.error("talent pool sync failed", p.id, message);
+    }
+  }
+  if (newcomers.length) {
+    const tags = newcomers.map((id) => `<@${id}>`);
+    const list =
+      tags.length === 1 ? tags[0] : `${tags.slice(0, -1).join(", ")} and ${tags[tags.length - 1]}`;
+    try {
+      await postChannelMessage(
+        SLACK_GENERAL_CHANNEL_ID,
+        `Welcome, ${list}, to the Tech Faculty talent pool. Updates, assessments and new paid tasks are shared here.`,
+      );
+    } catch (e) {
+      console.error("talent pool welcome post failed", (e as Error).message);
     }
   }
   return result;

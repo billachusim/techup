@@ -28,8 +28,30 @@ async function ownerId(admin: Db): Promise<string> {
   return ownerCache;
 }
 
-/** Slack-formatted text -> what TF Work shows. */
-const clean = (text: string) => slackToText(text, new Map()).slice(0, 4000);
+/** Slack-formatted text -> what TF Work shows. Mentions (<@tfw:uuid> or a Slack member id) become
+ * "@Name" with the name TF Work shows (6 Dec: welcomes showed raw "<@tfw:...>" tokens). */
+async function clean(admin: Db, text: string): Promise<string> {
+  const names = new Map<string, string>();
+  const tokens = [...text.matchAll(/<@(tfw:[0-9a-f-]{36}|[UW][A-Z0-9]+)(?:\|[^>]*)?>/g)].map((m) => m[1]!);
+  for (const id of new Set(tokens)) {
+    let name: string | null = null;
+    try {
+      const user = await userFor(admin, id);
+      if (user) {
+        const { data } = await admin.rpc("app_work_name", { p_user: user });
+        if (typeof data === "string" && data.trim()) name = data.trim();
+      }
+    } catch (e) {
+      console.error("tf work name lookup failed", (e as Error).message);
+    }
+    names.set(id, name ?? "Member");
+  }
+  const withTfw = text.replace(
+    /<@(tfw:[0-9a-f-]{36})(?:\|[^>]*)?>/g,
+    (_, id: string) => `@${names.get(id) ?? "Member"}`,
+  );
+  return slackToText(withTfw, names).slice(0, 4000);
+}
 
 /** A person: "tfw:<user id>" or a Slack member id linked to an account. */
 async function userFor(admin: Db, id: string): Promise<string | null> {
@@ -57,7 +79,7 @@ async function insert(admin: Db, chat: string, text: string): Promise<boolean> {
   const { error } = await admin.from("app_messages").insert({
     conversation_id: chat,
     sender_id: await ownerId(admin),
-    body: clean(text),
+    body: await clean(admin, text),
     source: "app",
   });
   if (error) console.error("tf work post failed", error.message);

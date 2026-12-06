@@ -18,6 +18,8 @@ const input = z.object({
   offers: z.string().trim().max(500).optional(),
   by: z.string().trim().max(120).optional(),
   claim: z.string().uuid().optional(),
+  channels: z.array(z.enum(["whatsapp", "email", "tf_work"])).max(3).default([]),
+  email: z.string().trim().email().max(160).optional(),
 });
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -40,6 +42,8 @@ export const registerBusiness = createServerFn({ method: "POST" })
       city: data.city || null,
       problems: data.problems || null,
       offers: data.offers || null,
+      contact_channels: data.channels,
+      email: data.email || null,
     };
 
     // A business we pre-created: the claim link fills in and claims that row.

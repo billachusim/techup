@@ -26,8 +26,16 @@ import {
 import { cn } from "@/lib/utils";
 import { BUSINESS_NEEDS, BUSINESS_SECTORS, type MatchedService } from "@/lib/business-match";
 import { getBusinessClaim, registerBusiness } from "@/lib/businesses.functions";
+
 import { talentWhatsAppUrl } from "@/lib/talent";
 import { trackLead } from "@/lib/analytics";
+
+type Channel = "whatsapp" | "email" | "tf_work";
+const CHANNELS: { id: Channel; label: string }[] = [
+  { id: "whatsapp", label: "WhatsApp" },
+  { id: "email", label: "Email" },
+  { id: "tf_work", label: "Tech Faculty Work (our work app)" },
+];
 
 const naira = (n: number) => `₦${n.toLocaleString("en-NG")}`;
 const PAGE_CONTAINER = "mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8";
@@ -81,6 +89,9 @@ const Business = () => {
   const [form, setForm] = useState({ name: "", phone: "", contactName: "", city: "", problems: "", offers: "", who: "" });
   const [sector, setSector] = useState<string>("");
   const [needs, setNeeds] = useState<string[]>([]);
+  // Bill, 6 Dec 2026: where they want us to keep in touch. WhatsApp pre-ticked; TF Work optional.
+  const [channels, setChannels] = useState<Channel[]>(["whatsapp"]);
+  const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<{ matched: MatchedService[]; businessId: string | null } | null>(null);
@@ -98,6 +109,7 @@ const Business = () => {
   }, [claim]);
 
   const set = (k: keyof typeof form, v: string) => setForm((f) => ({ ...f, [k]: v }));
+  const toggleChannel = (id: Channel) => setChannels((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id]));
   const toggleNeed = (id: string) => setNeeds((n) => (n.includes(id) ? n.filter((x) => x !== id) : [...n, id]));
 
   const submit = async (e: React.FormEvent) => {
@@ -105,6 +117,7 @@ const Business = () => {
     setError("");
     if (form.name.trim().length < 2) return setError("Please enter your business name.");
     if (form.phone.replace(/\D/g, "").length < 10) return setError("Please enter your WhatsApp number.");
+    if (channels.includes("email") && !/^\S+@\S+\.\S+$/.test(email.trim())) return setError("Please enter your email, or untick Email.");
     setBusy(true);
     try {
       const r = await registerBusiness({
@@ -119,6 +132,8 @@ const Business = () => {
           offers: form.offers || undefined,
           by: by || form.who || undefined,
           claim: claim || undefined,
+          channels,
+          email: channels.includes("email") ? email.trim() : undefined,
         },
       });
       if (!r.ok) return setError(r.error);
@@ -250,6 +265,29 @@ const Business = () => {
                       </button>
                     ))}
                   </div>
+                </div>
+
+                <div>
+                  <Label>Where would you like us to keep in touch with you?</Label>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {CHANNELS.map((c) => (
+                      <button
+                        key={c.id}
+                        type="button"
+                        onClick={() => toggleChannel(c.id)}
+                        aria-pressed={channels.includes(c.id)}
+                        className={cn(
+                          "min-h-10 rounded-full border px-3.5 py-2 text-xs font-medium transition-colors",
+                          channels.includes(c.id) ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background hover:bg-secondary",
+                        )}
+                      >
+                        {c.label}
+                      </button>
+                    ))}
+                  </div>
+                  {channels.includes("email") && (
+                    <Input type="email" className="mt-3 h-11 rounded-xl bg-background" value={email} onChange={(e) => setEmail(e.target.value)} maxLength={160} placeholder="you@business.com" aria-label="Email" />
+                  )}
                 </div>
 
                 <details className="group rounded-2xl border border-border bg-background px-4 py-3">

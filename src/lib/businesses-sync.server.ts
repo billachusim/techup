@@ -8,6 +8,13 @@ const STAGES = new Set(["signed_up", "verified", "audited", "offered", "paid", "
 
 export type SheetBusinessUpdate = { id: string; stage?: string; verified?: string; notes?: string };
 
+const CHANNEL_LABEL: Record<string, string> = { whatsapp: "WhatsApp", email: "Email", tf_work: "TF Work" };
+/** "keep in touch: WhatsApp, Email (ada@x.com)" or "" when they did not say. */
+export function channelText(channels: string[] | null | undefined, email?: string | null): string {
+  const list = (channels ?? []).map((c) => (c === "email" && email ? `Email (${email})` : CHANNEL_LABEL[c] ?? c));
+  return list.length ? `keep in touch: ${list.join(", ")}` : email ? `email ${email}` : "";
+}
+
 export async function syncBusinesses(updates: SheetBusinessUpdate[] = []) {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   // businesses is new and not in the generated types yet.
@@ -42,7 +49,7 @@ export async function syncBusinesses(updates: SheetBusinessUpdate[] = []) {
 
   const { data: rows, error } = await db
     .from("businesses")
-    .select("id, created_at, name, contact_name, phone, sector, city, needs, problems, offers, source, referred_by_text, claim_token, claimed_at, stage, verified_at, notes, talent_profiles(full_name)")
+    .select("id, created_at, name, contact_name, phone, sector, city, needs, problems, offers, contact_channels, email, source, referred_by_text, claim_token, claimed_at, stage, verified_at, notes, talent_profiles(full_name)")
     .order("created_at", { ascending: true })
     .limit(5000);
   if (error) throw new Error(error.message);
@@ -56,7 +63,10 @@ export async function syncBusinesses(updates: SheetBusinessUpdate[] = []) {
       businessId: businessIdFor(r.id),
       createdAt: r.created_at,
       name: r.name,
-      contact: r.contact_name ?? "",
+      // Where they want us to keep in touch (Bill 6 Dec): shown in the sheet's Contact column so the
+      // existing Apps Script needs no change; also sent on its own as keepInTouch.
+      contact: [r.contact_name ?? "", channelText(r.contact_channels, r.email)].filter(Boolean).join(" · "),
+      keepInTouch: channelText(r.contact_channels, r.email),
       phone: r.phone,
       sector: sectorLabel(r.sector),
       city: r.city ?? "",

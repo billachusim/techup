@@ -6,6 +6,7 @@
  *
  * Every 15 minutes:
  *  1. syncPayoutHold_: sends the "Payout control" hold cell (B1 = yes holds every send).
+ *  1b. rollMissedRuns_: approved rows whose run date passed unpaid move to the next Friday run.
  *  2. lockPayoutRun_: from Thursday 22:30 WAT before a run's pay date, sends the run's
  *     "OK to pay" rows (R = OK, S = 1, Q = that run). The website locks the list on the
  *     first call; later calls only refresh HR/GM clearances (column U) and Fraud log flags.
@@ -26,6 +27,7 @@ function payoutsTick() {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(20000)) return;
   try {
+    rollMissedRuns_();
     lockPayoutRun_(token);
     writePayoutResults_(token);
   } finally {
@@ -121,6 +123,41 @@ function contactKey_(v) {
   if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)) return s;
   const d = s.replace(/\D/g, "");
   return d.length >= 10 ? d.slice(-10) : "";
+}
+
+/** Next Friday on or after today (WAT), as yyyy-MM-dd. */
+function nextFriday_() {
+  const d = new Date(watToday_() + "T12:00:00+01:00");
+  while (d.getUTCDay() !== 5) d.setUTCDate(d.getUTCDate() + 1);
+  return Utilities.formatDate(d, "Africa/Lagos", "yyyy-MM-dd");
+}
+
+/**
+ * Approved rows that missed their run (pay date passed, not paid) move to the next
+ * Friday run automatically, so nobody is stranded on an old run tag (Bill, 6 Dec:
+ * 7 rows sat on RUN-2026-12-04 after missing it). Paid, confirmed, rejected, held,
+ * failed and void rows are left alone; a note is added once per move.
+ */
+function rollMissedRuns_() {
+  const sh = prSheet_();
+  const values = sh.getDataRange().getValues();
+  const c = prColumns_(values[0]);
+  if (c.run < 0 || c.status < 0) return;
+  const today = watToday_();
+  const next = "RUN-" + nextFriday_();
+  for (let i = 1; i < values.length; i++) {
+    const r = values[i];
+    const run = String(r[c.run] || "").trim();
+    const m = /^RUN-(\d{4}-\d{2}-\d{2})/.exec(run);
+    if (!m || m[1] >= today) continue;
+    const status = String(r[c.status] || "").trim().toLowerCase();
+    if (!/^approved/.test(status)) continue;
+    sh.getRange(i + 1, c.run + 1).setValue(next);
+    if (c.notes >= 0) {
+      const note = String(r[c.notes] || "");
+      sh.getRange(i + 1, c.notes + 1).setValue((note ? note + " | " : "") + "Missed " + run + " unpaid; moved to " + next + " automatically (" + today + ").");
+    }
+  }
 }
 
 function lockPayoutRun_(token) {
@@ -222,7 +259,7 @@ function writePayoutResults_(token) {
       sh.getRange(row, c.status + 1).setValue(("failed: " + (it.failure || "no reason")).slice(0, 250));
       sh.getRange(row, c.notes + 1).setValue((note ? note + " | " : "") + "Automated payout " + it.runId + " FAILED " + stamp + ": " + (it.failure || "") + ". Not retried automatically; CAO re-queues.");
     } else if (it.status === "rolled") {
-      sh.getRange(row, c.notes + 1).setValue((note ? note + " | " : "") + "Not paid in " + it.runId + " (still waiting at Friday 21:00); CAO: set column Q to next week's run.");
+      sh.getRange(row, c.notes + 1).setValue((note ? note + " | " : "") + "Not paid in " + it.runId + " (still waiting at Friday 21:00); moves to next week's run automatically on Saturday.");
     }
     if (it.bankChangesFlag && fraudSheet) {
       fraudSheet.appendRow([watToday_(), it.payee, "", "", "other: more than 2 bank account changes in 30 days (automated payout gate, " + it.prId + ")", "https://techfaculty.ng/admin/payouts", "auto", "paid amount held", "", "open"]);

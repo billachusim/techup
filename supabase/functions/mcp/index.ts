@@ -1635,6 +1635,50 @@ var SERVICES = [
     ]
   }),
   s({
+    // Bill, 6 Dec 2026: sell warm leads beside verified contacts, and charge well. A warm lead is only
+    // counted (and paid to the lead generator) once the contact has replied to us at least once.
+    slug: "warm-leads",
+    name: "Warm Leads (Contacts Who Replied)",
+    category: "field-sales",
+    size: "big",
+    unit: "per 25 warm leads",
+    businessFrom: 5e4,
+    summary: "Prospects in your target market who have already replied to us and shown interest, handed over with the conversation so far, so your team calls people who expect to hear from you.",
+    forWho: "Hospitals, clinics, agencies, B2B sellers and schools that want conversations, not just contact lists.",
+    deliverables: [
+      "25 contacts who replied at least once",
+      "Name, business, phone, area and what they said",
+      "Screenshot or note of each reply",
+      "Interest level flagged (hot or warm)"
+    ],
+    turnaround: "5 to 10 working days",
+    keywords: [
+      "warm leads Nigeria",
+      "qualified leads Nigeria",
+      "B2B lead generation Nigeria",
+      "verified sales leads"
+    ],
+    faqs: [
+      {
+        q: "What counts as a warm lead?",
+        a: "Only a contact who has replied to our message at least once and is open to hearing from you. Contacts who never reply are not counted or charged."
+      },
+      {
+        q: "How is it paid?",
+        a: "A deposit starts the work, and the balance is paid as replied leads are delivered. For a large target, start with a first batch."
+      },
+      {
+        q: "Do you message people without consent?",
+        a: "No bought lists. We reach businesses through public listings and visits, introduce you politely once, and stop for anyone who says no."
+      }
+    ],
+    hustleTitle: "Lead Generator (Paid Per Reply)",
+    hustleNeeds: [
+      "Good on WhatsApp and the phone",
+      "Polite and honest with prospects"
+    ]
+  }),
+  s({
     slug: "market-survey",
     name: "Market Survey & Customer Research",
     category: "field-sales",

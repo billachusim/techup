@@ -27,6 +27,11 @@ const HowToPass = ({ guide, open = false }: { guide?: TaskGuide; open?: boolean 
       <p className="mt-2">
         <span className="font-medium">Example that passes:</span> <span className="text-muted-foreground">{guide.example}</span>
       </p>
+      {guide.link && (
+        <a href={guide.link.href} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex min-h-11 items-center font-medium text-link hover:underline">
+          {guide.link.label}
+        </a>
+      )}
     </details>
   ) : null;
 

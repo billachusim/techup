@@ -5,10 +5,12 @@ const t = (id: string, family: string, use_as = "free entry only") => ({ id, fam
 const bank = [t("DES-01", "Design & video"), t("DES-02", "Design & video", "both"), t("DES-03", "Design & video", "paid"), t("SAL-01", "Sales & field", "both"), t("COM-02", "Community & moderation")];
 
 describe("task guides", () => {
-  it("has 3 checks and an example for the often-failed tasks", () => {
-    for (const id of ["DES-01", "WRI-01", "WRI-03"]) {
+  it("has 3 checks and an example for every task", () => {
+    expect(Object.keys(TASK_GUIDES).length).toBeGreaterThanOrEqual(40);
+    for (const id of Object.keys(TASK_GUIDES)) {
       expect(TASK_GUIDES[id].checklist).toHaveLength(3);
-      expect(TASK_GUIDES[id].example.length).toBeGreaterThan(40);
+      expect(TASK_GUIDES[id].example.length, id).toBeGreaterThanOrEqual(40);
+      expect(TASK_GUIDES[id].checklist.every((c) => c.length > 10), id).toBe(true);
     }
   });
   it("shows COM-02 and SAL-01 first, then the family's entry tasks", () => {

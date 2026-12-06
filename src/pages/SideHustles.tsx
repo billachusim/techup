@@ -37,7 +37,10 @@ import {
   getServiceCategory,
   servicesInCategory,
   sideHustleRolePath,
-  talentPay,
+  CONTRACTOR_WEEKLY,
+  CONTRACTOR_MONTHLY,
+  PAY_LINE,
+  GROW_NOTE,
   PUBLIC_SERVICE_COUNT,
   type Service,
 } from "@/data/services";
@@ -66,8 +69,7 @@ const HustleCard = ({ service }: { service: Service }) => {
       </span>
       <span className="mt-auto flex items-end justify-between gap-3 border-t border-border pt-4">
         <span className="text-sm font-medium leading-relaxed text-foreground">
-          Trial up to {naira(5_000)}/week · Contractor{" "}
-          {naira(talentPay(service))}/task
+          Contractor: about {naira(CONTRACTOR_WEEKLY)}/week · {naira(CONTRACTOR_MONTHLY)}/month
         </span>
         <ArrowRight
           className="shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-link"
@@ -82,7 +84,6 @@ const HustleDetail = ({ slug }: { slug: string }) => {
   const svc = getService(slug);
   if (!svc) return <NotFound />;
   const cat = getServiceCategory(svc.category)!;
-  const pay = talentPay(svc);
   const price = businessPrice(svc);
   const related = servicesInCategory(svc.category)
     .filter((item) => item.slug !== svc.slug)
@@ -93,7 +94,7 @@ const HustleDetail = ({ slug }: { slug: string }) => {
     "@context": "https://schema.org",
     "@type": "JobPosting",
     title: `${svc.hustleTitle} (Pay per Task)`,
-    description: `<p>Start as a ${svc.hustleTitle} on paid trial tasks (up to ${naira(5_000)} a week), then earn ${naira(pay)} per task as a Tech Faculty Contractor. Businesses order "${svc.name}" (${svc.unit}); you deliver and get paid weekly.</p><p>What you need:</p><ul>${svc.hustleNeeds
+    description: `<p>Work as a ${svc.hustleTitle}. ${PAY_LINE}. As a Tech Faculty Contractor you can earn about ${naira(CONTRACTOR_WEEKLY)} a week (about ${naira(CONTRACTOR_MONTHLY)} a month). ${GROW_NOTE} Businesses order "${svc.name}" (${svc.unit}); you deliver and get paid weekly.</p><p>What you need:</p><ul>${svc.hustleNeeds
       .map((n) => `<li>${n}</li>`)
       .join("")}</ul>`,
     datePosted: LISTED_ON,
@@ -150,7 +151,7 @@ const HustleDetail = ({ slug }: { slug: string }) => {
                 variant="outline"
                 className="border-primary/30 bg-primary/10 px-4 py-2 text-sm text-foreground"
               >
-                Contractor: {naira(pay)} per task
+                Contractor: about {naira(CONTRACTOR_WEEKLY)}/week ({naira(CONTRACTOR_MONTHLY)}/month)
               </Badge>
               <Badge
                 variant="outline"
@@ -267,15 +268,15 @@ const HustleDetail = ({ slug }: { slug: string }) => {
             </Link>{" "}
             from Tech Faculty ({svc.unit}). You do the work, a Tech Faculty
             manager checks it, and you are paid for every approved task. Take as
-            tasks around school, work or business. You start on small paid trial
-            tasks (up to {naira(5_000)} a week) and move up to{" "}
+            tasks around school, work or business. {PAY_LINE}. As a{" "}
             <Link
               to="/talent/leaderboard"
               className="text-link hover:text-link-hover hover:underline"
             >
               Contractor
             </Link>{" "}
-            pay of {naira(pay)} per task as you deliver.
+            you can earn about {naira(CONTRACTOR_WEEKLY)} a week (about{" "}
+            {naira(CONTRACTOR_MONTHLY)} a month). {GROW_NOTE}
           </p>
 
           <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
@@ -389,7 +390,7 @@ const HustleDetail = ({ slug }: { slug: string }) => {
             links={related.map((item) => ({
               href: `/side-hustles/${item.slug}`,
               title: item.hustleTitle,
-              meta: `Contractor ${naira(talentPay(item))}/task`,
+              meta: `Contractor: about ${naira(CONTRACTOR_WEEKLY)}/week`,
             }))}
           />
         </div>
@@ -436,9 +437,9 @@ const HustleIndex = () => {
           <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             {PUBLIC_SERVICE_COUNT} ways to earn from small tasks for real
             businesses: video editing, social media, flyer distribution, app
-            testing, data entry, cybersecurity and more. Start with small paid
-            tasks, up to {naira(5_000)} a week, then move up to {naira(5_000)}{" "}
-            to {naira(10_000)} per task as a Contractor (up to {naira(20_000)} a week) once your approved work hits {naira(20_000)}. Your first paid task is paid within 48 hours of approval, then weekly, with{" "}
+            testing, data entry, cybersecurity and more. {PAY_LINE}. As a
+            Contractor you can earn about {naira(CONTRACTOR_WEEKLY)} a week (about{" "}
+            {naira(CONTRACTOR_MONTHLY)} a month). {GROW_NOTE} There are{" "}
             {OPENINGS_PER_SERVICE} openings per side hustle.
           </p>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">

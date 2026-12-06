@@ -1404,6 +1404,11 @@ export const SERVICES: Service[] = [
 export const businessPrice = (svc: Service) =>
   svc.businessFrom ?? PRICE_TIERS[svc.size].businessFrom;
 export const talentPay = (svc: Service) => PRICE_TIERS[svc.size].talentPay;
+/** Listings show estimated earnings at Contractor level, never per-task or trial pay (Bill 6 Dec). */
+export const CONTRACTOR_WEEKLY = 20_000;
+export const CONTRACTOR_MONTHLY = CONTRACTOR_WEEKLY * 4;
+export const PAY_LINE = "Pay per task, paid out weekly";
+export const GROW_NOTE = "Grow beyond Contractor to Pro and Expert for higher pay.";
 
 export const getService = (slug: string) =>
   SERVICES.find((x) => x.slug === slug);

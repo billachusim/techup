@@ -3671,6 +3671,106 @@ export type Database = {
           },
         ]
       }
+      review_jobs: {
+        Row: {
+          conversation_id: string | null
+          created_at: string
+          due_at: string | null
+          family: string
+          grade: number | null
+          graded_at: string | null
+          id: string
+          kind: string
+          pay_synced: boolean
+          reason: string | null
+          reviewer_id: string | null
+          reworks: number
+          status: string
+          submission_id: string
+          talent_user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          conversation_id?: string | null
+          created_at?: string
+          due_at?: string | null
+          family: string
+          grade?: number | null
+          graded_at?: string | null
+          id?: string
+          kind?: string
+          pay_synced?: boolean
+          reason?: string | null
+          reviewer_id?: string | null
+          reworks?: number
+          status?: string
+          submission_id: string
+          talent_user_id?: string | null
+        }
+        Update: {
+          conversation_id?: string | null
+          created_at?: string
+          due_at?: string | null
+          family?: string
+          grade?: number | null
+          graded_at?: string | null
+          id?: string
+          kind?: string
+          pay_synced?: boolean
+          reason?: string | null
+          reviewer_id?: string | null
+          reworks?: number
+          status?: string
+          submission_id?: string
+          talent_user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "review_jobs_submission_id_fkey"
+            columns: ["submission_id"]
+            isOneToOne: false
+            referencedRelation: "talent_submissions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      review_trials: {
+        Row: {
+          answers: NonNullable<Json>
+          created_at: string
+          family: string
+          finished_at: string | null
+          id: string
+          items: string[]
+          result: Json | null
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answers?: NonNullable<Json>
+          created_at?: string
+          family: string
+          finished_at?: string | null
+          id?: string
+          items: string[]
+          result?: Json | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          answers?: NonNullable<Json>
+          created_at?: string
+          family?: string
+          finished_at?: string | null
+          id?: string
+          items?: string[]
+          result?: Json | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       role_matches: {
         Row: {
           created_at: string
@@ -4468,6 +4568,34 @@ export type Database = {
         }
         Relationships: []
       }
+      talent_reviewers: {
+        Row: {
+          approved_at: string
+          created_at: string
+          family: string
+          paused_reason: string | null
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          approved_at?: string
+          created_at?: string
+          family: string
+          paused_reason?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          approved_at?: string
+          created_at?: string
+          family?: string
+          paused_reason?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       talent_roles: {
         Row: {
           applications_closed: boolean
@@ -4693,10 +4821,15 @@ export type Database = {
           links: string[]
           logged_by: string | null
           note: string | null
+          review_grade: number | null
+          review_reason: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
           sheet_state: Json | null
           sheet_synced_at: string | null
           source: string
           spot_check: boolean
+          staff_grade: number | null
           status: string
           sub_id: string | null
           sub_no: number
@@ -4723,10 +4856,15 @@ export type Database = {
           links?: string[]
           logged_by?: string | null
           note?: string | null
+          review_grade?: number | null
+          review_reason?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           sheet_state?: Json | null
           sheet_synced_at?: string | null
           source?: string
           spot_check?: boolean
+          staff_grade?: number | null
           status?: string
           sub_id?: never
           sub_no?: number
@@ -4752,10 +4890,15 @@ export type Database = {
           links?: string[]
           logged_by?: string | null
           note?: string | null
+          review_grade?: number | null
+          review_reason?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           sheet_state?: Json | null
           sheet_synced_at?: string | null
           source?: string
           spot_check?: boolean
+          staff_grade?: number | null
           status?: string
           sub_id?: never
           sub_no?: number
@@ -5702,6 +5845,7 @@ export type Database = {
         Returns: undefined
       }
       app_react: { Args: { p_emoji: string; p_id: string }; Returns: boolean }
+      app_review_tick: { Args: Record<PropertyKey, never>; Returns: number }
       app_save_message: {
         Args: { p_id: string; p_remind_at?: string; p_save?: boolean }
         Returns: boolean
@@ -6329,6 +6473,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      review_family: { Args: { p_task: string }; Returns: string }
       seed_all_course_lectures: {
         Args: Record<PropertyKey, never>
         Returns: undefined

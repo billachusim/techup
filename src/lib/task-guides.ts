@@ -12,7 +12,8 @@ export type TaskGuide = {
 };
 
 /** Bill, 6 Dec 2026 (GM inbox row 4232): every outreach task, online or in person. */
-export const OFFICIAL_CONTACTS = "WhatsApp 0806 859 7140, email thetechfaculty@gmail.com, website techfaculty.ng";
+export const OFFICIAL_CONTACTS =
+  "WhatsApp 0806 859 7140, email thetechfaculty@gmail.com, and the link to the service you showed them (techfaculty.ng/services/<service>, or techfaculty.ng/services for several)";
 export const OUTREACH_RULE = `Required: say clearly that you are reaching out for Tech Faculty, and leave our official contacts as the way we will reach them (${OFFICIAL_CONTACTS}). Never "message me". Proof without both is sent back.`;
 export const OUTREACH_IDS = ["SAL-01", "SAL-03", "SAL-04", "SAL-05", "SAL-06", "SAL-07", "SAL-10", "SAL-11", "SAL-12", "SAL-13", "SAL-14", "SAL-17"];
 
@@ -117,7 +118,7 @@ export const TASK_GUIDES: Record<string, TaskGuide> = {
       "Logged: name, type, area, owner, WhatsApp, how reached, their need in their own words, service shown, registered yes or no.",
       "Proof: a chat screenshot showing their reply, or a shopfront photo (asked first) plus their number. New businesses only.",
     ],
-    example: "Walk-in: \"Good morning, I'm Chika from Tech Faculty.\" Log: \"Ada's Salon, Nnewi (Edo-Ezemewi Rd), owner Ada, 0803..., walk-in. Need: 'customers can't find my place'. Showed Google Business Profile ₦15,000 with FIRST20, left our WhatsApp 0806 859 7140, thetechfaculty@gmail.com and techfaculty.ng. Registered: yes. Photo: shopfront.\"",
+    example: "Walk-in: \"Good morning, I'm Chika from Tech Faculty.\" Log: \"Ada's Salon, Nnewi (Edo-Ezemewi Rd), owner Ada, 0803..., walk-in. Need: 'customers can't find my place'. Showed Google Business Profile ₦15,000 with FIRST20, left our WhatsApp 0806 859 7140, thetechfaculty@gmail.com and techfaculty.ng/services/google-business-profile-setup. Registered: yes. Photo: shopfront.\"",
   },
   "SAL-02": {
     checklist: [

@@ -86,6 +86,7 @@ export const TALENT_WORK_BY_SLUG: Record<string, TalentWorkRule> = {
   "event-photography": "photo",
   "product-photography": "photo",
   "social-media-management": "social",
+  "social-media-engagement": "social",
   "social-media-content-pack": "social",
   "tiktok-account-growth": "social",
   "community-management": "social",

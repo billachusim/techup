@@ -18,6 +18,7 @@ import { Breadcrumbs } from "@/components/public/PublicLayout";
 import {
   SERVICES,
   SERVICE_CATEGORIES,
+  PRICE_TIERS,
   businessPrice,
   getServiceCategory,
   servicesInCategory,
@@ -197,6 +198,21 @@ const Services = () => {
                 <strong className="font-semibold text-foreground">New:</strong>{" "}
                 Starter packs for salons, shops, restaurants, schools and
                 clinics, one price
+              </span>
+              <ArrowRight
+                className="shrink-0 text-link transition-transform group-hover:translate-x-1"
+                size={18}
+              />
+            </Link>
+          )}
+          {!cat && (
+            <Link
+              to="/services/social-media-engagement"
+              className="group mt-3 flex items-center justify-between gap-4 rounded-2xl border border-border bg-card p-5 text-sm shadow-sm transition-colors hover:border-link"
+            >
+              <span className="min-w-0 leading-relaxed text-muted-foreground">
+                <strong className="font-semibold text-foreground">Free with every paid order:</strong>{" "}
+                10 real engagements on your socials. Want it every week? Engagement from {naira(PRICE_TIERS.small.businessFrom)} a week, all socials
               </span>
               <ArrowRight
                 className="shrink-0 text-link transition-transform group-hover:translate-x-1"

@@ -1379,6 +1379,53 @@ var SERVICES = [
     ]
   }),
   s({
+    // Bill, 6 Dec 2026: every paid client gets some free engagement, plus a very cheap weekly add-on.
+    // Engagement means likes, thoughtful comments, shares and reposts by real talents. Never follows.
+    slug: "social-media-engagement",
+    name: "Social Media Engagement (Weekly)",
+    category: "marketing-social-media",
+    size: "small",
+    unit: "per week, all your socials",
+    summary: "Real Nigerian people like, comment on, share and repost your posts every week on Instagram, Facebook, TikTok, X and LinkedIn, so new posts get noticed instead of sitting at zero.",
+    forWho: "Our paid clients and any business, church, school or creator whose posts get few reactions.",
+    deliverables: [
+      "Up to 50 engagements a week across all your socials",
+      "Thoughtful comments written for each post, no bots or copy-paste",
+      "Shares to relevant WhatsApp and Facebook groups and reposts",
+      "Short weekly note of what was done"
+    ],
+    turnaround: "Starts within 2 working days",
+    keywords: [
+      "social media engagement Nigeria",
+      "real Instagram comments Nigeria",
+      "boost post engagement Nigeria",
+      "affordable social media engagement"
+    ],
+    faqs: [
+      {
+        q: "Is it free for existing clients?",
+        a: "Yes, in part. Every paid order comes with 10 free engagements on your socials. The weekly plan is for steady engagement on every post."
+      },
+      {
+        q: "Are these real people or bots?",
+        a: "Real people. Tech Faculty talents engage from their own accounts and write their own comments. We never use bots, bought accounts or fake reviews."
+      },
+      {
+        q: "Do you sell followers?",
+        a: "No. We like, comment, share and repost. We do not sell or force follows."
+      },
+      {
+        q: "Can I stop any week?",
+        a: "Yes. You pay week by week. There is no monthly contract."
+      }
+    ],
+    hustleTitle: "Engagement Crew (Client Socials)",
+    hustleNeeds: [
+      "Active personal accounts on at least two social platforms",
+      "Writes short, genuine comments in good English"
+    ]
+  }),
+  s({
     slug: "social-media-content-pack",
     name: "Social Media Content Pack",
     category: "marketing-social-media",
@@ -11198,23 +11245,6 @@ var jobPlatforms = [
     ]
   },
   {
-    slug: "outlier",
-    seoTitle: "Outlier AI Jobs Nigeria 2026: Pay, Roles & How to Join",
-    seoDescription: "Outlier AI jobs for Nigerians: paid hourly to train AI as a writer, coder or maths/science expert. See live roles and pay, plus free AI training to qualify.",
-    name: "Outlier",
-    keyword: "Outlier AI Jobs",
-    match: ["Outlier", "Outlier AI"],
-    signupUrl: "https://outlier.ai/",
-    blurb: "Flexible AI training tasks for writers, coders and subject experts.",
-    about: "Outlier pays people to improve AI models by writing, reviewing and rating responses. There are generalist projects and expert tracks in coding, maths, biology, chemistry and other subjects. Work is flexible and paid per hour.",
-    faqs: [
-      { q: "Is Outlier AI legit?", a: "Yes. Outlier is run by Scale AI and pays contributors to train AI models. Projects come and go, so availability changes." },
-      { q: "How much does Outlier pay?", a: "Pay is hourly and depends on the project and your location. Expert tracks such as coding, maths and biology usually pay more." },
-      { q: "What are Outlier expert jobs?", a: "Expert jobs need a degree or strong experience in a field such as biology, chemistry, physics, law or software. You help AI answer hard questions in that field." },
-      nigeriaFaq("Outlier")
-    ]
-  },
-  {
     slug: "handshake-ai",
     // GSC 3 Dec 2026: "is handshake ai available in nigeria" / "does handshake ai work in nigeria"
     // ~270 impressions at position ~8, no clicks. Answer the question in the title.
@@ -11230,19 +11260,6 @@ var jobPlatforms = [
       { q: "Is Handshake AI legit?", a: "Yes. Handshake is a large careers network for students, and Handshake AI is its paid AI training programme." },
       { q: "How much does Handshake AI pay?", a: "Pay is hourly and depends on your field and level of study. Graduate and PhD experts usually earn the most." },
       { q: "Does Handshake AI work in Nigeria?", a: "Partly. Handshake AI runs projects for many countries, and some fellowships accept contributors in Nigeria while others are limited to certain countries. Create your account and check which projects show for your country. The roles listed on this page are ones we have seen open to Nigerian and African talent." }
-    ]
-  },
-  {
-    slug: "alignerr",
-    name: "Alignerr",
-    keyword: "Alignerr Jobs",
-    match: ["Alignerr"],
-    signupUrl: "https://www.alignerr.com/",
-    blurb: "Remote AI training work for experts across many subjects.",
-    about: "Alignerr, run by Labelbox, hires experts to train and evaluate AI models. Projects cover coding, writing, maths, science and languages, and pay hourly.",
-    faqs: [
-      { q: "Is Alignerr legit?", a: "Yes. Alignerr is operated by Labelbox, an established AI data company." },
-      nigeriaFaq("Alignerr")
     ]
   },
   {
@@ -11277,7 +11294,7 @@ var jobPlatforms = [
 var list_job_platforms_default = defineTool12({
   name: "list_job_platforms",
   title: "List remote job platforms",
-  description: "List the remote work and AI-training platforms (Micro1, Mercor, Outlier, Alignerr and others) Tech Faculty guides Nigerians and Africans to, with what each pays for and the guide page.",
+  description: "List the remote work and AI-training platforms (Micro1, Mercor, Turing and others) Tech Faculty guides Nigerians and Africans to, with what each pays for and the guide page.",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: () => {

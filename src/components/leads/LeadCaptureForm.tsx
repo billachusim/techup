@@ -17,7 +17,8 @@ export type LeadInterest =
   | "siwes_placement"
   | "virtual_siwes"
   | "logbook_service"
-  | "physical_class";
+  | "physical_class"
+  | "event_registration";
 
 export type LeadExtraField = {
   id: string;
@@ -74,6 +75,10 @@ const successCopy: Record<LeadInterest, { title: string; body: string }> = {
   physical_class: {
     title: "You're pre-registered for physical classes",
     body: "Thank you. The centre team will contact you on WhatsApp or email within one working day with class days, the start date and how to pay. Nothing is charged online.",
+  },
+  event_registration: {
+    title: "You're registered",
+    body: "Thank you. We've saved your place and will send the date, time and joining details on WhatsApp or email before the event.",
   },
   logbook_service: {
     title: "Document handling requested",

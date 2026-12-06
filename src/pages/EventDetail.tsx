@@ -24,6 +24,7 @@ import {
   eventUrl,
 } from "@/lib/events";
 import EventCard from "@/components/events/EventCard";
+import LeadCaptureForm from "@/components/leads/LeadCaptureForm";
 import {
   Breadcrumbs,
   PUBLIC_CARD,
@@ -78,6 +79,9 @@ const EventDetail = () => {
       </div>
     );
   }
+
+  // Our own events (Nnewi Tech Meetup etc.) point back at this page, so register here instead (bug report 5 Dec).
+  const ownEvent = event.is_featured || /^https?:\/\/(www\.)?techfaculty\.ng\//.test(event.source_url ?? "");
 
   const price = priceLabel(event);
   const online = event.format === "VIRTUAL";
@@ -239,14 +243,22 @@ const EventDetail = () => {
           <section className={`${PUBLIC_CARD} space-y-4 p-5 sm:p-8`}>
             <h2 className="text-xl font-bold">How to attend</h2>
             <p className="text-sm text-muted-foreground">
-              Registration is handled by the organiser
-              {event.is_featured
-                ? " (Tech Faculty NG)"
-                : ` on ${event.source_platform}`}
-              . Open the official page to reserve a place, confirm the final
-              date, and check any joining instructions.
+              {ownEvent
+                ? "Tech Faculty NG hosts this event. Register below and we'll send you the date, time and joining details."
+                : `Registration is handled by the organiser on ${event.source_platform}. Open the official page to reserve a place, confirm the final date, and check any joining instructions.`}
             </p>
+            {ownEvent && (
+              <LeadCaptureForm
+                interest="event_registration"
+                source={`event:${event.slug}`}
+                submitLabel="Register for this event"
+                hint="Leave your name and WhatsApp number or email. We save your place and send the joining details."
+                whatsappMessage={`Hello, I just registered for ${event.title}.`}
+                compact
+              />
+            )}
             <div className="flex flex-col sm:flex-row gap-3">
+              {!ownEvent && (
               <Button asChild className="h-12 rounded-xl">
                 <a
                   href={event.source_url}
@@ -258,6 +270,7 @@ const EventDetail = () => {
                   <ExternalLink size={16} className="ml-2" />
                 </a>
               </Button>
+              )}
               <Button variant="outline" asChild>
                 <a
                   href={`https://wa.me/2348068597140?text=${encodeURIComponent(`Hello, I have a question about this event: ${event.title}`)}`}

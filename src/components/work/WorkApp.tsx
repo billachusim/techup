@@ -163,11 +163,83 @@ export function WorkApp() {
   if (!checked || (hasSession && !user)) return <Splash />;
   if (!hasSession || !user) return <SignIn />;
   return (
+    <NewAccountGate
+      userId={user.id}
+      createdAt={(user as { created_at?: string }).created_at ?? null}
+      slackId={userData?.slack_user_id ?? null}
+    >
     <Signed
       userId={user.id}
       name={userData?.name || user.email?.split("@")[0] || "You"}
       slackId={userData?.slack_user_id ?? null}
     />
+    </NewAccountGate>
+  );
+}
+
+// TF Work is sign-in only (Bill 6 Dec 2026). A brand-new account (for example a first Google sign-in)
+// with no talent profile, no Faculty ID, no business and no Slack history makes its talent profile on
+// the website first, and the profile page brings it back here.
+const TALENT_JOIN = "/talent/profile?next=/work";
+function NewAccountGate({
+  userId,
+  createdAt,
+  slackId,
+  children,
+}: {
+  userId: string;
+  createdAt: string | null;
+  slackId: string | null;
+  children: React.ReactNode;
+}) {
+  const isNew = !slackId && !!createdAt && Date.now() - new Date(createdAt).getTime() < 24 * 3600_000;
+  const [state, setState] = useState<"checking" | "ok" | "join">(isNew ? "checking" : "ok");
+  useEffect(() => {
+    if (!isNew) return;
+    let alive = true;
+    (async () => {
+      try {
+        const sb = await getSupabase();
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const db = sb as any;
+        const [talent, prof, biz, staff] = await Promise.all([
+          db.from("talent_profiles").select("id").eq("user_id", userId).limit(1),
+          db.from("profiles").select("faculty_id").eq("id", userId).maybeSingle(),
+          db.from("businesses").select("id").eq("user_id", userId).limit(1),
+          db.from("user_roles").select("role").eq("user_id", userId).in("role", ["admin", "recruiter"]).limit(1),
+        ]);
+        const known = !!talent.data?.length || !!prof.data?.faculty_id || !!biz.data?.length || !!staff.data?.length;
+        if (alive) setState(known ? "ok" : "join");
+      } catch {
+        if (alive) setState("ok");
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [isNew, userId]);
+  if (state === "checking") return <Splash />;
+  if (state === "ok") return <>{children}</>;
+  return (
+    <div
+      className="fixed inset-0 flex flex-col items-center justify-center px-6 text-center"
+      style={{ background: C.side }}
+    >
+      <Logo size={72} />
+      <h1 className="mt-6 text-2xl font-black tracking-tight text-white">
+        One step before Tech Faculty Work
+      </h1>
+      <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-white/70">
+        Set up your Tech Faculty talent profile first. When you save it, you'll come straight back here.
+      </p>
+      <a
+        href={TALENT_JOIN}
+        className="mt-8 inline-flex h-12 w-full max-w-xs items-center justify-center rounded-lg text-[15px] font-bold text-white"
+        style={{ background: C.green }}
+      >
+        Set up my talent profile
+      </a>
+    </div>
   );
 }
 
@@ -380,7 +452,8 @@ function SignIn() {
       </h1>
       <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-white/70">
         Where Tech Faculty talents, students and businesses talk. Sign in with
-        the same email or Google account you already use on techfaculty.ng.
+        the same email, Google account or Talent, Faculty or Business ID you
+        already use on techfaculty.ng.
       </p>
       <a
         href="/login?next=/work"
@@ -388,6 +461,12 @@ function SignIn() {
         style={{ background: C.green }}
       >
         Sign in
+      </a>
+      <a
+        href={`/login?next=${encodeURIComponent(TALENT_JOIN)}`}
+        className="mt-5 inline-flex min-h-11 items-center text-sm text-white/70 underline-offset-2 hover:underline"
+      >
+        New to Tech Faculty? Join as a talent
       </a>
     </div>
   );

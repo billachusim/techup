@@ -8,6 +8,7 @@ import { GoogleAuthButton } from "@/components/Auth/GoogleAuthButton";
 
 function friendlyAuthError(error: unknown): string {
   const msg = error instanceof Error ? error.message : "";
+  if (/ID and password|Too many tries|doesn't look like/i.test(msg)) return msg;
   if (/invalid login credentials/i.test(msg)) return "That email and password don't match. Check them and try again.";
   if (/email not confirmed/i.test(msg)) return "Please confirm your email first. Check your inbox for the link we sent.";
   if (/network|fetch/i.test(msg)) return "We couldn't reach the server. Check your connection and try again.";
@@ -21,6 +22,8 @@ interface LoginFormProps {
 
 export const LoginForm = ({ onSuccess, onForgotPassword }: LoginFormProps) => {
   const [email, setEmail] = useState("");
+  // Bill 6 Dec 2026: Talent ID, Faculty ID or Business ID works in place of the email.
+  const [useId, setUseId] = useState(false);
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
@@ -31,7 +34,7 @@ export const LoginForm = ({ onSuccess, onForgotPassword }: LoginFormProps) => {
     if (!email.trim() || !password.trim()) {
       toast({
         title: "Missing Credentials",
-        description: "Please enter your email and password.",
+        description: useId ? "Please enter your ID and password." : "Please enter your email and password.",
         variant: "destructive",
       });
       return;
@@ -41,12 +44,23 @@ export const LoginForm = ({ onSuccess, onForgotPassword }: LoginFormProps) => {
 
     try {
       const supabase = await getSupabase();
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email: email.trim(),
-        password: password,
-      });
-
-      if (error) throw error;
+      if (useId) {
+        const res = await fetch("/api/public/id-sign-in", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ id: email.trim(), password }),
+        });
+        const body = (await res.json().catch(() => ({}))) as { error?: string; access_token?: string; refresh_token?: string };
+        if (!res.ok || !body.access_token || !body.refresh_token) throw new Error(body.error || "That ID and password don't match.");
+        const { error } = await supabase.auth.setSession({ access_token: body.access_token, refresh_token: body.refresh_token });
+        if (error) throw error;
+      } else {
+        const { error } = await supabase.auth.signInWithPassword({
+          email: email.trim(),
+          password: password,
+        });
+        if (error) throw error;
+      }
 
       toast({
         title: "Welcome Back!",
@@ -78,14 +92,24 @@ export const LoginForm = ({ onSuccess, onForgotPassword }: LoginFormProps) => {
 
     <form onSubmit={handleSubmit} className="space-y-4">
       <div>
-        <Label htmlFor="login-email" className="mb-1.5 block">Email</Label>
+        <div className="mb-1.5 flex items-center justify-between gap-2">
+          <Label htmlFor="login-email">{useId ? "Talent, Faculty or Business ID" : "Email"}</Label>
+          <button
+            type="button"
+            onClick={() => { setUseId((v) => !v); setEmail(""); }}
+            className="inline-flex min-h-11 items-center text-xs font-medium text-link hover:underline"
+          >
+            {useId ? "Use email instead" : "Use your ID instead"}
+          </button>
+        </div>
         <Input
           id="login-email"
-          type="email"
+          type={useId ? "text" : "email"}
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="john@example.com"
-          autoComplete="email"
+          placeholder={useId ? "e.g. TF1A2B3C4D" : "john@example.com"}
+          autoComplete={useId ? "username" : "email"}
+          autoCapitalize={useId ? "characters" : undefined}
           className="h-11"
         />
       </div>

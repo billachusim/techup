@@ -122,6 +122,7 @@ import { Route as TeamBillAchusimRouteImport } from './routes/team.bill-achusim'
 import { Route as VerifySplatRouteImport } from './routes/verify.$'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as ApiClassVideosIngestRouteImport } from './routes/api.class-videos.ingest'
+import { Route as ApiPublicIdSignInRouteImport } from './routes/api.public.id-sign-in'
 import { Route as ApiPublicMcpRouteImport } from './routes/api/public/mcp'
 import { Route as ApiPublicOgRouteImport } from './routes/api/public/og'
 import { Route as BlogCategorySlugRouteImport } from './routes/blog.category.$slug'
@@ -723,6 +724,11 @@ const ApiClassVideosIngestRoute = ApiClassVideosIngestRouteImport.update({
   path: '/api/class-videos/ingest',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicIdSignInRoute = ApiPublicIdSignInRouteImport.update({
+  id: '/api/public/id-sign-in',
+  path: '/api/public/id-sign-in',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicMcpRoute = ApiPublicMcpRouteImport.update({
   id: '/api/public/mcp',
   path: '/api/public/mcp',
@@ -1002,6 +1008,7 @@ export interface FileRoutesByFullPath {
   '/talent/': typeof TalentIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/class-videos/ingest': typeof ApiClassVideosIngestRoute
+  '/api/public/id-sign-in': typeof ApiPublicIdSignInRoute
   '/api/public/mcp': typeof ApiPublicMcpRouteWithChildren
   '/api/public/og': typeof ApiPublicOgRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
@@ -1148,6 +1155,7 @@ export interface FileRoutesByTo {
   '/talent': typeof TalentIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/class-videos/ingest': typeof ApiClassVideosIngestRoute
+  '/api/public/id-sign-in': typeof ApiPublicIdSignInRoute
   '/api/public/mcp': typeof ApiPublicMcpRouteWithChildren
   '/api/public/og': typeof ApiPublicOgRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
@@ -1295,6 +1303,7 @@ export interface FileRoutesById {
   '/talent/': typeof TalentIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/class-videos/ingest': typeof ApiClassVideosIngestRoute
+  '/api/public/id-sign-in': typeof ApiPublicIdSignInRoute
   '/api/public/mcp': typeof ApiPublicMcpRouteWithChildren
   '/api/public/og': typeof ApiPublicOgRoute
   '/blog/category/$slug': typeof BlogCategorySlugRoute
@@ -1443,6 +1452,7 @@ export interface FileRouteTypes {
     | '/talent/'
     | '/.lovable/oauth/consent'
     | '/api/class-videos/ingest'
+    | '/api/public/id-sign-in'
     | '/api/public/mcp'
     | '/api/public/og'
     | '/blog/category/$slug'
@@ -1589,6 +1599,7 @@ export interface FileRouteTypes {
     | '/talent'
     | '/.lovable/oauth/consent'
     | '/api/class-videos/ingest'
+    | '/api/public/id-sign-in'
     | '/api/public/mcp'
     | '/api/public/og'
     | '/blog/category/$slug'
@@ -1735,6 +1746,7 @@ export interface FileRouteTypes {
     | '/talent/'
     | '/.lovable/oauth/consent'
     | '/api/class-videos/ingest'
+    | '/api/public/id-sign-in'
     | '/api/public/mcp'
     | '/api/public/og'
     | '/blog/category/$slug'
@@ -1881,6 +1893,7 @@ export interface RootRouteChildren {
   TalentIndexRoute: typeof TalentIndexRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   ApiClassVideosIngestRoute: typeof ApiClassVideosIngestRoute
+  ApiPublicIdSignInRoute: typeof ApiPublicIdSignInRoute
   ApiPublicMcpRoute: typeof ApiPublicMcpRouteWithChildren
   ApiPublicOgRoute: typeof ApiPublicOgRoute
   BlogCategorySlugRoute: typeof BlogCategorySlugRoute
@@ -2703,6 +2716,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiClassVideosIngestRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/id-sign-in': {
+      id: '/api/public/id-sign-in'
+      path: '/api/public/id-sign-in'
+      fullPath: '/api/public/id-sign-in'
+      preLoaderRoute: typeof ApiPublicIdSignInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/mcp': {
       id: '/api/public/mcp'
       path: '/api/public/mcp'
@@ -3077,6 +3097,7 @@ const rootRouteChildren: RootRouteChildren = {
   TalentIndexRoute: TalentIndexRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   ApiClassVideosIngestRoute: ApiClassVideosIngestRoute,
+  ApiPublicIdSignInRoute: ApiPublicIdSignInRoute,
   ApiPublicMcpRoute: ApiPublicMcpRouteWithChildren,
   ApiPublicOgRoute: ApiPublicOgRoute,
   BlogCategorySlugRoute: BlogCategorySlugRoute,

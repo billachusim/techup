@@ -17,6 +17,11 @@ const Login = () => {
   const [mode, setMode] = useState<"login" | "signup" | "forgot">("login");
 
   const goNext = () => navigate(next, { replace: true });
+  // TF Work is sign-in only: new people make their account and talent profile on the website first,
+  // then the profile page sends them back to TF Work.
+  const fromWork = next === "/work" || next.startsWith("/work?") || next.startsWith("/work/");
+  const onWorkHost = typeof window !== "undefined" && window.location.hostname.startsWith("work.");
+  const talentJoin = `${onWorkHost ? "https://techfaculty.ng" : ""}/login?next=${encodeURIComponent("/talent/profile?next=/work")}`;
 
   return (
     <main className="flex min-h-dvh items-center justify-center bg-muted/40 px-4 py-12 sm:py-16">
@@ -40,7 +45,15 @@ const Login = () => {
           )}
 
           {mode !== "forgot" && <div className="border-t border-border pt-4 text-center text-sm text-muted-foreground">
-            {mode === "login" ? (
+            {mode === "login" && fromWork ? (
+              <>
+                New to Tech Faculty?{" "}
+                <a href={talentJoin} className="inline-flex min-h-11 items-center font-medium text-link hover:underline">
+                  Join as a talent
+                </a>
+                <span className="block text-xs">Create your account and talent profile first, then you'll come back here.</span>
+              </>
+            ) : mode === "login" ? (
               <>
                 New here?{" "}
                 <button type="button" className="inline-flex min-h-11 items-center font-medium text-link hover:underline" onClick={() => setMode("signup")}>

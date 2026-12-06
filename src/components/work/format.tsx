@@ -6,6 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { rpc, type Author } from "./api";
 import { EMOJI_FULL } from "./emojiFull";
 import { ContactChip, CopyNumber } from "./contact";
+import { openProfile } from "./ProfileCard";
 
 // Brand: green, white and black (Slack's layout, our colours).
 export const C = {
@@ -422,10 +423,39 @@ function TfwMention({ id }: { id: string }) {
       }
     },
   });
+  return <MentionChip text={`@${data ?? "Member"}`} who={{ user_id: id }} />;
+}
+
+const CHIP = "rounded bg-[#00A86B]/15 px-0.5 font-medium text-[#007a4d]";
+
+/** "@Name" in a message. Tapping it opens that person's profile card, as tapping a name or photo does. */
+function MentionChip({ text, who }: { text: string; who?: { user_id: string } }) {
+  const name = text.slice(1).replace(/[.,!?;:]+$/, "");
+  if (/^(channel|here|everyone)$/i.test(name)) return <span className={CHIP}>{text}</span>;
+  const open = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (who) {
+      openProfile(who);
+      return;
+    }
+    try {
+      const rows = await rpc<{ user_id: string | null; slack_user_id: string | null; name: string }[]>(
+        "app_work_people",
+        { p_query: name, p_limit: 10 },
+      );
+      const key = name.toLowerCase();
+      const hit = rows.find((r) => r.name?.toLowerCase() === key) ?? (rows.length === 1 ? rows[0] : undefined);
+      if (hit && (hit.user_id || hit.slack_user_id))
+        openProfile({ user_id: hit.user_id, slack_user_id: hit.slack_user_id });
+    } catch {
+      /* no card if the lookup fails */
+    }
+  };
   return (
-    <span className="rounded bg-[#00A86B]/15 px-0.5 font-medium text-[#007a4d]">
-      @{data ?? "Member"}
-    </span>
+    <button type="button" onClick={open} className={cn(CHIP, "cursor-pointer hover:underline")}>
+      {text}
+    </button>
   );
 }
 
@@ -496,14 +526,7 @@ function inline(raw: string, key: string, mentionNames: string[]): ReactNode[] {
         ),
       );
     } else if (m[6]) {
-      out.push(
-        <span
-          key={k}
-          className="rounded bg-[#00A86B]/15 px-0.5 font-medium text-[#007a4d]"
-        >
-          {t}
-        </span>,
-      );
+      out.push(<MentionChip key={k} text={t} />);
     } else if (m[7]) {
       out.push(
         <a

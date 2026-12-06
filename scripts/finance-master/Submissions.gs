@@ -6,12 +6,14 @@
  * The website issues every SUB number (website Tasks page, and TF Work desks through the
  * log_submission tool), from SUB-00400. Every 5 minutes this script:
  *  1. sends the desks' decision cells of website SUB rows that changed (HR check L, GM
- *     decision N, Status S, Pay review X, Client AE), so the talent's task moves;
+ *     decision N, Status S, Pay review X, Client AE, Desk grade AK), so the talent's task moves;
  *  2. sends Evidence items of hand-numbered SUBs once, so the website's duplicate check
  *     also knows work logged before 5 Dec;
  *  3. appends new SUBs to Submissions (A-I, AE-AG) and their items to Evidence items, and
  *     updates rows for resubmissions and AI results. Auto columns (J, K, R, S, T, AB) are
- *     never written.
+ *     never written. Talent reviewers (Bill 6 Dec) fill Reviewer AH and Reviewer grade AI;
+ *  4. writes each graded review job once as a Reviews tab pay row (N100, internal), then acks
+ *     it on the next run (ackReviews) so each job is paid once.
  * The full fraud chain (duplicates, owner/date, good standing, Fraud log, max 3 send-backs,
  * Thursday review, 14-day re-check) runs on these rows exactly as on hand-logged ones.
  *
@@ -23,7 +25,9 @@ const SUB_TAB = "Submissions";
 const EVIDENCE_TAB = "Evidence items";
 const SUB_SYNC_TAB = "_submissions_sync"; // hidden: last decision cells sent per SUB
 const FIRST_WEBSITE_SUB = 400;
-const COL = { sub: 1, received: 2, talent: 3, contact: 4, slack: 5, task: 6, claim: 7, level: 8, evidence: 9, hr: 12, hrNote: 13, gm: 14, gmNote: 15, amount: 16, status: 19, payReview: 24, client: 31, source: 32, check: 33 };
+const COL = { sub: 1, received: 2, talent: 3, contact: 4, slack: 5, task: 6, claim: 7, level: 8, evidence: 9, hr: 12, hrNote: 13, gm: 14, gmNote: 15, amount: 16, status: 19, payReview: 24, client: 31, source: 32, check: 33, reviewer: 34, reviewGrade: 35, spot: 36, deskGrade: 37 };
+const REVIEWS_TAB = "Reviews";
+const REVIEW_FEE = 100; // N100 per graded review job (Bill 6 Dec)
 
 function submissionsTick() {
   const token = ScriptApp.getIdentityToken();
@@ -33,7 +37,7 @@ function submissionsTick() {
   try {
     const sheet = subSheet_();
     const last = lastRowA_(sheet);
-    const rows = last > 1 ? sheet.getRange(2, 1, last - 1, COL.check).getValues() : [];
+    const rows = last > 1 ? sheet.getRange(2, 1, last - 1, COL.deskGrade).getValues() : [];
     const props = PropertiesService.getScriptProperties();
     const pending = JSON.parse(props.getProperty("subPendingAck") || "{}");
     const res = subPost_(token, "/api/talent-submissions-sync", {
@@ -42,12 +46,14 @@ function submissionsTick() {
       evidence: newHandEvidence_(props),
       ack: pending.rows || [],
       ackItems: pending.items || [],
+      ackReviews: pending.reviews || [],
     });
     markDecisionsSent_();
     // Saved even if writing stops half-way, so nothing written is appended twice.
-    const acked = { rows: [], items: [] };
+    const acked = { rows: [], items: [], reviews: [] };
     try {
       writeSubmissions_(sheet, rows, res.submissions || [], acked);
+      writeReviews_(res.reviews || [], acked);
     } finally {
       props.setProperty("subPendingAck", JSON.stringify(acked));
     }
@@ -127,8 +133,8 @@ function changedDecisions_(rows) {
   rows.forEach((r) => {
     const sub = String(r[COL.sub - 1]).trim().toUpperCase();
     if (subNo_(sub) < FIRST_WEBSITE_SUB || !String(r[COL.source - 1]).trim()) return;
-    const d = { sub: sub, hr: String(r[COL.hr - 1]), gm: String(r[COL.gm - 1]), status: String(r[COL.status - 1]), payReview: String(r[COL.payReview - 1]), client: String(r[COL.client - 1]) };
-    const value = JSON.stringify([d.hr, d.gm, d.status, d.payReview, d.client]);
+    const d = { sub: sub, hr: String(r[COL.hr - 1]), gm: String(r[COL.gm - 1]), status: String(r[COL.status - 1]), payReview: String(r[COL.payReview - 1]), client: String(r[COL.client - 1]), grade: String(r[COL.deskGrade - 1]).trim() };
+    const value = JSON.stringify([d.hr, d.gm, d.status, d.payReview, d.client, d.grade]);
     if (sent[sub] && sent[sub].value === value) return;
     out.push(d);
     pendingSent_.push({ sub: sub, value: value, row: sent[sub] ? sent[sub].row : 0 });
@@ -200,6 +206,10 @@ function writeSubmissions_(sheet, rows, subs, acked) {
       sheet.getRange(row, COL.evidence).setValue(evidence);
     }
     sheet.getRange(row, COL.client, 1, 3).setValues([[s.client || "", s.source + (s.entry ? ", free entry" : ""), checkText_(s)]]);
+    if (s.reviewer || s.reviewGrade != null) {
+      const g = s.reviewGrade != null && s.reviewGrade !== "" ? s.reviewGrade + "/10" + (s.reviewNote ? ": " + s.reviewNote : "") : "";
+      sheet.getRange(row, COL.reviewer, 1, 2).setValues([[s.reviewer || "", g.slice(0, 2000)]]);
+    }
 
     // The website AI's own decisions on text free entries (never paid work).
     const hr = String(sheet.getRange(row, COL.hr).getValue());
@@ -224,12 +234,60 @@ function writeSubmissions_(sheet, rows, subs, acked) {
   });
 }
 
+/**
+ * One Reviews row per graded review job, N100 each (internal pay row, not a talent task).
+ * Column J keeps the website job id, so a job written but not yet acked is never added twice.
+ */
+function writeReviews_(reviews, acked) {
+  if (!reviews.length) return;
+  const t = SpreadsheetApp.getActive().getSheetByName(REVIEWS_TAB);
+  if (!t) throw new Error("No Reviews tab");
+  if (!String(t.getRange(1, 10).getValue()).trim()) t.getRange(1, 10, 1, 2).setValues([["Website job (auto)", "Family (auto)"]]);
+  const last = lastRowA_(t);
+  const vals = last > 1 ? t.getRange(2, 1, last - 1, 10).getValues() : [];
+  const seen = {};
+  let maxNo = 0;
+  vals.forEach((r) => {
+    if (String(r[9]).trim()) seen[String(r[9]).trim()] = true;
+    const m = String(r[0]).match(/^REV-(\d+)$/i);
+    if (m) maxNo = Math.max(maxNo, Number(m[1]));
+  });
+  const out = [];
+  reviews.forEach((v) => {
+    const job = String(v.job);
+    acked.reviews.push(v.job);
+    if (seen[job]) return;
+    seen[job] = true;
+    maxNo++;
+    out.push([
+      "REV-" + String(maxNo).padStart(5, "0"),
+      v.sub || "",
+      v.reviewer + (v.reviewerEmail ? " (" + v.reviewerEmail + ")" : ""),
+      v.kind || "Review",
+      v.gradedAt ? wat_(v.gradedAt) : "",
+      v.grade != null ? v.grade + "/10" : "",
+      String(v.reason || "").slice(0, 2000),
+      REVIEW_FEE + " (talent reviewer, internal)",
+      "",
+      job,
+      v.family || "",
+    ]);
+  });
+  if (out.length) t.getRange(nextRow_(t, out.length), 1, out.length, 11).setValues(out);
+}
+
 function setupSubmissionsSync() {
   const sheet = subSheet_();
   sheet.getRange(1, COL.client, 1, 3).setValues([[
     "Client (auto for client orders, e.g. Kelmoor; desks tag good work for a potential client)",
     "Source (auto: Website / TF Work (desk) / App)",
     "Website check (auto: duplicates, AI note, SPOT-CHECK, versions, talent note)",
+  ]]);
+  sheet.getRange(1, COL.reviewer, 1, 4).setValues([[
+    "Reviewer (auto: paired talent reviewer, TF Work; Bill 6 Dec)",
+    "Reviewer grade /10 + note (auto, final after reviewer-talent rework)",
+    "Spot-check (1 in 10 reviewed items re-graded by HR/GM: agree / disagree + note)",
+    "Desk grade /10 (our own grade; sent to the website for reviewer trials)",
   ]]);
   sheet.getRange(1, 21, 1, 2).setValues([["SUB numbers →", "Issued by the website from SUB-00400. Desks log TF Work work with log_submission; never type a SUB number"]]);
   ScriptApp.getProjectTriggers()

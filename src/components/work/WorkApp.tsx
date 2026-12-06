@@ -118,6 +118,30 @@ export function WorkApp() {
   const [checked, setChecked] = useState(false);
   const [hasSession, setHasSession] = useState(false);
 
+  // Coming back to the tab, phones can keep an old zoom (Bill 6 Dec). Re-applying the viewport makes the
+  // browser snap back to 100% and the left edge.
+  useEffect(() => {
+    const reset = () => {
+      if (document.visibilityState !== "visible") return;
+      const meta = document.querySelector<HTMLMetaElement>('meta[name="viewport"]');
+      if (!meta) return;
+      const content = meta.content;
+      meta.content = `${content}, user-scalable=no`;
+      requestAnimationFrame(() => {
+        meta.content = content;
+        if (window.scrollX) window.scrollTo(0, window.scrollY);
+      });
+    };
+    document.addEventListener("visibilitychange", reset);
+    window.addEventListener("pageshow", reset);
+    window.addEventListener("orientationchange", reset);
+    return () => {
+      document.removeEventListener("visibilitychange", reset);
+      window.removeEventListener("pageshow", reset);
+      window.removeEventListener("orientationchange", reset);
+    };
+  }, []);
+
   // UserContext only loads Supabase when it may have a session; Work always needs it.
   useEffect(() => {
     let alive = true;

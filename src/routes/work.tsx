@@ -37,7 +37,7 @@ export const Route = createFileRoute("/work")({
       {
         name: "viewport",
         content:
-          "width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content",
+          "width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content",
       },
       { name: "theme-color", content: "#0b1510" },
       { name: "apple-mobile-web-app-capable", content: "yes" },

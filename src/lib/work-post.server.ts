@@ -76,13 +76,23 @@ async function chatFor(admin: Db, id: string): Promise<string | null> {
 }
 
 async function insert(admin: Db, chat: string, text: string): Promise<boolean> {
-  const { error } = await admin.from("app_messages").insert({
-    conversation_id: chat,
-    sender_id: await ownerId(admin),
-    body: await clean(admin, text),
-    source: "app",
-  });
+  const sender = await ownerId(admin);
+  const { data, error } = await admin
+    .from("app_messages")
+    .insert({
+      conversation_id: chat,
+      sender_id: sender,
+      body: await clean(admin, text),
+      source: "app",
+    })
+    .select("created_at")
+    .maybeSingle();
   if (error) console.error("tf work post failed", error.message);
+  else if (data?.created_at) {
+    // Our own post: the chat is read up to here for the Tech Faculty account.
+    const { markRead } = await import("@/lib/work-api.server");
+    await markRead(admin, chat, sender, data.created_at as string);
+  }
   return !error;
 }
 

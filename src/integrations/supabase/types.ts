@@ -496,6 +496,28 @@ export type Database = {
         }
         Relationships: []
       }
+      app_id_signin_attempts: {
+        Row: {
+          at: string
+          id: number
+          key: string
+          ok: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          at?: string
+          id?: number
+          key: string
+          ok?: boolean
+        }
+        Update: {
+          at?: string
+          id?: number
+          key?: string
+          ok?: boolean
+        }
+        Relationships: []
+      }
       app_join_feed: {
         Row: {
           at: string
@@ -5474,6 +5496,7 @@ export type Database = {
         Args: { p_body: string; p_id: string }
         Returns: undefined
       }
+      app_email_for_signin_id: { Args: { p_id: string }; Returns: string }
       app_ensure_claim_chat: { Args: { p_claim: string }; Returns: string }
       app_ensure_desk: {
         Args: { p_desk: string; p_user: string }

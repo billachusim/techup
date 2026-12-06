@@ -372,6 +372,55 @@ export const SERVICES: Service[] = [
     ],
   }),
   s({
+    // Bill, 6 Dec 2026: every paid client gets some free engagement, plus a very cheap weekly add-on.
+    // Engagement means likes, thoughtful comments, shares and reposts by real talents. Never follows.
+    slug: "social-media-engagement",
+    name: "Social Media Engagement (Weekly)",
+    category: "marketing-social-media",
+    size: "small",
+    unit: "per week, all your socials",
+    summary:
+      "Real Nigerian people like, comment on, share and repost your posts every week on Instagram, Facebook, TikTok, X and LinkedIn, so new posts get noticed instead of sitting at zero.",
+    forWho:
+      "Our paid clients and any business, church, school or creator whose posts get few reactions.",
+    deliverables: [
+      "Up to 50 engagements a week across all your socials",
+      "Thoughtful comments written for each post, no bots or copy-paste",
+      "Shares to relevant WhatsApp and Facebook groups and reposts",
+      "Short weekly note of what was done",
+    ],
+    turnaround: "Starts within 2 working days",
+    keywords: [
+      "social media engagement Nigeria",
+      "real Instagram comments Nigeria",
+      "boost post engagement Nigeria",
+      "affordable social media engagement",
+    ],
+    faqs: [
+      {
+        q: "Is it free for existing clients?",
+        a: "Yes, in part. Every paid order comes with 10 free engagements on your socials. The weekly plan is for steady engagement on every post.",
+      },
+      {
+        q: "Are these real people or bots?",
+        a: "Real people. Tech Faculty talents engage from their own accounts and write their own comments. We never use bots, bought accounts or fake reviews.",
+      },
+      {
+        q: "Do you sell followers?",
+        a: "No. We like, comment, share and repost. We do not sell or force follows.",
+      },
+      {
+        q: "Can I stop any week?",
+        a: "Yes. You pay week by week. There is no monthly contract.",
+      },
+    ],
+    hustleTitle: "Engagement Crew (Client Socials)",
+    hustleNeeds: [
+      "Active personal accounts on at least two social platforms",
+      "Writes short, genuine comments in good English",
+    ],
+  }),
+  s({
     slug: "social-media-content-pack",
     name: "Social Media Content Pack",
     category: "marketing-social-media",

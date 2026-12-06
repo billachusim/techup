@@ -10,6 +10,7 @@ export const SERVICE_PRICES: Record<string, ServicePrice> = {
   "logo-brand-kit-design": { name: "Logo & Brand Kit Design", price: 15000, unit: "per brand kit" },
   "product-photo-editing": { name: "Product Photo Editing", price: 7500, unit: "per 10 photos" },
   "social-media-management": { name: "Social Media Management (Weekly)", price: 15000, unit: "per week per platform" },
+  "social-media-engagement": { name: "Social Media Engagement (Weekly)", price: 7500, unit: "per week, all your socials" },
   "social-media-content-pack": { name: "Social Media Content Pack", price: 7500, unit: "per pack of 3 posts" },
   "seo-blog-articles": { name: "SEO Blog Articles", price: 7500, unit: "per article (up to 1,000 words)" },
   "google-business-profile-setup": { name: "Google Business Profile Setup", price: 15000, unit: "per business" },

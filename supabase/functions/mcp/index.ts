@@ -2361,6 +2361,8 @@ var SERVICES = [
 ];
 var businessPrice = (svc) => svc.businessFrom ?? PRICE_TIERS[svc.size].businessFrom;
 var talentPay = (svc) => PRICE_TIERS[svc.size].talentPay;
+var CONTRACTOR_WEEKLY = 2e4;
+var CONTRACTOR_MONTHLY = CONTRACTOR_WEEKLY * 4;
 var sideHustleRolePath = (categorySlug) => `/talent/roles/side-hustles-${categorySlug}`;
 var servicesInCategory = (slug) => SERVICES.filter((x) => x.category === slug);
 var ROWS = {

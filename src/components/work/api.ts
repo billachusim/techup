@@ -688,6 +688,8 @@ export function useWorkRealtime(userId: string | undefined) {
     const pending = new Set<string>();
     const flush = () => {
       timer = undefined;
+      // A hidden tab catches up when it is shown again (onVisible), so it doesn't refetch on every change.
+      if (document.visibilityState !== "visible") return;
       const convs = [...pending];
       pending.clear();
       if (convs.length === 0) refreshAll(qc);
@@ -696,7 +698,7 @@ export function useWorkRealtime(userId: string | undefined) {
     };
     const bump = (conv?: string) => {
       if (conv) pending.add(conv);
-      if (!timer) timer = setTimeout(flush, 400);
+      if (!timer) timer = setTimeout(flush, 1500);
     };
     getSupabase().then((sb) => {
       if (cancelled) return;
@@ -724,14 +726,14 @@ export function useWorkRealtime(userId: string | undefined) {
         .subscribe();
       stop = () => void sb.removeChannel(ch);
     });
-    // Reactions are not in the realtime feed: a light poll keeps them and anything missed current.
+    // Reactions are not in the realtime feed: a light poll (every 2 minutes, visible tabs only) keeps them and anything missed current.
     const poll = setInterval(() => {
       if (document.visibilityState === "visible") {
         qc.invalidateQueries({ queryKey: ["work", "messages"] });
         qc.invalidateQueries({ queryKey: keys.sidebar });
         qc.invalidateQueries({ queryKey: keys.counts });
       }
-    }, 30_000);
+    }, 120_000);
     const onVisible = () => {
       if (document.visibilityState === "visible") {
         refreshAll(qc);

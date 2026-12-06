@@ -280,6 +280,33 @@ const Products = () => {
                 </Button>
               </CardContent>
             </Card>
+
+            {/* Bill, 6 Dec 2026: we run on Claude Ultra. Plain link until we have a referral link to use. */}
+            <Card className={`${PUBLIC_CARD} group h-full overflow-hidden`}>
+              <div className="h-1.5 bg-gradient-to-r from-orange-400 to-amber-600" />
+              <CardContent className="flex flex-1 flex-col space-y-4 p-5 sm:p-6">
+                <div>
+                  <h3 className="text-xl font-bold">Claude (Anthropic)</h3>
+                  <p className="text-sm text-primary font-medium">
+                    The AI that helps run and automate our systems
+                  </p>
+                  <p className="text-xs text-muted-foreground mt-0.5">
+                    Recommended by Tech Faculty · we use the Ultra plan
+                  </p>
+                </div>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Claude by Anthropic is the subscription we use every day to
+                  write code, review work, answer messages and automate our
+                  operations. The Ultra plan gives the most usage for teams that
+                  lean on it all day.
+                </p>
+                <Button asChild size="sm" className="gap-1.5">
+                  <a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer">
+                    See Claude plans <ExternalLink size={14} />
+                  </a>
+                </Button>
+              </CardContent>
+            </Card>
           </div>
         </section>
       </main>

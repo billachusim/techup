@@ -102,6 +102,7 @@ export const TALENT_WORK_BY_SLUG: Record<string, TalentWorkRule> = {
   "sales-calls-telemarketing": "sales",
   "flyer-distribution": "distribution",
   "lead-generation": "leads",
+  "warm-leads": "leads",
   "market-survey": "survey",
   "mystery-shopping": "mystery",
   "website-review": "web",

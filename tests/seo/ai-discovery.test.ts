@@ -43,8 +43,8 @@ describe("robots.txt welcomes AI assistants", () => {
 });
 
 describe("AI summary files cover the services and side hustles", () => {
-  it("there are 116 services", () => {
-    expect(SERVICES).toHaveLength(116);
+  it("there are 117 services", () => {
+    expect(SERVICES).toHaveLength(117);
   });
 
   it("llms.txt links every business service and every side hustle", () => {
@@ -78,7 +78,7 @@ describe("AI tools", () => {
 
   it("business services start from ₦7,500", () => {
     const out = call(listBusinessServices, { limit: 200 }) as { services: { priceFromNGN: number }[] };
-    expect(out.services).toHaveLength(116);
+    expect(out.services).toHaveLength(117);
     expect(Math.min(...out.services.map((s) => s.priceFromNGN))).toBe(7500);
   });
 });

@@ -18,6 +18,7 @@ export const SERVICE_PRICES: Record<string, ServicePrice> = {
   "door-to-door-marketing": { name: "Door-to-Door Marketing Reps", price: 15000, unit: "per batch of 20 business visits" },
   "flyer-distribution": { name: "Flyer Distribution", price: 7500, unit: "per 300 flyers" },
   "lead-generation": { name: "Lead Generation (Verified Contacts)", price: 15000, unit: "per 50 verified leads" },
+  "warm-leads": { name: "Warm Leads (Contacts Who Replied)", price: 50000, unit: "per 25 warm leads" },
   "market-survey": { name: "Market Survey & Customer Research", price: 15000, unit: "per 50 responses" },
   "mystery-shopping": { name: "Mystery Shopping", price: 7500, unit: "per visit" },
   "website-review": { name: "Quick Website Review", price: 7500, unit: "per website" },

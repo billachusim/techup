@@ -5870,6 +5870,7 @@ export type Database = {
         Args: { p_dm: Json; p_rows: Json }
         Returns: Json
       }
+      app_work_member_name: { Args: { p_user: string }; Returns: string }
       app_work_merge_desk_chats: {
         Args: Record<PropertyKey, never>
         Returns: Json

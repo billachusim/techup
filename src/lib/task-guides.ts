@@ -7,7 +7,14 @@ export type TaskGuide = {
   example: string;
   /** A real piece of passed work to look at (our posted video, verified flyer...). */
   link?: { href: string; label: string };
+  /** Outreach task: the talent must name Tech Faculty and leave our official contacts. */
+  outreach?: boolean;
 };
+
+/** Bill, 6 Dec 2026 (GM inbox row 4232): every outreach task, online or in person. */
+export const OFFICIAL_CONTACTS = "WhatsApp 0806 859 7140, email thetechfaculty@gmail.com, website techfaculty.ng";
+export const OUTREACH_RULE = `Required: say clearly that you are reaching out for Tech Faculty, and leave our official contacts as the way we will reach them (${OFFICIAL_CONTACTS}). Never "message me". Proof without both is sent back.`;
+export const OUTREACH_IDS = ["SAL-01", "SAL-03", "SAL-04", "SAL-05", "SAL-06", "SAL-07", "SAL-10", "SAL-11", "SAL-12", "SAL-13", "SAL-14", "SAL-17"];
 
 const GBP = "techfaculty.ng/services/google-business-profile-setup";
 const OUR_VIDEO = { href: "https://www.tiktok.com/@thetechfaculty/video/7714980685798460692", label: "See a passed talent video on our TikTok" };
@@ -104,12 +111,13 @@ export const TASK_GUIDES: Record<string, TaskGuide> = {
   },
   // ---------- Sales & field ----------
   "SAL-01": {
+    outreach: true,
     checklist: [
       "A real two-way talk with the owner or manager (walk-in, call or one-to-one WhatsApp). No reply = not counted yet.",
       "Logged: name, type, area, owner, WhatsApp, how reached, their need in their own words, service shown, registered yes or no.",
       "Proof: a chat screenshot showing their reply, or a shopfront photo (asked first) plus their number. New businesses only.",
     ],
-    example: "\"Ada's Salon, Nnewi (Edo-Ezemewi Rd), owner Ada, 0803..., walk-in. Need: 'customers can't find my place'. Showed Google Business Profile ₦15,000 with FIRST20. Registered: yes. Photo: shopfront.\"",
+    example: "Walk-in: \"Good morning, I'm Chika from Tech Faculty.\" Log: \"Ada's Salon, Nnewi (Edo-Ezemewi Rd), owner Ada, 0803..., walk-in. Need: 'customers can't find my place'. Showed Google Business Profile ₦15,000 with FIRST20, left our WhatsApp 0806 859 7140, thetechfaculty@gmail.com and techfaculty.ng. Registered: yes. Photo: shopfront.\"",
   },
   "SAL-02": {
     checklist: [
@@ -120,6 +128,7 @@ export const TASK_GUIDES: Record<string, TaskGuide> = {
     example: "\"Chika Pharmacy | pharmacy | Nkpor | 0806... | 2 reviews, no photos | maps.app.goo.gl/...\"",
   },
   "SAL-03": {
+    outreach: true,
     checklist: [
       "Real people who sign up on techfaculty.ng and name you under 'Who invited you?'.",
       "No fake or duplicate accounts. We check every sign-up.",
@@ -128,6 +137,7 @@ export const TASK_GUIDES: Record<string, TaskGuide> = {
     example: "\"Invited this week: Ifeoma, Tunde, Grace (my classmates). All named me when they signed up.\"",
   },
   "SAL-04": {
+    outreach: true,
     checklist: [
       "Every lead on your list called or voice-noted with our script.",
       "Logged for each: reached or not, interest, next step.",
@@ -136,6 +146,7 @@ export const TASK_GUIDES: Record<string, TaskGuide> = {
     example: "\"Lead 4, Mr Obi: reached 10:40, interested in the Cybersecurity class, asked for the price list, next step: send WhatsApp list today.\"",
   },
   "SAL-05": {
+    outreach: true,
     checklist: [
       "Real students who sign up on techfaculty.ng with your link or name you as who invited them.",
       "No fake or repeat accounts.",
@@ -144,6 +155,7 @@ export const TASK_GUIDES: Record<string, TaskGuide> = {
     example: "\"10 sign-ups from my ND2 class at Federal Poly Oko, all with my link. Names: ...\"",
   },
   "SAL-06": {
+    outreach: true,
     checklist: [
       "The business registers on techfaculty.ng/business with your own business link.",
       "Its WhatsApp number and what it needs are filled in, and the owner confirms when we message.",
@@ -152,6 +164,7 @@ export const TASK_GUIDES: Record<string, TaskGuide> = {
     example: "\"Registered today: Ada's Salon (needs Google listing), Obi Phones (needs flyers). Both used my link.\"",
   },
   "SAL-07": {
+    outreach: true,
     checklist: [
       "The owner claims their account with the claim link from your list.",
       "Contacted one by one (walk-in, call or WhatsApp), never in bulk.",
@@ -160,6 +173,7 @@ export const TASK_GUIDES: Record<string, TaskGuide> = {
     example: "\"Claimed: Emeka Motors and Joy Kitchen (both walk-ins on Monday).\"",
   },
   "SAL-10": {
+    outreach: true,
     checklist: [
       "The business came through your link, your claim list or a conversation you logged.",
       "They paid Tech Faculty on the site or our WhatsApp. You never collect money.",
@@ -168,6 +182,7 @@ export const TASK_GUIDES: Record<string, TaskGuide> = {
     example: "\"Ada's Salon paid for Google Business Profile Setup with FIRST20 on the site. Logged as my SAL-01 on 2 Dec.\"",
   },
   "SAL-11": {
+    outreach: true,
     checklist: [
       "The pack matches the business type (salon, shop, restaurant, school or clinic).",
       "Paid on techfaculty.ng/services/bundles or our WhatsApp, with the business tagged to you.",
@@ -176,6 +191,7 @@ export const TASK_GUIDES: Record<string, TaskGuide> = {
     example: "\"Joy Kitchen bought the Restaurant starter pack (₦30,000) on the site, named me.\"",
   },
   "SAL-12": {
+    outreach: true,
     checklist: [
       "Tell us the market and city the day before.",
       "20 conversations in one place on one day, each with a shopfront photo (asked first) and a number.",
@@ -184,6 +200,7 @@ export const TASK_GUIDES: Record<string, TaskGuide> = {
     example: "\"Main Market Onitsha, Line 4, Sat 5 Dec: 20 shops logged, 6 registered on my link. Log + 20 photos attached.\"",
   },
   "SAL-13": {
+    outreach: true,
     checklist: [
       "A before screenshot of their weak Google listing (no photos, no phone, few reviews).",
       "The owner pays for the setup on " + GBP + " or our WhatsApp.",
@@ -192,6 +209,7 @@ export const TASK_GUIDES: Record<string, TaskGuide> = {
     example: "\"Chika Pharmacy: listing had no photos and 2 reviews (screenshot). Owner paid ₦12,000 with FIRST20 today.\"",
   },
   "SAL-14": {
+    outreach: true,
     checklist: [
       "The buyer pays Tech Faculty (site or our WhatsApp). You never collect money.",
       "The buyer writes your name under 'Referred by'.",
@@ -200,6 +218,7 @@ export const TASK_GUIDES: Record<string, TaskGuide> = {
     example: "\"Sold 1 power bank: buyer Emeka, Enugu, ordered on WhatsApp and named me.\"",
   },
   "SAL-17": {
+    outreach: true,
     checklist: [
       "Talked as yourself to a brand, distributor, startup or agency, and showed the right service with its price and FIRST20.",
       "Logged like SAL-01, plus which service you showed.",

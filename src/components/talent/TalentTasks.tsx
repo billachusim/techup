@@ -12,13 +12,14 @@ import { supabase } from "@/integrations/supabase/client";
 import { CLAIM_STEPS, TASK_FAMILIES, ladderRank, levelPayNote, naira, normaliseStep, payFor, taskLabel, type ClaimStatus } from "@/lib/task-bank";
 import { cn } from "@/lib/utils";
 import { cleanLinks } from "@/lib/talent-submissions";
-import { entryTasksFor, taskGuide, type TaskGuide } from "@/lib/task-guides";
+import { OUTREACH_RULE, entryTasksFor, taskGuide, type TaskGuide } from "@/lib/task-guides";
 
 /** "How to pass" box: 3 checks + one example that passes. Open on the task they are doing. */
 const HowToPass = ({ guide, open = false }: { guide?: TaskGuide; open?: boolean }) =>
   guide ? (
     <details open={open} className="mt-3 rounded-lg border border-primary/40 bg-primary/5 p-3 text-sm">
       <summary className="cursor-pointer font-semibold">How to pass</summary>
+      {guide.outreach && <p className="mt-2 rounded-md bg-amber-500/10 p-2 font-medium text-foreground">{OUTREACH_RULE}</p>}
       <ol className="mt-2 list-decimal space-y-1 pl-5 text-muted-foreground">
         {guide.checklist.map((c) => (
           <li key={c}>{c}</li>

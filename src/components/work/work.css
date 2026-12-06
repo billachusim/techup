@@ -84,3 +84,21 @@ html:has(.tfw-root), body:has(.tfw-root) { background-color:#fff; }
   .tfw-root [class~="active:bg-black/5"]:active { background-color:rgba(255,255,255,.08); }
   .tfw-root [class~="active:bg-[#f8f8f8]"]:active { background-color:#27292d; }
 }
+
+/* No zoom, no sideways scroll on phones (Bill 6 Dec: coming back to the tab it was zoomed in and moved sideways).
+   iOS zooms into any focused field under 16px and keeps that zoom, so fields are 16px on touch screens;
+   pinch zoom is off in the app shell, and the page itself never scrolls (each pane scrolls inside it). */
+html:has(.tfw-root), body:has(.tfw-root) {
+  overflow: hidden;
+  overscroll-behavior: none;
+  max-width: 100%;
+  touch-action: pan-x pan-y;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.tfw-root { touch-action: pan-x pan-y; max-width: 100vw; overflow-x: hidden; }
+@media (pointer: coarse) {
+  .tfw-root input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  .tfw-root textarea,
+  .tfw-root select { font-size: 16px !important; }
+}

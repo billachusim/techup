@@ -6,7 +6,7 @@ export default defineTool({
   name: "list_job_platforms",
   title: "List remote job platforms",
   description:
-    "List the remote work and AI-training platforms (Micro1, Mercor, Outlier, Alignerr and others) Tech Faculty guides Nigerians and Africans to, with what each pays for and the guide page.",
+    "List the remote work and AI-training platforms (Micro1, Mercor, Turing and others) Tech Faculty guides Nigerians and Africans to, with what each pays for and the guide page.",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: () => {

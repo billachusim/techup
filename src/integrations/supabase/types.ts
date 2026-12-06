@@ -1635,6 +1635,7 @@ export type Database = {
           city: string | null
           claim_token: string
           claimed_at: string | null
+          contact_channels: string[]
           contact_name: string | null
           country: string
           created_at: string
@@ -1665,6 +1666,7 @@ export type Database = {
           city?: string | null
           claim_token?: string
           claimed_at?: string | null
+          contact_channels?: string[]
           contact_name?: string | null
           country?: string
           created_at?: string
@@ -1694,6 +1696,7 @@ export type Database = {
           city?: string | null
           claim_token?: string
           claimed_at?: string | null
+          contact_channels?: string[]
           contact_name?: string | null
           country?: string
           created_at?: string

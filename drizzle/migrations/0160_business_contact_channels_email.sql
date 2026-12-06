@@ -1,0 +1,1 @@
+alter table public.businesses add column if not exists contact_channels text[] not null default '{}'; alter table public.businesses add column if not exists email text;

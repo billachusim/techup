@@ -791,7 +791,27 @@ async function insertMessage(
     throw new ApiError(400, error.message);
   }
   const m = data as { id: string; created_at: string };
+  // Our own reply means the chat is read up to here for the desk's account (Bill 6 Dec: answered chats still
+  // showed as unread DMs when he opened TF Work as Tech Faculty). Thread replies leave the chat marker alone.
+  if (!threadRoot) await markRead(ctx.admin, convId, ctx.key.sender_id, m.created_at);
   return { message_id: m.id, at: m.created_at };
+}
+
+/** Moves a member's read marker forward to `at` (never back). */
+export async function markRead(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  admin: any,
+  convId: string,
+  userId: string,
+  at: string,
+): Promise<void> {
+  const { error } = await admin
+    .from("app_conversation_members")
+    .update({ last_read_at: at })
+    .eq("conversation_id", convId)
+    .eq("user_id", userId)
+    .or(`last_read_at.is.null,last_read_at.lt.${at}`);
+  if (error) console.error("tf work mark read failed", error.message);
 }
 
 // ---------------------------------------------------------------------------------------------

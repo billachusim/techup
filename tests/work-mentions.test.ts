@@ -6,7 +6,8 @@ import { Rich } from "@/components/work/format";
 const lit = (text: string) =>
   [
     ...renderToStaticMarkup(createElement(Rich, { text })).matchAll(
-      /<span class="rounded bg-\[#00A86B\][^>]*>([^<]*)<\/span>/g,
+      // Mentions are buttons since PR 410 (tap opens the profile card); @channel stays a span.
+      /<(?:span|button)[^>]*class="rounded bg-\[#00A86B\][^>]*>([^<]*)<\/(?:span|button)>/g,
     ),
   ].map((m) => m[1]);
 

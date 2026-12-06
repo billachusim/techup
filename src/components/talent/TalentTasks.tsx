@@ -12,6 +12,23 @@ import { supabase } from "@/integrations/supabase/client";
 import { CLAIM_STEPS, TASK_FAMILIES, ladderRank, levelPayNote, naira, normaliseStep, payFor, taskLabel, type ClaimStatus } from "@/lib/task-bank";
 import { cn } from "@/lib/utils";
 import { cleanLinks } from "@/lib/talent-submissions";
+import { entryTasksFor, taskGuide, type TaskGuide } from "@/lib/task-guides";
+
+/** "How to pass" box: 3 checks + one example that passes. Open on the task they are doing. */
+const HowToPass = ({ guide, open = false }: { guide?: TaskGuide; open?: boolean }) =>
+  guide ? (
+    <details open={open} className="mt-3 rounded-lg border border-primary/40 bg-primary/5 p-3 text-sm">
+      <summary className="cursor-pointer font-semibold">How to pass</summary>
+      <ol className="mt-2 list-decimal space-y-1 pl-5 text-muted-foreground">
+        {guide.checklist.map((c) => (
+          <li key={c}>{c}</li>
+        ))}
+      </ol>
+      <p className="mt-2">
+        <span className="font-medium">Example that passes:</span> <span className="text-muted-foreground">{guide.example}</span>
+      </p>
+    </details>
+  ) : null;
 
 const WHATSAPP_COMMUNITY = "https://chat.whatsapp.com/C11MoicGernLS5dYqnhcbj";
 const MAX_PHOTOS = 10;
@@ -176,7 +193,7 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
   const sortedClaims = [...visibleClaims].sort((a, b) => (a.status === "claimed" ? -1 : 0) - (b.status === "claimed" ? -1 : 0));
   const taskById = new Map(tasks.map((t) => [t.id, t]));
   const heldIds = new Set(heldAny.map((c) => c.task_id));
-  const entryOpen = tasks.filter((t) => t.family === family && /^(free entry|both)/i.test(t.use_as) && !heldIds.has(t.id));
+  const entryOpen = entryTasksFor(tasks, family, heldIds);
   const open = tasks
     .filter((t) => t.family === family && !/^free entry/i.test(t.use_as) && !heldIds.has(t.id) && ladderRank(t.min_level) <= ladderRank(step))
     // Tasks made for their level first.
@@ -244,6 +261,7 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
                     </li>
                   ))}
                 </ol>
+                {c.status === "claimed" && <HowToPass guide={taskGuide(c.task_id)} open />}
                 {c.status === "claimed" && (
                   <div className="mt-4 space-y-2 text-sm">
                     {c.is_entry && <p className="text-muted-foreground">This is a free entry task. Once it is approved, paid tasks open up for you.</p>}
@@ -410,6 +428,7 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
                   <p className="text-xs font-medium text-muted-foreground">Free entry task</p>
                   <h3 className="mt-0.5 font-semibold leading-snug">{taskLabel(t)}</h3>
                   {t.done_when && <p className="mt-2 text-sm text-muted-foreground">Done when: {t.done_when}</p>}
+                  <HowToPass guide={taskGuide(t.id)} />
                 </div>
                 <Button className="mt-4 w-full" disabled={busy !== null} onClick={() => claim(t.id)}>
                   {busy === t.id ? <Loader2 size={14} className="mr-2 animate-spin" /> : null}
@@ -434,6 +453,7 @@ const TalentTasks = ({ profileId, family: initialFamily, step: rawStep }: { prof
                   <p className="text-xs font-medium text-muted-foreground">Paid task · {t.family}</p>
                   <h3 className="mt-0.5 font-semibold leading-snug">{taskLabel(t)}</h3>
                   {t.done_when && <p className="mt-2 text-sm text-muted-foreground">Done when: {t.done_when}</p>}
+                  <HowToPass guide={taskGuide(t.id)} />
                   {payFor(t, step) && <p className="mt-2 text-sm text-foreground/80">{naira(payFor(t, step))}</p>}
                   {ladderRank(t.min_level) > 0 && (
                     <p className="mt-1 text-xs font-medium text-link">{t.min_level} task</p>
